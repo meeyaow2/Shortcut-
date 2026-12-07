@@ -35,6 +35,11 @@ export default function PracticePage() {
         </nav>
       </PageHeader>
 
+      <p className="mt-6 max-w-read rounded-md border border-line p-4 text-ink-2">
+        <span className="font-semibold text-ink">Choosing a method? </span>
+        <Link href="/practice/methods" className="font-medium text-accent underline underline-offset-4">Research Methods</Link> compares fourteen methods by what you need to learn, with a lightweight version of each for one designer.
+      </p>
+
       <section aria-labelledby="guides" className="pt-8">
         <div className="flex flex-wrap items-end justify-between gap-2 border-b-2 border-ink pb-2">
           <h2 id="guides" className="text-2xl font-semibold md:text-3xl">
