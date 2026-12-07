@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Before You Send It" };
 export default function BeforeYouSendItPage() {
   return (
     <div className="page">
-      <PageHeader title="Before You Send It" lede="A final design QA before your design lead sees it.">
+      <PageHeader trail={[{ href: "/review", label: "Design Review" }]} title="Before You Send It" lede="A final design QA before your design lead sees it.">
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
           <EditorialLabel kind="craft-guidance" />
           <p className="text-sm">

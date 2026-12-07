@@ -8,13 +8,18 @@ import { EmptyState, PageHeader } from "@/components/ui/primitives";
 import { NothingFound } from "@/components/visual/Diagrams";
 import { ContextNotice } from "@/components/layout/ContextSwitch";
 import { useContentContext } from "@/hooks/useLibrary";
-import { countHits, search } from "@/lib/search";
+import { searchDetailed } from "@/lib/search";
+import { useEffect } from "react";
+import { addSearch, searchesStore } from "@/lib/personal";
 
 function Results() {
   const query = (useSearchParams().get("q") ?? "").trim();
   const context = useContentContext();
-  const results = search(query, 50, context);
-  const total = countHits(results);
+  const { results, highlight, corrected, total } = searchDetailed(query, 50, context);
+
+  useEffect(() => {
+    if (query) searchesStore.set((list) => addSearch(list, query));
+  }, [query]);
 
   return (
     <>
@@ -30,8 +35,14 @@ function Results() {
         <ContextNotice>Results from other regions are hidden.</ContextNotice>
       </div>
       <div className="-mx-3 max-w-3xl pt-6">
+        {corrected.length > 0 && total > 0 && (
+          <p className="mx-3 mb-4 text-ink-2">
+            Nothing matched {corrected.map((c) => `“${c.from}”`).join(", ")} exactly, so these are matches for{" "}
+            {corrected.map((c) => `“${c.to}”`).join(", ")}.
+          </p>
+        )}
         {total > 0 ? (
-          <SearchResults results={results} />
+          <SearchResults results={results} terms={highlight} query={query} />
         ) : (
           query && (
             <div className="mx-3">

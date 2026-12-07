@@ -1,4 +1,3 @@
-import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EditorialLabel } from "@/components/craft/Craft";
@@ -7,6 +6,7 @@ import { DecisionHelpers, MaterialTabs } from "@/components/systems/Profiles";
 import { Tag } from "@/components/ui/Tag";
 import { InThirty } from "@/components/ui/Scan";
 import { getMaterialComponent, materialCite, materialComponents, materialGroups } from "@/data/material";
+import { PageTrail } from "@/components/layout/PageTrail";
 
 export const metadata: Metadata = { title: "Material components" };
 
@@ -16,13 +16,10 @@ const groupId = (group: string) => `group-${group.replace(" ", "-")}`;
 export default function MaterialComponentsPage() {
   return (
     <div className="page">
-      <header className="border-b border-line pb-8 pt-8 md:pt-10">
-        <Link href="/systems/material" className="-my-2 inline-flex items-center gap-1.5 py-2 text-sm text-ink-2 hover:text-ink">
-          <ArrowLeft aria-hidden className="size-4" />
-          Material Design
-        </Link>
+      <header className="border-b border-line pb-7 pt-6 md:pt-8">
+        <PageTrail trail={[{ href: "/systems", label: "Design System Library" }, { href: "/systems/material", label: "Material" }]} current={"Material components"} />
         <p className="mt-5 text-ink-3">Google</p>
-        <h1 className="text-4xl font-semibold md:text-5xl">Material components</h1>
+        <h1 className="text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">Material components</h1>
         <p className="mt-3 max-w-read text-lg text-ink-2">
           All {materialComponents.length} components on Material&rsquo;s own list: what each is for, its variants, and where it has been replaced.
         </p>

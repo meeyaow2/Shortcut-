@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "AI-Look Signals" };
 export default function AiLookPage() {
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader trail={[{ href: "/checks", label: "Design Checks" }]}
         title="Why does my UI look AI-generated?"
         lede="Patterns that commonly make an interface read as generic or generated: why AI tends to produce each one, why it can be a problem, and what to try instead."
       >

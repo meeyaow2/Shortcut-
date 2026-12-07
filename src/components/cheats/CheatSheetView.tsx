@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -20,6 +19,7 @@ import { ComponentComparisons, FoldableGuide, FoldableNote, RelatedLinks, TestMa
 import { ViewportBar } from "../viewport/ViewportBar";
 import { InThirty } from "../ui/Scan";
 import { RuleBlock } from "./RuleBlock";
+import { PageTrail } from "@/components/layout/PageTrail";
 
 // Blocks that follow the sections on one sheet, listed so the side navigation can link to them.
 const extras: Record<string, { id: string; title: string }[]> = {
@@ -74,14 +74,11 @@ export function CheatSheetView({ sheet }: { sheet: CheatSheet }) {
 
   return (
     <div className="page">
-      <header className="border-b border-line pb-8 pt-8 md:pt-10">
-        <Link href="/cheat-sheets" className="-my-2 inline-flex items-center gap-1.5 py-2 text-sm text-ink-2 hover:text-ink">
-          <ArrowLeft aria-hidden className="size-4" />
-          All cheat sheets
-        </Link>
+      <header className="border-b border-line pb-7 pt-6 md:pt-8">
+        <PageTrail trail={[{ href: "/cheat-sheets", label: "Cheat Sheets" }]} current={`${sheet.title} cheat sheet`} />
         <div className="mt-5 flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-4xl font-semibold md:text-5xl">{sheet.title} cheat sheet</h1>
+            <h1 className="text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">{sheet.title} cheat sheet</h1>
             <p className="mt-3 max-w-read text-lg text-ink-2">{sheet.description}</p>
           </div>
         </div>

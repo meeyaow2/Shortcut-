@@ -22,7 +22,7 @@ const doors = [
 export default function AiPage() {
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader trail={[{ href: "/library", label: "Library" }]}
         title="AI + Design"
         lede="Keep up with what AI changes for designers, and use it to think faster without handing over the thinking."
       />

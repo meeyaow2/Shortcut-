@@ -55,7 +55,7 @@ function CheckCard({ check }: { check: DesignCheck }) {
 export default function ChecksPage() {
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader trail={[{ href: "/library", label: "Library" }]}
         title="Design Checks"
         lede="Questions to ask of your own screen, one area at a time. Use them when something feels off and you cannot say why."
       >

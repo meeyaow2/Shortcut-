@@ -15,7 +15,7 @@ const verifiedTopics = explorerTopics.filter((t) => t.status === "verified");
 export default function SingaporePage() {
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader trail={[{ href: "/library", label: "Library" }]}
         title="Singapore UX"
         lede="Standards, patterns and guidance for designing digital services in Singapore."
       >

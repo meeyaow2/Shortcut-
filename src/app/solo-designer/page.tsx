@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PromptBlock } from "@/components/ai/Ai";
 import { EditorialLabel } from "@/components/craft/Craft";
 import { SourceBadge } from "@/components/source/Source";
+import { SoloKit } from "@/components/solo/SoloKit";
 import { ExternalLink, PageHeader } from "@/components/ui/primitives";
 import { SOLO_REVIEWED, soloCheckpoints, soloPrompts, soloUpdateIds } from "@/data/solo";
 import { updates } from "@/data/updates";
@@ -11,7 +12,7 @@ import type { Update } from "@/types";
 
 export const metadata: Metadata = {
   title: "Solo Designer Kit",
-  description: "Checkpoints, review prompts and recent AI changes for a designer carrying a product from brief to build alone.",
+  description: "A project checklist from discovery to post-launch, saved in your browser, plus checkpoints, review prompts and recent AI changes for designers working alone.",
 };
 
 const linkClass = "font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent";
@@ -21,7 +22,8 @@ const changes = soloUpdateIds
   .filter((update): update is Update => update !== undefined);
 
 const contents = [
-  { href: "#checkpoints", label: "Checkpoints" },
+  { href: "#project", label: "Your project" },
+  { href: "#checkpoints", label: "Six checkpoints" },
   { href: "#prompts", label: "Review prompts" },
   { href: "#changed", label: "What changed" },
 ];
@@ -31,7 +33,8 @@ export default function SoloDesignerPage() {
     <div className="page">
       <PageHeader
         title="Solo Designer Kit"
-        lede="For when you are the researcher, interaction designer, design-system owner and reviewer at once. Six checkpoints, the prompts that support them, and the recent AI changes worth acting on."
+        lede="For when you are the researcher, interaction designer, design-system owner and reviewer at once. Track a project stage by stage, see what to do next, and catch what you might have overlooked."
+        trail={[{ href: "/tasks/start-a-project", label: "Start a project" }]}
       >
         <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
           <EditorialLabel kind="craft-guidance" dateReviewed={SOLO_REVIEWED} />
@@ -49,12 +52,19 @@ export default function SoloDesignerPage() {
         </div>
       </PageHeader>
 
-      <section className="max-w-4xl pt-8" aria-labelledby="checkpoints">
+      <section className="pt-8" aria-labelledby="project">
+        <h2 id="project" className="anchor-target sr-only">
+          Your project
+        </h2>
+        <SoloKit />
+      </section>
+
+      <section className="section-space max-w-4xl" aria-labelledby="checkpoints">
         <h2 id="checkpoints" className="anchor-target border-b-2 border-ink pb-2 text-2xl font-semibold md:text-3xl">
-          Six checkpoints
+          If you only do six things
         </h2>
         <p className="mt-3 max-w-read text-ink-2">
-          Without a team, nobody stops you at the points where a review would normally happen. Run these yourself. Each one ends with something you can show.
+          No time for the full checklist? Without a team, nobody stops you at the points where a review would normally happen. Run these six yourself. Each one ends with something you can show.
         </p>
         <ol className="mt-2 divide-y divide-line">
           {soloCheckpoints.map((checkpoint, index) => (

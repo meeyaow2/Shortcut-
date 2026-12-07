@@ -25,7 +25,7 @@ const reviewed = ["Hierarchy", "Spacing", "Typography", "Alignment", "Colour", "
 export default function AiReviewPage() {
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader trail={[{ href: "/ai", label: "AI & Design" }]}
         title="AI design review"
         lede="A structured critique you run in your own AI tool before a person sees the work. Shortcut gives you the prompt and the rubric; it does not inspect your design."
       >

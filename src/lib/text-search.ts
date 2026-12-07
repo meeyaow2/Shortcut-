@@ -1,0 +1,241 @@
+/**
+ * The text-matching rules behind site search and Ask UX: normalising,
+ * synonyms, light stemming, typo tolerance, snippets and highlighting.
+ * No imports, so it is unit-tested directly. The index itself is in search.ts.
+ */
+
+/** Lowercased words separated by single spaces, with a leading space so terms can match at word starts only. */
+export function words(text: string): string {
+  return ` ${text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()}`;
+}
+
+// Dropped from queries so a question-shaped search still matches.
+export const STOP_WORDS = new Set([
+  "a", "an", "the", "for", "in", "on", "of", "to", "my", "i", "is", "are", "what", "how", "do", "should", "and", "with",
+  "does", "this", "that", "it", "be", "can", "am", "use", "much", "need", "before", "me", "we", "our", "when", "over",
+  "up", "best", "example", "examples", "handle", "handles", "tall", "wide", "normal", "device", "devices", "there",
+  "moving", "from", "change", "across", "which", "between", "or", "vs", "versus", "i'm", "im", "about", "you", "your",
+  "design", "designing",
+]);
+
+// "design" is only a stop word when other words are present: see queryTerms().
+
+/** One word mapped to the single spelling the sources use. */
+const CANONICAL: Record<string, string> = {
+  required: "mandatory",
+  multilingual: "language",
+  website: "web",
+  a11y: "accessibility",
+  synthesise: "synthesis",
+  synthesize: "synthesis",
+  facilitate: "facilitat",
+  facilitation: "facilitat",
+  interviewing: "interview",
+  testing: "test",
+  findings: "finding",
+  users: "user",
+  prototyping: "prototype",
+  prototypes: "prototype",
+  color: "colour",
+  colors: "colour",
+  prioritize: "prioritis",
+  prioritise: "prioritis",
+  prioritization: "prioritis",
+  prioritisation: "prioritis",
+  organize: "organis",
+  organise: "organis",
+  behavior: "behaviour",
+  center: "centre",
+  catalog: "catalogue",
+  dev: "developer",
+  devs: "developer",
+  engineers: "developer",
+  engineer: "developer",
+  handover: "handoff",
+  "hand-off": "handoff",
+};
+
+/**
+ * Groups of words people use for the same thing. A query word in a group also
+ * matches every other word in it, so "popup" finds dialogs, modals, drawers
+ * and popovers. Kept small and deliberate: a loose synonym list makes every
+ * search return everything.
+ */
+export const SYNONYM_GROUPS: string[][] = [
+  ["popup", "popups", "modal", "dialog", "overlay", "lightbox", "drawer", "popover"],
+  ["toast", "snackbar", "flag", "notification"],
+  ["dropdown", "select", "combobox", "picker", "menu"],
+  ["toggle", "switch"],
+  ["spinner", "loader", "loading", "skeleton", "progress"],
+  ["accessibility", "accessible", "wcag", "inclusive"],
+  ["handoff", "developer", "specification", "spec", "specs", "redline"],
+  ["stakeholder", "stakeholders", "client", "manager", "boss"],
+  ["research", "study", "discovery"],
+  ["empty", "blank", "zero"],
+  ["error", "errors", "validation", "invalid"],
+  ["table", "grid", "datagrid"],
+  ["card", "cards", "tile"],
+  ["navigation", "nav", "menu", "sidebar", "breadcrumb", "breadcrumbs"],
+  ["button", "buttons", "cta"],
+  ["spacing", "padding", "margin", "gap", "whitespace"],
+  ["typography", "font", "fonts", "typeface"],
+  ["token", "tokens", "variables"],
+  ["mobile", "phone", "touch"],
+  ["responsive", "breakpoint", "breakpoints", "viewport"],
+  ["ai", "llm", "agent", "agents", "genai", "chatbot"],
+  ["feedback", "critique", "crit"],
+  ["template", "templates", "checklist", "worksheet"],
+  ["form", "forms", "field", "fields", "input"],
+  ["pagination", "paging", "infinite"],
+  ["tooltip", "tooltips"],
+  ["tabs", "tab", "segmented"],
+  ["accordion", "expandable", "collapsible", "disclosure"],
+  ["enterprise", "b2b", "admin", "dashboard"],
+  ["singpass", "myinfo"],
+  ["heuristic", "heuristics", "nielsen"],
+  ["target", "tap", "hit"],
+];
+
+const groupIndex = new Map<string, string[]>();
+for (const group of SYNONYM_GROUPS) {
+  for (const word of group) groupIndex.set(word, [...new Set([...(groupIndex.get(word) ?? []), ...group])]);
+}
+
+/** "requirements" -> "requirement", so plurals match singular source text. */
+export function stem(term: string): string {
+  const mapped = CANONICAL[term] ?? term;
+  if (mapped.length > 4 && mapped.endsWith("ies")) return mapped.slice(0, -3) + "y";
+  return mapped.length > 4 && mapped.endsWith("s") && !mapped.endsWith("ss") ? mapped.slice(0, -1) : mapped;
+}
+
+/** The meaningful words of a query, stemmed. Stop words go unless they are all there is. */
+export function queryTerms(query: string): string[] {
+  const all = words(query).split(" ").filter(Boolean);
+  const kept = all.filter((term) => !STOP_WORDS.has(term));
+  const chosen = kept.length > 0 ? kept : all.filter((term) => term === "design");
+  return [...new Set(chosen.map(stem))];
+}
+
+/** A query term and the words that count as a match for it, each with a weight. */
+export interface ExpandedTerm {
+  term: string;
+  alternatives: { word: string; weight: number; kind: "exact" | "synonym" | "typo" }[];
+}
+
+export function expandTerm(term: string): ExpandedTerm {
+  const alternatives: ExpandedTerm["alternatives"] = [{ word: term, weight: 1, kind: "exact" }];
+  for (const synonym of groupIndex.get(term) ?? groupIndex.get(term.replace(/s$/, "")) ?? []) {
+    const s = stem(synonym);
+    if (!alternatives.some((a) => a.word === s)) alternatives.push({ word: s, weight: 0.8, kind: "synonym" });
+  }
+  return { term, alternatives };
+}
+
+/** Damerau-Levenshtein distance (with adjacent swaps), stopping early once it exceeds `max`. */
+export function editDistance(a: string, b: string, max = 2): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  const rows = a.length + 1;
+  const cols = b.length + 1;
+  const d: number[][] = Array.from({ length: rows }, (_, i) => {
+    const row = new Array<number>(cols).fill(0);
+    row[0] = i;
+    return row;
+  });
+  for (let j = 0; j < cols; j++) d[0][j] = j;
+  for (let i = 1; i < rows; i++) {
+    let rowMin = Infinity;
+    for (let j = 1; j < cols; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      rowMin = Math.min(rowMin, d[i][j]);
+    }
+    if (rowMin > max) return max + 1;
+  }
+  return d[a.length][b.length];
+}
+
+/** How many typos a word of this length may contain and still match. */
+export function allowedTypos(length: number): number {
+  if (length < 4) return 0;
+  if (length < 7) return 1;
+  return 2;
+}
+
+/**
+ * Corrections for a term that matched nothing: vocabulary words within the
+ * allowed edit distance, closest first. The vocabulary is every word in the index.
+ */
+export function corrections(term: string, vocabulary: Iterable<string>, limit = 3): string[] {
+  const max = allowedTypos(term.length);
+  if (max === 0) return [];
+  const found: { word: string; distance: number }[] = [];
+  for (const word of vocabulary) {
+    if (word.length < 3 || word === term) continue;
+    const distance = editDistance(term, word, max);
+    if (distance <= max) found.push({ word, distance });
+  }
+  // Closest first. Among equals, prefer a word the term could be a shortened form of
+  // ("modl" -> "modal" over "mode"): dropped letters are the commonest typo.
+  const dropped = (word: string) => (word.length > term.length && isSubsequence(term, word) ? 0 : 1);
+  return found
+    .sort((a, b) => a.distance - b.distance || dropped(a.word) - dropped(b.word) || a.word.length - b.word.length)
+    .slice(0, limit)
+    .map((f) => f.word);
+}
+
+function isSubsequence(short: string, long: string): boolean {
+  let i = 0;
+  for (const ch of long) if (ch === short[i]) i++;
+  return i === short.length;
+}
+
+/** True when some word in `haystack` (built by words()) starts with `term`. */
+export function hasWordStart(haystack: string, term: string): boolean {
+  return haystack.includes(` ${term}`);
+}
+
+export interface Segment {
+  text: string;
+  match: boolean;
+}
+
+/** Splits text into plain and matching runs, for <mark> highlighting. Matches at word starts only. */
+export function highlight(text: string, terms: string[]): Segment[] {
+  const usable = [...new Set(terms.filter((t) => t.length >= 2))].sort((a, b) => b.length - a.length);
+  if (usable.length === 0 || !text) return [{ text, match: false }];
+  const escaped = usable.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const pattern = new RegExp(`(?<![a-z0-9])(${escaped.join("|")})[a-z0-9]*`, "gi");
+  const segments: Segment[] = [];
+  let last = 0;
+  for (const match of text.matchAll(pattern)) {
+    const start = match.index ?? 0;
+    if (start > last) segments.push({ text: text.slice(last, start), match: false });
+    segments.push({ text: match[0], match: true });
+    last = start + match[0].length;
+  }
+  if (last < text.length) segments.push({ text: text.slice(last), match: false });
+  return segments.length ? segments : [{ text, match: false }];
+}
+
+/** The sentence-ish window of `text` around the first matching term, at most `length` characters. */
+export function snippet(text: string, terms: string[], length = 160): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= length) return clean;
+  const lower = clean.toLowerCase();
+  let at = -1;
+  for (const term of terms) {
+    const re = new RegExp(`(?<![a-z0-9])${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`);
+    const found = lower.search(re);
+    if (found >= 0 && (at < 0 || found < at)) at = found;
+  }
+  if (at < 0) return clean.slice(0, length - 1).trimEnd() + "…";
+  let start = Math.max(0, at - Math.floor(length / 3));
+  // Start at a word boundary.
+  if (start > 0) {
+    const space = clean.indexOf(" ", start);
+    start = space >= 0 && space < at ? space + 1 : start;
+  }
+  const end = Math.min(clean.length, start + length);
+  return `${start > 0 ? "…" : ""}${clean.slice(start, end).trim()}${end < clean.length ? "…" : ""}`;
+}

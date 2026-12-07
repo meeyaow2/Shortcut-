@@ -20,7 +20,7 @@ const sheets = Object.fromEntries(
 export default function StartingPointsPage() {
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader trail={[{ href: "/library", label: "Library" }]}
         title="Safe Starting Points"
         lede="Sensible values to begin from when no standard gives a hard answer. None of these is a rule, and none changes purely because of the device: each row says what it depends on."
       >

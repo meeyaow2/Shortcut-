@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
+import { RecentTracker } from "@/components/personal/RecentTracker";
 import { AuthorityLegend } from "@/components/source/Source";
 import "./globals.css";
 
@@ -9,7 +10,7 @@ const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body", disp
 
 export const metadata: Metadata = {
   title: { default: "Shortcut", template: "%s | Shortcut" },
-  description: "Everything UI/UX, without the rabbit hole. Guidelines, updates, patterns and resources, distilled for designers.",
+  description: "The design companion I wish I had as a junior designer. A practical toolkit for UI/UX and product designers making decisions, researching, reviewing and handing off, especially when they are the only designer in the room.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="flex min-h-screen flex-col">
         <Header />
+        <RecentTracker />
         <main id="main" className="flex-1 pb-24">
           {children}
         </main>

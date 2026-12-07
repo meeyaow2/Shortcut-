@@ -11,7 +11,7 @@ const slug = (category: string) => `cat-${category.toLowerCase().replace(/[^a-z0
 export default function PromptsPage() {
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader trail={[{ href: "/ai", label: "AI & Design" }]}
         title="Prompt Library"
         lede="Task-specific prompts for design work. Each says what to provide, what to expect back, and what to verify yourself."
       >

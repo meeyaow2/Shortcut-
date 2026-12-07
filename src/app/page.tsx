@@ -1,45 +1,52 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Compass, LayoutTemplate, MessagesSquare, PackageCheck, ScanSearch, Users, type LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { WeekList } from "@/components/ai/WeekList";
+import { YourShortcuts } from "@/components/personal/YourShortcuts";
 import { SearchBox } from "@/components/search/SearchBox";
-import { FreshnessStatus, SourceBadge } from "@/components/source/Source";
-import { UpdateRow } from "@/components/updates/UpdateCard";
-import { HomePreviews, KnowledgeBlocks } from "@/components/visual/HomeVisual";
-import { cheatSheets, getCheatSheet, popularSheets } from "@/data/cheat-sheets";
-import { sources } from "@/data/sources";
+import { suggestedSearches } from "@/data/suggestions";
+import { SoloKitTeaser } from "@/components/solo/SoloKitTeaser";
+import { getCatalogItem } from "@/data/catalog";
+import type { TaskId } from "@/data/catalog";
+import { getSource } from "@/data/sources";
+import { taskHubs } from "@/data/tasks";
 import { updates } from "@/data/updates";
 import { formatDate } from "@/lib/dates";
-import { sheetStats } from "@/lib/sheets";
 
-const latest = [...updates].sort((a, b) => b.datePublished.localeCompare(a.datePublished)).slice(0, 5);
-const recentlyUpdated = [...cheatSheets].sort((a, b) => b.dateUpdated.localeCompare(a.dateUpdated)).slice(0, 6);
+const latest = [...updates].sort((a, b) => b.datePublished.localeCompare(a.datePublished)).slice(0, 4);
 
-const quickEntries = [
-  { label: "Spacing", href: "/cheat-sheets/spacing" },
-  { label: "Typography", href: "/cheat-sheets/typography" },
-  { label: "Colour", href: "/cheat-sheets/colour" },
-  { label: "Radius", href: "/cheat-sheets/radius" },
-  { label: "Shadows", href: "/cheat-sheets/shadows-and-borders" },
-  { label: "Forms", href: "/cheat-sheets/forms" },
-  { label: "Tables", href: "/cheat-sheets/tables" },
-  { label: "Accessibility", href: "/cheat-sheets/accessibility" },
-  { label: "Responsive", href: "/cheat-sheets/responsive-design" },
-  { label: "Safe starting points", href: "/starting-points" },
-  { label: "Solo Designer Kit", href: "/solo-designer" },
-  { label: "Design QA", href: "/checks" },
-  { label: "Singapore UX", href: "/singapore" },
+const taskIcons: Record<TaskId, LucideIcon> = {
+  start: Compass,
+  interface: LayoutTemplate,
+  review: ScanSearch,
+  research: Users,
+  handoff: PackageCheck,
+  stakeholders: MessagesSquare,
+};
+
+const frequentTools = ["/tools/contrast-checker", "/tools/component-states", "/tools/heuristic-evaluation", "/tools/handoff-generator", "/tools/type-scale", "/tools/ux-writing"];
+
+const popular = [
+  "/patterns/modal-drawer-page",
+  "/cheat-sheets/spacing",
+  "/cheat-sheets/accessibility",
+  "/patterns/toast-banner-inline",
+  "/cheat-sheets/forms",
+  "/patterns/table-cards-list",
+  "/explorer",
+  "/singapore/conventions",
 ];
 
-function SectionHeading({ id, title, href, linkLabel }: { id: string; title: string; href: string; linkLabel: string }) {
+function SectionHeading({ id, title, href, linkLabel }: { id: string; title: string; href?: string; linkLabel?: string }) {
   return (
     <div className="flex items-end justify-between gap-4 border-b-2 border-ink pb-2">
-      <h2 id={id} className="text-2xl font-semibold md:text-3xl">
+      <h2 id={id} className="text-2xl font-semibold">
         {title}
       </h2>
-      <Link href={href} className="-my-2 inline-flex items-center gap-1 whitespace-nowrap py-2 text-sm font-medium text-ink-2 hover:text-accent">
-        {linkLabel}
-        <ArrowRight aria-hidden className="size-4" />
-      </Link>
+      {href && (
+        <Link href={href} className="-my-2 inline-flex min-h-11 items-center gap-1 whitespace-nowrap text-sm font-medium text-ink-2 hover:text-accent">
+          {linkLabel}
+          <ArrowRight aria-hidden className="size-4" />
+        </Link>
+      )}
     </div>
   );
 }
@@ -47,128 +54,100 @@ function SectionHeading({ id, title, href, linkLabel }: { id: string; title: str
 export default function HomePage() {
   return (
     <div className="page">
-      {/* The headline steps down with the viewport so it never dominates a small screen. */}
-      <section className="pb-12 pt-10 sm:section-gap md:pb-20 md:pt-24">
-        <h1 className="max-w-4xl text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-7xl">
-          Everything UI/UX, without the rabbit hole.
+      <section aria-labelledby="hero" className="pb-10 pt-8 md:pb-12 md:pt-12">
+        <p className="text-sm font-medium text-ink-3">Shortcut, for UI/UX and product designers</p>
+        <h1 id="hero" className="mt-2 max-w-3xl text-[2rem] font-semibold leading-[1.1] tracking-[-0.025em] sm:text-4xl lg:text-[2.875rem]">
+          The design companion I wish I had as a junior designer.
         </h1>
-        {/* The visual sits beside the lede and search only where there is spare width; below that it is left out. */}
-        <div className="lg:grid lg:grid-cols-[minmax(0,48rem)_auto] lg:items-center lg:justify-between lg:gap-10">
-          <div>
-            <p className="mt-4 max-w-read text-lg text-ink-2 sm:mt-5 sm:text-xl">
-              Standards, patterns, practical guidance and design checks for product designers. The things your design
-              lead tells you in review, before they have to tell you.
-            </p>
-            <div className="mt-8 max-w-3xl">
-              <SearchBox variant="hero" placeholder="Search spacing, accessibility, components, guidelines…" />
-            </div>
-          </div>
-          <div className="hidden lg:block">
-            <KnowledgeBlocks />
-          </div>
+        <p className="mt-3 max-w-read text-lg text-ink-2">
+          A practical toolkit for design decisions, research, accessibility and everyday problems, especially when you are the only designer in the room.
+        </p>
+        <div className="mt-6 max-w-3xl">
+          <SearchBox variant="hero" placeholder="Search patterns, WCAG, tools, templates…" />
         </div>
-        <nav aria-label="Quick entry points" className="mt-5 max-w-3xl">
-          <ul className="flex flex-wrap gap-1.5">
-            {quickEntries.map((entry) => (
-              <li key={entry.href}>
-                <Link
-                  href={entry.href}
-                  className="inline-flex min-h-11 md:min-h-9 items-center rounded-sm border border-line px-3 text-[0.9375rem] text-ink-2 transition-colors hover:border-ink hover:text-ink"
-                >
-                  {entry.label}
-                </Link>
+        <div className="mt-3 flex max-w-3xl flex-wrap items-center gap-x-1 gap-y-1.5">
+          <span className="mr-1 text-sm text-ink-3">Common searches:</span>
+          {suggestedSearches.map((q) => (
+            <Link
+              key={q}
+              href={`/search?q=${encodeURIComponent(q)}`}
+              className="inline-flex min-h-11 items-center rounded-sm px-2 text-[0.9375rem] text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink md:min-h-8"
+            >
+              {q}
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="tasks-title" id="tasks">
+        <SectionHeading id="tasks-title" title="What do you need help with?" />
+        <ul className="grid border-l border-line sm:grid-cols-2 lg:grid-cols-3">
+          {taskHubs.map((hub) => {
+            const Icon = taskIcons[hub.id];
+            return (
+              <li key={hub.id} className="border-b border-r border-line">
+                <div className="flex h-full flex-col p-4 md:p-5">
+                  <Link href={`/tasks/${hub.slug}`} className="group flex items-center gap-2.5">
+                    <Icon aria-hidden className="size-5 shrink-0 text-accent" />
+                    <span className="font-display text-lg font-semibold tracking-tight group-hover:text-accent group-hover:underline group-hover:underline-offset-4">
+                      {hub.title}
+                    </span>
+                  </Link>
+                  <p className="mt-1 text-[0.9375rem] text-ink-2">{hub.summary}</p>
+                  <ul className="mt-3 space-y-0.5 text-[0.9375rem]">
+                    {hub.steps.slice(0, 3).map((step) => (
+                      <li key={step.href}>
+                        <Link href={step.href} className="inline-flex min-h-9 items-center text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink">
+                          {getCatalogItem(step.href)?.title ?? step.href}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </li>
-            ))}
+            );
+          })}
+        </ul>
+      </section>
+
+      <div className="section-space grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <section aria-labelledby="solo">
+          <SectionHeading id="solo" title="Solo Designer Kit" href="/solo-designer" linkLabel="Open the kit" />
+          <SoloKitTeaser />
+        </section>
+        <section aria-labelledby="tools">
+          <SectionHeading id="tools" title="Frequently used tools" href="/tools" linkLabel="All ten tools" />
+          <ul className="divide-y divide-line">
+            {frequentTools.map((href) => {
+              const item = getCatalogItem(href)!;
+              return (
+                <li key={href}>
+                  <Link href={href} className="group block py-2.5">
+                    <span className="font-medium group-hover:text-accent">{item.title}</span>
+                    <span className="block text-sm text-ink-2">{item.summary}</span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
-        </nav>
-        <div className="mt-8 flex max-w-3xl flex-wrap items-center justify-between gap-4 border-y border-line py-4">
-          <div>
-            <p className="font-display text-xl font-semibold tracking-tight">Before you send it</p>
-            <p className="text-ink-2">A final design QA before your design lead sees it.</p>
-          </div>
-          <Link
-            href="/checks/before-you-send-it"
-            className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-ink px-4 font-medium text-paper hover:bg-accent-strong"
-          >
-            Open the checklist
-            <ArrowRight aria-hidden className="size-4" />
-          </Link>
-        </div>
-        <p className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm text-ink-2">
-          <span>Tracking</span>
-          {sources.map((source) => (
-            <SourceBadge key={source.id} id={source.id} />
-          ))}
-        </p>
-      </section>
+        </section>
+      </div>
 
-      <section aria-label="Sections" className="mb-16">
-        <HomePreviews />
-      </section>
-
-      <section aria-labelledby="latest">
-        <SectionHeading id="latest" title="Latest in UI/UX" href="/updates" linkLabel="All updates" />
-        <div className="divide-y divide-line">
-          {latest.map((update) => (
-            <UpdateRow key={update.id} update={update} />
-          ))}
-        </div>
-      </section>
-
-      <section aria-labelledby="ai" className="section-space">
-        <SectionHeading id="ai" title="AI + Design: what changed this week" href="/ai/updates" linkLabel="All AI updates" />
-        <WeekList />
-        <ul className="mt-4 flex flex-wrap gap-1.5">
-          {[
-            { href: "/ai/workflow", label: "AI in your workflow" },
-            { href: "/ai/prompts", label: "Prompt Library" },
-            { href: "/ai/tools", label: "AI tools" },
-            { href: "/ai/review", label: "AI design review" },
-          ].map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} className="inline-flex min-h-11 md:min-h-9 items-center rounded-sm border border-line px-3 text-[0.9375rem] text-ink-2 transition-colors hover:border-ink hover:text-ink">
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="singapore" className="section-space">
-        <SectionHeading id="singapore" title="Designing for Singapore" href="/singapore" linkLabel="Singapore UX" />
-        <p className="mt-3 max-w-read text-ink-2">
-          Singapore government standards and SGDS, shown beside the global guidance they build on, with the weight
-          each one carries.
-        </p>
-        <ul className="mt-5 grid gap-2 sm:grid-cols-3">
-          {[
-            { href: "/singapore", title: "9 baseline controls", detail: "BD-1 to BD-9, each with the official wording and a designer takeaway." },
-            { href: "/cheat-sheets/forms#mandatory-and-optional-fields", title: "Mandatory fields, compared", detail: "Singapore, SGDS, GOV.UK and WCAG side by side." },
-            { href: "/explorer/design-tokens", title: "SGDS tokens, explained", detail: "Five layers and when to use each, against three other systems." },
-          ].map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} className="group flex h-full flex-col rounded-md border border-line p-4 transition-colors hover:border-ink">
-                <span className="font-display text-lg font-semibold tracking-tight">{item.title}</span>
-                <span className="mt-1 text-sm text-ink-2">{item.detail}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <YourShortcuts />
 
       <section aria-labelledby="popular" className="section-space">
-        <SectionHeading id="popular" title="Popular cheat sheets" href="/cheat-sheets" linkLabel="All cheat sheets" />
-        <ul className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-          {popularSheets.map((slug) => {
-            const sheet = getCheatSheet(slug)!;
+        <SectionHeading id="popular" title="Popular references" href="/library" linkLabel="Browse everything" />
+        <ul className="grid gap-x-8 sm:grid-cols-2">
+          {popular.map((href) => {
+            const item = getCatalogItem(href)!;
             return (
-              <li key={slug}>
-                <Link
-                  href={`/cheat-sheets/${slug}`}
-                  className="group flex h-full min-h-20 flex-col justify-between rounded-md border border-line p-3 transition-colors hover:border-ink"
-                >
-                  <span className="font-display text-lg font-semibold tracking-tight">{sheet.title}</span>
-                  <span className="text-sm text-ink-3 group-hover:text-ink-2">{sheetStats(sheet).ruleCount} rules</span>
+              <li key={href} className="border-b border-line">
+                <Link href={href} className="group flex items-baseline justify-between gap-4 py-3">
+                  <span>
+                    <span className="font-medium group-hover:text-accent">{item.title}</span>
+                    <span className="block text-sm text-ink-2">{item.summary}</span>
+                  </span>
+                  <ArrowRight aria-hidden className="size-4 shrink-0 self-center text-ink-3 group-hover:text-accent" />
                 </Link>
               </li>
             );
@@ -176,28 +155,27 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section aria-labelledby="recent" className="section-space">
-        <SectionHeading id="recent" title="Recently updated" href="/cheat-sheets" linkLabel="All cheat sheets" />
-        <p className="mt-3 max-w-read text-ink-2">
-          Every rule is re-checked against its source. You should never have to wonder whether the advice is five
-          years old.
-        </p>
-        <ul className="mt-3 divide-y divide-line">
-          {recentlyUpdated.map((sheet) => {
-            const { sourceIds, dateVerified } = sheetStats(sheet);
-            return (
-              <li key={sheet.slug} className="grid items-center gap-x-6 gap-y-1 py-3 sm:grid-cols-[1fr_auto_auto]">
-                <Link href={`/cheat-sheets/${sheet.slug}`} className="font-medium hover:text-accent">
-                  {sheet.title} cheat sheet
-                </Link>
-                <span className="text-sm text-ink-2">
-                  Updated {formatDate(sheet.dateUpdated)}, {sourceIds.length} {sourceIds.length === 1 ? "source" : "sources"}
-                </span>
-                <FreshnessStatus dateVerified={dateVerified} />
-              </li>
-            );
-          })}
+      <section aria-labelledby="updates" className="section-space">
+        <SectionHeading id="updates" title="Industry and design updates" href="/updates" linkLabel="All updates" />
+        <ul className="divide-y divide-line">
+          {latest.map((update) => (
+            <li key={update.id} className="grid gap-x-6 gap-y-0.5 py-3 sm:grid-cols-[7.5rem_minmax(0,1fr)]">
+              <span className="text-sm text-ink-3">
+                {formatDate(update.datePublished)} · {getSource(update.sourceId).short}
+              </span>
+              <Link href={`/updates#${update.id}`} className="font-medium hover:text-accent">
+                {update.title}
+              </Link>
+            </li>
+          ))}
         </ul>
+        <p className="mt-3 text-sm text-ink-2">
+          AI tool changes have their own list in{" "}
+          <Link href="/ai/updates" className="font-medium text-accent underline underline-offset-4">
+            AI updates
+          </Link>
+          .
+        </p>
       </section>
     </div>
   );

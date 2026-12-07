@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "AI in Your Workflow" };
 export default function AiWorkflowPage() {
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader trail={[{ href: "/ai", label: "AI & Design" }]}
         title="AI in your workflow"
         lede="Stage by stage: where AI is worth using, what to give it, what to check afterwards, and what stays with you."
       >

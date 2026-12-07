@@ -15,7 +15,7 @@ const beforeSession = practiceGuides.filter((g) => ["user-interview", "usability
 export default function PracticePage() {
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader trail={[{ href: "/library", label: "Library" }]}
         title="UX Practice"
         lede="Practical guides for doing the work. Research, interviews, workshops, critique and synthesis, with checklists, templates and trusted references."
       >

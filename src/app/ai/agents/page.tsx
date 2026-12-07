@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Designing with Agents" };
 export default function AgentsPage() {
   return (
     <div className="page">
-      <PageHeader title="Designing with Agents" lede="A practical guide to working with AI across the design process, without giving up judgement.">
+      <PageHeader trail={[{ href: "/ai", label: "AI & Design" }]} title="Designing with Agents" lede="A practical guide to working with AI across the design process, without giving up judgement.">
         <div className="mt-5 space-y-3">
           <EditorialLabel kind="craft-guidance" />
           <p className="max-w-read text-sm text-ink-2">

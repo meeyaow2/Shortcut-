@@ -8,6 +8,7 @@ import { EditorialLabel } from "@/components/craft/Craft";
 import { InThirty } from "@/components/ui/Scan";
 import { AGENTS_REVIEWED, agentChapters, getAgentChapter } from "@/data/agents";
 import { formatDate } from "@/lib/dates";
+import { PageTrail } from "@/components/layout/PageTrail";
 
 type Props = { params: Promise<{ chapter: string }> };
 
@@ -29,13 +30,10 @@ async function Chapter({ params }: Props) {
 
   return (
     <div className="page">
-      <header className="border-b border-line pb-8 pt-8 md:pt-10">
-        <Link href="/ai/agents" className="-my-2 inline-flex items-center gap-1.5 py-2 text-sm text-ink-2 hover:text-ink">
-          <ArrowLeft aria-hidden className="size-4" />
-          Designing with Agents
-        </Link>
+      <header className="border-b border-line pb-7 pt-6 md:pt-8">
+        <PageTrail trail={[{ href: "/ai", label: "AI & Design" }, { href: "/ai/agents", label: "Designing with Agents" }]} current={chapter.title} />
         <p className="mt-5 font-display text-2xl font-semibold tabular-nums text-ink-3">{chapter.number}</p>
-        <h1 className="text-4xl font-semibold md:text-5xl">{chapter.title}</h1>
+        <h1 className="text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">{chapter.title}</h1>
         <p className="mt-2 text-xl text-ink-2">{chapter.subtitle}</p>
         <p className="mt-4 max-w-read text-lg">{chapter.summary}</p>
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">

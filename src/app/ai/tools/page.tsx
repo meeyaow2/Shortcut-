@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "AI Tools for Designers" };
 export default function AiToolsPage() {
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader trail={[{ href: "/ai", label: "AI & Design" }]}
         title="AI tools for designers"
         lede="A short list, organised by the work you are trying to do. No tool is best at everything, so each comparison says when to reach for which."
       >
