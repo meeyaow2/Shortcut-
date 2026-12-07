@@ -2,12 +2,10 @@
 
 import Link from "next/link";
 import { kindLabels } from "@/data/updates";
-import { formatDate } from "@/lib/dates";
 import type { Update } from "@/types";
-import { FreshnessStatus, SourceBadge, SourceMeta } from "../source/Source";
+import { SourceBadge, SourceMeta } from "../source/Source";
 import { Tag } from "../ui/Tag";
 import { Why } from "../craft/Craft";
-import { ExternalLink } from "../ui/primitives";
 
 const kindTones = {
   new: "accent",
@@ -31,29 +29,6 @@ function Labels({ update }: { update: Update }) {
 }
 
 /** Short form for the Home feed: what changed, why it matters, and proof. */
-export function UpdateRow({ update }: { update: Update }) {
-  return (
-    <article className="grid gap-x-8 gap-y-3 py-6 md:grid-cols-[1fr_17rem]">
-      <div className="min-w-0">
-        <Labels update={update} />
-        <h3 className="mt-3 text-xl font-semibold">{update.title}</h3>
-        <p className="mt-2 text-ink-2">{update.summary}</p>
-        <p className="mt-3 border-l-2 border-mark pl-3">
-          <span className="font-semibold">Why this matters: </span>
-          {update.whyItMatters}
-        </p>
-      </div>
-      <div className="flex flex-col gap-1.5 text-sm text-ink-2 md:items-end md:text-right">
-        <p>Published {formatDate(update.datePublished)}</p>
-        <FreshnessStatus dateVerified={update.dateVerified} />
-        <ExternalLink href={update.sourceUrl} className="text-sm">
-          View source
-        </ExternalLink>
-      </div>
-    </article>
-  );
-}
-
 function Field({ label, children, emphasis = false }: { label: string; children: string; emphasis?: boolean }) {
   return (
     <div className="grid gap-1 py-3 sm:grid-cols-[9rem_1fr] sm:gap-4">

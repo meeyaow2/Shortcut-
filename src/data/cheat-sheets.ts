@@ -688,16 +688,4 @@ export function getCheatSheet(slug: string): CheatSheet | undefined {
   return cheatSheets.find((s) => s.slug === slug);
 }
 
-/** Slugs shown as quick links on Home, in the order the brief lists them. */
-export const popularSheets = [
-  "spacing",
-  "typography",
-  "colour",
-  "radius",
-  "buttons",
-  "forms",
-  "cards",
-  "tables",
-  "accessibility",
-  "design-handoff",
-];
+

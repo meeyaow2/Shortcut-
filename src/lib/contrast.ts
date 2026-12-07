@@ -37,10 +37,6 @@ export function toHex({ r, g, b }: RGB): string {
   return `#${[r, g, b].map((n) => clamp(n).toString(16).padStart(2, "0")).join("")}`.toUpperCase();
 }
 
-export function toRgbString({ r, g, b }: RGB): string {
-  return `rgb(${clamp(r)}, ${clamp(g)}, ${clamp(b)})`;
-}
-
 function channel(value: number): number {
   const c = value / 255;
   return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;

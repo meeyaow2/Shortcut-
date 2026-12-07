@@ -546,7 +546,3 @@ const existing: ShortcutTemplate[] = practiceTemplates.map((t) => ({
 }));
 
 export const templates: ShortcutTemplate[] = [...v2, ...existing];
-
-export function getTemplate(id: string): ShortcutTemplate | undefined {
-  return templates.find((t) => t.id === id);
-}
