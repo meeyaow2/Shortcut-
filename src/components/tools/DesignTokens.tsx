@@ -149,7 +149,7 @@ export function DesignTokensTool() {
             <CopyButton text={output} />
             <DownloadButton filename={format === "css" ? "tokens.css" : "tokens.json"} text={output} type={format === "css" ? "text/css" : "application/json"} label={`Download .${format}`} />
           </div>
-          <pre className="max-h-[32rem] overflow-auto rounded-sm bg-wash p-3 text-sm"><code>{output}</code></pre>
+          <pre tabIndex={0} aria-label="Exported tokens" className="max-h-[32rem] overflow-auto focus-visible:outline-2 focus-visible:outline-accent rounded-sm bg-wash p-3 text-sm"><code>{output}</code></pre>
           <p className="mt-2 text-sm text-ink-3">The JSON is plain nested values. Token tools each have their own format, such as the W3C Design Tokens Community Group format; convert as needed.</p>
         </Panel>
       </div>

@@ -94,7 +94,7 @@ export function SpacingScaleTool() {
             <CopyButton text={output} />
             <DownloadButton filename={format === "css" ? "spacing.css" : "spacing.json"} text={output} type={format === "css" ? "text/css" : "application/json"} label={`Download .${format}`} />
           </div>
-          <pre className="max-h-72 overflow-auto rounded-sm bg-wash p-3 text-sm"><code>{output}</code></pre>
+          <pre tabIndex={0} aria-label="Exported code" className="max-h-72 overflow-auto rounded-sm bg-wash p-3 text-sm focus-visible:outline-2 focus-visible:outline-accent"><code>{output}</code></pre>
         </Panel>
       </div>
     </div>

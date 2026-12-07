@@ -51,7 +51,7 @@ export function FormStepsDemo() {
               <>
                 <div>
                   <p className="text-sm text-ink-2">Step {step + 1} of {steps.length}</p>
-                  <h4 ref={heading} tabIndex={-1} className="text-lg font-semibold">{steps[step]}</h4>
+                  <h3 ref={heading} tabIndex={-1} className="text-lg font-semibold">{steps[step]}</h3>
                   <ol className="mt-2 flex gap-1" aria-hidden>{steps.map((s, i) => <li key={s} className={`h-1 flex-1 rounded-full ${i <= step ? "bg-ink" : "bg-line"}`} />)}</ol>
                 </div>
                 {step === 0 && customer}

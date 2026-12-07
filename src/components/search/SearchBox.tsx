@@ -218,7 +218,7 @@ export function SearchBox({ variant, placeholder = "Search patterns, WCAG, tools
             autoFocus={autoFocus}
             autoComplete="off"
             placeholder={placeholder}
-            aria-controls={`search-panel-${variant}`}
+            aria-controls={panel ? `search-panel-${variant}` : undefined}
             aria-describedby={`search-help-${variant}`}
             onChange={(event) => {
               setQuery(event.target.value);

@@ -48,7 +48,7 @@ export function OverlayDemo() {
         {variant === "page" && open ? (
           <div>
             <button type="button" onClick={close} className="mb-3 text-sm font-medium text-accent underline underline-offset-4">← Back to invoices</button>
-            <h4 className="mb-3 text-lg font-semibold">{invoice.id}</h4>
+            <h3 className="mb-3 text-lg font-semibold">{invoice.id}</h3>
             <InvoiceDetails />
           </div>
         ) : (
@@ -71,14 +71,14 @@ export function OverlayDemo() {
         {variant === "drawer" && open && (
           <aside aria-labelledby={titleId} className="absolute inset-y-0 right-0 w-[min(16rem,55%)] border-l border-line-strong bg-paper p-4 shadow-[-8px_0_24px_rgba(20,23,31,0.08)]">
             <div className="mb-3 flex items-center justify-between gap-2">
-              <h4 id={titleId} className="font-semibold">{invoice.id}</h4>
+              <h3 id={titleId} className="font-semibold">{invoice.id}</h3>
               <button type="button" onClick={close} className="grid size-9 place-items-center rounded-sm hover:bg-wash" aria-label="Close details"><X aria-hidden className="size-4" /></button>
             </div>
             <InvoiceDetails />
           </aside>
         )}
         <dialog ref={dialogRef} aria-labelledby={titleId + "m"} onClose={() => { if (open) close(); }} className="m-auto w-[min(22rem,calc(100vw-2rem))] rounded-lg border border-line-strong bg-paper p-5 text-ink">
-          <h4 id={titleId + "m"} className="mb-3 text-lg font-semibold">{invoice.id}</h4>
+          <h3 id={titleId + "m"} className="mb-3 text-lg font-semibold">{invoice.id}</h3>
           <InvoiceDetails />
           <div className="mt-5 flex justify-end">
             <button type="button" onClick={close} className={demoPrimary}>Close</button>
@@ -133,7 +133,7 @@ export function TooltipDemo() {
           <span className="text-xs text-ink-3">Dialog</span>
         </div>
         <dialog ref={dialogRef} aria-labelledby={popId + "d"} className="m-auto w-[min(22rem,calc(100vw-2rem))] rounded-lg border border-line-strong bg-paper p-5 text-ink">
-          <h4 id={popId + "d"} className="text-lg font-semibold">Waive the processing fee?</h4>
+          <h3 id={popId + "d"} className="text-lg font-semibold">Waive the processing fee?</h3>
           <p className="mt-2 text-sm text-ink-2">The customer will not be charged the 2% fee on this invoice.</p>
           <form method="dialog" className="mt-5 flex justify-end gap-2">
             <button value="cancel" className={demoButton}>Keep the fee</button>
@@ -223,12 +223,12 @@ export function NavLayoutDemo() {
         {variant === "sidebar" ? (
           <div className="flex gap-3">
             <div className="w-32 shrink-0 border-r border-line pr-3">{nav(true)}</div>
-            <div className="min-w-0 flex-1"><h4 className="font-semibold">{current}</h4><p className="mt-1 text-sm text-ink-2">Content area.</p></div>
+            <div className="min-w-0 flex-1"><h3 className="font-semibold">{current}</h3><p className="mt-1 text-sm text-ink-2">Content area.</p></div>
           </div>
         ) : (
           <div>
             <div className="border-b border-line pb-2">{nav(false)}</div>
-            <h4 className="mt-3 font-semibold">{current}</h4><p className="mt-1 text-sm text-ink-2">Content area, full width.</p>
+            <h3 className="mt-3 font-semibold">{current}</h3><p className="mt-1 text-sm text-ink-2">Content area, full width.</p>
           </div>
         )}
       </DemoFrame>
@@ -293,12 +293,12 @@ export function AccordionDemo() {
           <div className="divide-y divide-line rounded-sm border border-line">
             {faqs.map((f, i) => (
               <div key={f.q}>
-                <h4>
+                <h3>
                   <button type="button" id={`${base}-h${i}`} aria-expanded={open === i} aria-controls={`${base}-r${i}`} onClick={() => setOpen(open === i ? null : i)} className="flex min-h-11 w-full items-center justify-between gap-2 px-3 text-left text-sm font-medium hover:bg-wash">
                     {f.q}
                     <ChevronDown aria-hidden className={`size-4 shrink-0 transition-transform ${open === i ? "rotate-180" : ""}`} />
                   </button>
-                </h4>
+                </h3>
                 <div id={`${base}-r${i}`} role="region" aria-labelledby={`${base}-h${i}`} hidden={open !== i} className="px-3 pb-3 text-sm text-ink-2">{f.a}</div>
               </div>
             ))}

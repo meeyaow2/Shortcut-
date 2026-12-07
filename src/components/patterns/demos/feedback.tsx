@@ -152,7 +152,7 @@ export function UndoDemo() {
           )}
         </div>
         <dialog ref={dialogRef} aria-labelledby={id} onClose={() => setAsking(null)} className="m-auto w-[min(22rem,calc(100vw-2rem))] rounded-lg border border-line-strong bg-paper p-5 text-ink">
-          <h4 id={id} className="text-lg font-semibold">Delete {asking}?</h4>
+          <h3 id={id} className="text-lg font-semibold">Delete {asking}?</h3>
           <p className="mt-2 text-sm text-ink-2">The draft and its notes will be removed.</p>
           <div className="mt-5 flex justify-end gap-2">
             <button type="button" onClick={() => setAsking(null)} className={demoButton}>Keep draft</button>
@@ -179,7 +179,7 @@ export function EmptyDemo() {
       <DemoFrame caption="Each empty state says why it is empty and offers the most likely next step.">
         <div className="rounded-md border border-dashed border-line-strong px-4 py-8 text-center">
           <Icon aria-hidden className="mx-auto size-6 text-ink-3" />
-          <h4 className="mt-2 font-semibold">{content.title}</h4>
+          <h3 className="mt-2 font-semibold">{content.title}</h3>
           <p className="mt-1 text-sm text-ink-2">{content.body}</p>
           <button type="button" className={`${demoButton} mt-4`}>{content.action}</button>
         </div>
@@ -228,7 +228,7 @@ export function ValidationDemo() {
         <form noValidate onSubmit={submit} className="flex max-w-sm flex-col gap-3">
           {variant === "submit" && list.length > 0 && (
             <div ref={summary} tabIndex={-1} role="alert" aria-labelledby={id + "-sum"} className="rounded-sm border-2 border-danger p-3">
-              <h4 id={id + "-sum"} className="font-semibold">There is a problem</h4>
+              <h3 id={id + "-sum"} className="font-semibold">There is a problem</h3>
               <ul className="mt-1 text-sm">{list.map(([k, v]) => <li key={k}><a href={`#${id}-${k}`} className="text-danger underline underline-offset-4">{v}</a></li>)}</ul>
             </div>
           )}

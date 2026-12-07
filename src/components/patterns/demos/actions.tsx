@@ -13,7 +13,7 @@ export function HierarchyDemo() {
     <div>
       <VariantSwitch label="Button styles" value={variant} onChange={setVariant} options={[{ value: "clear", label: "Clear hierarchy" }, { value: "flat", label: "Everything primary" }]} />
       <DemoFrame caption={variant === "clear" ? "One primary action, the one most people want. The rest are quieter but still easy to find." : "When every button is primary, none of them is. People have to read them all to find the main one."}>
-        <h4 className="font-semibold">INV-1044 · Lumen Studio</h4>
+        <h3 className="font-semibold">INV-1044 · Lumen Studio</h3>
         <p className="mt-1 text-sm text-ink-2">Draft, {money(2150)}</p>
         <div className="mt-4 flex flex-wrap items-center gap-2">
           {variant === "clear" ? (
@@ -217,7 +217,7 @@ export function DestructiveDemo() {
         <button type="button" onClick={open} className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-sm border border-danger px-3 text-sm font-medium text-danger hover:bg-danger-wash"><Trash2 aria-hidden className="size-4" />Delete customer</button>
         <p role="status" className="mt-2 min-h-5 text-sm">{done ? `${target} deleted (in this example, nothing was really removed).` : ""}</p>
         <dialog ref={dialogRef} aria-labelledby={id} aria-describedby={id + "d"} className="m-auto w-[min(24rem,calc(100vw-2rem))] rounded-lg border border-line-strong bg-paper p-5 text-ink">
-          <h4 id={id} className="text-lg font-semibold">Delete {target}?</h4>
+          <h3 id={id} className="text-lg font-semibold">Delete {target}?</h3>
           <p id={id + "d"} className="mt-2 text-sm text-ink-2">This permanently deletes the customer and their 14 invoices. You cannot undo this.</p>
           {variant === "type" && (
             <div className="mt-4">

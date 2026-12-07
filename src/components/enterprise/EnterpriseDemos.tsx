@@ -67,7 +67,7 @@ function PermissionsDemo() {
       <VariantSwitch label="Signed in as" value={role} onChange={(v) => { setRole(v); setMsg(""); }} options={[{ value: "member", label: "Team member" }, { value: "admin", label: "Finance admin" }]} />
       <VariantSwitch label="When the action is not allowed" value={approach} onChange={(v) => { setApproach(v); setMsg(""); }} options={[{ value: "hide", label: "Hide it" }, { value: "explain", label: "Explain it" }, { value: "request", label: "Request approval" }]} />
       <DemoFrame caption={isAdmin ? "Admins see the action as normal." : approach === "hide" ? "Clean, but the member never learns refunds exist or who can issue them." : approach === "explain" ? "The button stays focusable and explains the restriction and who can help." : "No dead end: the member can ask, and an admin approves."}>
-        <h4 className="font-semibold">INV-1043 · Northwind Clinic</h4>
+        <h3 className="font-semibold">INV-1043 · Northwind Clinic</h3>
         <p className="mt-1 text-sm text-ink-2">Paid, {money(860)}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <button type="button" className={demoButton}>Download receipt</button>
@@ -128,7 +128,7 @@ function ApprovalDemo() {
 
   return (
     <DemoFrame caption="Every step is named in plain language, the current owner is visible, and returning or rejecting needs a reason.">
-      <h4 className="font-semibold">Equipment purchase, {money(1850)}</h4>
+      <h3 className="font-semibold">Equipment purchase, {money(1850)}</h3>
       <ol className="mt-3 grid gap-2 sm:grid-cols-4">
         {approvalSteps.map((s, i) => {
           const state = i < current ? "done" : i === current && !outcome ? "current" : i === current && outcome ? outcome : "upcoming";
@@ -158,8 +158,8 @@ function ApprovalDemo() {
       ) : (
         <button type="button" className={`${demoButton} mt-4`} onClick={reset}><RotateCcw aria-hidden className="size-4" /> Start again</button>
       )}
-      <h5 className="mt-4 text-sm font-semibold">History</h5>
-      <ol role="log" className="mt-1 list-decimal space-y-0.5 pl-5 text-sm text-ink-2">{history.map((h) => <li key={h}>{h}</li>)}</ol>
+      <h4 className="mt-4 text-sm font-semibold">History</h4>
+      <div role="log" aria-label="Request history"><ol className="mt-1 list-decimal space-y-0.5 pl-5 text-sm text-ink-2">{history.map((h) => <li key={h}>{h}</li>)}</ol></div>
     </DemoFrame>
   );
 }
@@ -220,11 +220,11 @@ function CompareDemo() {
         ) : (
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-sm border border-line p-3">
-              <h4 className="text-sm font-semibold">Version 2 (current)</h4>
+              <h3 className="text-sm font-semibold">Version 2 (current)</h3>
               <p className="mt-1 leading-relaxed">Payment is due within <del className="bg-danger-wash"><span className="sr-only">Removed: </span>30</del> days of the invoice date. Late payments incur a fee of <del className="bg-danger-wash"><span className="sr-only">Removed: </span>2%</del> per month.</p>
             </div>
             <div className="rounded-sm border border-line p-3">
-              <h4 className="text-sm font-semibold">Version 3 (proposed)</h4>
+              <h3 className="text-sm font-semibold">Version 3 (proposed)</h3>
               <p className="mt-1 leading-relaxed">Payment is due within <ins className="bg-accent-wash underline"><span className="sr-only">Added: </span>14</ins> days of the invoice date. Late payments incur a fee of <ins className="bg-accent-wash underline"><span className="sr-only">Added: </span>1.5%</ins> per month<ins className="bg-accent-wash underline"><span className="sr-only">Added: </span>, capped at S$500</ins>.</p>
             </div>
           </div>
@@ -270,7 +270,7 @@ function JobsDemo() {
           <textarea id="job-notes" rows={4} value={typed} onChange={(e) => setTyped(e.target.value)} className="mt-1 w-full rounded-sm border border-line-strong p-2" />
         </div>
         <div className="rounded-sm border border-line p-3">
-          <h4 className="text-sm font-semibold">Customer import</h4>
+          <h3 className="text-sm font-semibold">Customer import</h3>
           {running || done > 0 ? (
             <>
               <progress max={total} value={done} aria-label="Import progress" className="mt-2 h-2 w-full accent-[var(--color-ink)]" />
@@ -324,7 +324,7 @@ function ConfigDemo() {
       </fieldset>
       {changes.length > 0 && (
         <div className="mt-4 rounded-sm border border-ink p-3">
-          <h4 className="text-sm font-semibold">{changes.length} unsaved {changes.length === 1 ? "change" : "changes"}</h4>
+          <h3 className="text-sm font-semibold">{changes.length} unsaved {changes.length === 1 ? "change" : "changes"}</h3>
           <ul className="mt-1 list-disc pl-5 text-sm">{changes.map((c) => <li key={c}>{c}</li>)}</ul>
           <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" className={demoPrimary} onClick={() => { setSaved(draft); setMsg(`Saved ${changes.length} ${changes.length === 1 ? "change" : "changes"}. Logged in the audit trail.`); }}><Check aria-hidden className="size-4" /> Save changes</button>

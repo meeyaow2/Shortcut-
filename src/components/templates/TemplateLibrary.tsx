@@ -60,7 +60,7 @@ function TemplateCard({ template }: { template: ShortcutTemplate }) {
             <textarea id={id} value={text} rows={Math.min(30, text.split("\n").length + 2)} onChange={(e) => draftsStore.set((d) => ({ ...d, [template.id]: e.target.value }))} className="w-full rounded-sm border border-line-strong bg-paper p-3 font-mono text-sm leading-relaxed focus:border-ink" />
           </div>
         ) : (
-          <pre className="max-h-[28rem] overflow-auto whitespace-pre-wrap break-words p-4 font-sans text-[0.9375rem] leading-relaxed text-ink">{text}</pre>
+          <pre tabIndex={0} aria-label={`${template.title} template text`} className="max-h-[28rem] overflow-auto focus-visible:outline-2 focus-visible:outline-accent whitespace-pre-wrap break-words p-4 font-sans text-[0.9375rem] leading-relaxed text-ink">{text}</pre>
         )}
       </div>
     </article>

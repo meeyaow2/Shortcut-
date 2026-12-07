@@ -17,7 +17,7 @@ function MaturityTag({ m }: { m: Maturity }) {
 }
 
 export default function DesigningForAiPage() {
-  const toc = [["maturity", "How to read this page"], ...aiPrinciples.map((p) => [p.id, p.title]), ["patterns", "Interface patterns"], ["example", "Live example"], ["sources", "Sources"]];
+  const toc = [["maturity", "How to read this page"], ...aiPrinciples.map((p) => [p.id, p.title]), ["patterns", "Interface patterns"], ["example", "Live example"], ["references", "Sources"]];
   return (
     <div className="page">
       <PageHeader
@@ -87,7 +87,7 @@ export default function DesigningForAiPage() {
             <AiOutputDemo />
           </Section>
 
-          <Section id="sources" title="Sources">
+          <Section id="references" title="Sources">
             <ul className="space-y-3">
               {Object.values(aiReferences).map((r) => (
                 <li key={r.url}><SourceMeta citations={[r]} heading="Source" /><p className="mt-1 text-sm text-ink-2">{r.note}</p></li>

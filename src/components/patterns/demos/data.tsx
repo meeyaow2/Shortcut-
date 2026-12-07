@@ -273,7 +273,7 @@ export function MasterDetailDemo() {
           </ul>
           <section aria-label="Invoice detail" className={`rounded-sm border border-line p-3 ${showDetail ? "" : "hidden @md:block"}`}>
             <button type="button" onClick={() => setShowDetail(false)} className="mb-2 text-sm font-medium text-accent underline underline-offset-4 @md:hidden">← All invoices</button>
-            <h4 className="font-semibold">{item.name}</h4>
+            <h3 className="font-semibold">{item.name}</h3>
             <p className="text-sm text-ink-2">{item.id} · owned by {item.owner}</p>
             <p className="mt-3 text-2xl font-semibold tabular-nums">{money(item.amount)}</p>
             <div className="mt-2"><StatusTag status={item.status} /></div>
