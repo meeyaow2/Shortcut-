@@ -1,0 +1,65 @@
+import type { Level } from "@/lib/personal";
+import type { Citation, SourceId } from "@/types";
+
+/**
+ * The Pattern Decision Library: comparisons of patterns that solve the same
+ * problem. Shortcut editorial (craft guidance), grounded in the cited design
+ * systems and research. Recommendations depend on context; none of these
+ * patterns is better in general.
+ */
+
+export type PatternCategory = "Overlays and navigation" | "Data presentation" | "Forms" | "Feedback" | "Actions";
+
+export const patternCategories: PatternCategory[] = ["Overlays and navigation", "Data presentation", "Forms", "Feedback", "Actions"];
+
+export interface PatternOption {
+  name: string;
+  definition: string;
+  useWhen: string[];
+  avoidWhen: string[];
+  pros: string[];
+  cons: string[];
+}
+
+export interface PatternComparison {
+  id: string;
+  title: string;
+  category: PatternCategory;
+  /** The question a designer is asking when they land here. */
+  question: string;
+  /** The short answer: what usually decides it. */
+  summary: string;
+  options: PatternOption[];
+  /** If this is true of your situation, lean towards this option. */
+  decide: { when: string; choose: string }[];
+  accessibility: string[];
+  mobile: string[];
+  enterprise?: string[];
+  mistakes: string[];
+  /** How design systems name and document the options. */
+  systems: { system: string; note: string; url: string }[];
+  references: Citation[];
+  /** Key in components/patterns/Demos. */
+  demo: string;
+  level: Level;
+  related?: { href: string; label: string }[];
+}
+
+/**
+ * The day the links added for V2 were last opened and checked. Null means
+ * they have not been checked against the live pages yet, and the UI says so.
+ */
+export const PATTERN_LINKS_CHECKED: string | null = null;
+
+export function ref(sourceId: SourceId, label: string, url: string): Citation {
+  return { sourceId, label, url, dateVerified: PATTERN_LINKS_CHECKED };
+}
+
+// Frequently cited pages.
+export const apg = (pattern: string, label: string) => ref("wai", `ARIA Authoring Practices: ${label}`, `https://www.w3.org/WAI/ARIA/apg/patterns/${pattern}/`);
+export const govuk = (path: string, label: string) => ref("govuk", `GOV.UK Design System: ${label}`, `https://design-system.service.gov.uk/${path}/`);
+export const m3 = (component: string, label: string) => ref("material", `Material 3: ${label}`, `https://m3.material.io/components/${component}/overview`);
+export const carbon = (component: string, label: string) => ref("carbon", `Carbon: ${label}`, `https://carbondesignsystem.com/components/${component}/usage/`);
+export const atlassian = (component: string, label: string) => ref("atlassian", `Atlassian: ${label}`, `https://atlassian.design/components/${component}`);
+export const nng = (slug: string, label: string) => ref("nng", `NN/g: ${label}`, `https://www.nngroup.com/articles/${slug}/`);
+export const hig = (page: string, label: string) => ref("apple", `Apple HIG: ${label}`, `https://developer.apple.com/design/human-interface-guidelines/${page}`);

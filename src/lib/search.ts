@@ -9,6 +9,7 @@ import { androidGuidance, decisionHelpers, expressive, getMaterialComponent, mat
 import { figmaComparisons, figmaDecisions, figmaRecipes, figmaTools, getFigmaTool } from "@/data/figma";
 import { guidance } from "@/data/guidance";
 import { openResources, practiceGuides, practiceTemplates } from "@/data/practice";
+import { patterns } from "@/data/patterns";
 import { prompts } from "@/data/prompts";
 import { polishExamples, referenceCaseStudies, uxBreakdowns } from "@/data/references";
 import { resources } from "@/data/resources";
@@ -420,6 +421,16 @@ const index: Doc[] = [
     ),
   ),
 ];
+
+// V2 content: the Pattern Decision Library, tools, templates and the rest.
+index.push(
+  ...patterns.map((p) =>
+    doc(
+      { type: "pattern", id: p.id, title: p.title, detail: p.question, href: `/patterns/${p.id}`, context: "global", contentType: p.category },
+      [p.summary, ...p.options.flatMap((o) => [o.name, o.definition, ...o.useWhen]), ...p.decide.map((d) => d.when), ...p.mistakes, "pattern comparison versus vs or which should i use"].join(" "),
+    ),
+  ),
+);
 
 let vocabularyCache: string[] | null = null;
 
