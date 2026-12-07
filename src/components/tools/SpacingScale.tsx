@@ -5,22 +5,27 @@ import { onGrid, spacingScale, spacingTokens, tokensToCSS, tokensToJSON, type Sp
 import { CopyButton, DownloadButton } from "../ui/CopyButton";
 import { Panel, fieldClass, labelClass } from "./ToolKit";
 
-const methods: { value: SpacingMethod; label: string; hint: string }[] = [
+const methods: { value: SpacingMethod | "custom"; label: string; hint: string }[] = [
   { value: "linear", label: "Gentle steps", hint: "0.5×, 1×, 1.5×, 2×, 3×, 4×… Many small options near the bottom, where most UI spacing lives." },
   { value: "doubling", label: "Doubling", hint: "0.5×, 1×, 2×, 4×, 8×… Few, clearly different options. Simple but coarse." },
   { value: "fibonacci", label: "Fibonacci", hint: "0.5×, 1×, 2×, 3×, 5×, 8×… Grows faster than gentle steps, slower than doubling." },
+  { value: "custom", label: "Your own values", hint: "Type the values you already use, to name and export them." },
 ];
 
 export function SpacingScaleTool() {
   const [base, setBase] = useState(8);
-  const [method, setMethod] = useState<SpacingMethod>("linear");
+  const [method, setMethod] = useState<SpacingMethod | "custom">("linear");
   const [count, setCount] = useState(10);
   const [format, setFormat] = useState<"css" | "json">("css");
+  const [custom, setCustom] = useState("");
   const id = useId();
 
-  const steps = spacingScale(base, method, count);
+  const customValues = custom.split(/[\s,]+/).map(Number).filter((n) => Number.isFinite(n) && n >= 0);
+  const steps = method === "custom"
+    ? [...new Set(customValues)].sort((a, b) => a - b).map((px, i) => ({ name: String(i + 1), px, rem: Math.round((px / 16) * 10000) / 10000 }))
+    : spacingScale(base, method, count);
   const output = format === "css" ? tokensToCSS(spacingTokens(steps)) : tokensToJSON(spacingTokens(steps));
-  const max = Math.max(...steps.map((s) => s.px));
+  const max = Math.max(1, ...steps.map((s) => s.px));
   const grid = base >= 4 && base % 4 === 0 ? 4 : base;
   const allOnGrid = onGrid(steps.map((s) => s.px), grid / 2);
 
@@ -31,7 +36,7 @@ export function SpacingScaleTool() {
           <div>
             <label htmlFor={id + "b"} className={labelClass}>Base unit (px)</label>
             <input id={id + "b"} type="number" min={1} max={32} value={base} onChange={(e) => setBase(Number(e.target.value))} className={fieldClass} />
-            <p className="mt-1 text-sm text-ink-2">4 or 8 px are common, because they divide most screen sizes evenly.</p>
+            <p className="mt-1 text-sm text-ink-2">4 and 8 px are common choices, not requirements. Pick what suits your type and density.</p>
           </div>
           <fieldset>
             <legend className={labelClass}>Progression</legend>
@@ -44,10 +49,17 @@ export function SpacingScaleTool() {
               ))}
             </div>
           </fieldset>
-          <div>
-            <label htmlFor={id + "c"} className={labelClass}>Number of steps</label>
-            <input id={id + "c"} type="number" min={3} max={16} value={count} onChange={(e) => setCount(Number(e.target.value))} className={fieldClass} />
-          </div>
+          {method === "custom" ? (
+            <div>
+              <label htmlFor={id + "v"} className={labelClass}>Values in px, separated by commas</label>
+              <input id={id + "v"} value={custom} placeholder="2, 4, 8, 12, 16, 24, 32, 48" onChange={(e) => setCustom(e.target.value)} className={fieldClass} />
+            </div>
+          ) : (
+            <div>
+              <label htmlFor={id + "c"} className={labelClass}>Number of steps</label>
+              <input id={id + "c"} type="number" min={3} max={16} value={count} onChange={(e) => setCount(Number(e.target.value))} className={fieldClass} />
+            </div>
+          )}
         </div>
       </Panel>
 
@@ -62,8 +74,16 @@ export function SpacingScaleTool() {
               </li>
             ))}
           </ul>
-          {!allOnGrid && <p className="mt-3 text-sm text-warn">Some values fall between whole pixels or off a {grid / 2} px grid. Consider a base of 4 or 8.</p>}
-          <p className="mt-3 text-sm text-ink-2">Use small steps inside components (between an icon and its label) and large steps between sections. Related things closer together, unrelated things further apart.</p>
+          {steps.length === 0 && <p className="text-ink-2">Type some values to see the scale.</p>}
+          {!allOnGrid && steps.length > 0 && <p className="mt-3 text-sm text-warn">Some values fall between whole pixels or off a {grid / 2} px grid. That is fine if intended, but fractional values can render blurry.</p>}
+          <h3 className="mt-5 text-sm font-semibold">Typical uses</h3>
+          <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-ink-2">
+            <li>Smallest steps: between an icon and its label, or inside dense table cells.</li>
+            <li>Small steps: padding inside buttons, inputs and tags; between a label and its field.</li>
+            <li>Middle steps: between fields in a form, between cards, inside cards.</li>
+            <li>Largest steps: between page sections and around the page edges.</li>
+          </ul>
+          <p className="mt-2 text-sm text-ink-2">Related things closer together, unrelated things further apart. The gap should say how things are grouped.</p>
         </Panel>
 
         <Panel title="Tokens">

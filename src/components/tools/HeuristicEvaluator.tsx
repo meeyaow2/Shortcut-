@@ -63,7 +63,7 @@ export function HeuristicEvaluatorTool() {
   const sorted = evaluation.findings;
 
   function clear() {
-    if (window.confirm("Clear this evaluation and all its findings? Export it first if you want to keep it.")) evaluationStore.set({ product: "", scope: "", evaluator: "", findings: [] });
+    if (window.confirm("Clear this evaluation and all its findings? Export it first if you want to keep it.")) evaluationStore.set({ product: "", scope: "", evaluator: "", findings: [], na: [] });
   }
 
   return (
@@ -90,22 +90,33 @@ export function HeuristicEvaluatorTool() {
           <ul className="divide-y divide-line border-y border-line">
             {heuristics.map((h) => {
               const count = evaluation.findings.filter((f) => f.heuristic === h.id).length;
+              const na = evaluation.na.includes(h.id);
               return (
                 <li key={h.id}>
                   <button type="button" aria-expanded={open === h.id} aria-controls={id + h.id} onClick={() => setOpen(open === h.id ? "" : h.id)} className="flex min-h-11 w-full items-center justify-between gap-2 py-2 text-left font-medium hover:text-accent">
-                    <span>{h.n}. {h.name}</span>
+                    <span className={na ? "text-ink-3 line-through" : ""}>{h.n}. {h.name}</span>
                     {count > 0 && <span className="rounded-sm bg-warn-wash px-1.5 text-sm text-warn">{count}</span>}
                   </button>
                   <div id={id + h.id} hidden={open !== h.id} className="pb-3 text-sm">
                     <p className="text-ink-2">{h.meaning}</p>
                     <ul className="mt-2 list-disc space-y-1 pl-5 text-ink-2">{h.questions.map((q) => <li key={q}>{q}</li>)}</ul>
-                    <button type="button" onClick={() => add(h.id)} className={`${buttonClass("secondary", "sm")} mt-3`}><Plus aria-hidden className="size-4" />Log a finding</button>
+                    <div className="mt-3 flex flex-wrap items-center gap-3">
+                      <button type="button" onClick={() => add(h.id)} disabled={na} className={buttonClass("secondary", "sm")}><Plus aria-hidden className="size-4" />Log a finding</button>
+                      <label className="inline-flex min-h-9 items-center gap-2 text-ink-2">
+                        <input type="checkbox" checked={na} onChange={(e) => evaluationStore.set((x) => ({ ...x, na: e.target.checked ? [...x.na, h.id] : x.na.filter((n) => n !== h.id) }))} className="size-4 accent-ink" />
+                        Not applicable
+                      </label>
+                    </div>
                   </div>
                 </li>
               );
             })}
           </ul>
           <p className="mt-3 text-sm text-ink-3">Heuristic names from Nielsen Norman Group. The questions are Shortcut&apos;s prompts for applying them.</p>
+          <details className="mt-3 text-sm">
+            <summary className="cursor-pointer py-2 font-medium">About severity ratings</summary>
+            <p className="text-ink-2">NN/g rates severity from 0 (not a problem) to 4 (catastrophe), combining how often a problem occurs, how badly it affects people and whether they can get past it. It is the evaluator&apos;s judgement, not a measurement, and evaluators often disagree. Several evaluators rating independently, then comparing, gives more reliable ratings.</p>
+          </details>
         </Panel>
 
         <section aria-labelledby={id + "f"} className="min-w-0">

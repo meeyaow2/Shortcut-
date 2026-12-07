@@ -97,6 +97,7 @@ export function ResponsivePreviewTool() {
   const [layout, setLayout] = useState<Layout>("dashboard");
   const [selected, setSelected] = useState<number[]>([320, 390, 768, 1280]);
   const [checked, setChecked] = useState<number[]>([]);
+  const [customWidth, setCustomWidth] = useState("");
   const id = useId();
   const PREVIEW = 300;
 
@@ -124,7 +125,18 @@ export function ResponsivePreviewTool() {
               ))}
             </div>
           </fieldset>
+          <form onSubmit={(e) => { e.preventDefault(); const n = Math.round(Number(customWidth)); if (n >= 240 && n <= 2560 && !selected.includes(n)) setSelected([...selected, n].sort((a, b) => a - b)); setCustomWidth(""); }} className="flex items-end gap-2">
+            <div>
+              <label htmlFor={id + "w"} className={labelClass}>Add a width (240 to 2560 px)</label>
+              <input id={id + "w"} type="number" min={240} max={2560} value={customWidth} onChange={(e) => setCustomWidth(e.target.value)} className="mt-1 h-11 w-32 rounded-sm border border-line-strong px-3 focus:border-ink" />
+            </div>
+            <button className="h-11 rounded-sm border border-line-strong px-4 font-medium hover:border-ink">Add</button>
+          </form>
         </div>
+        {selected.some((px) => !widths.some((w) => w.px === px)) && (
+          <p className="mt-3 text-sm">Custom widths: {selected.filter((px) => !widths.some((w) => w.px === px)).map((px) => <button key={px} type="button" onClick={() => setSelected(selected.filter((x) => x !== px))} className="ml-2 inline-flex min-h-9 items-center rounded-sm border border-line-strong px-2 hover:border-ink" aria-label={`Remove ${px} px`}>{px} px ×</button>)}</p>
+        )}
+        <p className="mt-3 text-sm text-ink-3">This tool previews example layouts only. It cannot load your own site: most websites block being shown inside another site, and a browser cannot inspect pages from another domain.</p>
       </Panel>
 
       {selected.length === 0 ? (

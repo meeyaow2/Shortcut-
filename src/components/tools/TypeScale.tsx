@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { typeRatios, typeScale, typeScaleTokens, tokensToCSS, tokensToJSON } from "@/lib/scales";
+import { suggestedLineHeight, typeRatios, typeScale, typeScaleTokens, tokensToCSS, tokensToJSON } from "@/lib/scales";
 import { CopyButton, DownloadButton } from "../ui/CopyButton";
 import { Panel, fieldClass, labelClass } from "./ToolKit";
 
@@ -12,9 +12,16 @@ export function TypeScaleTool() {
   const [down, setDown] = useState(2);
   const [sample, setSample] = useState("Design that explains itself");
   const [format, setFormat] = useState<"css" | "json">("css");
+  const [overrides, setOverrides] = useState<Record<string, number>>({});
   const id = useId();
 
-  const steps = typeScale(base, ratio, up, down);
+  const steps = typeScale(base, ratio, up, down).map((s) => {
+    const px = overrides[s.name];
+    if (!px || px <= 0) return s;
+    const lh = suggestedLineHeight(px);
+    return { ...s, px, rem: Math.round((px / 16) * 10000) / 10000, lineHeight: lh.ratio, lineHeightPx: lh.px };
+  });
+  const bySize = (n: number) => steps.find((s) => s.step === n) ?? steps[0];
   const tokens = typeScaleTokens(steps);
   const output = format === "css" ? tokensToCSS(tokens) : tokensToJSON(tokens);
 
@@ -68,7 +75,11 @@ export function TypeScaleTool() {
                 {steps.map((s) => (
                   <tr key={s.name} className={`border-b border-line align-baseline ${s.step === 0 ? "bg-wash" : ""}`}>
                     <td className="py-2 pr-3 font-mono text-sm">{s.name}{s.step === 0 && <span className="ml-1 font-sans text-ink-3">(base)</span>}</td>
-                    <td className="py-2 pr-3 text-sm tabular-nums">{s.px}px<br /><span className="text-ink-3">{s.rem}rem</span></td>
+                    <td className="py-2 pr-3 text-sm tabular-nums">
+                      <label className="sr-only" htmlFor={`${id}o${s.name}`}>Size of step {s.name} in pixels</label>
+                      <input id={`${id}o${s.name}`} type="number" min={6} max={200} step={0.5} value={s.px} onChange={(e) => setOverrides({ ...overrides, [s.name]: Number(e.target.value) })} className={`h-9 w-20 rounded-sm border px-2 ${overrides[s.name] ? "border-accent" : "border-line-strong"}`} />
+                      <span className="block text-ink-3">{s.rem}rem</span>
+                    </td>
                     <td className="py-2 pr-3 text-sm tabular-nums">{s.lineHeight}<br /><span className="text-ink-3">{s.lineHeightPx}px</span></td>
                     <td className="max-w-0 truncate py-2" style={{ fontSize: `${s.px}px`, lineHeight: s.lineHeight }}>{sample}</td>
                   </tr>
@@ -76,7 +87,19 @@ export function TypeScaleTool() {
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-sm text-ink-2">Line heights are rounded to a 4 px grid and tighten as sizes grow. Sizes below about 12 px are hard to read; avoid them for anything people need.</p>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            {Object.keys(overrides).length > 0 && <button type="button" onClick={() => setOverrides({})} className="min-h-10 text-sm font-medium text-accent underline underline-offset-4">Reset edited sizes</button>}
+          </div>
+          <p className="mt-2 text-sm text-ink-2">Edit any size to round it or match a typeface; edited sizes are outlined. A scale is a starting point, not a rule: many good systems adjust steps by hand. Line heights are rounded to a 4 px grid and tighten as sizes grow. Sizes below about 12 px are hard to read; avoid them for anything people need.</p>
+        </Panel>
+
+        <Panel title="Heading and body preview">
+          <div className="max-w-read">
+            <p className="font-semibold" style={{ fontSize: bySize(Math.min(up, 4)).px, lineHeight: bySize(Math.min(up, 4)).lineHeight }}>{sample}</p>
+            <p className="mt-3 font-semibold" style={{ fontSize: bySize(Math.min(up, 2)).px, lineHeight: bySize(Math.min(up, 2)).lineHeight }}>A section heading</p>
+            <p className="mt-2" style={{ fontSize: bySize(0).px, lineHeight: bySize(0).lineHeight }}>Body text sits at the base size. It should be comfortable to read for several paragraphs, with enough space between lines that the eye finds the start of the next one easily.</p>
+            <p className="mt-2 text-ink-2" style={{ fontSize: bySize(Math.max(-down, -1)).px, lineHeight: bySize(Math.max(-down, -1)).lineHeight }}>A caption or hint, one step down.</p>
+          </div>
         </Panel>
 
         <Panel title="Tokens">

@@ -49,6 +49,15 @@ export function DesignTokensTool() {
     radius: { none: "0", sm: `${radius}px`, md: `${radius * 2}px`, lg: `${radius * 3}px`, full: "9999px" },
     shadow: shadowSets[shadow],
     border: { thin: "1px", thick: "2px", focus: "2px" },
+    state: {
+      "focus-ring": colourGroup.primary ?? "#2b44e6",
+      "focus-offset": "2px",
+      "hover-overlay": "rgb(0 0 0 / 0.06)",
+      "pressed-overlay": "rgb(0 0 0 / 0.12)",
+      "disabled-opacity": "0.45",
+      "error": colourGroup.danger ?? "#b42318",
+      "selected-background": "rgb(43 68 230 / 0.08)",
+    },
   };
   const output = format === "css" ? tokensToCSS(tokens, prefix) : tokensToJSON(tokens);
   const names = colours.map((c) => tokenName(c.name));

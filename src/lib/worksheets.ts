@@ -23,6 +23,8 @@ export interface Evaluation {
   scope: string;
   evaluator: string;
   findings: Finding[];
+  /** Heuristics marked as not applicable to this product. */
+  na: string[];
 }
 
 const HEURISTIC_IDS = heuristics.map((h) => h.id);
@@ -47,10 +49,11 @@ export function sanitizeEvaluation(raw: unknown): Evaluation {
         recommendation: asString(x.recommendation).slice(0, 4000),
       };
     }).slice(0, 500),
+    na: asArray(r.na, (x) => (typeof x === "string" && HEURISTIC_IDS.includes(x) ? x : null)),
   };
 }
 
-export const evaluationStore = createStore<Evaluation>("shortcut.heuristics.v1", { product: "", scope: "", evaluator: "", findings: [] }, sanitizeEvaluation);
+export const evaluationStore = createStore<Evaluation>("shortcut.heuristics.v1", { product: "", scope: "", evaluator: "", findings: [], na: [] }, sanitizeEvaluation);
 
 export function newFinding(heuristic: string): Finding {
   return { id: newId(), heuristic, location: "", description: "", severity: 2, recommendation: "" };
@@ -70,10 +73,11 @@ export function evaluationToMarkdown(e: Evaluation, today = new Date()): string 
     "",
     `Date: ${today.toISOString().slice(0, 10)}${e.evaluator.trim() ? `  \nEvaluator: ${e.evaluator.trim()}` : ""}`,
     "",
-    "Method: Jakob Nielsen's ten usability heuristics, severity rated 0 to 4. A heuristic evaluation identifies likely problems; it does not replace testing with users.",
+    "Method: Jakob Nielsen's ten usability heuristics, severity rated 0 to 4. Severity is the evaluator's judgement of frequency, impact and persistence, not a measured outcome. A heuristic evaluation identifies likely problems; it does not replace testing with users.",
     "",
   ];
   if (e.scope.trim()) lines.push("## Scope", "", e.scope.trim(), "");
+  if (e.na.length) lines.push("## Not applicable", "", ...e.na.map((id) => { const h = heuristics.find((x) => x.id === id)!; return `- ${h.n}. ${h.name}`; }), "");
   const counts = [4, 3, 2, 1, 0].map((s) => `${severityWords[s]} (${s}): ${e.findings.filter((f) => f.severity === s).length}`);
   lines.push("## Summary", "", `${e.findings.length} finding${e.findings.length === 1 ? "" : "s"}.`, "", ...counts.map((c) => `- ${c}`), "");
   lines.push("## Findings, most severe first", "");
@@ -103,10 +107,12 @@ export const handoffSections: HandoffSection[] = [
   { id: "overview", title: "Overview", prompt: "What is being built, for whom, and the problem it solves. One paragraph." },
   { id: "links", title: "Links", prompt: "Design file, prototype, ticket, brief, research. Mark which design frames are final." },
   { id: "scope", title: "Scope", prompt: "What is in this release, and what is explicitly not." },
-  { id: "flows", title: "Screens and flows", prompt: "The screens, how people move between them, and entry and exit points." },
+  { id: "flows", title: "User flows", prompt: "How people move through the feature: entry points, the main path, alternative paths and exits." },
+  { id: "screens", title: "Screen requirements", prompt: "For each screen: its purpose, the content and data it shows, and the actions available." },
   { id: "components", title: "Components", prompt: "Existing components reused, new components, and any changes to existing ones." },
   { id: "states", title: "States", prompt: "Loading, empty, error, success, disabled, partial and permission states for each screen." },
-  { id: "interactions", title: "Interactions and behaviour", prompt: "What happens on click, hover, focus, submit. Validation timing. Transitions and their durations." },
+  { id: "validation", title: "Validation rules", prompt: "For each field: required or optional, allowed format and length, when it is checked, and the exact error messages." },
+  { id: "interactions", title: "Interactions and behaviour", prompt: "What happens on click, hover, focus and submit. Transitions and their durations." },
   { id: "responsive", title: "Responsive behaviour", prompt: "How layouts change between breakpoints, not just at them. What stacks, hides or truncates." },
   { id: "content", title: "Content", prompt: "Final copy, truncation rules, maximum lengths, date and number formats, translations." },
   { id: "accessibility", title: "Accessibility", prompt: "Focus order, keyboard behaviour, accessible names, announcements, headings, contrast notes." },

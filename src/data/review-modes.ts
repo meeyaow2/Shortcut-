@@ -114,15 +114,20 @@ const handoff: ReviewItem[] = [
 
 const comprehensive: ReviewItem[] = [
   i("c-problem", "Purpose", "The design solves the problem in the brief, for the people in the brief"),
-  i("c-flow", "Flow", "The main journey works end to end, including where people arrive from and go next"),
-  i("c-ia", "Structure", "Navigation and labels match how users think about the content"),
-  ...quick.filter((x) => x.id !== "q-goal"),
-  ...accessibility.filter((x) => ["a-contrast-ui", "a-keyboard", "a-focus-visible", "a-labels", "a-errors", "a-targets"].includes(x.id)),
-  ...mobile.filter((x) => ["m-thumb", "m-hover", "m-keyboard"].includes(x.id)),
-  i("c-errors", "Recovery", "Error messages say what happened and what to do next"),
-  i("c-feedback", "Feedback", "Every action gets visible feedback at the right place"),
-  i("c-perf", "Performance", "Slow and failed loading are handled"),
-  i("c-handoff", "Handoff", "Specifications and states are ready for developers"),
+  i("c-hierarchy", "Visual hierarchy", "The most important content and action stand out; secondary things recede", "Squint, or look from across the room. What do you see first, second, third?", { href: "/patterns/action-hierarchy", label: "Action hierarchy" }),
+  i("c-type", "Typography and readability", "Text is large enough, lines are not too long, and headings are clearly distinct from body text", undefined, { href: "/tools/type-scale", label: "Type Scale Generator" }),
+  i("c-spacing", "Spacing and alignment", "Spacing comes from a scale, related items are grouped, and edges line up", undefined, { href: "/tools/spacing-scale", label: "Spacing Scale Generator" }),
+  i("c-consistent", "Consistency", "Same things look and behave the same, and match the design system"),
+  i("c-a11y", "Accessibility", "Contrast, keyboard access, focus, labels and target sizes have been checked", "Run the accessibility review mode for the detail.", { href: "/tools/contrast-checker", label: "Contrast Checker" }),
+  i("c-nav", "Navigation", "People can tell where they are, where they can go, and how to get back"),
+  i("c-usability", "Usability", "The main journey works end to end, including where people arrive from and go next"),
+  i("c-forms", "Forms and validation", "Fields are labelled, only necessary questions are asked, and validation is timely and specific", undefined, { href: "/patterns/inline-submit-validation", label: "Validation patterns" }),
+  i("c-prevention", "Error prevention and recovery", "Risky actions are confirmed or undoable, and errors say how to fix them", undefined, { href: "/patterns/confirm-undo", label: "Confirm vs undo" }),
+  i("c-responsive", "Responsive design", "Layouts work from the narrowest to the widest supported screen", undefined, { href: "/tools/responsive-preview", label: "Responsive Preview" }),
+  i("c-content", "Content clarity", "Labels, headings and messages use the user's words, and the longest real content fits", undefined, { href: "/tools/ux-writing", label: "UX Writing Helper" }),
+  i("c-states", "Loading and empty states", "Loading, empty, error and success states are designed for every screen", undefined, { href: "/tools/component-states", label: "Component State Generator" }),
+  i("c-edge", "Edge cases", "Long names, no data, huge lists, slow networks and missing permissions are handled"),
+  i("c-handoff", "Developer handoff readiness", "Specifications, states, tokens and open questions are ready for developers", undefined, { href: "/tools/handoff-generator", label: "Handoff Generator" }),
 ];
 
 export const reviewModes: ReviewMode[] = [
