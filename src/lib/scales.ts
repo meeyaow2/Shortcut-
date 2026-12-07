@@ -66,7 +66,7 @@ export interface SpaceStep {
  * A spacing scale from a base unit.
  * - linear: multiples of the base (0.5, 1, 1.5, 2, 3, 4, 6, 8, 12, 16)
  * - doubling: base × 2ⁿ, with a half step at the bottom
- * - fibonacci: base × 1, 2, 3, 5, 8, 13…
+ * - fibonacci: base × 0.5, 1, 2, 3, 5, 8…
  */
 export function spacingScale(basePx: number, method: SpacingMethod, count = 10, rootPx = 16): SpaceStep[] {
   const base = clamp(basePx, 1, 32);
