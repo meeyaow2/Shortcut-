@@ -11,6 +11,10 @@ import { guidance } from "@/data/guidance";
 import { openResources, practiceGuides } from "@/data/practice";
 import { templates } from "@/data/templates";
 import { situations } from "@/data/in-practice";
+import { enterpriseTopics } from "@/data/enterprise";
+import { methods } from "@/data/methods";
+import { aiPrinciples } from "@/data/designing-for-ai";
+import { conventions } from "@/data/sg-conventions";
 import { patterns } from "@/data/patterns";
 import { reviewModes } from "@/data/review-modes";
 import { designTools } from "@/data/tools";
@@ -454,6 +458,34 @@ index.push(
     doc(
       { type: "designtool", id: `review-${m.id}`, title: `${m.title} checklist`, detail: `${m.when}. ${m.items.length} items, about ${m.minutes}.`, href: "/review", context: "global", contentType: "Checklist" },
       m.items.map((i) => `${i.text} ${i.how ?? ""}`).join(" "),
+    ),
+  ),
+  ...enterpriseTopics.map((t) =>
+    doc(
+      { type: "enterprise", id: t.id, title: t.title, detail: t.summary, href: `/enterprise/${t.id}`, context: "global", contentType: "Enterprise UX" },
+      [t.context, ...t.principles.flatMap((p) => [p.title, p.body]), ...t.checklist, ...t.mistakes, "enterprise b2b internal tool admin complex"].join(" "),
+    ),
+  ),
+  ...methods.map((m) =>
+    doc(
+      { type: "method", id: m.id, title: m.title, detail: m.learn, href: `/practice/methods/${m.id}`, context: "global", contentType: m.kind },
+      [m.what, ...m.useWhen, ...m.outputs, m.solo, "research method ux research how to run"].join(" "),
+    ),
+  ),
+  doc(
+    { type: "workflow", id: "designing-for-ai", title: "Designing for AI", detail: "Expectations, uncertainty, sources, human control, errors, agent permissions, data and accessibility for AI features.", href: "/ai/designing-for-ai", context: "global", contentType: "Guide" },
+    aiPrinciples.map((p) => [p.title, p.why, ...p.doThis].join(" ")).join(" ") + " ai feature llm chatbot assistant agent confidence hallucination trust",
+  ),
+  ...aiPrinciples.map((p) =>
+    doc(
+      { type: "workflow", id: `for-ai-${p.id}`, title: p.title, detail: `Designing for AI. ${p.maturity} practice.`, href: `/ai/designing-for-ai#${p.id}`, context: "global", contentType: "Designing for AI" },
+      [p.why, ...p.doThis, ...p.avoid, "ai feature"].join(" "),
+    ),
+  ),
+  ...conventions.map((c) =>
+    doc(
+      { type: "guidance", id: `sg-${c.id}`, title: c.title, detail: c.summary, href: `/singapore/conventions#${c.id}`, context: "sg", contentType: "Local convention" },
+      [...c.points.map((p) => p.text), ...(c.examples ?? []), "singapore local sg"].join(" "),
     ),
   ),
 );

@@ -31,6 +31,10 @@ export default function SingaporePage() {
               Open the official Digital Service Standards
             </ExternalLink>
           </p>
+          <p className="mt-2">
+            Addresses, phone numbers, NRIC, Singpass and PDPA are covered in{" "}
+            <Link href="/singapore/conventions" className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">Singapore local conventions</Link>.
+          </p>
           <p className="mt-2 text-sm">
             <span className="font-semibold text-ink-3">AI prompt </span>
             <Link href="/ai/prompts#sg-government-flow" className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
