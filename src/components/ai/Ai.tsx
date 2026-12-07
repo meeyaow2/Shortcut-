@@ -15,6 +15,7 @@ import { ExternalLink } from "../ui/primitives";
 
 const sections = [
   { href: "/ai", label: "Overview" },
+  { href: "/ai/designing-for-ai", label: "Designing for AI" },
   { href: "/ai/agents", label: "Designing with Agents" },
   { href: "/ai/updates", label: "Updates" },
   { href: "/ai/generative-ui", label: "Generative UI" },

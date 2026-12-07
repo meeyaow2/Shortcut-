@@ -18,7 +18,7 @@ import { UpdateCard } from "./UpdateCard";
 const ALL = "all";
 
 const categoryOptions = [{ value: ALL, label: "All" }, ...updateCategories.map((c) => ({ value: c as string, label: c as string }))];
-const sourceOptions = [{ value: ALL, label: "All" }, ...sources.map((s) => ({ value: s.id as string, label: s.short }))];
+const sourceOptions = [{ value: ALL, label: "All" }, ...sources.filter((s) => updates.some((u) => u.sourceId === s.id)).map((s) => ({ value: s.id as string, label: s.short }))];
 const timeOptions = [
   { value: "today", label: "Today" },
   { value: "week", label: "This week" },
