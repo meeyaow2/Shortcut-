@@ -10,6 +10,7 @@ import { figmaComparisons, figmaDecisions, figmaRecipes, figmaTools, getFigmaToo
 import { guidance } from "@/data/guidance";
 import { openResources, practiceGuides } from "@/data/practice";
 import { templates } from "@/data/templates";
+import { situations } from "@/data/in-practice";
 import { patterns } from "@/data/patterns";
 import { reviewModes } from "@/data/review-modes";
 import { designTools } from "@/data/tools";
@@ -442,6 +443,12 @@ index.push(
   doc(
     { type: "designtool", id: "design-review", title: "Design Review workspace", detail: "Review your own work in seven modes, with notes, severity and an exportable summary.", href: "/review", context: "global", contentType: "Checklist" },
     "self review checklist design qa critique before sharing sign off " + reviewModes.map((m) => `${m.title} ${m.when} ${m.items.map((i) => i.text).join(" ")}`).join(" "),
+  ),
+  ...situations.map((x) =>
+    doc(
+      { type: "situation", id: x.id, title: x.title, detail: x.summary, href: `/in-practice/${x.id}`, context: "global", contentType: x.group },
+      [x.scenario, x.problem, ...x.approach, ...x.questions, ...x.mistakes, "workplace stakeholder colleague manager how do i handle"].join(" "),
+    ),
   ),
   ...reviewModes.map((m) =>
     doc(
