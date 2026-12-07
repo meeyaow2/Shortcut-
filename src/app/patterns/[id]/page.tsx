@@ -1,11 +1,11 @@
-import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
-import type { ReactNode } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EditorialLabel } from "@/components/craft/Craft";
 import { PatternDemo } from "@/components/patterns/Demos";
 import { SourceMeta } from "@/components/source/Source";
+import { Bullets, OnThisPage, Section } from "@/components/ui/Article";
 import { ExternalLink, PageHeader } from "@/components/ui/primitives";
 import { PATTERN_LINKS_CHECKED, getPattern, patterns } from "@/data/patterns";
 import { levelLabels } from "@/lib/personal";
@@ -19,28 +19,6 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getPattern((await params).id);
   return p ? { title: p.title, description: p.summary } : {};
-}
-
-function Bullets({ items, tone }: { items: string[]; tone?: "yes" | "no" }) {
-  return (
-    <ul className="mt-1.5 space-y-1.5">
-      {items.map((t) => (
-        <li key={t} className="grid grid-cols-[1.25rem_1fr] gap-1 text-[0.9375rem] text-ink-2">
-          {tone === "yes" ? <Check aria-hidden className="mt-1 size-4 text-ok" /> : tone === "no" ? <X aria-hidden className="mt-1 size-4 text-danger" /> : <span aria-hidden className="mt-2.5 size-1.5 rounded-full bg-ink-3" />}
-          <span>{t}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  return (
-    <section aria-labelledby={id} className="anchor-target scroll-mt-24 border-t border-line pt-6">
-      <h2 id={id} className="text-2xl font-semibold">{title}</h2>
-      <div className="mt-3">{children}</div>
-    </section>
-  );
 }
 
 export default async function PatternPage({ params }: Props) {
@@ -163,14 +141,7 @@ export default async function PatternPage({ params }: Props) {
           </nav>
         </div>
 
-        <aside className="hidden lg:block">
-          <nav aria-label="On this page" className="sticky top-24">
-            <p className="text-sm font-semibold text-ink-3">On this page</p>
-            <ul className="mt-2 space-y-1 border-l border-line">
-              {toc.map(([href, label]) => <li key={href}><a href={`#${href}`} className="-ml-px block border-l-2 border-transparent py-1 pl-3 text-sm text-ink-2 hover:border-ink hover:text-ink">{label}</a></li>)}
-            </ul>
-          </nav>
-        </aside>
+        <OnThisPage items={toc} />
       </div>
     </div>
   );
