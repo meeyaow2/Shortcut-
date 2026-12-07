@@ -8,7 +8,8 @@ import { gojekComponents, gojekNotFound } from "@/data/gojek";
 import { androidGuidance, decisionHelpers, expressive, getMaterialComponent, materialBreakpoints, materialComponents } from "@/data/material";
 import { figmaComparisons, figmaDecisions, figmaRecipes, figmaTools, getFigmaTool } from "@/data/figma";
 import { guidance } from "@/data/guidance";
-import { openResources, practiceGuides, practiceTemplates } from "@/data/practice";
+import { openResources, practiceGuides } from "@/data/practice";
+import { templates } from "@/data/templates";
 import { patterns } from "@/data/patterns";
 import { reviewModes } from "@/data/review-modes";
 import { designTools } from "@/data/tools";
@@ -279,10 +280,10 @@ const index: Doc[] = [
     { type: "practice", id: "how-many-users", title: "How many users do I need to test with?", detail: "Often around five per user group for a qualitative round, in several small rounds.", href: "/practice/usability-test", context: "global", contentType: "Guide" },
     "how many users participants sample size five need",
   ),
-  ...practiceTemplates.map((t) =>
+  ...templates.map((t) =>
     doc(
-      { type: "practice", id: "template-" + t.id, title: t.title + " template", detail: t.purpose, href: "/practice/templates#" + t.id, context: "global", contentType: "Template" },
-      [t.howToUse, t.blank, "template write"].join(" "),
+      { type: "template", id: "template-" + t.id, title: t.title + " template", detail: t.purpose, href: "/templates#" + t.id, context: "global", contentType: "Template" },
+      [t.howToUse, t.group, t.blank, "template write document download"].join(" "),
     ),
   ),
   ...openResources.map((r) =>

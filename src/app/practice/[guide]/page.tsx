@@ -246,7 +246,7 @@ async function Guide({ params }: Props) {
             <ul className="grid gap-3 sm:grid-cols-2">
               {templates.map((template) => (
                 <li key={template.id}>
-                  <Link href={`/practice/templates#${template.id}`} className="block h-full rounded-md border border-line p-4 transition-colors hover:border-ink">
+                  <Link href={`/templates#${template.id}`} className="block h-full rounded-md border border-line p-4 transition-colors hover:border-ink">
                     <span className="font-semibold">{template.title}</span>
                     <span className="block text-sm text-ink-2">{template.purpose}</span>
                   </Link>

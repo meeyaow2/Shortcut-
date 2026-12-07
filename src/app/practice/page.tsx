@@ -92,7 +92,7 @@ export default function PracticePage() {
           <h2 id="templates" className="text-2xl font-semibold md:text-3xl">
             Templates
           </h2>
-          <Link href="/practice/templates" className={link}>
+          <Link href="/templates" className={link}>
             All {practiceTemplates.length} templates
             <ArrowRight aria-hidden className="size-4" />
           </Link>
@@ -101,7 +101,7 @@ export default function PracticePage() {
           {practiceTemplates.map((template) => (
             <li key={template.id}>
               <Link
-                href={`/practice/templates#${template.id}`}
+                href={`/templates#${template.id}`}
                 className="flex h-full min-h-16 items-center rounded-md border border-line p-3 font-medium transition-colors hover:border-ink"
               >
                 {template.title}
