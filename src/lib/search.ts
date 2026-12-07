@@ -10,6 +10,8 @@ import { figmaComparisons, figmaDecisions, figmaRecipes, figmaTools, getFigmaToo
 import { guidance } from "@/data/guidance";
 import { openResources, practiceGuides, practiceTemplates } from "@/data/practice";
 import { patterns } from "@/data/patterns";
+import { reviewModes } from "@/data/review-modes";
+import { designTools } from "@/data/tools";
 import { prompts } from "@/data/prompts";
 import { polishExamples, referenceCaseStudies, uxBreakdowns } from "@/data/references";
 import { resources } from "@/data/resources";
@@ -428,6 +430,22 @@ index.push(
     doc(
       { type: "pattern", id: p.id, title: p.title, detail: p.question, href: `/patterns/${p.id}`, context: "global", contentType: p.category },
       [p.summary, ...p.options.flatMap((o) => [o.name, o.definition, ...o.useWhen]), ...p.decide.map((d) => d.when), ...p.mistakes, "pattern comparison versus vs or which should i use"].join(" "),
+    ),
+  ),
+  ...designTools.map((t) =>
+    doc(
+      { type: "designtool", id: t.slug, title: t.title, detail: t.summary, href: `/tools/${t.slug}`, context: "global", contentType: "Tool" },
+      `${t.limits} tool calculator generator checker free online`,
+    ),
+  ),
+  doc(
+    { type: "designtool", id: "design-review", title: "Design Review workspace", detail: "Review your own work in seven modes, with notes, severity and an exportable summary.", href: "/review", context: "global", contentType: "Checklist" },
+    "self review checklist design qa critique before sharing sign off " + reviewModes.map((m) => `${m.title} ${m.when} ${m.items.map((i) => i.text).join(" ")}`).join(" "),
+  ),
+  ...reviewModes.map((m) =>
+    doc(
+      { type: "designtool", id: `review-${m.id}`, title: `${m.title} checklist`, detail: `${m.when}. ${m.items.length} items, about ${m.minutes}.`, href: "/review", context: "global", contentType: "Checklist" },
+      m.items.map((i) => `${i.text} ${i.how ?? ""}`).join(" "),
     ),
   ),
 );
