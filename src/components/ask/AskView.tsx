@@ -5,12 +5,14 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { suggestedDirectorQuestions, suggestedQuestions, suggestedSgQuestions } from "@/data/answers";
+import { askGuides, matchGuide, type AskGuide } from "@/data/ask-guides";
 import { getCheatSheet } from "@/data/cheat-sheets";
 import { useContentContext } from "@/hooks/useLibrary";
 import { localProvider } from "@/lib/ask/local-provider";
 import type { AskProvider, AskResult } from "@/lib/ask/provider";
 import { citationAuthority, contextLabels, contexts } from "@/lib/authority";
-import { countHits, search } from "@/lib/search";
+import { countHits, emptyResults, searchDetailed, type SearchResults as Results } from "@/lib/search";
+import { queryTerms } from "@/lib/text-search";
 import type { Answer, AnswerSection, Context } from "@/types";
 import { EditorialLabel } from "../craft/Craft";
 import { SearchResults } from "../search/SearchResults";
@@ -143,22 +145,93 @@ function AnswerCard({ question, result }: { question: string; result: AskResult 
   );
 }
 
-/** Shown instead of a guess when no sourced answer exists. */
+/**
+ * Library pages related to the question. Tries the whole question first,
+ * then fewer words, so a long question still finds something.
+ */
+function relatedTo(question: string): { results: Results; terms: string[] } {
+  const keep = (r: Results): Results => {
+    const out = emptyResults();
+    for (const type of Object.keys(r) as (keyof Results)[]) if (type !== "answer") out[type] = r[type].slice(0, 3);
+    return out;
+  };
+  const full = searchDetailed(question, 3);
+  if (countHits(keep(full.results)) > 0) return { results: keep(full.results), terms: full.highlight };
+  const terms = queryTerms(question).sort((a, b) => b.length - a.length);
+  const attempts: string[] = [];
+  for (let i = 0; i < terms.length; i++) for (let j = i + 1; j < terms.length; j++) attempts.push(`${terms[i]} ${terms[j]}`);
+  attempts.push(...terms);
+  for (const attempt of attempts.slice(0, 12)) {
+    const r = searchDetailed(attempt, 3);
+    if (countHits(keep(r.results)) > 0) return { results: keep(r.results), terms: r.highlight };
+  }
+  return { results: emptyResults(), terms: [] };
+}
+
+function Related({ question, heading }: { question: string; heading: string }) {
+  const { results, terms } = relatedTo(question);
+  if (countHits(results) === 0) return null;
+  return (
+    <section aria-labelledby="ask-related" className="mt-8">
+      <h2 id="ask-related" className="text-lg font-semibold">{heading}</h2>
+      <p className="mt-1 text-sm text-ink-2">Pages from Shortcut&apos;s library that match the words in your question.</p>
+      <div className="-mx-3 mt-3">
+        <SearchResults results={results} terms={terms} query={question} />
+      </div>
+    </section>
+  );
+}
+
+/** A guided question: Shortcut's short pointer, and where to go next. */
+function GuideCard({ guide, question }: { guide: AskGuide; question: string }) {
+  const kinds = [...new Set(guide.links.map((l) => l.kind))];
+  return (
+    <article className="pop-in rounded-md border border-line">
+      <div className="border-b border-line bg-wash px-5 py-3 md:px-6">
+        <p className="text-sm text-ink-3">Question</p>
+        <p className="font-medium">{question}</p>
+        {question.trim().toLowerCase() !== guide.question.toLowerCase() && <p className="mt-1 text-sm text-ink-2">Closest guided question: “{guide.question}”</p>}
+      </div>
+      <div className="space-y-6 p-5 md:p-6">
+        <div>
+          <h2 className={sectionHeading}>Where to start</h2>
+          <p className="mt-1 text-lg">{guide.pointer}</p>
+        </div>
+        {kinds.map((kind) => (
+          <div key={kind}>
+            <h2 className={sectionHeading}>{kind === "Reference" ? "References" : kind === "Checklist" ? "Checklists" : `${kind}s`}</h2>
+            <ul className="mt-1 space-y-1">
+              {guide.links.filter((l) => l.kind === kind).map((l) => (
+                <li key={l.href + l.label}><Link href={l.href} className="inline-flex min-h-10 items-center font-medium text-accent underline underline-offset-4">{l.label}</Link></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <EditorialLabel kind="craft-guidance" />
+        <p className="text-sm text-ink-3">A pointer written by Shortcut in advance, not generated for your question. The linked pages carry the detail and sources.</p>
+      </div>
+    </article>
+  );
+}
+
+/** Shown instead of a guess when nothing in the library matches. */
 function NoAnswer({ question }: { question: string }) {
-  const related = search(question.replace(/[?.!,]/g, " ").split(/\s+/).filter((w) => w.length > 4).slice(0, 1).join(" "), 4);
+  const { results } = relatedTo(question);
+  if (countHits(results) > 0) {
+    return (
+      <div className="pop-in rounded-md border border-dashed border-line-strong p-4 sm:p-5 md:p-6">
+        <h2 className="text-xl font-semibold">No written answer to that question yet</h2>
+        <p className="mt-2 max-w-read text-ink-2">Shortcut will not make one up. These library pages look related to “{question}”.</p>
+        <Related question={question} heading="Related in Shortcut" />
+      </div>
+    );
+  }
   return (
     <div className="pop-in rounded-md border border-dashed border-line-strong p-4 sm:p-5 md:p-6">
-      <h2 className="text-xl font-semibold">No sourced answer for that yet</h2>
+      <h2 className="text-xl font-semibold">Nothing in the library matches yet</h2>
       <p className="mt-2 max-w-read text-ink-2">
-        Shortcut only answers when it can point to guidance it has checked, so it will not guess at “{question}”. Try
-        rewording it around a pattern, such as tooltips, tables or touch targets.
+        Shortcut only answers from guidance it holds, so it will not guess at “{question}”. Try rewording it around a component or task, such as tables, forms, handoff or feedback, or browse the <Link href="/library" className="font-medium text-accent underline underline-offset-4">Knowledge Library</Link>.
       </p>
-      {countHits(related) > 0 && (
-        <div className="-mx-3 mt-5">
-          <p className="px-3 pb-2 text-sm font-semibold">Possibly related in the library</p>
-          <SearchResults results={related} />
-        </div>
-      )}
     </div>
   );
 }
@@ -225,10 +298,11 @@ export function AskView() {
   }
 
   // Two kinds of question: what the guidelines say, and what a design lead would say.
-  const [mode, setMode] = useState<"guidelines" | "director">("guidelines");
+  const [mode, setMode] = useState<"guided" | "guidelines" | "director">("guided");
   const guidelineSuggestions = context === "sg" ? [...suggestedSgQuestions, ...suggestedQuestions.slice(0, 2)] : suggestedQuestions;
-  const suggestions = mode === "director" ? suggestedDirectorQuestions : guidelineSuggestions;
+  const suggestions = mode === "director" ? suggestedDirectorQuestions : mode === "guided" ? askGuides.map((g) => g.question) : guidelineSuggestions;
   const result = latest?.result;
+  const guide = asked ? matchGuide(asked) : null;
 
   return (
     <div className="max-w-3xl pt-8">
@@ -285,8 +359,9 @@ export function AskView() {
           <div className="flex rounded-sm border border-line-strong p-0.5">
             {(
               [
+                ["guided", "Common questions"],
                 ["guidelines", "What the guidelines say"],
-                ["director", "A design director"],
+                ["director", "A design lead's view"],
               ] as const
             ).map(([value, label]) => (
               <button
@@ -320,8 +395,19 @@ export function AskView() {
 
       <div className="mt-10" aria-live="polite">
         {loading && <AnswerSkeleton />}
-        {!loading && asked && result?.answer && <AnswerCard question={asked} result={{ ...result, answer: result.answer }} />}
-        {!loading && asked && result && !result.answer && <NoAnswer question={asked} />}
+        {!loading && asked && result?.answer && (
+          <>
+            <AnswerCard question={asked} result={{ ...result, answer: result.answer }} />
+            <Related question={asked} heading="Also in Shortcut" />
+          </>
+        )}
+        {!loading && asked && result && !result.answer && guide && (
+          <>
+            <GuideCard guide={guide} question={asked} />
+            <Related question={asked} heading="Also in Shortcut" />
+          </>
+        )}
+        {!loading && asked && result && !result.answer && !guide && <NoAnswer question={asked} />}
       </div>
     </div>
   );
