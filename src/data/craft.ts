@@ -136,7 +136,7 @@ export const e = {
     why: "A title needs to be clearly the largest thing, but in a tool it competes with the content people came for.",
     whenToDeviate: "Marketing and editorial pages go far larger. Dense application screens sit at the bottom of each range or below it.",
     commonMistakes: ["A marketing-size heading inside a dense application because the viewport is large.", "A desktop title carried onto mobile, where it wraps to four lines."],
-    aiWarning: "A very large heading inside a product screen is a common mark of generated UI.",
+    aiWarning: "Very large headings inside product screens are common in generated UI, and cost the space people need for their work.",
     official: [{ text: "Type scale runs 14, 16, 20, 24, 28, 32, 40, 48, 56 px.", citation: cite.sgdsTypography }],
   }),
   lineHeight: entry({
@@ -241,7 +241,7 @@ export const e = {
     ],
     whenToDeviate: "Follow the platform or design system first. Scale radius with size: a large radius on a small control turns it into a pill.",
     commonMistakes: ["Five or more radius values on one screen.", "A rounded card inside a rounded card inside a rounded panel.", "Inner corners rounder than the container holding them.", "Everything rounded because it looks modern."],
-    aiWarning: "Large rounded cards used everywhere are one of the most common marks of template or generated UI.",
+    aiWarning: "Cards around every section are common in templated and generated UI. The problem is lost hierarchy and wasted space, not the rounding.",
     official: [
       { text: "0 and 2 px for tables and dividers; 4 px for tags and small icon buttons; 8 px for cards, modals, dropdowns and inputs; 12 and 16 px for large modals and banners; 24 px for feature cards; full for avatars.", citation: cite.sgdsBorder },
       { text: "Shape scale: extra small 4 dp, small 8 dp, medium 12 dp, large 16 dp, extra large 24 dp.", citation: cite.androidTheming },

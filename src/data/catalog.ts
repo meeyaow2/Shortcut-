@@ -71,7 +71,7 @@ export const catalog: CatalogItem[] = [
   { href: "/patterns/table-cards-list", title: "Tables vs cards vs lists", summary: "Compare, browse or scan: the task decides the layout.", type: "pattern", level: "beginner", area: "UX Patterns", tasks: ["interface"] },
   { href: "/patterns/confirm-undo", title: "Confirmation dialog vs undo", summary: "Prevent the mistake or make it reversible.", type: "pattern", level: "intermediate", area: "UX Patterns", tasks: ["interface"] },
   { href: "/checks", title: "Design Checks", summary: "Common quality problems, why they matter and how to fix them.", type: "checklist", level: "beginner", area: "UX Patterns", tasks: ["review"] },
-  { href: "/checks/ai-look", title: "Quality signals: generic-looking UI", summary: "Usability and visual-quality issues often found in templated or generated interfaces.", type: "checklist", level: "intermediate", area: "UX Patterns", tasks: ["review"] },
+  { href: "/checks/ai-look", title: "Generated-UI quality check", summary: "Spacing, hierarchy, decoration, interaction, density and colour problems common in templated or generated interfaces.", type: "checklist", level: "intermediate", area: "UX Patterns", tasks: ["review"] },
 
   // Design systems
   { href: "/systems", title: "Design System Library", summary: "What each organisation publishes, with profiles and product design references.", type: "reference", level: "intermediate", area: "Design Systems", tasks: ["interface"] },

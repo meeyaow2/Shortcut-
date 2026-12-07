@@ -527,7 +527,7 @@ export const figmaAiCapabilities = [
     useFor: "Getting past a blank canvas, or seeing a typical layout to react against.",
     dontRelyOn: "A design. It is a typical screen, not yours.",
     workflow: "Generate a draft, list what is wrong with it for your users, and design from that list.",
-    verify: "Against the AI-look signals, and against your design system.",
+    verify: "Against the generated-UI quality check, and against your design system.",
   },
   {
     id: "agent",

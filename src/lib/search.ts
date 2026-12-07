@@ -155,7 +155,7 @@ const index: Doc[] = [
   ),
   ...aiSignals.map((s) =>
     doc(
-      { type: "check", id: s.id, title: `AI-look signal: ${s.label}`, detail: s.instead, href: `/checks/ai-look#${s.id}`, context: "global", contentType: "Craft guidance" },
+      { type: "check", id: s.id, title: `Generated-UI quality: ${s.label}`, detail: s.instead, href: `/checks/ai-look#${s.id}`, context: "global", contentType: "Craft guidance" },
       `${s.why} ${s.group} ai generated look ui design template generic`,
     ),
   ),
@@ -172,8 +172,8 @@ const index: Doc[] = [
     "responsive widths test testing breakpoints qa viewport foldable",
   ),
   doc(
-    { type: "check", id: "ai-look", title: "Why does my UI look AI-generated?", detail: "Patterns that make an interface read as generated, and what to try instead.", href: "/checks/ai-look", context: "global", contentType: "Craft guidance" },
-    "ai look generated generic template design dashboard screen signals",
+    { type: "check", id: "ai-look", title: "Generated-UI quality check", detail: "Spacing, hierarchy, decoration, interaction, density and colour problems common in generated UI, and what to try instead.", href: "/checks/ai-look", context: "global", contentType: "Craft guidance" },
+    "ai look generated generic template design dashboard screen signals why does my ui look ai generated quality",
   ),
   doc(
     { type: "check", id: "before-you-send-it", title: "Before You Send It checklist", detail: "A final design QA before your design lead sees it.", href: "/checks/before-you-send-it", context: "global", contentType: "Craft guidance" },

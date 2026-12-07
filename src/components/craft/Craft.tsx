@@ -227,7 +227,7 @@ export function CraftBlock({ entry }: { entry: CraftEntry }) {
           {entry.mentorNote && <MentorNote>{entry.mentorNote}</MentorNote>}
           {entry.aiWarning && (
             <p className="rounded-sm bg-warn-wash px-3 py-2 text-[0.9375rem] text-warn">
-              <span className="font-semibold">AI-look warning. </span>
+              <span className="font-semibold">Common in generated UI. </span>
               {entry.aiWarning}
             </p>
           )}

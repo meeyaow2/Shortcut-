@@ -124,7 +124,7 @@ export default function GenerativeUiPage() {
                 Design Tokens cheat sheet
               </Link>
               <Link href="/checks/ai-look" className={accent}>
-                AI-look signals
+                Generated-UI quality check
               </Link>
             </p>
           </div>

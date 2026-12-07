@@ -447,7 +447,7 @@ export const agentChapters: AgentChapter[] = [
       { label: "AI Design Review rubric", href: "/ai/review" },
       { label: "Touch target sizes, compared", href: "/cheat-sheets/accessibility#touch-target-size" },
       { label: "What each source label means", href: "/cheat-sheets" },
-      { label: "AI-look signals", href: "/checks/ai-look" },
+      { label: "Generated-UI quality check", href: "/checks/ai-look" },
     ],
   },
 ];

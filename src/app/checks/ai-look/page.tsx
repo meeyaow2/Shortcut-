@@ -5,20 +5,25 @@ import { PageHeader } from "@/components/ui/primitives";
 import { BeforeAfter } from "@/components/visual/BeforeAfter";
 import { aiSignalGroups, aiSignals } from "@/data/checks";
 
-export const metadata: Metadata = { title: "AI-Look Signals" };
+export const metadata: Metadata = {
+  title: "Generated-UI quality check",
+  description: "Quality problems common in templated and generated interfaces: spacing, hierarchy, decoration, interactions, cards, density, content, consistency and colour.",
+};
 
 export default function AiLookPage() {
   return (
     <div className="page">
       <PageHeader trail={[{ href: "/checks", label: "Design Checks" }]}
-        title="Why does my UI look AI-generated?"
-        lede="Patterns that commonly make an interface read as generic or generated: why AI tends to produce each one, why it can be a problem, and what to try instead."
+        title="Generated-UI quality check"
+        lede="Quality problems that often appear in templated and AI-generated interfaces, grouped by what they do to the person using the screen: why each happens, the real problem, and what to try instead."
       >
         <div className="mt-6 max-w-read border-l-2 border-ink pl-4 text-ink-2">
           <p className="font-semibold text-ink">How to read this</p>
           <p className="mt-1">
-            These are heuristic signals, not proof of anything, and none is wrong in itself. One or two on a screen
-            means little. Several together, with no reason behind them, is what reviewers notice.
+            This checks quality, not style. A gradient, a purple palette, rounded corners, cards, glass effects or
+            illustrations are not problems because they are associated with AI-generated interfaces. They are
+            problems only when they weaken hierarchy, hide what is clickable, waste space, or make text hard to read.
+            Hand-made designs have these problems too.
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
             <EditorialLabel kind="craft-guidance" />
@@ -43,11 +48,11 @@ export default function AiLookPage() {
                     <h3 className="text-lg font-semibold">{signal.label}</h3>
                     <dl className="mt-2 grid gap-x-8 gap-y-3 md:grid-cols-3">
                       <div>
-                        <dt className="text-sm font-semibold text-ink-3">Why AI often does this</dt>
+                        <dt className="text-sm font-semibold text-ink-3">Why it often happens</dt>
                         <dd className="mt-0.5 text-ink-2">{signal.why}</dd>
                       </div>
                       <div>
-                        <dt className="text-sm font-semibold text-ink-3">Why it can be a problem</dt>
+                        <dt className="text-sm font-semibold text-ink-3">The real problem</dt>
                         <dd className="mt-0.5 text-ink-2">{signal.problem}</dd>
                       </div>
                       <div className="border-l-2 border-mark pl-3">

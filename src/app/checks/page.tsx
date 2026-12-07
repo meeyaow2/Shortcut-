@@ -65,7 +65,7 @@ export default function ChecksPage() {
             <ArrowRight aria-hidden className="size-4" />
           </Link>
           <Link href="/checks/ai-look" className="inline-flex min-h-11 items-center rounded-sm border border-line-strong px-4 font-medium hover:border-ink">
-            AI-look signals
+            Generated-UI quality check
           </Link>
         </div>
       </PageHeader>

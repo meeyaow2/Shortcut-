@@ -74,7 +74,7 @@ const pairs: Record<string, { before: ReactNode; after: ReactNode; note: string 
         <span className="mt-2.5 block h-5 w-16 rounded-[4px] border border-ink bg-mark" />
       </div>
     ),
-    note: "A small set of radii, sized to the element. Large radii on everything flatten the difference between a card and a button.",
+    note: "A small set of radii, sized to the element. When every element shares one radius, a card and a button look alike.",
   },
   pills: {
     before: (
@@ -117,7 +117,7 @@ const pairs: Record<string, { before: ReactNode; after: ReactNode; note: string 
         <div className="mt-3 rounded-[4px] border border-line-strong p-1.5">{lines}</div>
       </div>
     ),
-    note: "A flat surface lets the content carry the page. Keep a gradient for when the brand actually has one.",
+    note: "Text on a solid surface has predictable contrast. A gradient is fine where text does not sit on it, or where contrast passes at its worst point.",
   },
   "kpi-cards": {
     before: (

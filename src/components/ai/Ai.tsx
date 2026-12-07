@@ -24,7 +24,7 @@ const sections = [
   { href: "/ai/tools", label: "Tools" },
   { href: "/ai/review", label: "Design review" },
   { href: "/ai/learn", label: "Learn" },
-  { href: "/checks/ai-look", label: "AI-look signals" },
+  { href: "/checks/ai-look", label: "Generated-UI quality" },
 ];
 
 /** Secondary navigation shared by the AI + Design pages. Scrolls sideways when it does not fit. */
