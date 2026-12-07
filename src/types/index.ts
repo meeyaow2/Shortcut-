@@ -28,7 +28,13 @@ export type SourceId =
   | "grab"
   | "granola"
   | "google"
-  | "gojek";
+  | "gojek"
+  | "msr"
+  | "pair"
+  | "nist"
+  | "pdpc"
+  | "singpass"
+  | "imda";
 
 export interface Source {
   id: SourceId;

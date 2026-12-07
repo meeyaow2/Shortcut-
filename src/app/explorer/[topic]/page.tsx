@@ -1,4 +1,3 @@
-import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,6 +5,7 @@ import { Suspense } from "react";
 import { TokenLadder, TopicComparison } from "@/components/explorer/Explorer";
 import { Tag } from "@/components/ui/Tag";
 import { explorerTopics, getExplorerTopic } from "@/data/explorer";
+import { PageTrail } from "@/components/layout/PageTrail";
 
 type Props = { params: Promise<{ topic: string }> };
 
@@ -35,13 +35,10 @@ async function Topic({ params }: Props) {
 
   return (
     <div className="page">
-      <header className="border-b border-line pb-8 pt-8 md:pt-10">
-        <Link href="/explorer" className="-my-2 inline-flex items-center gap-1.5 py-2 text-sm text-ink-2 hover:text-ink">
-          <ArrowLeft aria-hidden className="size-4" />
-          Design System Explorer
-        </Link>
+      <header className="border-b border-line pb-7 pt-6 md:pt-8">
+        <PageTrail trail={[{ href: "/explorer", label: "Compare Design Systems" }]} current={topic.title} />
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          <h1 className="text-4xl font-semibold md:text-5xl">{topic.title}</h1>
+          <h1 className="text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">{topic.title}</h1>
           <Tag tone="outline">{topic.kind}</Tag>
         </div>
         <p className="mt-3 max-w-read text-lg text-ink-2">{topic.summary}</p>

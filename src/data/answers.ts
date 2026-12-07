@@ -325,11 +325,11 @@ export const answers: Answer[] = [
     triggers: ["ai", "generated", "dashboard", "look", "generic", "template"],
     shortAnswer: "Too many identical containers, and nothing that leads.",
     explanation:
-      "The generated-dashboard look is a row of KPI tiles, a grid of same-sized rounded cards, a chart for decoration and badges everywhere. Every block has equal weight, so the screen has no point of view about what matters.",
+      "What people call the generated look is usually a hierarchy problem, not a style: a row of number tiles without context, a grid of same-sized cards, a chart for decoration and badges everywhere. Every block has equal weight, so the screen has no point of view about what matters. Rounded corners or a particular palette are not the issue.",
     director: {
       commonPractice: "Lead with the one or two things the user acts on. Use a table where content is tabular. Keep containers for genuinely separate objects.",
       whenToBreak: "A monitoring wall that people glance at from a distance can legitimately be a grid of equal tiles.",
-      readNext: { label: "AI-look signals", href: "/checks/ai-look" },
+      readNext: { label: "Generated-UI quality check", href: "/checks/ai-look" },
     },
     checklist: ["What decision does this dashboard support?", "Which number would the user miss most?", "How many cards could become a heading and spacing?", "Does every chart have a question it answers?"],
     citations: [],

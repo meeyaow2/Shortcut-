@@ -18,26 +18,25 @@ Shortcut is my attempt to bring that knowledge into one place and make it quick 
 
 ## What you can explore
 
-**Reference**
-- **Cheat sheets.** 35 quick references, from spacing, typography and colour to forms, tables, navigation and Figma. Every rule names its source, and a viewport control shows what matters most on mobile, tablet, desktop or foldable screens.
-- **Design System Explorer.** See how SGDS, Material, Apple, GOV.UK, Atlassian, Carbon, Primer, USWDS and Fluent handle the same topic, up to four side by side, across 22 foundations and components.
-- **Design System Library.** What each organisation actually publishes, with profiles of systems such as Material and Atlassian and product design references from companies like Grab.
-- **Safe Starting Points.** Sensible values to begin from when no standard gives a hard answer, each saying what it depends on.
-- **Figma Guide.** Which Figma tool to open for which job, and how they fit together.
-- **Singapore UX.** Guidance for designing Singapore government digital services, with a Global / Singapore switch that filters cheat sheets, updates, search and Ask UX.
+**Workspace: do the work**
+- **Solo Designer Kit.** A project checklist from discovery to post-launch, tailored to the kind of project and saved in your browser.
+- **Design Review.** Structured self-reviews in seven modes (quick, comprehensive, accessibility, mobile, enterprise, AI product and developer handoff). Each item is marked Pass, Needs improvement, Not reviewed or Not applicable, with notes and severity. There is no score. Export as Markdown.
+- **Design Tools.** Ten tools that run in the browser: contrast checker, type scale, spacing scale, touch target checker, responsive preview, component states, UX writing helper, design token generator, heuristic evaluator and developer handoff generator.
+- **Templates.** 27 copyable, editable templates, from design briefs and interview scripts to decision records and post-launch reviews.
 
-**Review**
-- **Design Checks** to run on your own screen, the **Before You Send It** QA checklist, and **AI-Look Signals**: patterns that make an interface read as generated, and what to try instead.
-
-**UX Practice**
-- Guides for research, interviews, usability testing, workshops, critique and synthesis, with checklists, copyable templates and an Open Design Library of trusted free resources.
-- **Solo Designer Kit.** Six checkpoints for carrying a product from brief to post-launch review on your own, with reusable review prompts.
-
-**AI + Design**
-- AI updates taken from each vendor's own release notes, a prompt library, AI tools organised by the job you are doing, a structured AI design review, and *Designing with Agents*, a nine-part learning track.
+**Library: look things up**
+- **Pattern Decision Library.** 28 comparisons, such as modal vs drawer vs page or toast vs banner vs inline, each with a quick decision table, a working example, accessibility, mobile and enterprise notes, and how design systems name the options.
+- **Cheat sheets, Safe Starting Points and the Figma Guide.** Quick references where every rule names its source.
+- **Design System Explorer and Library.** How SGDS, Material, Apple, GOV.UK, Atlassian, Carbon, Primer, USWDS and Fluent handle the same topic, side by side.
+- **Research Methods and UX Practice.** 14 research methods, each with when to use it, when not to, process, outputs, limits and a lightweight version for one designer, plus longer guides for interviews, usability testing, workshops and synthesis.
+- **Design in Practice.** 24 workplace situations, such as vague requirements, conflicting feedback, design QA and defining an MVP, each with an approach, questions to ask, an example conversation and a message to copy.
+- **Enterprise UX.** 12 topics for data-heavy, permissioned products: complex tables, filtering, dashboards, density, roles, approvals, audit trails, document comparison, bulk actions, long-running jobs, admin settings and error recovery, each with a working example.
+- **AI and Design.** Split into *Designing for AI* (expectations, uncertainty, sources, control, errors, agent permissions and data, with established and emerging practice labelled) and *Designing with AI* (workflow, prompts, tools and reviews), plus a generated-UI quality check that judges quality, not style.
+- **Singapore UX.** Government standards (DSS and SGDS) and local conventions (addresses, phone numbers, currency, dates, names, NRIC, Singpass, PDPA, payments), each point labelled as law, government requirement, official guidance, convention or best practice. Not legal advice.
 
 **Finding things**
-- Site-wide search (press <kbd>/</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>K</kbd>), and **Ask UX**, which matches a question to a set of written, sourced answers. Ask UX is not connected to an AI model, and says so when it has no answer.
+- Site-wide search (press <kbd>/</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>K</kbd>) and **Ask UX**, which matches a question to sourced answers and guided pointers written in advance. Ask UX is a search, not a chatbot: nothing is generated or sent to an AI service.
+- **Saved and recent pages**, kept in your browser, with backup and restore as a JSON file.
 
 <table>
   <tr>
@@ -73,7 +72,7 @@ If something is out of date or misattributed, please let me know (see Feedback b
 
 - [Next.js](https://nextjs.org/) 16 (App Router) with React 19 and TypeScript
 - [Tailwind CSS](https://tailwindcss.com/) v4 and [Lucide](https://lucide.dev/) icons
-- A fully static export with no backend; search, filters and preferences run in the browser
+- A fully static export with no backend, no account and no analytics; search, tools, checklists and saved work run in the browser and are stored in `localStorage`
 - Hosted on GitHub Pages, deployed by GitHub Actions on every push to `main`
 
 ## Run it locally
@@ -89,7 +88,25 @@ npm run dev
 
 Then open [http://localhost:3000/Shortcut-/](http://localhost:3000/Shortcut-/). The site uses the `/Shortcut-` path locally too, so links behave as they do on GitHub Pages.
 
-`npm run build` writes the static site to `out/`. Project structure, the deployment workflow, static-export limits, content and sourcing rules, and design and accessibility conventions are in the [development guide](docs/development.md).
+Other scripts:
+
+```bash
+npm run lint
+```
+
+```bash
+npm run typecheck
+```
+
+```bash
+npm test
+```
+
+```bash
+npm run build
+```
+
+`npm test` runs the unit tests in `tests/` with Node's built-in test runner (Node 22.18 or newer, which runs TypeScript directly). `npm run build` writes the static site to `out/`. Project structure, the deployment workflow, static-export limits, content and sourcing rules, and design and accessibility conventions are in the [development guide](docs/development.md).
 
 ## Feedback
 

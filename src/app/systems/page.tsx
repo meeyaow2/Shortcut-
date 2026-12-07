@@ -76,7 +76,7 @@ export default function SystemsPage() {
 
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader trail={[{ href: "/library", label: "Library" }]}
         title="Design System Library"
         lede="Real design systems, and what a designer can learn from each. Every entry says what the organisation actually publishes, and links to it."
       >

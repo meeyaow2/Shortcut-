@@ -22,7 +22,7 @@ function H2({ id, children }: { id: string; children: React.ReactNode }) {
 export default function GenerativeUiPage() {
   return (
     <div className="page">
-      <PageHeader title="Generative UI" lede="Designing interfaces that are composed dynamically around user intent.">
+      <PageHeader trail={[{ href: "/ai", label: "AI & Design" }]} title="Generative UI" lede="Designing interfaces that are composed dynamically around user intent.">
         <div className="mt-5 space-y-2">
           <EditorialLabel kind="craft-guidance" />
           <p className="max-w-read text-sm text-ink-2">
@@ -124,7 +124,7 @@ export default function GenerativeUiPage() {
                 Design Tokens cheat sheet
               </Link>
               <Link href="/checks/ai-look" className={accent}>
-                AI-look signals
+                Generated-UI quality check
               </Link>
             </p>
           </div>

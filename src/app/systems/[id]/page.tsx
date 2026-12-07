@@ -1,4 +1,3 @@
-import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -12,6 +11,7 @@ import { ExternalLink } from "@/components/ui/primitives";
 import { polishExamples, refCite, uxBreakdowns } from "@/data/references";
 import { getCaseStudy, getSystem, responsiveGuidance, systemToAiFlow, systems } from "@/data/systems";
 import type { SourceId } from "@/types";
+import { PageTrail } from "@/components/layout/PageTrail";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -44,14 +44,11 @@ async function Profile({ params }: Props) {
 
   return (
     <div className="page">
-      <header className="border-b border-line pb-8 pt-8 md:pt-10">
-        <Link href="/systems" className="-my-2 inline-flex items-center gap-1.5 py-2 text-sm text-ink-2 hover:text-ink">
-          <ArrowLeft aria-hidden className="size-4" />
-          Design System Library
-        </Link>
+      <header className="border-b border-line pb-7 pt-6 md:pt-8">
+        <PageTrail trail={[{ href: "/systems", label: "Design System Library" }]} current={system.name} />
         <p className="mt-5 text-ink-3">{system.organisation}</p>
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-4xl font-semibold md:text-5xl">{system.name}</h1>
+          <h1 className="text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">{system.name}</h1>
           <Tag tone={isSystem ? "ok" : "outline"}>{system.type}</Tag>
         </div>
         <p className="mt-3 max-w-read text-lg text-ink-2">{system.summary}</p>

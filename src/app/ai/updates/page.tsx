@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "AI Updates" };
 export default function AiUpdatesPage() {
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader trail={[{ href: "/updates", label: "Updates" }]}
         title="AI updates for designers"
         lede="New AI capabilities that change design work, taken from each vendor's own release notes. General AI news is left out."
       />

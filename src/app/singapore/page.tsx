@@ -15,7 +15,7 @@ const verifiedTopics = explorerTopics.filter((t) => t.status === "verified");
 export default function SingaporePage() {
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader trail={[{ href: "/library", label: "Library" }]}
         title="Singapore UX"
         lede="Standards, patterns and guidance for designing digital services in Singapore."
       >
@@ -30,6 +30,10 @@ export default function SingaporePage() {
             <ExternalLink href="https://info.standards.tech.gov.sg/control-catalog/dss/">
               Open the official Digital Service Standards
             </ExternalLink>
+          </p>
+          <p className="mt-2">
+            Addresses, phone numbers, NRIC, Singpass and PDPA are covered in{" "}
+            <Link href="/singapore/conventions" className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">Singapore local conventions</Link>.
           </p>
           <p className="mt-2 text-sm">
             <span className="font-semibold text-ink-3">AI prompt </span>

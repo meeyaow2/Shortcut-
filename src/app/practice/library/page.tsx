@@ -12,7 +12,7 @@ const slug = (category: string) => category.toLowerCase().replace(/[^a-z0-9]+/g,
 export default function LibraryPage() {
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader trail={[{ href: "/practice", label: "Research & Practice" }]}
         title="Open Design Library"
         lede="Free and open resources worth knowing: official, well maintained and trustworthy. A short list on purpose."
       >

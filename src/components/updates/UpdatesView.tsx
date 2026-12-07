@@ -2,7 +2,7 @@
 
 import { ChevronDown } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { getSource, sources } from "@/data/sources";
 import { updateCategories, updates } from "@/data/updates";
 import { useContentContext } from "@/hooks/useLibrary";
@@ -18,7 +18,7 @@ import { UpdateCard } from "./UpdateCard";
 const ALL = "all";
 
 const categoryOptions = [{ value: ALL, label: "All" }, ...updateCategories.map((c) => ({ value: c as string, label: c as string }))];
-const sourceOptions = [{ value: ALL, label: "All" }, ...sources.map((s) => ({ value: s.id as string, label: s.short }))];
+const sourceOptions = [{ value: ALL, label: "All" }, ...sources.filter((s) => updates.some((u) => u.sourceId === s.id)).map((s) => ({ value: s.id as string, label: s.short }))];
 const timeOptions = [
   { value: "today", label: "Today" },
   { value: "week", label: "This week" },
@@ -43,6 +43,13 @@ export function UpdatesView() {
   const activeCount = [category, source, time].filter((value) => value !== ALL).length;
   const filtered = activeCount > 0;
   const [filtersOpen, setFiltersOpen] = useState(false);
+
+  // The list renders on the client, after the browser has tried to jump to
+  // the #update-id in the URL, so jump once it exists.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
 
   function setFilter(name: string, value: string) {
     const next = new URLSearchParams(params);

@@ -78,7 +78,7 @@ export const systemUpdates: Update[] = [
       { label: "Design System Library", href: "/systems" },
       { label: "Design Tokens", href: "/cheat-sheets/design-tokens" },
       { label: "Accessibility", href: "/cheat-sheets/accessibility" },
-      { label: "AI-look signals", href: "/checks/ai-look" },
+      { label: "Generated-UI quality check", href: "/checks/ai-look" },
     ],
   },
 ];
@@ -426,7 +426,7 @@ export const caseStudies: CaseStudy[] = [
       "Atlassian suggests it for art direction, quick prototyping and theming, and MCP servers or skills with lint rules for production work.",
     ],
     lesson:
-      "Generated UI looks generic when the model knows nothing about your brand, components or spacing. A portable design file fixes the look cheaply, which helps prototypes. It does not make a model use your real components, so alone it can produce a convincing second system. That is an AI-look signal by a more polished route.",
+      "Generated UI looks generic when the model knows nothing about your brand, components or spacing. A portable design file fixes the look cheaply, which helps prototypes. It does not make a model use your real components, so alone it can produce a convincing second system. That is the same inconsistency problem by a more polished route.",
     citation: systemCite.adsDesignMd,
   },
   {

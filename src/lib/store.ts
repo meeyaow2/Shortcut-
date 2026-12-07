@@ -62,6 +62,14 @@ function update(next: LibraryState) {
   listeners.forEach((listener) => listener());
 }
 
+/** Re-reads storage, after a backup is restored or saved data is cleared. */
+export function reloadLibrary() {
+  loaded = false;
+  state = initialState;
+  load();
+  listeners.forEach((listener) => listener());
+}
+
 export function subscribe(listener: () => void): () => void {
   load();
   listeners.add(listener);

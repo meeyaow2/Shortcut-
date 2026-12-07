@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Cheat Sheets" };
 export default function CheatSheetsPage() {
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader trail={[{ href: "/library", label: "Library" }]}
         title="Cheat Sheets"
         lede="Quick references for the things you look up again and again. Every rule names its source, and shows where sources disagree."
       />

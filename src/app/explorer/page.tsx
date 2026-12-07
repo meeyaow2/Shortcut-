@@ -52,7 +52,7 @@ function TopicList({ kind }: { kind: ExplorerTopic["kind"] }) {
 export default function ExplorerPage() {
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader trail={[{ href: "/library", label: "Library" }]}
         title="Design System Explorer"
         lede="See how different design systems handle the same foundation or component, up to four side by side, with a link to each original page."
       >

@@ -50,7 +50,7 @@ function H2({ id, children }: { id: string; children: React.ReactNode }) {
 export default function FigmaPage() {
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader trail={[{ href: "/library", label: "Library" }]}
         title="Figma Guide"
         lede="What each Figma tool is for, when to open it, and how they fit together. Figma Help explains how features work; this explains which one you need."
       >

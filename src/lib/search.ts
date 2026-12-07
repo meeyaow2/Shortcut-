@@ -8,7 +8,16 @@ import { gojekComponents, gojekNotFound } from "@/data/gojek";
 import { androidGuidance, decisionHelpers, expressive, getMaterialComponent, materialBreakpoints, materialComponents } from "@/data/material";
 import { figmaComparisons, figmaDecisions, figmaRecipes, figmaTools, getFigmaTool } from "@/data/figma";
 import { guidance } from "@/data/guidance";
-import { openResources, practiceGuides, practiceTemplates } from "@/data/practice";
+import { openResources, practiceGuides } from "@/data/practice";
+import { templates } from "@/data/templates";
+import { situations } from "@/data/in-practice";
+import { enterpriseTopics } from "@/data/enterprise";
+import { methods } from "@/data/methods";
+import { aiPrinciples } from "@/data/designing-for-ai";
+import { conventions } from "@/data/sg-conventions";
+import { patterns } from "@/data/patterns";
+import { reviewModes } from "@/data/review-modes";
+import { designTools } from "@/data/tools";
 import { prompts } from "@/data/prompts";
 import { polishExamples, referenceCaseStudies, uxBreakdowns } from "@/data/references";
 import { resources } from "@/data/resources";
@@ -17,57 +26,25 @@ import { getSource } from "@/data/sources";
 import { caseStudies, getSystem, systems, uiConcepts } from "@/data/systems";
 import { updates } from "@/data/updates";
 import { resolveViewportValue } from "@/data/viewports";
-import type { Context, ContextFilter } from "@/types";
+import type { ContextFilter } from "@/types";
+import { emptyResults, type SearchHit, type SearchResults } from "./search-shared.ts";
 
-export type HitType = "system" | "practice" | "figma" | "guidance" | "cheatsheet" | "check" | "workflow" | "prompt" | "tool" | "explorer" | "update" | "resource" | "answer";
-
-export interface SearchHit {
-  type: HitType;
-  id: string;
-  title: string;
-  detail: string;
-  href: string;
-  external?: boolean;
-  /** Region the item belongs to. */
-  context: Context;
-  /** Short source name, when the item has a single source. */
-  source?: string;
-  /** Control, Guideline, Component or Foundation, for guidance. */
-  contentType?: string;
-}
-
-export const hitGroups: { type: HitType; label: string }[] = [
-  { type: "system", label: "Design System Library" },
-  { type: "practice", label: "UX Practice" },
-  { type: "figma", label: "Figma Guide" },
-  { type: "guidance", label: "Guidance" },
-  { type: "cheatsheet", label: "Cheat sheets" },
-  { type: "check", label: "Design checks" },
-  { type: "workflow", label: "AI workflows" },
-  { type: "prompt", label: "Prompts" },
-  { type: "tool", label: "AI tools" },
-  { type: "explorer", label: "Design systems" },
-  { type: "update", label: "Updates" },
-  { type: "answer", label: "Ask UX" },
-  { type: "resource", label: "Resources" },
-];
+export * from "./search-shared.ts";
+import { corrections, expandTerm, hasWordStart, queryTerms, snippet, stem, words } from "./text-search.ts";
 
 interface Doc extends SearchHit {
   titleText: string;
   bodyText: string;
+  /** The original body, for snippets. */
+  rawBody: string;
   /** A word the query must contain for this item to appear at all. */
   requires?: string;
   /** Titles to use when the query names a viewport, keyed by that viewport. */
   viewportTitles?: Record<string, string>;
 }
 
-/** Lowercased words with a leading space, so a term can be matched at word starts only. */
-function words(text: string): string {
-  return ` ${text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()}`;
-}
-
 function doc(hit: SearchHit, body: string, requires?: string, viewportTitles?: Record<string, string>): Doc {
-  return { ...hit, titleText: words(hit.title), bodyText: words(`${hit.detail} ${body}`), requires, viewportTitles };
+  return { ...hit, titleText: words(hit.title), bodyText: words(`${hit.detail} ${body}`), rawBody: body, requires, viewportTitles };
 }
 
 const VIEWPORT_WORDS = ["mobile", "tablet", "laptop", "desktop"] as const;
@@ -178,7 +155,7 @@ const index: Doc[] = [
   ),
   ...aiSignals.map((s) =>
     doc(
-      { type: "check", id: s.id, title: `AI-look signal: ${s.label}`, detail: s.instead, href: `/checks/ai-look#${s.id}`, context: "global", contentType: "Craft guidance" },
+      { type: "check", id: s.id, title: `Generated-UI quality: ${s.label}`, detail: s.instead, href: `/checks/ai-look#${s.id}`, context: "global", contentType: "Craft guidance" },
       `${s.why} ${s.group} ai generated look ui design template generic`,
     ),
   ),
@@ -195,8 +172,8 @@ const index: Doc[] = [
     "responsive widths test testing breakpoints qa viewport foldable",
   ),
   doc(
-    { type: "check", id: "ai-look", title: "Why does my UI look AI-generated?", detail: "Patterns that make an interface read as generated, and what to try instead.", href: "/checks/ai-look", context: "global", contentType: "Craft guidance" },
-    "ai look generated generic template design dashboard screen signals",
+    { type: "check", id: "ai-look", title: "Generated-UI quality check", detail: "Spacing, hierarchy, decoration, interaction, density and colour problems common in generated UI, and what to try instead.", href: "/checks/ai-look", context: "global", contentType: "Craft guidance" },
+    "ai look generated generic template design dashboard screen signals why does my ui look ai generated quality",
   ),
   doc(
     { type: "check", id: "before-you-send-it", title: "Before You Send It checklist", detail: "A final design QA before your design lead sees it.", href: "/checks/before-you-send-it", context: "global", contentType: "Craft guidance" },
@@ -308,10 +285,10 @@ const index: Doc[] = [
     { type: "practice", id: "how-many-users", title: "How many users do I need to test with?", detail: "Often around five per user group for a qualitative round, in several small rounds.", href: "/practice/usability-test", context: "global", contentType: "Guide" },
     "how many users participants sample size five need",
   ),
-  ...practiceTemplates.map((t) =>
+  ...templates.map((t) =>
     doc(
-      { type: "practice", id: "template-" + t.id, title: t.title + " template", detail: t.purpose, href: "/practice/templates#" + t.id, context: "global", contentType: "Template" },
-      [t.howToUse, t.blank, "template write"].join(" "),
+      { type: "template", id: "template-" + t.id, title: t.title + " template", detail: t.purpose, href: "/templates#" + t.id, context: "global", contentType: "Template" },
+      [t.howToUse, t.group, t.blank, "template write document download"].join(" "),
     ),
   ),
   ...openResources.map((r) =>
@@ -453,93 +430,152 @@ const index: Doc[] = [
   ),
 ];
 
-export type SearchResults = Record<HitType, SearchHit[]>;
+// V2 content: the Pattern Decision Library, tools, templates and the rest.
+index.push(
+  ...patterns.map((p) =>
+    doc(
+      { type: "pattern", id: p.id, title: p.title, detail: p.question, href: `/patterns/${p.id}`, context: "global", contentType: p.category },
+      [p.summary, ...p.options.flatMap((o) => [o.name, o.definition, ...o.useWhen]), ...p.decide.map((d) => d.when), ...p.mistakes, "pattern comparison versus vs or which should i use"].join(" "),
+    ),
+  ),
+  ...designTools.map((t) =>
+    doc(
+      { type: "designtool", id: t.slug, title: t.title, detail: t.summary, href: `/tools/${t.slug}`, context: "global", contentType: "Tool" },
+      `${t.limits} tool calculator generator checker free online`,
+    ),
+  ),
+  doc(
+    { type: "designtool", id: "design-review", title: "Design Review workspace", detail: "Review your own work in seven modes, with notes, severity and an exportable summary.", href: "/review", context: "global", contentType: "Checklist" },
+    "self review checklist design qa critique before sharing sign off " + reviewModes.map((m) => `${m.title} ${m.when} ${m.items.map((i) => i.text).join(" ")}`).join(" "),
+  ),
+  ...situations.map((x) =>
+    doc(
+      { type: "situation", id: x.id, title: x.title, detail: x.summary, href: `/in-practice/${x.id}`, context: "global", contentType: x.group },
+      [x.scenario, x.problem, ...x.approach, ...x.questions, ...x.mistakes, "workplace stakeholder colleague manager how do i handle"].join(" "),
+    ),
+  ),
+  ...reviewModes.map((m) =>
+    doc(
+      { type: "designtool", id: `review-${m.id}`, title: `${m.title} checklist`, detail: `${m.when}. ${m.items.length} items, about ${m.minutes}.`, href: "/review", context: "global", contentType: "Checklist" },
+      m.items.map((i) => `${i.text} ${i.how ?? ""}`).join(" "),
+    ),
+  ),
+  ...enterpriseTopics.map((t) =>
+    doc(
+      { type: "enterprise", id: t.id, title: t.title, detail: t.summary, href: `/enterprise/${t.id}`, context: "global", contentType: "Enterprise UX" },
+      [t.context, ...t.principles.flatMap((p) => [p.title, p.body]), ...t.checklist, ...t.mistakes, "enterprise b2b internal tool admin complex"].join(" "),
+    ),
+  ),
+  ...methods.map((m) =>
+    doc(
+      { type: "method", id: m.id, title: m.title, detail: m.learn, href: `/practice/methods/${m.id}`, context: "global", contentType: m.kind },
+      [m.what, ...m.useWhen, ...m.outputs, m.solo, "research method ux research how to run"].join(" "),
+    ),
+  ),
+  doc(
+    { type: "workflow", id: "designing-for-ai", title: "Designing for AI", detail: "Expectations, uncertainty, sources, human control, errors, agent permissions, data and accessibility for AI features.", href: "/ai/designing-for-ai", context: "global", contentType: "Guide" },
+    aiPrinciples.map((p) => [p.title, p.why, ...p.doThis].join(" ")).join(" ") + " ai feature llm chatbot assistant agent confidence hallucination trust",
+  ),
+  ...aiPrinciples.map((p) =>
+    doc(
+      { type: "workflow", id: `for-ai-${p.id}`, title: p.title, detail: `Designing for AI. ${p.maturity} practice.`, href: `/ai/designing-for-ai#${p.id}`, context: "global", contentType: "Designing for AI" },
+      [p.why, ...p.doThis, ...p.avoid, "ai feature"].join(" "),
+    ),
+  ),
+  ...conventions.map((c) =>
+    doc(
+      { type: "guidance", id: `sg-${c.id}`, title: c.title, detail: c.summary, href: `/singapore/conventions#${c.id}`, context: "sg", contentType: "Local convention" },
+      [...c.points.map((p) => p.text), ...(c.examples ?? []), "singapore local sg"].join(" "),
+    ),
+  ),
+);
 
-function emptyResults(): SearchResults {
-  return { system: [], practice: [], figma: [], guidance: [], cheatsheet: [], check: [], workflow: [], prompt: [], tool: [], explorer: [], update: [], answer: [], resource: [] };
+let vocabularyCache: string[] | null = null;
+
+/** Every distinct word in the index, for typo correction. Built on first use. */
+function vocabulary(): string[] {
+  if (!vocabularyCache) {
+    const set = new Set<string>();
+    for (const d of index) for (const w of `${d.titleText} ${d.bodyText}`.split(" ")) if (w.length >= 3 && !/^\d+$/.test(w)) set.add(w);
+    vocabularyCache = [...set];
+  }
+  return vocabularyCache;
 }
 
-// Dropped from queries so a question-shaped search still matches.
-const STOP_WORDS = new Set(["a", "an", "the", "for", "in", "on", "of", "to", "my", "i", "is", "are", "what", "how", "do", "should", "and", "with", "does", "this", "that", "it", "be", "can", "am", "use", "much", "need", "before", "me", "we", "our", "when", "over", "up", "best", "example", "examples", "handle", "handles", "tall", "wide", "normal", "device", "devices", "there", "moving", "from", "change", "across"]);
+function inVocabulary(prefix: string): boolean {
+  return vocabulary().some((w) => w.startsWith(prefix));
+}
 
-// Everyday words mapped to the words the sources use.
-const SYNONYMS: Record<string, string> = {
-  required: "mandatory",
-  multilingual: "language",
-  website: "web",
-  a11y: "accessibility",
-  token: "token",
-  vs: "versus",
-  synthesise: "synthesis",
-  synthesize: "synthesis",
-  facilitate: "facilitat",
-  facilitation: "facilitat",
-  interviewing: "interview",
-  testing: "test",
-  findings: "finding",
-  users: "user",
-
-  prototyping: "prototype",
-  prototypes: "prototype",
-};
-
-/** "requirements" -> "requirement", so plurals match singular source text. */
-function stem(term: string): string {
-  const mapped = SYNONYMS[term] ?? term;
-  return mapped.length > 4 && mapped.endsWith("s") ? mapped.slice(0, -1) : mapped;
+export interface SearchOutcome {
+  results: SearchResults;
+  /** Words to highlight in titles and snippets: the query's words, their synonyms and corrections. */
+  highlight: string[];
+  /** Query words that matched nothing and were read as a likely typo. */
+  corrected: { from: string; to: string }[];
+  total: number;
 }
 
 /**
- * Every meaningful word in the query must start a word in the item; title
- * matches rank first. `context` narrows results to one region.
+ * Every meaningful query word must match the start of a word in the item,
+ * directly, through a synonym or, failing both, as a likely typo. Title
+ * matches rank above body matches, and direct matches above synonyms.
  */
-export function search(query: string, limitPerGroup = 6, context: ContextFilter = "all"): SearchResults {
+export function searchDetailed(query: string, limitPerGroup = 6, context: ContextFilter = "all"): SearchOutcome {
   const results = emptyResults();
-  // "table" should find "tables" but not "adjustable".
-  const terms = words(query)
-    .split(" ")
-    .filter((term) => term && !STOP_WORDS.has(term))
-    .map((term) => ` ${stem(term)}`);
-  if (terms.length === 0) return results;
+  const terms = queryTerms(query);
+  if (terms.length === 0) return { results, highlight: [], corrected: [], total: 0 };
+
+  const corrected: SearchOutcome["corrected"] = [];
+  const expanded = terms.map((term) => {
+    const e = expandTerm(term);
+    if (!e.alternatives.some((a) => inVocabulary(a.word))) {
+      const fixes = corrections(term, vocabulary());
+      if (fixes[0]) corrected.push({ from: term, to: fixes[0] });
+      for (const fix of fixes) e.alternatives.push({ word: fix, weight: 0.6, kind: "typo" });
+    }
+    return e;
+  });
 
   const scored: { doc: Doc; score: number }[] = [];
   for (const d of index) {
     if (context !== "all" && d.context !== context) continue;
-    if (d.requires && !terms.includes(" " + stem(d.requires))) continue;
+    if (d.requires && !terms.includes(stem(d.requires))) continue;
     let score = 0;
-    for (const term of terms) {
-      if (d.titleText.includes(term)) score += 3;
-      else if (d.bodyText.includes(term)) score += 1;
-      else {
+    for (const e of expanded) {
+      let best = 0;
+      for (const alt of e.alternatives) {
+        const value = hasWordStart(d.titleText, alt.word) ? 3 * alt.weight : hasWordStart(d.bodyText, alt.word) ? alt.weight : 0;
+        if (value > best) best = value;
+      }
+      if (best === 0) {
         score = 0;
         break;
       }
+      score += best;
     }
     if (score > 0) scored.push({ doc: d, score });
   }
 
   scored.sort((a, b) => b.score - a.score);
+  const highlightWords = [...new Set(expanded.flatMap((e) => e.alternatives.map((a) => a.word)))];
+  const named = VIEWPORT_WORDS.find((word) => terms.includes(word));
+  let total = 0;
   for (const { doc: d } of scored) {
-    if (results[d.type].length < limitPerGroup) {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { titleText, bodyText, requires, viewportTitles, ...hit } = d;
-      // "mobile card padding" should show the mobile value, not the general one.
-      const named = VIEWPORT_WORDS.find((word) => terms.includes(" " + word));
-      results[d.type].push(named && viewportTitles?.[named] ? { ...hit, title: viewportTitles[named] } : hit);
-    }
+    if (results[d.type].length >= limitPerGroup) continue;
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { titleText, bodyText, rawBody, requires, viewportTitles, ...hit } = d;
+    const detailMatches = highlightWords.some((w) => hasWordStart(words(d.detail), w));
+    const candidate = !detailMatches && !highlightWords.some((w) => hasWordStart(d.titleText, w)) ? snippet(rawBody, highlightWords, 150) : undefined;
+    // Bodies end with plain keyword lists for matching; those make poor snippets, so only prose is shown.
+    const extra = candidate && /[A-Z]/.test(candidate) && /[.,;:]/.test(candidate) ? candidate : undefined;
+    // "mobile card padding" should show the mobile value, not the general one.
+    results[d.type].push({ ...hit, title: named && viewportTitles?.[named] ? viewportTitles[named] : hit.title, snippet: extra });
+    total++;
   }
-  return results;
+  return { results, highlight: highlightWords, corrected, total };
 }
 
-/** The same results, split by region, for showing Global and Singapore side by side. */
-export function splitByContext(results: SearchResults): Record<Context, SearchResults> {
-  const split: Record<Context, SearchResults> = { global: emptyResults(), sg: emptyResults() };
-  for (const type of Object.keys(results) as HitType[]) {
-    for (const hit of results[type]) split[hit.context][type].push(hit);
-  }
-  return split;
+export function search(query: string, limitPerGroup = 6, context: ContextFilter = "all"): SearchResults {
+  return searchDetailed(query, limitPerGroup, context).results;
 }
 
-export function countHits(results: SearchResults): number {
-  return Object.values(results).reduce((total, hits) => total + hits.length, 0);
-}

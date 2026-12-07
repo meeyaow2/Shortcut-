@@ -15,7 +15,7 @@ const beforeSession = practiceGuides.filter((g) => ["user-interview", "usability
 export default function PracticePage() {
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader trail={[{ href: "/library", label: "Library" }]}
         title="UX Practice"
         lede="Practical guides for doing the work. Research, interviews, workshops, critique and synthesis, with checklists, templates and trusted references."
       >
@@ -34,6 +34,11 @@ export default function PracticePage() {
           </ul>
         </nav>
       </PageHeader>
+
+      <p className="mt-6 max-w-read rounded-md border border-line p-4 text-ink-2">
+        <span className="font-semibold text-ink">Choosing a method? </span>
+        <Link href="/practice/methods" className="font-medium text-accent underline underline-offset-4">Research Methods</Link> compares fourteen methods by what you need to learn, with a lightweight version of each for one designer.
+      </p>
 
       <section aria-labelledby="guides" className="pt-8">
         <div className="flex flex-wrap items-end justify-between gap-2 border-b-2 border-ink pb-2">
@@ -92,7 +97,7 @@ export default function PracticePage() {
           <h2 id="templates" className="text-2xl font-semibold md:text-3xl">
             Templates
           </h2>
-          <Link href="/practice/templates" className={link}>
+          <Link href="/templates" className={link}>
             All {practiceTemplates.length} templates
             <ArrowRight aria-hidden className="size-4" />
           </Link>
@@ -101,7 +106,7 @@ export default function PracticePage() {
           {practiceTemplates.map((template) => (
             <li key={template.id}>
               <Link
-                href={`/practice/templates#${template.id}`}
+                href={`/templates#${template.id}`}
                 className="flex h-full min-h-16 items-center rounded-md border border-line p-3 font-medium transition-colors hover:border-ink"
               >
                 {template.title}

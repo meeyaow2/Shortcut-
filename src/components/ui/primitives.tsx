@@ -1,5 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
+import { Breadcrumbs, type Crumb } from "../layout/Breadcrumbs";
+import { SaveButton } from "../personal/SaveButton";
 
 /** A key on a keyboard. The product's one decorative motif, used for real shortcuts only. */
 export function Keycap({ children }: { children: ReactNode }) {
@@ -54,12 +56,22 @@ interface PageHeaderProps {
   title: string;
   lede: string;
   children?: ReactNode;
+  /** The pages above this one. Shown as breadcrumbs when given. */
+  trail?: Crumb[];
+  /** Offer a Save button for this page. On by default. */
+  save?: boolean;
+  /** The label saved with the page, when the title alone would be unclear. */
+  saveTitle?: string;
 }
 
-export function PageHeader({ title, lede, children }: PageHeaderProps) {
+export function PageHeader({ title, lede, children, trail, save = true, saveTitle }: PageHeaderProps) {
   return (
-    <header className="border-b border-line pb-8 pt-10 md:pt-14">
-      <h1 className="text-4xl font-semibold md:text-5xl">{title}</h1>
+    <header className="border-b border-line pb-7 pt-6 md:pt-8">
+      <div className="mb-4 flex min-h-9 flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        {trail ? <Breadcrumbs trail={trail} current={title} /> : <span />}
+        {save && <SaveButton title={saveTitle ?? title} />}
+      </div>
+      <h1 className="text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">{title}</h1>
       <p className="mt-3 max-w-read text-lg text-ink-2">{lede}</p>
       {children}
     </header>

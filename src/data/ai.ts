@@ -340,7 +340,7 @@ export const aiWorkflows: AiWorkflow[] = [
     promptId: "design-review",
     reviewAfter: ["Any standard it cites", "Contrast and sizes, measured", "Values that are not in your system"],
     designerOwns: ["Visual direction", "Which critique to act on", "Final design decisions"],
-    commonFailure: "Generic generated UI: cards everywhere, large radii, a gradient. See the AI-look signals.",
+    commonFailure: "Generic generated UI: cards around everything, placeholder copy, inconsistent components. See the generated-UI quality check.",
   },
   {
     id: "ux-writing",
@@ -833,7 +833,7 @@ export const lessons: Lesson[] = [
       "Off-system values. Compare against your tokens.",
     ],
     links: [
-      { label: "AI-look signals", href: "/checks/ai-look" },
+      { label: "Generated-UI quality check", href: "/checks/ai-look" },
       { label: "Do I actually need a card?", href: "/cheat-sheets/cards#do-i-need-a-card" },
     ],
   },
@@ -899,5 +899,5 @@ export const sheetAiLinks: Record<string, { label: string; href: string }> = {
   "responsive-design": { label: "Find where a layout will break as it narrows", href: "/ai/prompts#responsive-risks" },
   navigation: { label: "Challenge a navigation structure against real tasks", href: "/ai/prompts#ia-grouping" },
   cards: { label: "Why generated UI overuses cards", href: "/checks/ai-look#cards-everywhere" },
-  radius: { label: "Why generated UI overuses large radii", href: "/checks/ai-look#large-radii" },
+  radius: { label: "Keeping radii and sizes consistent", href: "/checks/ai-look#large-radii" },
 };

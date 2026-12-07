@@ -27,6 +27,12 @@ export const sources: Source[] = [
   { id: "grab", name: "Grab", short: "Grab", url: "https://engineering.grab.com/categories/design/", color: "#00632B", tint: "#E2F4E8", context: "global", organisation: "Grab", sourceType: "article", requirementLevel: "best-practice" },
   { id: "granola", name: "Granola", short: "Granola", url: "https://www.granola.ai/updates", color: "#4A5A1E", tint: "#EEF2DD", context: "global", organisation: "Granola", sourceType: "tool-documentation", requirementLevel: "recommendation" },
   { id: "google", name: "Google for Developers", short: "Google", url: "https://developers.googleblog.com/", color: "#1A4D99", tint: "#E6EEFA", context: "global", organisation: "Google", sourceType: "tool-documentation", requirementLevel: "recommendation" },
+  { id: "msr", name: "Microsoft Research", short: "Microsoft Research", url: "https://www.microsoft.com/en-us/research/", color: "#0F548C", tint: "#E3F0FA", context: "global", organisation: "Microsoft", sourceType: "research", requirementLevel: "best-practice" },
+  { id: "pair", name: "Google PAIR (People + AI Research)", short: "Google PAIR", url: "https://pair.withgoogle.com/", color: "#1A4D99", tint: "#E6EEFA", context: "global", organisation: "Google", sourceType: "guideline", requirementLevel: "recommendation" },
+  { id: "nist", name: "U.S. National Institute of Standards and Technology", short: "NIST", url: "https://www.nist.gov/", color: "#1A4480", tint: "#E1EBF7", context: "global", organisation: "NIST", sourceType: "standard", requirementLevel: "recommendation" },
+  { id: "pdpc", name: "Personal Data Protection Commission Singapore", short: "PDPC", url: "https://www.pdpc.gov.sg/", color: "#5A4A00", tint: "#F5F0D0", context: "sg", organisation: "Singapore Government", sourceType: "guideline", requirementLevel: "recommendation" },
+  { id: "singpass", name: "Singpass developer documentation", short: "Singpass", url: "https://docs.developer.singpass.gov.sg/", color: "#A3231C", tint: "#FBE9E7", context: "sg", organisation: "GovTech Singapore", sourceType: "tool-documentation", requirementLevel: "design-system-guidance" },
+  { id: "imda", name: "Infocomm Media Development Authority", short: "IMDA", url: "https://www.imda.gov.sg/", color: "#5A4A00", tint: "#F5F0D0", context: "sg", organisation: "Singapore Government", sourceType: "guideline", requirementLevel: "recommendation" },
 ];
 
 const byId = new Map(sources.map((s) => [s.id, s]));

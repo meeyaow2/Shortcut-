@@ -76,12 +76,13 @@ On a new computer, run `git clone https://github.com/meeyaow2/Shortcut-.git`, th
 
 | Folder | What it holds |
 |---|---|
-| `src/data` | All content: sources, citations, updates, cheat sheets, resources, Ask UX answers |
+| `src/data` | All content: sources, citations, updates, cheat sheets, resources, Ask UX answers and guides, patterns, review modes, tools, templates, situations, enterprise topics, research methods, Designing for AI, Singapore conventions |
 | `src/types` | The content shapes a backend or feed would need to return |
-| `src/lib` | Search, freshness rules, dates, the preferences store, the Ask UX provider interface |
+| `src/lib` | Search, freshness rules, dates, local storage and backup (`local.ts`), saved and recent pages, project checklists, reviews, worksheets, scales, contrast, targets, Singapore input parsing, the Ask UX provider interface |
 | `src/hooks` | `useLibrary` (reader preferences), `useToday` |
 | `src/components` | `ui` primitives, then one folder per feature |
 | `src/app` | Routes |
+| `tests` | Unit tests for `npm test` (Node's built-in runner) and `alias-loader.mjs`, which lets tests import `@/` paths |
 
 Design tokens (colour, type, radii, widths) are in `src/app/globals.css`.
 
@@ -101,7 +102,7 @@ In updates, `summary` restates the source. `whyItMatters` and `designerAction` a
 ## Editorial guidance
 
 - `src/data/craft.ts` holds conventions and craft guidance written by Shortcut. Each entry is labelled "Industry convention" or "Craft guidance" and shows "Shortcut editorial, reviewed [date]", never "Verified". What official sources say on the same subject sits in a separate `official` list with citations. Do not move text between the two.
-- `src/data/checks.ts` holds the Design Checks, the Before You Send It checklist and the AI-look signals.
+- `src/data/checks.ts` holds the Design Checks, the Before You Send It checklist and the generated-UI quality check (`aiSignals`, route `/checks/ai-look`). Signals are grouped by the real problem (spacing, hierarchy, decoration, interactions, cards, density, content, consistency, colour). Do not add a signal that penalises a style only because it is associated with AI-generated interfaces.
 - Safe Starting Points is generated from craft entries that have a `starter` field, so it cannot disagree with the cheat sheets.
 
 ## Viewports
@@ -176,7 +177,46 @@ In updates, `summary` restates the source. `whyItMatters` and `designerAction` a
 - `src/data/references.ts` holds the product design references (Grab, Granola). In a UX breakdown, `problem`, `change` and `stated` restate the company's article; `principle` and `context` are Shortcut's reading and are labelled apart. Articles three or more years old are tagged "may be outdated".
 - `status` is "profiled" (full page), "listed" (compared in the Explorer) or "planned" (named, not yet read). Say nothing about a planned system beyond its name and link.
 
+## Saved work and privacy
+
+- Everything a reader saves (saved and recent pages, searches, preferences, projects, reviews, heuristic evaluations, handoff notes, template drafts) is stored in `localStorage` under keys starting `shortcut.`, through `createStore` in `src/lib/local.ts`. Every store has a sanitiser, so corrupted or hand-edited data falls back to a safe default instead of breaking the page.
+- `/saved` offers backup (download a JSON file), restore (replace or merge) and clear. `parseBackup` only accepts Shortcut keys.
+- There is no account, server, analytics or tracking. Nothing a reader types is sent anywhere.
+
+## Version 2 sections
+
+| Route | Data | Notes |
+|---|---|---|
+| `/patterns`, `/patterns/[id]` | `src/data/patterns/*` | 28 comparisons. Live examples in `src/components/patterns/demos`. |
+| `/review` | `src/data/review-modes.ts`, `src/lib/review.ts` | Seven modes. Statuses only, no scores. |
+| `/tools/*` | `src/data/tools.ts`, `src/lib/scales.ts`, `targets.ts`, `contrast.ts`, `worksheets.ts` | Each tool page lists what it does not do. |
+| `/templates` | `src/data/templates.ts` | `/practice/templates` redirects here, keeping the hash. |
+| `/in-practice` | `src/data/in-practice/*` | Fictional scenarios only. |
+| `/enterprise` | `src/data/enterprise.ts`, `src/components/enterprise` | Examples fall back to pattern demos by key. |
+| `/practice/methods` | `src/data/methods.ts` | Every method page states that stakeholder, internal and AI-simulated feedback is not research with users. |
+| `/ai/designing-for-ai` | `src/data/designing-for-ai.ts` | Each principle is labelled Established or Emerging, with the reason. No confidence percentages. |
+| `/singapore/conventions` | `src/data/sg-conventions.ts`, `src/lib/sg.ts` | Every point carries an authority label. Not legal advice. |
+| `/ask` | `src/data/ask-guides.ts`, `src/data/answers.ts` | Guides are pointers written in advance; no AI is called. |
+
+Reference links added in V2 carry `dateVerified: null` and show as "Not yet verified" until someone opens each page and checks it. Set a date only after doing that.
+
+## Tests
+
+```bash
+npm test
+```
+
+Runs `tests/*.test.ts` with Node's test runner. Node 22.18 or newer runs TypeScript directly; on older Node 22 releases add `--experimental-strip-types`. The tests cover contrast maths, target sizes, type and spacing scales, storage, backup and restore, saved and recent pages, review and checklist state, Markdown exports, Singapore formats, search results, Ask UX matching, and that every menu, catalog and related link points at a page the build generates.
+
 ## Change history
+
+### December 2026 (Version 2)
+
+- Reorganised navigation into Workspace and Library, with breadcrumbs, saved and recent pages, and backup and restore.
+- Added the Pattern Decision Library, Design Review workspace, ten Design Tools, a combined Templates library, Design in Practice, Enterprise UX, Research Methods, Designing for AI and Singapore local conventions.
+- Ask UX now points to the relevant patterns, tools, checklists and guides, and no longer simulates a delay.
+- Reframed the AI-look signals as a generated-UI quality check.
+- Added unit tests (`npm test`) and a `typecheck` script.
 
 ### November 2026
 

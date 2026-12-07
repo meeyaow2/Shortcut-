@@ -1,4 +1,3 @@
-import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -11,6 +10,7 @@ import { ExternalLink } from "@/components/ui/primitives";
 import { UpdateCard } from "@/components/updates/UpdateCard";
 import { figmaComparisons, figmaTools, getFigmaTool } from "@/data/figma";
 import { updates } from "@/data/updates";
+import { PageTrail } from "@/components/layout/PageTrail";
 
 type Props = { params: Promise<{ tool: string }> };
 
@@ -59,13 +59,10 @@ async function Tool({ params }: Props) {
 
   return (
     <div className="page">
-      <header className="border-b border-line pb-8 pt-8 md:pt-10">
-        <Link href="/figma" className="-my-2 inline-flex items-center gap-1.5 py-2 text-sm text-ink-2 hover:text-ink">
-          <ArrowLeft aria-hidden className="size-4" />
-          Figma Guide
-        </Link>
+      <header className="border-b border-line pb-7 pt-6 md:pt-8">
+        <PageTrail trail={[{ href: "/figma", label: "Figma Guide" }]} current={tool.name} />
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          <h1 className="text-4xl font-semibold md:text-5xl">{tool.name}</h1>
+          <h1 className="text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">{tool.name}</h1>
           <Tag tone="outline">{tool.kind}</Tag>
         </div>
         <p className="mt-3 max-w-read text-lg text-ink-2">{tool.tagline}</p>

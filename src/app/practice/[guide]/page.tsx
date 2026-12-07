@@ -1,4 +1,3 @@
-import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,6 +7,7 @@ import { DoDont } from "@/components/practice/Practice";
 import { SourceMeta } from "@/components/source/Source";
 import { AgendaTimeline, ProcessStrip } from "@/components/visual/Diagrams";
 import { getPracticeGuide, getPracticeTemplate, practiceGuides } from "@/data/practice";
+import { PageTrail } from "@/components/layout/PageTrail";
 
 // The shape of the whole activity, drawn above its steps. The highlighted step is the one the rest exist to serve.
 const flows: Record<string, { steps: string[]; emphasise: number[]; caption: string }> = {
@@ -70,12 +70,9 @@ async function Guide({ params }: Props) {
 
   return (
     <div className="page">
-      <header className="border-b border-line pb-8 pt-8 md:pt-10">
-        <Link href="/practice" className="-my-2 inline-flex items-center gap-1.5 py-2 text-sm text-ink-2 hover:text-ink">
-          <ArrowLeft aria-hidden className="size-4" />
-          UX Practice
-        </Link>
-        <h1 className="mt-5 text-4xl font-semibold md:text-5xl">{guide.title}</h1>
+      <header className="border-b border-line pb-7 pt-6 md:pt-8">
+        <PageTrail trail={[{ href: "/practice", label: "Research & Practice" }]} current={guide.title} />
+        <h1 className="mt-5 text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">{guide.title}</h1>
         <p className="mt-3 max-w-read text-lg text-ink-2">{guide.overview}</p>
         {guide.facts && (
           <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-2">
@@ -249,7 +246,7 @@ async function Guide({ params }: Props) {
             <ul className="grid gap-3 sm:grid-cols-2">
               {templates.map((template) => (
                 <li key={template.id}>
-                  <Link href={`/practice/templates#${template.id}`} className="block h-full rounded-md border border-line p-4 transition-colors hover:border-ink">
+                  <Link href={`/templates#${template.id}`} className="block h-full rounded-md border border-line p-4 transition-colors hover:border-ink">
                     <span className="font-semibold">{template.title}</span>
                     <span className="block text-sm text-ink-2">{template.purpose}</span>
                   </Link>

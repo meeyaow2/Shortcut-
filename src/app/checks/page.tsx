@@ -55,7 +55,7 @@ function CheckCard({ check }: { check: DesignCheck }) {
 export default function ChecksPage() {
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader trail={[{ href: "/library", label: "Library" }]}
         title="Design Checks"
         lede="Questions to ask of your own screen, one area at a time. Use them when something feels off and you cannot say why."
       >
@@ -65,7 +65,7 @@ export default function ChecksPage() {
             <ArrowRight aria-hidden className="size-4" />
           </Link>
           <Link href="/checks/ai-look" className="inline-flex min-h-11 items-center rounded-sm border border-line-strong px-4 font-medium hover:border-ink">
-            AI-look signals
+            Generated-UI quality check
           </Link>
         </div>
       </PageHeader>

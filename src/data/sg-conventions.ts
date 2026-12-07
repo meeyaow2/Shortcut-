@@ -1,0 +1,163 @@
+import type { Citation } from "@/types";
+
+/**
+ * Singapore local conventions. Each point is labelled by the authority it
+ * carries, so a convention is never presented as a rule, and a government
+ * requirement is never presented as applying to private products.
+ * Not legal advice. Links carry dateVerified: null until checked.
+ */
+
+export type Authority = "Legal requirement" | "Government requirement" | "Official guidance" | "Local convention" | "Best practice";
+
+export const authorityInfo: Record<Authority, string> = {
+  "Legal requirement": "Set out in Singapore law. Shortcut summarises and may simplify; check the law and get legal advice for your situation.",
+  "Government requirement": "Required of Singapore Government agencies and their vendors, for example by the Digital Service Standards. Not binding on private products unless a contract says so.",
+  "Official guidance": "Published by a government body to explain how to comply or what it recommends. Not law in itself.",
+  "Local convention": "How things are commonly done or written in Singapore. Following it reduces surprise.",
+  "Best practice": "Shortcut’s recommendation, drawing on widely used design guidance.",
+};
+
+export interface ConventionPoint {
+  text: string;
+  authority: Authority;
+}
+
+export interface Convention {
+  id: string;
+  title: string;
+  summary: string;
+  points: ConventionPoint[];
+  /** Example of the format, written out. */
+  examples?: string[];
+  demo?: "phone" | "postal";
+  references?: Citation[];
+}
+
+const ref = (sourceId: Citation["sourceId"], label: string, url: string): Citation => ({ sourceId, label, url, dateVerified: null });
+
+export const conventions: Convention[] = [
+  {
+    id: "addresses",
+    title: "Addresses and postal codes",
+    summary: "Six-digit postal codes identify a building, so a postal code can often fill in the rest of the address.",
+    points: [
+      { text: "Postal codes have six digits. There are no states or provinces, and no separate city field: the city is Singapore.", authority: "Local convention" },
+      { text: "Addresses usually have a block or house number, street name, unit number written as #floor-unit (for example #05-123), an optional building name, and “Singapore” followed by the postal code.", authority: "Local convention" },
+      { text: "Ask for the postal code first and look up the street address, then let people edit the result and add the unit number.", authority: "Best practice" },
+      { text: "Make the unit number optional: landed houses do not have one.", authority: "Best practice" },
+      { text: "Do not use address forms designed for other countries, with required state and ZIP fields.", authority: "Best practice" },
+    ],
+    examples: ["Blk 123 Ang Mo Kio Avenue 6, #05-123, Singapore 560123", "10 Example Road, Singapore 238801 (landed property, no unit)"],
+    demo: "postal",
+  },
+  {
+    id: "phone",
+    title: "Phone numbers",
+    summary: "Eight-digit numbers with the +65 country code.",
+    points: [
+      { text: "Local numbers have eight digits. The country code is +65. There is no area code.", authority: "Local convention" },
+      { text: "Mobile numbers usually begin with 8 or 9, and fixed-line numbers with 6. Toll-free numbers start with 1800 and are written differently.", authority: "Local convention" },
+      { text: "Numbers are commonly written in two groups of four, such as 9123 4567.", authority: "Local convention" },
+      { text: "Accept spaces, dashes and an optional +65, and normalise them yourself rather than rejecting the input.", authority: "Best practice" },
+      { text: "Allow overseas numbers if your users include foreigners or people who travel.", authority: "Best practice" },
+    ],
+    examples: ["9123 4567", "+65 6123 4567", "1800 123 4567 (toll-free)"],
+    demo: "phone",
+  },
+  {
+    id: "currency",
+    title: "Currency",
+    summary: "Singapore dollars, written S$ or SGD where other currencies may appear.",
+    points: [
+      { text: "The currency is the Singapore dollar (SGD), divided into 100 cents.", authority: "Local convention" },
+      { text: "Locally, prices are often written with just $. Use S$ or SGD where people may confuse it with other dollars, such as on cross-border services.", authority: "Best practice" },
+      { text: "Use a comma for thousands and a full stop for decimals: S$1,234.50.", authority: "Local convention" },
+      { text: "Show whether prices include GST where it matters to the purchase. Check the current rules on price display for your business.", authority: "Best practice" },
+    ],
+    examples: ["S$1,234.50", "SGD 1,234.50", "$12.90 (local retail)"],
+  },
+  {
+    id: "dates",
+    title: "Dates and times",
+    summary: "Day before month, and one time zone with no daylight saving.",
+    points: [
+      { text: "Dates are usually written day, month, year: 7/12/2026 is 7 December, not 12 July.", authority: "Local convention" },
+      { text: "Write the month as a word (7 Dec 2026) where the audience may be international, to avoid confusion with month-first formats.", authority: "Best practice" },
+      { text: "Both 12-hour (2:30pm) and 24-hour (14:30) times are widely understood. Be consistent within a product.", authority: "Local convention" },
+      { text: "Singapore Standard Time is UTC+8 all year, with no daylight saving. State the time zone when users or systems span countries.", authority: "Local convention" },
+    ],
+    examples: ["7 Dec 2026", "07/12/2026", "2:30pm SGT"],
+  },
+  {
+    id: "languages",
+    title: "Languages and names",
+    summary: "Four official languages, and naming conventions that differ between communities.",
+    points: [
+      { text: "Singapore has four official languages: English, Malay, Mandarin Chinese and Tamil. English is the common working language; Malay is the national language.", authority: "Local convention" },
+      { text: "Decide which languages to support from your users and the stakes of the service, not by default. Older residents may be more comfortable in a language other than English.", authority: "Best practice" },
+      { text: "When translating, allow for text length changes, test Tamil script at your line heights, and have translations reviewed by fluent speakers.", authority: "Best practice" },
+      { text: "Naming conventions differ: Chinese names usually put the family name first, many Malay names use bin or binti with a father’s name rather than a family name, and some people have one name only. Use one “Full name” field rather than first and last name.", authority: "Best practice" },
+      { text: "If a name must match an identity document, say so: “Name as shown on your NRIC or passport”.", authority: "Best practice" },
+    ],
+  },
+  {
+    id: "nric",
+    title: "NRIC and identity numbers",
+    summary: "Organisations should not collect NRIC numbers by default.",
+    points: [
+      { text: "The PDPC has published advisory guidelines limiting when private organisations may collect, use or disclose NRIC numbers and copies of NRIC: generally only where required by law or where needed to establish identity to a high degree of fidelity.", authority: "Official guidance" },
+      { text: "The guidelines interpret obligations under the Personal Data Protection Act. Check the current guidelines and get advice for your case.", authority: "Legal requirement" },
+      { text: "Do not use NRIC numbers as user names, membership numbers or passwords. Ask for something else, such as an email address or a number you generate.", authority: "Best practice" },
+      { text: "Where identity must be verified, consider Singpass rather than asking people to type their NRIC.", authority: "Best practice" },
+    ],
+    references: [ref("pdpc", "PDPC: Personal Data Protection Commission", "https://www.pdpc.gov.sg/")],
+  },
+  {
+    id: "singpass",
+    title: "Singpass and Myinfo",
+    summary: "National digital identity, available to government and approved private services.",
+    points: [
+      { text: "Singpass is Singapore’s national digital identity for residents. Myinfo lets people share verified personal data, with their consent, to fill in forms.", authority: "Local convention" },
+      { text: "Organisations that integrate Singpass login or Myinfo must follow Singpass’s onboarding requirements and its published guidelines, including how the Singpass button and brand are shown.", authority: "Official guidance" },
+      { text: "Offer an alternative for people who cannot use Singpass, such as foreign visitors, unless the service is restricted to residents.", authority: "Best practice" },
+      { text: "Show people which Myinfo data will be shared and why before they consent, and let them review pre-filled data.", authority: "Best practice" },
+    ],
+    references: [ref("singpass", "Singpass developer documentation", "https://docs.developer.singpass.gov.sg/")],
+  },
+  {
+    id: "pdpa",
+    title: "Personal data (PDPA)",
+    summary: "What Singapore’s data protection law means for forms and consent. Not legal advice.",
+    points: [
+      { text: "The Personal Data Protection Act 2012 (PDPA) governs how private-sector organisations collect, use and disclose personal data in Singapore. Public agencies are covered by separate rules.", authority: "Legal requirement" },
+      { text: "Organisations must generally get consent and tell people the purposes for collecting personal data, and must let people withdraw consent.", authority: "Legal requirement" },
+      { text: "Rules on marketing messages to Singapore phone numbers include the Do Not Call (DNC) Registry.", authority: "Legal requirement" },
+      { text: "The PDPC publishes guides that explain how to comply. Read the current versions rather than relying on summaries.", authority: "Official guidance" },
+      { text: "In forms, state the purpose next to the fields it applies to, collect only what you need, and keep marketing consent separate and unticked.", authority: "Best practice" },
+    ],
+    references: [ref("pdpc", "PDPC: Personal Data Protection Commission", "https://www.pdpc.gov.sg/")],
+  },
+  {
+    id: "government-standards",
+    title: "Government standards and private products",
+    summary: "What applies to government services, and what is only a useful reference.",
+    points: [
+      { text: "The Digital Service Standards (DSS) set requirements for Singapore Government digital services.", authority: "Government requirement" },
+      { text: "The Singapore Government Design System (SGDS) provides components and guidance for government services.", authority: "Official guidance" },
+      { text: "Neither applies to private products by default. They are well-tested references, and following SGDS conventions can help where your users also use government services.", authority: "Best practice" },
+      { text: "Do not make a private service look like a government service. People rely on visual cues to judge whether a site is official.", authority: "Best practice" },
+      { text: "For accessibility, aim for WCAG 2.2 level AA whatever the legal position, and check with legal counsel which requirements apply to your product.", authority: "Best practice" },
+    ],
+    references: [ref("sgictss", "Digital Service Standards", "https://info.standards.tech.gov.sg/control-catalog/dss/"), ref("sgds", "Singapore Government Design System", "https://www.designsystem.tech.gov.sg/")],
+  },
+  {
+    id: "payments",
+    title: "Payments",
+    summary: "Local payment methods people expect to see.",
+    points: [
+      { text: "PayNow lets people transfer money using a mobile number, NRIC or business registration number (UEN), and is widely used for person-to-person and business payments.", authority: "Local convention" },
+      { text: "SGQR is a unified QR code format that brings several payment schemes together on one code.", authority: "Local convention" },
+      { text: "Offer the payment methods your users actually use; check this with your payment provider’s data rather than assuming.", authority: "Best practice" },
+    ],
+  },
+];
