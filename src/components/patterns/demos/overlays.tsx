@@ -210,7 +210,7 @@ export function NavLayoutDemo() {
       <ul className={vertical ? "flex flex-col gap-0.5" : "flex flex-wrap gap-1"}>
         {sections.map((s) => (
           <li key={s}>
-            <a href={`#${s}`} onClick={(e) => { e.preventDefault(); setCurrent(s); }} aria-current={current === s ? "page" : undefined} className={`flex min-h-9 items-center rounded-sm px-2.5 text-sm ${current === s ? "bg-ink font-medium text-paper" : "text-ink-2 hover:bg-wash"}`}>{s}</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); setCurrent(s); }} aria-current={current === s ? "page" : undefined} className={`flex min-h-9 items-center rounded-sm px-2.5 text-sm ${current === s ? "bg-ink font-medium text-paper" : "text-ink-2 hover:bg-wash"}`}>{s}</a>
           </li>
         ))}
       </ul>
@@ -260,7 +260,7 @@ export function BreadcrumbsDemo() {
             {trail.slice(0, depth + 1).map((t, i) => (
               <li key={t} className="flex items-center gap-1">
                 {i > 0 && <ChevronRight aria-hidden className="size-3.5 text-ink-3" />}
-                {i === depth ? <span aria-current="page" className="font-semibold">{t}</span> : <a href={`#${t}`} onClick={(e) => { e.preventDefault(); go(i); }} className="text-accent underline underline-offset-4">{t}</a>}
+                {i === depth ? <span aria-current="page" className="font-semibold">{t}</span> : <a href="#" onClick={(e) => { e.preventDefault(); go(i); }} className="text-accent underline underline-offset-4">{t}</a>}
               </li>
             ))}
           </ol>
