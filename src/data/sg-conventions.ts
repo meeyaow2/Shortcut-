@@ -11,7 +11,7 @@ export type Authority = "Legal requirement" | "Government requirement" | "Offici
 
 export const authorityInfo: Record<Authority, string> = {
   "Legal requirement": "Set out in Singapore law. Shortcut summarises and may simplify; check the law and get legal advice for your situation.",
-  "Government requirement": "Required of Singapore Government agencies and their vendors, for example by the Digital Service Standards. Not binding on private products unless a contract says so.",
+  "Government requirement": "Set by the Singapore Government for its own digital services, for example in the Digital Service Standards. How it applies to a given project, including work by suppliers, depends on the agency and the contract. It does not apply to private products by default.",
   "Official guidance": "Published by a government body to explain how to comply or what it recommends. Not law in itself.",
   "Local common practice": "How things are commonly done or written in Singapore. Following it reduces surprise. No law or standard requires it.",
   "Context-dependent": "Shortcut’s recommendation, drawing on widely used design guidance. Check that it fits your service.",
@@ -118,7 +118,7 @@ export const conventions: Convention[] = [
     summary: "National digital identity, available to government and approved private services.",
     points: [
       { text: "Singpass is Singapore’s national digital identity for residents. Myinfo lets people share verified personal data, with their consent, to fill in forms.", authority: "Local common practice" },
-      { text: "Organisations that integrate Singpass login or Myinfo must follow Singpass’s onboarding requirements and its published guidelines, including how the Singpass button and brand are shown.", authority: "Official guidance" },
+      { text: "Singpass publishes onboarding requirements and brand guidelines for organisations that integrate Singpass login or Myinfo, including how the Singpass button is shown. Check the current versions before you design the flow.", authority: "Official guidance" },
       { text: "Offer an alternative for people who cannot use Singpass, such as foreign visitors, unless the service is restricted to residents.", authority: "Context-dependent" },
       { text: "Show people which Myinfo data will be shared and why before they consent, and let them review pre-filled data.", authority: "Context-dependent" },
     ],
@@ -142,7 +142,7 @@ export const conventions: Convention[] = [
     title: "Government standards and private products",
     summary: "What applies to government services, and what is only a useful reference.",
     points: [
-      { text: "The Digital Service Standards (DSS) set requirements for Singapore Government digital services.", authority: "Government requirement" },
+      { text: "The Digital Service Standards (DSS) set standards for Singapore Government digital services. Which ones apply to a service, and how, is for the agency to decide.", authority: "Government requirement" },
       { text: "The Singapore Government Design System (SGDS) provides components and guidance for government services.", authority: "Official guidance" },
       { text: "Neither applies to private products by default. They are well-tested references, and following SGDS conventions can help where your users also use government services.", authority: "Context-dependent" },
       { text: "Do not make a private service look like a government service. People rely on visual cues to judge whether a site is official.", authority: "Context-dependent" },

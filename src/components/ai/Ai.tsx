@@ -71,7 +71,7 @@ export function AiStatus({ datePublished, dateVerified, urls = [] }: { datePubli
   const fresh = datePublished !== undefined && daysBetween(datePublished, today) <= 7;
   return (
     <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-2">
-      {stale ? <Tag tone="warn">Needs review</Tag> : fresh ? <Tag tone="accent">New</Tag> : <Tag tone="ok">Still current</Tag>}
+      {stale ? <Tag tone="warn">Needs review</Tag> : fresh ? <Tag tone="accent">New</Tag> : null}
       <span>Checked against source {formatDate(dateVerified)}</span>
     </span>
   );

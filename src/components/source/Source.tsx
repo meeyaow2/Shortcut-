@@ -92,12 +92,26 @@ const text: Record<FreshnessState, string> = {
  * or nothing yet. Pass `urls` so a link check can be shown when there is no
  * content check. Quiet unless there is a problem.
  */
-export function FreshnessStatus({ dateVerified, urls = [], wrap = false }: { dateVerified: string | null; urls?: readonly string[]; wrap?: boolean }) {
+export function FreshnessStatus({ dateVerified, urls = [], wrap = false, compact = false }: { dateVerified: string | null; urls?: readonly string[]; wrap?: boolean; compact?: boolean }) {
   const today = useToday();
   const freshness = getFreshness(dateVerified, today, linksCheckedOn(urls));
+  const dot = <span aria-hidden className={`size-1.5 shrink-0 rounded-full ${dots[freshness.state]}`} />;
+  if (compact) {
+    // For a table column already headed "Checked": the date, then what was checked, with the full sentence for screen readers.
+    return (
+      <span className={`inline-flex items-start gap-1.5 text-sm ${text[freshness.state]}`} title={freshnessMeaning[freshness.state]}>
+        <span className="mt-[0.4375rem] flex">{dot}</span>
+        <span className="sr-only">{freshness.label}</span>
+        <span aria-hidden>
+          <span className="block whitespace-nowrap">{freshness.short[0]}</span>
+          <span className="block">{freshness.short[1]}</span>
+        </span>
+      </span>
+    );
+  }
   return (
     <span className={`inline-flex items-center gap-1.5 text-sm ${wrap ? "" : "whitespace-nowrap "}${text[freshness.state]}`} title={freshnessMeaning[freshness.state]}>
-      <span aria-hidden className={`size-1.5 shrink-0 rounded-full ${dots[freshness.state]}`} />
+      {dot}
       {freshness.label}
     </span>
   );

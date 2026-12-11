@@ -35,7 +35,7 @@ export const actionPatterns: PatternComparison[] = [
     ],
     decide: [{ when: "Everyone recognises the icon", choose: "Icon-only, with an accessible name and a tooltip" }, { when: "Any doubt about meaning", choose: "Labelled button" }],
     accessibility: ["Icon-only buttons need an accessible name (aria-label or visually hidden text).", "If a visible label exists, the accessible name must include it (WCAG 2.5.3).", "Tooltips on icon buttons must also appear on focus (WCAG 1.4.13).", "The target must be at least 24 by 24 CSS pixels unless one of the exceptions applies, such as enough spacing around it (WCAG 2.5.8)."],
-    mobile: ["Icon buttons are small targets. Keep the hit area at least 44 pt (Apple) or 48 dp (Android) even when the icon is smaller."],
+    mobile: ["Icon buttons are small targets. Aim for a hit area of 44 × 44 pt (Apple's default) or 48 × 48 dp (Android's recommendation) even when the icon is smaller."],
     enterprise: ["Row actions in tables are often icons. Use the same icon for the same action everywhere, and label it in the column header or a tooltip."],
     mistakes: ["Icon-only primary actions", "The same icon meaning different things in different places", "No accessible name, so screen readers say \"button\""],
     systems: [{ system: "Material 3", note: "Icon buttons, with guidance on when an icon alone is clear.", url: "https://m3.material.io/components/icon-buttons/overview" }],

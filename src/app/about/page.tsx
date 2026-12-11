@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const statuses = [
-  ["Checked against source", "Someone opened the source and compared Shortcut's wording with it on that date. Each check is recorded with what was compared."],
+  ["Checked against source", "The source was opened and Shortcut's wording compared with it on that date. Each check is recorded with what was compared."],
   ["Link checked", "A script confirmed the page opened on that date. Nobody has compared the wording with the page yet."],
   ["Not yet checked", "No check is recorded. The content may well be right, but Shortcut cannot say it has been confirmed."],
   ["Potentially outdated", "The last content check was more than 90 days ago, and the source may have changed since."],

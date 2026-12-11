@@ -6,6 +6,7 @@ import { SourceMeta } from "@/components/source/Source";
 import { Bullets, OnThisPage, Section } from "@/components/ui/Article";
 import { PageHeader } from "@/components/ui/primitives";
 import { aiPatterns, aiPrinciples, aiReferences, type Maturity } from "@/data/designing-for-ai";
+import { ScrollRegion } from "@/components/ui/ScrollRegion";
 
 export const metadata: Metadata = {
   title: "Designing for AI",
@@ -60,7 +61,7 @@ export default function DesigningForAiPage() {
           ))}
 
           <Section id="patterns" title="Interface patterns">
-            <div className="overflow-x-auto">
+            <ScrollRegion label="Interface patterns">
               <table className="w-full min-w-[36rem] text-left">
                 <thead>
                   <tr className="border-b border-line-strong text-sm text-ink-3">
@@ -79,7 +80,7 @@ export default function DesigningForAiPage() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollRegion>
           </Section>
 
           <Section id="example" title="Live example">

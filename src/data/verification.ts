@@ -31,7 +31,7 @@ export const contentChecks: ContentCheck[] = [
     url: "https://www.w3.org/TR/WCAG22/",
     date: "2026-12-11",
     scope:
-      "SC 2.5.8 Target Size (Minimum) and 2.5.5 Target Size (Enhanced), including all five 2.5.8 exceptions, against every Shortcut statement that cites them. Also compared, and reworded where they overstated the criterion: 1.3.5, 1.4.3, 1.4.4, 1.4.10, 1.4.11, 1.4.12, 2.2.1, 3.2.2, 3.2.3, 3.3.1 and 3.3.7. Only 2.5.8 and 2.5.5 are marked checked, because only their statements were reviewed in full.",
+      "SC 2.5.8 Target Size (Minimum) and 2.5.5 Target Size (Enhanced), including all five 2.5.8 exceptions, against every Shortcut statement that cites them. Also compared, and reworded where they overstated the criterion: 1.3.5, 1.4.3, 1.4.4, 1.4.10, 1.4.11, 1.4.12, 2.2.1, 3.2.2, 3.2.3, 3.3.1 and 3.3.7. Only 2.5.8 and 2.5.5 are marked checked, because only their statements were reviewed in full. Also read: conformance note 2, that Level AAA conformance is not recommended as a general policy for entire sites.",
     method: AI_ASSISTED,
   },
   {
@@ -43,13 +43,19 @@ export const contentChecks: ContentCheck[] = [
   {
     url: "https://developer.apple.com/design/human-interface-guidelines/accessibility",
     date: "2026-12-11",
-    scope: "The control size table (iOS and iPadOS: 44 × 44 pt default, 28 × 28 pt minimum) and the contrast table (up to 17 pt: 4.5:1; 18 pt or bold: 3:1).",
+    scope: "The control size table (iOS and iPadOS: 44 × 44 pt default, 28 × 28 pt minimum), the spacing advice (about 12 pt of padding around controls with a bezel, about 24 pt around controls without one) and the contrast table (up to 17 pt: 4.5:1; 18 pt or bold: 3:1).",
     method: AI_ASSISTED,
   },
   {
     url: "https://developer.apple.com/design/human-interface-guidelines/buttons",
     date: "2026-12-11",
     scope: "\"A button needs a hit region of at least 44x44 pt\" (60 × 60 pt in visionOS), one or two prominent buttons per view, prominence by style not size, and no primary role for a destructive action.",
+    method: AI_ASSISTED,
+  },
+  {
+    url: "https://developer.android.com/guide/topics/ui/accessibility/apps",
+    date: "2026-12-11",
+    scope: "\"For touch interfaces, we recommend that each interactive UI element have a focusable area, or touch target size, of at least 48dpx48dp. Larger is even better.\" Also that the target can be smaller for precise input such as a mouse or trackpad. The page gives no spacing value and no separate minimum.",
     method: AI_ASSISTED,
   },
   {

@@ -197,7 +197,7 @@ export const androidGuidance: { topic: string; text: string; citation: Citation 
   { topic: "Foldables", text: "Folded and unfolded screens can differ substantially in size and aspect ratio, requiring alternative layouts.", citation: viewportCite.androidFoldables },
   { topic: "Postures", text: "A half-opened device can sit in tabletop or book posture. Keep dialogs and menus off the fold, and split content into two areas.", citation: viewportCite.androidFoldables },
   { topic: "Continuity", text: "An app stops and restarts as it moves between screens on a fold. It must preserve and restore its state.", citation: viewportCite.androidFoldables },
-  { topic: "Touch targets", text: "Touch targets of at least 48 × 48 dp.", citation: cite.androidTargets },
+  { topic: "Touch targets", text: "Recommends touch targets of at least 48 × 48 dp, and says larger is better.", citation: cite.androidTargets },
 ];
 
 /** Topics from the brief that Shortcut has not read Android's pages on. */

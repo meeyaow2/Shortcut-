@@ -41,7 +41,7 @@ Shortcut is my attempt to bring that knowledge into one place and make it quick 
 <table>
   <tr>
     <td width="50%"><img src="docs/images/explorer.png" alt="Design System Explorer comparing how SGDS, Material, Apple and GOV.UK describe button hierarchy, side by side"></td>
-    <td width="50%"><img src="docs/images/cheat-sheet.png" alt="Spacing cheat sheet with source badges for SGDS, GOV.UK and Atlassian, a verified date, a viewport control and an 'In 30 seconds' summary"></td>
+    <td width="50%"><img src="docs/images/cheat-sheet.png" alt="Spacing cheat sheet with source badges for SGDS, GOV.UK and Atlassian, a check date, a viewport control and an 'In 30 seconds' summary"></td>
   </tr>
   <tr>
     <td>Design System Explorer</td>

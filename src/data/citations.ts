@@ -74,9 +74,9 @@ export const cite = {
   },
   androidTargets: {
     sourceId: "material",
-    label: "Android Accessibility Help, Touch target size (cites Material Design)",
-    url: "https://support.google.com/accessibility/android/answer/7101858",
-    dateVerified: null,
+    label: "Android Developers, Make apps more accessible: touch target size",
+    url: "https://developer.android.com/guide/topics/ui/accessibility/apps",
+    dateVerified: contentCheckedOn("https://developer.android.com/guide/topics/ui/accessibility/apps"),
   },
   govukErrorMessage: {
     sourceId: "govuk",

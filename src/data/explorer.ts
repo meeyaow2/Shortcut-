@@ -1669,7 +1669,7 @@ export const explorerTopics: ExplorerTopic[] = [
       },
       material: {
         headline: "48 by 48 dp",
-        points: ["Touch targets of at least 48 × 48 dp."],
+        points: ["Recommends touch targets of at least 48 × 48 dp, and says larger is better."],
         citation: cite.androidTargets,
       },
       apple: {
@@ -1685,7 +1685,7 @@ export const explorerTopics: ExplorerTopic[] = [
     },
     takeaway:
       "Apple and Android give touch sizes in their own units, and the numbers differ. On the web, WCAG's 24 by 24 CSS pixel minimum, which has exceptions, sits beneath both and applies to a mouse as well as a finger. Design to the platform you ship on.",
-    themes: ["Both platforms give one minimum for anything tappable, not a size per component.", "The visible control can be smaller than the area that responds to touch."],
+    themes: ["Both platforms give one target size for anything tappable, not a size per component.", "The visible control can be smaller than the area that responds to touch."],
     differences: ["Units: Apple uses points, Android density-independent pixels. Neither is a CSS pixel.", "SGDS gives a default button height; the page read gives no separate touch target figure.", "Not read on this topic: GOV.UK, Atlassian, Carbon, Primer and USWDS."],
   },
   {

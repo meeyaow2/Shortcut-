@@ -5,6 +5,7 @@ import { NotResearch } from "@/components/practice/NotResearch";
 import { PageHeader } from "@/components/ui/primitives";
 import { getMethod, methodChooser, methodKinds, methods } from "@/data/methods";
 import { levelLabels } from "@/lib/personal";
+import { ScrollRegion } from "@/components/ui/ScrollRegion";
 
 export const metadata: Metadata = {
   title: "Research Methods",
@@ -29,7 +30,7 @@ export default function MethodsPage() {
 
       <section aria-labelledby="choose" className="pt-8">
         <h2 id="choose" className="border-b-2 border-ink pb-2 text-2xl font-semibold">Choose by what you need to learn</h2>
-        <div className="overflow-x-auto">
+        <ScrollRegion label="Choose by what you need to learn">
           <table className="mt-2 w-full min-w-[30rem] text-left">
             <thead>
               <tr className="border-b border-line-strong text-sm text-ink-3">
@@ -53,7 +54,7 @@ export default function MethodsPage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollRegion>
         <p className="mt-3 max-w-read text-ink-2">Choose the lightest method that answers your riskiest question. Combining a method that shows what people do with one that explains why usually gives more reliable answers than either alone.</p>
       </section>
 

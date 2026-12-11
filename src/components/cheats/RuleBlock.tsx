@@ -7,6 +7,7 @@ import { citationAuthority, contextLabels, contexts, matchesContext } from "@/li
 import type { Comparison, ComparisonRow, Rule } from "@/types";
 import { AuthorityLabel, AuthorityLegend, ContextTag, FreshnessStatus, SourceBadge, SourceMeta } from "../source/Source";
 import { ExternalLink } from "../ui/primitives";
+import { ScrollRegion } from "../ui/ScrollRegion";
 import { AppliesTo } from "../viewport/Scope";
 
 // Short values such as "4.5:1" are set large; sentence-length guidance reads as text.
@@ -27,9 +28,13 @@ export function ComparisonTable({ comparison }: { comparison: Comparison }) {
   const columns = drawable ? 5 : 4;
 
   return (
-    <figure className="mt-4 overflow-hidden rounded-md border border-line">
-      {/* Narrow screens: one stacked block per source, so nothing is squeezed into a tiny table. */}
-      <div className="md:hidden">
+    <figure className="@container mt-4 overflow-hidden rounded-md border border-line">
+      {/*
+        The layout follows the figure's own width, not the viewport: the column
+        beside a sidebar can be narrow on a wide screen. Below the width where
+        every column fits, each source gets a stacked block instead.
+      */}
+      <div className="@min-[39rem]:hidden">
         <p className="sr-only">{comparison.caption}</p>
         {groups.map((group) => (
           <section key={group.context} aria-label={contextLabels[group.context]}>
@@ -72,8 +77,9 @@ export function ComparisonTable({ comparison }: { comparison: Comparison }) {
           </section>
         ))}
       </div>
-      <div className="hidden overflow-x-auto md:block">
-        <table className="w-full min-w-[38rem] border-collapse text-left">
+      <div className="hidden @min-[39rem]:block">
+        <ScrollRegion label={comparison.caption}>
+        <table className="w-full border-collapse text-left">
           <caption className="sr-only">{comparison.caption}</caption>
           <thead>
             <tr className="bg-wash text-sm text-ink-2">
@@ -97,7 +103,7 @@ export function ComparisonTable({ comparison }: { comparison: Comparison }) {
                 )}
                 {group.rows.map((row) => (
                   <tr key={row.label} className="border-t border-line align-middle">
-                    <th scope="row" className="w-44 px-4 py-3 font-normal">
+                    <th scope="row" className="w-40 px-4 py-3 font-normal">
                       <div>
                         <SourceBadge id={row.sourceId} />
                       </div>
@@ -105,7 +111,7 @@ export function ComparisonTable({ comparison }: { comparison: Comparison }) {
                         {row.label}
                       </ExternalLink>
                     </th>
-                    <td className="min-w-56 px-4 py-3">
+                    <td className="min-w-48 px-4 py-3">
                       {isFigure(row) ? (
                         <span className="font-display text-2xl font-semibold tabular-nums">{row.value}</span>
                       ) : (
@@ -133,7 +139,7 @@ export function ComparisonTable({ comparison }: { comparison: Comparison }) {
                       <AuthorityLabel authority={citationAuthority(row.citation)} wrap />
                     </td>
                     <td className="px-4 py-3">
-                      <FreshnessStatus dateVerified={row.citation.dateVerified} urls={[row.citation.url]} wrap />
+                      <FreshnessStatus dateVerified={row.citation.dateVerified} urls={[row.citation.url]} compact />
                     </td>
                   </tr>
                 ))}
@@ -141,6 +147,7 @@ export function ComparisonTable({ comparison }: { comparison: Comparison }) {
             ))}
           </tbody>
         </table>
+        </ScrollRegion>
       </div>
       <figcaption className="space-y-3 border-t border-line bg-wash px-4 py-3 text-sm text-ink-2">
         {comparison.takeaway && (

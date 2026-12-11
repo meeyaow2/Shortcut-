@@ -5,6 +5,8 @@ export type FreshnessState = "today" | "recent" | "dated" | "stale" | "link" | "
 export interface Freshness {
   state: FreshnessState;
   label: string;
+  /** A two-line form for narrow table cells under a "Checked" heading: the date, then what was checked. */
+  short: [string, string];
 }
 
 /** After this many days without a re-check, content is flagged. */
@@ -22,17 +24,22 @@ export const OLD_GUIDANCE_YEARS = 5;
  */
 export function getFreshness(dateVerified: string | null, today: string | null, linkChecked: string | null = null): Freshness {
   if (!dateVerified) {
-    if (linkChecked) return { state: "link", label: `Link checked ${formatDate(linkChecked)}` };
-    return { state: "unverified", label: "Not yet checked" };
+    if (linkChecked) return { state: "link", label: `Link checked ${formatDate(linkChecked)}`, short: [formatDate(linkChecked), "link only"] };
+    return { state: "unverified", label: "Not yet checked", short: ["Not yet", "checked"] };
   }
-  if (!today) return { state: "dated", label: `Checked against source ${formatDate(dateVerified)}` };
-
+  // The label always names the recorded date, never "today" or "N days ago":
+  // a relative label can be wrong on a viewer's mis-set clock, in a cached
+  // copy or in a screenshot. `today` only decides the state (colour, and
+  // whether the check is old enough to flag).
+  const date = formatDate(dateVerified);
+  const checked = `Checked against source ${date}`;
+  const short: [string, string] = [date, "against source"];
+  if (!today) return { state: "dated", label: checked, short };
   const days = daysBetween(dateVerified, today);
-  if (days <= 0) return { state: "today", label: "Checked against source today" };
-  if (days === 1) return { state: "recent", label: "Checked against source yesterday" };
-  if (days <= 30) return { state: "recent", label: `Checked against source ${days} days ago` };
-  if (days <= STALE_AFTER_DAYS) return { state: "dated", label: `Checked against source ${formatDate(dateVerified)}` };
-  return { state: "stale", label: "Potentially outdated" };
+  if (days <= 0) return { state: "today", label: checked, short };
+  if (days <= 30) return { state: "recent", label: checked, short };
+  if (days <= STALE_AFTER_DAYS) return { state: "dated", label: checked, short };
+  return { state: "stale", label: `Potentially outdated: last checked ${date}`, short: [date, "potentially outdated"] };
 }
 
 /** What each status means, for the tooltip and the About page. */

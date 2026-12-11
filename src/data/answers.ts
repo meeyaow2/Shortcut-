@@ -66,11 +66,11 @@ export const answers: Answer[] = [
     triggers: ["touch", "target", "tap", "size", "minimum", "button"],
     shortAnswer: "24 × 24 CSS px under WCAG 2.2 AA. Platforms recommend more.",
     explanation:
-      "WCAG 2.2 asks for 24 by 24 CSS pixels at Level AA, with exceptions for spaced, inline, equivalent, browser-default and essential targets, and 44 by 44 at AAA. Apple's default control is 44 × 44 pt, with a 28 × 28 pt minimum. Android recommends 48 × 48 dp, at least 8 dp apart. Different rules for different platforms, not rival versions of one.",
+      "WCAG 2.2 asks for 24 by 24 CSS pixels at Level AA, with exceptions for spaced, inline, equivalent, browser-default and essential targets, and 44 by 44 at AAA. Apple's default control is 44 × 44 pt, with a 28 × 28 pt minimum. Android recommends at least 48 × 48 dp for touch. Different rules for different platforms, not rival versions of one.",
     checklist: [
       "24 × 24 CSS px on the web, unless a WCAG exception applies",
       "44 × 44 pt as the default on iOS",
-      "48 × 48 dp, 8 dp apart, on Android",
+      "At least 48 × 48 dp for touch on Android",
       "Small icons get a larger hit area than their visible size",
     ],
     citations: [wcag("2.5.8"), wcag("2.5.5"), cite.appleAccessibility, cite.androidTargets],

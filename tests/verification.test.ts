@@ -53,6 +53,17 @@ test("statuses separate content checks from link checks", () => {
   assert.equal(getFreshness(null, "2026-12-11").label, "Not yet checked");
   assert.equal(getFreshness(null, "2026-12-11", "2026-12-11").state, "link");
   assert.match(getFreshness(null, null, "2026-12-11").label, /^Link checked /);
-  assert.equal(getFreshness("2026-12-11", "2026-12-11", "2026-12-11").label, "Checked against source today");
-  assert.equal(getFreshness("2026-08-01", "2026-12-11").label, "Potentially outdated");
+  assert.equal(getFreshness("2026-08-01", "2026-12-11").label, "Potentially outdated: last checked 1 Aug 2026");
+});
+
+test("content-check labels always show the recorded date, never a relative day", () => {
+  // Same day, later days, a viewer clock set earlier than the check, and server render.
+  for (const today of ["2026-12-11", "2026-12-12", "2027-01-05", "2026-12-01", null]) {
+    const { label } = getFreshness("2026-12-11", today, "2026-12-11");
+    assert.equal(label, "Checked against source 11 Dec 2026", String(today));
+    assert.doesNotMatch(label, /today|yesterday|days ago/);
+  }
+  assert.equal(getFreshness("2026-12-11", "2026-12-11").state, "today");
+  assert.equal(getFreshness("2026-12-11", "2027-01-05").state, "recent");
+  assert.equal(getFreshness("2026-12-11", "2027-02-20").state, "dated");
 });

@@ -327,7 +327,7 @@ export const responsiveGuidance: Record<string, ResponsiveGuidance> = {
     status: "read",
     label: "Responsive guidance read",
     topics: "Window size classes, touch targets, foldables",
-    notes: [...fromCell("breakpoints", "material"), { text: "Touch targets of at least 48 × 48 dp.", citation: cite.androidTargets, input: ["touch"] }, ...fromCell("foldables", "material").slice(0, 2)],
+    notes: [...fromCell("breakpoints", "material"), { text: "Recommends touch targets of at least 48 × 48 dp.", citation: cite.androidTargets, input: ["touch"] }, ...fromCell("foldables", "material").slice(0, 2)],
   },
   apple: {
     status: "read",

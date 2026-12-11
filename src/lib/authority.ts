@@ -20,7 +20,7 @@ const voluntaryFramework: Authority = {
 };
 const governmentControl: Authority = {
   label: "Government requirement",
-  meaning: "A control the issuing government expects its agencies and their partners to apply. It does not bind other organisations.",
+  meaning: "Set by a government for its own services. How it applies to a given project, including work by suppliers, depends on the agency and the contract. It does not apply to other organisations by default.",
 };
 const governmentRecommendation: Authority = {
   label: "Government recommendation",
