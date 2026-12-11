@@ -10,7 +10,11 @@ This is an automated relevance check against expectations written by hand. It is
 |---|---|
 | `queries.ts` | The 25 benchmark queries and 15 holdout queries, each with its intent and the destinations that count as relevant |
 | `run.ts` | Runs every query through `searchDetailed` and scores the results. No browser, no network |
-| `results.md` | The generated baseline: outcome, rank of the first relevant result, result count and the top three results for every query |
+| `results.md` | The original baseline report from 11 Dec 2026. Frozen: nothing rewrites it |
+| `baseline.json` | The same baseline in a form the script can compare against (outcome and first relevant rank per query). Frozen. Checked row by row against `results.md`: 40 of 40 match |
+| `results-current.md`, `current.json` | The latest run, written by `--write` |
+| `dev-queries.ts` | 15 development queries, mostly natural-language questions. Not part of the score or the target; kept apart so the benchmark and holdout do not become training sets |
+| `perf.ts`, `perf.md`, `perf-budget.json` | Load time, query time and page JavaScript, with budgets |
 
 Run it:
 
@@ -18,16 +22,40 @@ Run it:
 npm run bench:search
 ```
 
-To regenerate `results.md` as well:
+List every change against the frozen baseline. This exits with an error if a passing query now fails:
+
+```bash
+npm run bench:search -- --compare
+```
+
+Write `results-current.md` and `current.json`:
 
 ```bash
 npm run bench:search -- --write
 ```
 
+Measure performance after a build, and check it against the budgets:
+
+```bash
+npm run build
+```
+
+```bash
+npm run bench:search:perf
+```
+
 ## Method
 
 - **Source of the queries.** The 25 queries come from the December 2026 product audit, an AI-assisted review directed by the project's author. It was not an independent human expert review. The queries were written to cover common tasks; they were not collected from users.
-- **What runs.** `searchDetailed(query, 6, "all")` is called, the same call the search page makes. Results are put in the order the page shows them: Global before Singapore, then by result group in `hitGroups` order, then by score.
+- **What runs.** `searchDetailed(query, 50, "all")` is called, the same call the search page makes. Results are put in the order the page shows them by `displayOrder` in `src/lib/search-shared.ts`, which the results component also uses: Global before Singapore, then by result group in `hitGroups` order, then by score. The dropdown (5 per group) is reported alongside.
+- **Correction (11 Dec 2026).** The baseline run called `searchDetailed(query, 6, "all")` and described that as the page's call. The page actually asks for 50 per group, and the dropdown for 5.
+  - *Relevance is unaffected.* Re-running all 40 queries at 6, 50, 5 and 4 per group gave the same outcome and the same first-relevant rank for every query.
+  - *Result counts differ.* At the page's limit, "chatbot" shows 162 results (the baseline reported 53), "design handoff" 116 and the holdout query "breadcrumbs" 66. So three queries, not one, are broad on the page.
+  - *What changed.* Counts are now taken at the page's limit. The method, queries, destinations and pass rule are unchanged.
+- **Failure kinds.** Each failure is labelled so that its fix goes to the right place. The pass rule is unchanged.
+  - *Content gap:* flagged in `queries.ts`.
+  - *Vocabulary:* no relevant result is shown at all.
+  - *Ranking:* a relevant result is shown, but below third.
 - **Relevance.** Each query lists the destinations that answer it directly. A destination is a path prefix, or a path plus a title pattern where several results share one path (all review checklists live at `/review`). Partly related results do not count.
 - **Pass.** A relevant destination appears in the first three results.
 - **Failure types.**

@@ -3,9 +3,9 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useContentContext } from "@/hooks/useLibrary";
-import { contextLabels, contexts } from "@/lib/authority";
+import { contextLabels } from "@/lib/authority";
 import { addSearch, searchesStore } from "@/lib/personal";
-import { countHits, hitGroups, splitByContext, type SearchHit, type SearchResults as Results } from "@/lib/search-shared";
+import { displayBlocks, type DisplayGroup, type SearchHit, type SearchResults as Results } from "@/lib/search-shared";
 import { Highlight } from "./Highlight";
 
 /** Region, source and content type, so a result's standing is clear before it is opened. */
@@ -61,7 +61,7 @@ function Hit({ hit, terms, query, onNavigate }: HitProps) {
 }
 
 interface GroupsProps {
-  results: Results;
+  groups: DisplayGroup[];
   terms?: string[];
   query?: string;
   onNavigate?: () => void;
@@ -69,28 +69,24 @@ interface GroupsProps {
 }
 
 /** Groups inside a `region` sit under that region's h2, so they take the next heading level and name the region in their label. */
-function Groups({ results, terms, query, onNavigate, region }: GroupsProps) {
+function Groups({ groups, terms, query, onNavigate, region }: GroupsProps) {
   const Heading = region ? "h3" : "h2";
   return (
     <div className="space-y-4">
-      {hitGroups.map(({ type, label }) => {
-        const hits = results[type];
-        if (!hits || hits.length === 0) return null;
-        return (
-          <section key={type} aria-label={region ? `${region}: ${label}` : label}>
-            <Heading className="px-3 pb-1 font-sans text-sm font-semibold tracking-normal text-ink-3">
-              {label} <span className="font-normal">({hits.length})</span>
-            </Heading>
-            <ul>
-              {hits.map((hit) => (
-                <li key={`${hit.type}:${hit.id}`}>
-                  <Hit hit={hit} terms={terms} query={query} onNavigate={onNavigate} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        );
-      })}
+      {groups.map(({ type, label, hits }) => (
+        <section key={type} aria-label={region ? `${region}: ${label}` : label}>
+          <Heading className="px-3 pb-1 font-sans text-sm font-semibold tracking-normal text-ink-3">
+            {label} <span className="font-normal">({hits.length})</span>
+          </Heading>
+          <ul>
+            {hits.map((hit) => (
+              <li key={`${hit.type}:${hit.id}`}>
+                <Hit hit={hit} terms={terms} query={query} onNavigate={onNavigate} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }
@@ -107,25 +103,28 @@ interface SearchResultsProps {
 /**
  * Search results grouped by type. When the reader is looking at all regions
  * and a query matches more than one, results are split into Global and
- * Singapore blocks so the two can be compared.
+ * Singapore blocks so the two can be compared. The layout comes from
+ * `displayBlocks`, which the search benchmark also uses.
  */
 export function SearchResults({ results, terms, query, onNavigate }: SearchResultsProps) {
   const filter = useContentContext();
-  const split = splitByContext(results);
-  const regions = contexts.filter((context) => countHits(split[context]) > 0);
+  const blocks = displayBlocks(results, filter);
 
-  if (filter !== "all" || regions.length < 2) return <Groups results={results} terms={terms} query={query} onNavigate={onNavigate} />;
+  if (blocks.length === 1 && blocks[0].context === null) return <Groups groups={blocks[0].groups} terms={terms} query={query} onNavigate={onNavigate} />;
 
   return (
     <div className="space-y-6">
-      {regions.map((context) => (
-        <section key={context} aria-label={`${contextLabels[context]} results`}>
-          <h2 className="mx-3 mb-3 border-b-2 border-ink pb-2 font-display text-lg font-semibold">
-            {contextLabels[context]} <span className="font-sans text-sm font-normal text-ink-3">({countHits(split[context])})</span>
-          </h2>
-          <Groups results={split[context]} terms={terms} query={query} onNavigate={onNavigate} region={contextLabels[context]} />
-        </section>
-      ))}
+      {blocks.map(({ context, total, groups }) => {
+        const label = contextLabels[context!];
+        return (
+          <section key={context} aria-label={`${label} results`}>
+            <h2 className="mx-3 mb-3 border-b-2 border-ink pb-2 font-display text-lg font-semibold">
+              {label} <span className="font-sans text-sm font-normal text-ink-3">({total})</span>
+            </h2>
+            <Groups groups={groups} terms={terms} query={query} onNavigate={onNavigate} region={label} />
+          </section>
+        );
+      })}
     </div>
   );
 }

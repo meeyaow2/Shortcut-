@@ -2,33 +2,58 @@
  * Runs the search benchmark against Shortcut's own search code, with no
  * browser and no network, so results are reproducible.
  *
- *   npm run bench:search            print a summary
- *   npm run bench:search -- --write also rewrite benchmarks/search/results.md
+ *   npm run bench:search                  print a summary
+ *   npm run bench:search -- --compare     also list every change against baseline.json;
+ *                                         exits with an error if a passing query now fails
+ *   npm run bench:search -- --write       write results-current.md and current.json
  *
- * Results are flattened in the order the search page shows them: Global
- * results before Singapore ones, then by result group, then by score. The
- * search page runs searchDetailed(query, 6, "all"), and so does this script.
+ * results.md and baseline.json are the frozen baseline from 11 Dec 2026 and
+ * are never rewritten by this script.
+ *
+ * Results are read in the order the search page shows them, using
+ * `displayOrder` from src/lib/search-shared.ts, which the results component
+ * also uses. The page asks for up to 50 results per group; the search box
+ * dropdown asks for 5.
  *
  * This is an automated relevance check against hand-written expectations. It
  * is not user research and says nothing about what people actually type.
  */
-import { writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { searchDetailed } from "../../src/lib/search.ts";
-import { hitGroups, type SearchHit } from "../../src/lib/search-shared.ts";
+import { displayOrder, type SearchHit } from "../../src/lib/search-shared.ts";
+import { development } from "./dev-queries.ts";
 import { benchmark, holdout, type BenchmarkQuery, type Destination } from "./queries.ts";
 
-const LIMIT_PER_GROUP = 6;
+/** What src/app/search/page.tsx asks for. */
+const PAGE_LIMIT = 50;
+/** What the search box dropdown asks for (SearchBox, header variant). */
+const DROPDOWN_LIMIT = 5;
 const TOP = 3;
-/** More results than this for a short query is flagged as broad, for review. */
+/** More results than this for a short query is flagged as broad, for review. A presentation measure, not relevance. */
 const BROAD_AFTER = 50;
+const DIR = "benchmarks/search";
+
+type Outcome = "pass" | "no results" | "unrelated top results" | "relevant result ranked too low";
+/** Why a query fails, so the fix goes to the right place. */
+type FailureKind = "content gap" | "vocabulary" | "ranking";
 
 interface Row {
   query: BenchmarkQuery;
+  /** Results shown on the search page. */
   total: number;
   top: SearchHit[];
   firstRelevant: number | null;
-  outcome: "pass" | "no results" | "unrelated top results" | "relevant result ranked too low";
+  outcome: Outcome;
+  kind: FailureKind | null;
   broad: boolean;
+  /** Whether a relevant result is in the first three of the dropdown. */
+  dropdownPass: boolean;
+}
+
+interface Snapshot {
+  query: string;
+  outcome: Outcome;
+  firstRelevant: number | null;
 }
 
 function matches(hit: SearchHit, d: Destination): boolean {
@@ -36,58 +61,102 @@ function matches(hit: SearchHit, d: Destination): boolean {
   return hit.href.startsWith(d.href) && d.title.test(hit.title);
 }
 
-function displayed(query: string): { hits: SearchHit[]; total: number } {
-  const { results, total } = searchDetailed(query, LIMIT_PER_GROUP, "all");
-  const hits: SearchHit[] = [];
-  for (const context of ["global", "sg"] as const) {
-    for (const group of hitGroups) for (const hit of results[group.type]) if (hit.context === context) hits.push(hit);
-  }
-  return { hits, total };
+function firstRelevant(hits: SearchHit[], query: BenchmarkQuery): number | null {
+  const index = hits.findIndex((hit) => query.relevant.some((d) => matches(hit, d)));
+  return index === -1 ? null : index + 1;
 }
 
 export function run(queries: BenchmarkQuery[]): Row[] {
   return queries.map((query) => {
-    const { hits, total } = displayed(query.query);
-    const index = hits.findIndex((hit) => query.relevant.some((d) => matches(hit, d)));
-    const firstRelevant = index === -1 ? null : index + 1;
-    const outcome: Row["outcome"] =
-      total === 0 ? "no results" : firstRelevant !== null && firstRelevant <= TOP ? "pass" : firstRelevant === null ? "unrelated top results" : "relevant result ranked too low";
-    return { query, total, top: hits.slice(0, TOP), firstRelevant, outcome, broad: total > BROAD_AFTER };
+    const { results, total } = searchDetailed(query.query, PAGE_LIMIT, "all");
+    const hits = displayOrder(results, "all");
+    const first = firstRelevant(hits, query);
+    const outcome: Outcome = total === 0 ? "no results" : first !== null && first <= TOP ? "pass" : first === null ? "unrelated top results" : "relevant result ranked too low";
+    const kind: FailureKind | null = outcome === "pass" ? null : query.contentGap ? "content gap" : first === null ? "vocabulary" : "ranking";
+    const dropdown = displayOrder(searchDetailed(query.query, DROPDOWN_LIMIT, "all").results, "all");
+    const dropFirst = firstRelevant(dropdown, query);
+    return { query, total, top: hits.slice(0, TOP), firstRelevant: first, outcome, kind, broad: total > BROAD_AFTER, dropdownPass: dropFirst !== null && dropFirst <= TOP };
   });
 }
 
 const cell = (s: string) => s.replace(/\|/g, "\\|");
 const passed = (rows: Row[]) => rows.filter((r) => r.outcome === "pass").length;
+const snapshot = (rows: Row[]): Snapshot[] => rows.map((r) => ({ query: r.query.query, outcome: r.outcome, firstRelevant: r.firstRelevant }));
 
 function table(rows: Row[]): string {
-  const head = "| # | Query | Outcome | First relevant | Results | Top 3 shown |\n|---|---|---|---|---|---|";
+  const head = "| # | Query | Outcome | Failure kind | First relevant | Results on page | Top 3 shown |\n|---|---|---|---|---|---|---|";
   const body = rows.map((r, i) => {
     const top = r.top.map((h) => `${cell(h.title)} (\`${cell(h.href)}\`)`).join("<br>") || "none";
     const outcome = r.outcome === "pass" ? "Pass" : `**Fail: ${r.outcome}**`;
-    const flags = [r.broad ? "broad" : "", r.query.contentGap ? "content gap" : ""].filter(Boolean).join(", ");
-    return `| ${i + 1} | ${cell(r.query.query)} | ${outcome}${flags ? ` (${flags})` : ""} | ${r.firstRelevant ?? "not shown"} | ${r.total} | ${top} |`;
+    return `| ${i + 1} | ${cell(r.query.query)} | ${outcome}${r.broad ? " (broad)" : ""} | ${r.kind ?? ""} | ${r.firstRelevant ?? "not shown"} | ${r.total} | ${top} |`;
   });
   return [head, ...body].join("\n");
 }
 
+function summary(name: string, rows: Row[]) {
+  console.log(`${name.padEnd(10)} ${passed(rows)}/${rows.length} with relevant guidance in the top ${TOP} (dropdown: ${rows.filter((r) => r.dropdownPass).length}/${rows.length})`);
+  for (const r of rows.filter((r) => r.outcome !== "pass"))
+    console.log(`  FAIL  ${r.query.query.padEnd(34)} ${r.kind?.padEnd(11)} ${r.outcome}${r.firstRelevant ? ` (first relevant at ${r.firstRelevant})` : ""}`);
+  for (const r of rows.filter((r) => r.broad)) console.log(`  BROAD ${r.query.query.padEnd(34)} ${r.total} results on the page`);
+}
+
+/** Lists changes against the frozen baseline. Returns the number of regressions (pass to fail). */
+function compare(name: string, rows: Row[], baseline: Snapshot[]): number {
+  let regressions = 0;
+  const changes: string[] = [];
+  for (const r of rows) {
+    const before = baseline.find((b) => b.query === r.query.query);
+    if (!before) {
+      changes.push(`  NEW        ${r.query.query}`);
+      continue;
+    }
+    if (before.outcome === r.outcome && before.firstRelevant === r.firstRelevant) continue;
+    const was = `${before.outcome}, first relevant ${before.firstRelevant ?? "not shown"}`;
+    const now = `${r.outcome}, first relevant ${r.firstRelevant ?? "not shown"}`;
+    const label = before.outcome === "pass" && r.outcome !== "pass" ? "REGRESSION" : before.outcome !== "pass" && r.outcome === "pass" ? "FIXED     " : "CHANGED   ";
+    if (label === "REGRESSION") regressions++;
+    changes.push(`  ${label} ${r.query.query.padEnd(34)} ${was} -> ${now}`);
+  }
+  console.log(`${name}: ${changes.length === 0 ? "no change against the baseline" : `${changes.length} change(s) against the baseline`}`);
+  for (const c of changes) console.log(c);
+  return regressions;
+}
+
 const main = run(benchmark);
 const held = run(holdout);
-const date = new Date().toISOString().slice(0, 10);
+const dev = run(development);
 
-console.log(`Benchmark: ${passed(main)}/${main.length} with relevant guidance in the top ${TOP}`);
-for (const r of main.filter((r) => r.outcome !== "pass")) console.log(`  FAIL  ${r.query.query.padEnd(34)} ${r.outcome}${r.firstRelevant ? ` (first relevant at ${r.firstRelevant})` : ""}`);
-for (const r of main.filter((r) => r.outcome === "pass" && r.broad)) console.log(`  BROAD ${r.query.query.padEnd(34)} passes, but returns ${r.total} results`);
-console.log(`Holdout:   ${passed(held)}/${held.length}`);
-for (const r of held.filter((r) => r.outcome !== "pass")) console.log(`  FAIL  ${r.query.query.padEnd(34)} ${r.outcome}${r.firstRelevant ? ` (first relevant at ${r.firstRelevant})` : ""}`);
+summary("Benchmark:", main);
+summary("Holdout:", held);
+console.log(`Development queries (not part of the target): ${passed(dev)}/${dev.length}`);
+for (const r of dev.filter((r) => r.outcome !== "pass")) console.log(`  dev   ${r.query.query.padEnd(34)} ${r.kind?.padEnd(11)} ${r.outcome}`);
+
+const baselineFile = `${DIR}/baseline.json`;
+if (process.argv.includes("--write-baseline")) {
+  if (existsSync(baselineFile)) throw new Error("baseline.json is frozen. Delete it by hand only if the author decides to re-baseline.");
+  writeFileSync(baselineFile, JSON.stringify({ date: new Date().toISOString().slice(0, 10), benchmark: snapshot(main), holdout: snapshot(held) }, null, 2) + "\n");
+  console.log(`Wrote ${baselineFile}`);
+}
+
+if (process.argv.includes("--compare")) {
+  const baseline = JSON.parse(readFileSync(baselineFile, "utf8")) as { benchmark: Snapshot[]; holdout: Snapshot[] };
+  const regressions = compare("Benchmark", main, baseline.benchmark) + compare("Holdout", held, baseline.holdout);
+  if (regressions > 0) {
+    console.error(`${regressions} passing quer${regressions === 1 ? "y" : "ies"} now fail. Do not merge.`);
+    process.exitCode = 1;
+  }
+}
 
 if (process.argv.includes("--write")) {
+  const date = new Date().toISOString().slice(0, 10);
+  writeFileSync(`${DIR}/current.json`, JSON.stringify({ date, benchmark: snapshot(main), holdout: snapshot(held) }, null, 2) + "\n");
   writeFileSync(
-    "benchmarks/search/results.md",
-    `# Search benchmark results
+    `${DIR}/results-current.md`,
+    `# Search benchmark: current results
 
-Generated by \`npm run bench:search -- --write\` on ${date}. Do not edit by hand.
+Generated by \`npm run bench:search -- --write\` on ${date}. Do not edit by hand. The frozen baseline is [results.md](results.md).
 
-Pass means a result that directly answers the query appears in the first ${TOP} results, in the order the search page shows them. See \`queries.ts\` for the destinations counted as relevant and \`README.md\` for the method.
+Pass means a result that directly answers the query appears in the first ${TOP} results, in the order the search page shows them. See \`queries.ts\` for the destinations counted as relevant and \`README.md\` for the method. "Broad" (more than ${BROAD_AFTER} results on the page) is a presentation measure, not a relevance one.
 
 ## Benchmark: ${passed(main)} of ${main.length} pass
 
@@ -100,5 +169,5 @@ Not for tuning. See \`README.md\`.
 ${table(held)}
 `,
   );
-  console.log("Wrote benchmarks/search/results.md");
+  console.log(`Wrote ${DIR}/results-current.md and ${DIR}/current.json`);
 }

@@ -1,0 +1,15 @@
+{
+  "measuredOn": "2026-12-11",
+  "note": "Baseline is main at fbf322d, measured in Node on the development container. Limits leave room for run-to-run noise (load time varied 285 to 341 ms across five runs). Proposed by the search plan, Step 1; a change past a limit needs an explanation in its PR.",
+  "baseline": {
+    "loadMs": 305,
+    "queryMedianMs": 1.6,
+    "queryP95Ms": 5.6,
+    "jsKb": { "/": 203.6, "/search/": 464.8, "/ask/": 475.4 }
+  },
+  "limit": {
+    "loadMs": 400,
+    "queryP95Ms": 8,
+    "jsKb": { "/": 206, "/search/": 475, "/ask/": 485 }
+  }
+}
