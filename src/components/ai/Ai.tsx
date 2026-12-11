@@ -64,7 +64,7 @@ export function AiSubnav() {
 export function AiStatus({ datePublished, dateVerified, urls = [] }: { datePublished?: string; dateVerified: string | null; urls?: readonly string[] }) {
   const today = useToday();
   // With no recorded content check, say so plainly and make no claim that it is current.
-  if (!dateVerified) return <FreshnessStatus dateVerified={null} urls={urls} />;
+  if (!dateVerified) return <FreshnessStatus dateVerified={null} urls={urls} wrap />;
   if (!today) return <span className="text-sm text-ink-2">Checked against source {formatDate(dateVerified)}</span>;
 
   const stale = daysBetween(dateVerified, today) > AI_REVIEW_AFTER_DAYS;
@@ -72,7 +72,7 @@ export function AiStatus({ datePublished, dateVerified, urls = [] }: { datePubli
   return (
     <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-2">
       {stale ? <Tag tone="warn">Needs review</Tag> : fresh ? <Tag tone="accent">New</Tag> : <Tag tone="ok">Still current</Tag>}
-      <span className="whitespace-nowrap">Checked against source {formatDate(dateVerified)}</span>
+      <span>Checked against source {formatDate(dateVerified)}</span>
     </span>
   );
 }
