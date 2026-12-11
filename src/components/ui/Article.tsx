@@ -16,9 +16,9 @@ export function Bullets({ items, tone }: { items: string[]; tone?: "yes" | "no" 
 }
 
 /** A titled section of a long article page, linkable by id. */
-export function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+export function Section({ id, title, children, divider = true }: { id: string; title: string; children: ReactNode; divider?: boolean }) {
   return (
-    <section aria-labelledby={id} className="anchor-target scroll-mt-24 border-t border-line pt-6">
+    <section aria-labelledby={id} className={`anchor-target scroll-mt-24 ${divider ? "border-t border-line pt-6" : ""}`}>
       <h2 id={id} className="text-2xl font-semibold">{title}</h2>
       <div className="mt-3">{children}</div>
     </section>

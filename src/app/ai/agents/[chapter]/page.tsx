@@ -6,8 +6,7 @@ import { Suspense } from "react";
 import { ChapterLinks, ChapterNav, ChapterSections, ContextFiles, CopyBlock, ExampleAgents, TrustTools, UseBlocks } from "@/components/agents/Agents";
 import { EditorialLabel } from "@/components/craft/Craft";
 import { InThirty } from "@/components/ui/Scan";
-import { AGENTS_REVIEWED, agentChapters, getAgentChapter } from "@/data/agents";
-import { formatDate } from "@/lib/dates";
+import { agentChapters, getAgentChapter } from "@/data/agents";
 import { PageTrail } from "@/components/layout/PageTrail";
 
 type Props = { params: Promise<{ chapter: string }> };
@@ -38,7 +37,7 @@ async function Chapter({ params }: Props) {
         <p className="mt-4 max-w-read text-lg">{chapter.summary}</p>
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
           <EditorialLabel kind="craft-guidance" />
-          <span className="text-sm text-ink-3">Shortcut editorial, reviewed {formatDate(AGENTS_REVIEWED)}</span>
+          <span className="text-sm text-ink-3">Shortcut editorial</span>
         </div>
       </header>
 

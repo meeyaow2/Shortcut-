@@ -1,5 +1,5 @@
 import type { CheatSheet, CraftEntry } from "@/types";
-import { VERIFIED, cite, wcag } from "./citations";
+import { FIRST_WRITTEN, cite, wcag } from "./citations";
 import { getExplorerTopic } from "./explorer";
 import { getGuidance, guidanceCitation } from "./guidance";
 import { refCite } from "./references";
@@ -10,20 +10,18 @@ import { viewportCite } from "./viewports";
  * the ranges or the notes comes from an organisation; it is Shortcut's own
  * writing and is labelled that way in the UI. Where an official source does
  * speak to the subject, its position sits separately in `official`, with a
- * citation checked on VERIFIED. Never move text between the two.
+ * citation. Never move text between the two.
  *
  * `viewportValues` are starting points by available width, written by
  * Shortcut. They are never attributed to a design system; what a system
  * itself says about a viewport goes in `official`.
  */
-const REVIEWED = VERIFIED;
+type Input = Omit<CraftEntry, "kind"> & { kind?: CraftEntry["kind"] };
 
-type Input = Omit<CraftEntry, "dateReviewed" | "kind"> & { kind?: CraftEntry["kind"] };
+/** Entries written after the first batch. Kept for history; no review date is shown. */
+export const WRITTEN_LATER = new Set(["breakpoints", "columns", "content-priority", "drawer-width", "dropdown-by-viewport", "dropdown-choice", "fluid-layout", "foldables", "gaps", "icon-and-label", "icon-size", "loading-by-duration", "loading-kinds", "mobile-first", "modal-drawer-fullscreen", "modal-width", "navigation-by-viewport", "page-margins", "table-by-viewport", "tabs-by-viewport", "tabs-when", "touch-vs-pointer", "viewport-vs-resolution"]);
 
-/** Entries written after the first review pass, with the day each was written. */
-const WRITTEN_LATER = new Set(["breakpoints", "columns", "content-priority", "drawer-width", "dropdown-by-viewport", "dropdown-choice", "fluid-layout", "foldables", "gaps", "icon-and-label", "icon-size", "loading-by-duration", "loading-kinds", "mobile-first", "modal-drawer-fullscreen", "modal-width", "navigation-by-viewport", "page-margins", "table-by-viewport", "tabs-by-viewport", "tabs-when", "touch-vs-pointer", "viewport-vs-resolution"]);
-
-const entry = (input: Input): CraftEntry => ({ kind: "industry-convention", dateReviewed: WRITTEN_LATER.has(input.id) ? "2026-10-09" : REVIEWED, ...input });
+const entry = (input: Input): CraftEntry => ({ kind: "industry-convention", ...input });
 const craft = (input: Input): CraftEntry => entry({ kind: "craft-guidance", ...input });
 
 /** The first point each system makes on a topic in the comparison, as official notes. */
@@ -121,7 +119,7 @@ export const e = {
     official: [
       { text: "Body text is 16 px.", citation: cite.sgdsTypography },
       { text: "Body text is 19 px with a 25 px line height.", citation: cite.govukTypeScale },
-      { text: "Text must be resizable to 200 percent without loss of content or function.", citation: wcag("1.4.4") },
+      { text: "Except for captions and images of text, text can be resized up to 200 percent without assistive technology and without loss of content or function.", citation: wcag("1.4.4") },
     ],
     starter: { label: "Body text", context: "Product UI" },
   }),
@@ -149,7 +147,7 @@ export const e = {
     whenToDeviate: "Tighten for short UI labels and large display text. Loosen for long lines or small text.",
     official: [
       { text: "1.5 for body, labels and captions; 1.2 for displays, headings and subtitles.", citation: cite.sgdsTypography },
-      { text: "Nothing may break when users set line height to at least 1.5 times the font size.", citation: wcag("1.4.12") },
+      { text: "No content or function may be lost when users set line height to 1.5 times the font size, paragraph spacing to 2 times, letter spacing to 0.12 times and word spacing to 0.16 times.", citation: wcag("1.4.12") },
     ],
     starter: { label: "Body line height", context: "Paragraph text" },
   }),
@@ -191,7 +189,7 @@ export const e = {
     whenToDeviate: "Keep pure white where you need the most contrast you can get, such as small text or outdoor mobile use. Do not swap black for grey by habit.",
     commonMistakes: ["Body text softened so far it fails contrast.", "An off-white page with off-white cards, so the surfaces no longer separate."],
     mentorNote: "Contrast matters more than whether a hex code looks fashionable.",
-    official: [{ text: "Text needs at least 4.5:1 against its background, or 3:1 for large text.", citation: wcag("1.4.3") }],
+    official: [{ text: "Text needs at least 4.5:1 against its background, or 3:1 for large text. Logos, decorative text and text in inactive controls are exempt.", citation: wcag("1.4.3") }],
   }),
   colourRoles: entry({
     id: "colour-roles",
@@ -282,7 +280,7 @@ export const e = {
     commonMistakes: ["Background difference, spacing, shadow and a heavy border all on one card.", "Decorative borders that pass for input fields."],
     official: [
       { text: "1 px borders mark the boundary of components and divide content. 2 px is used for input hover, 4 px for tab emphasis.", citation: cite.sgdsBorder },
-      { text: "The boundary needed to identify a control must have 3:1 contrast against adjacent colours.", citation: wcag("1.4.11") },
+      { text: "Visual information needed to identify a control and its state, such as a boundary, needs 3:1 contrast against adjacent colours. Inactive controls, and controls the browser draws without author changes, are exempt.", citation: wcag("1.4.11") },
     ],
   }),
 
@@ -340,7 +338,7 @@ export const e = {
     whenToDeviate: "Dense desktop toolbars and tables use 28 to 32, because a pointer is more precise than a finger. That is a density choice, not a lower accessibility bar: the target-size requirement applies on desktop too. Match your input height so buttons and fields sit on one line.",
     commonMistakes: ["Three or four button heights in one product.", "A button shorter than the field beside it."],
     official: [
-      { text: "The pointer target must be at least 24 by 24 CSS pixels.", citation: wcag("2.5.8"), viewportApplicability: ["all"], input: ["touch", "pointer"] },
+      { text: "Pointer targets need to be at least 24 by 24 CSS pixels, except where a smaller target has enough space around it, an equivalent control meets the size, the target sits inline in text, the browser sets the size, or the presentation is essential.", citation: wcag("2.5.8"), viewportApplicability: ["all"], input: ["touch", "pointer"] },
       { text: "A button needs a hit region of at least 44 × 44 pt.", citation: cite.appleButtons, input: ["touch"] },
       { text: "Touch targets of at least 48 × 48 dp.", citation: cite.androidTargets, input: ["touch"] },
       { text: "The Button page lists a 48 px height token for the default size.", citation: cite.sgdsButton },
@@ -404,7 +402,7 @@ export const e = {
     commonMistakes: ["Disabled and read-only looking the same.", "Error state shown by a red border only.", "No visible focus state."],
     mentorNote: "Design the ugly states too.",
     official: [
-      { text: "Identify the field in error and describe the error in text.", citation: wcag("3.3.1") },
+      { text: "When an input error is detected automatically, identify the field in error and describe the error in text.", citation: wcag("3.3.1") },
       { text: "Keyboard focus must be visible.", citation: wcag("2.4.7") },
     ],
   }),
@@ -513,7 +511,7 @@ export const e = {
     whenNotToUse: ["Do not shrink every desktop column to fit a phone.", "Do not hide a column on mobile that people need to complete the task."],
     commonMistakes: ["Tiny text so that every column fits.", "Sideways scrolling with nothing showing that more is off screen.", "Bulk actions that only exist on desktop."],
     starter: { label: "Table behaviour", context: "A pattern for each viewport" },
-    official: [{ text: "Content must work at 320 CSS pixels without scrolling in two directions. Data tables that need two dimensions are exempt.", citation: wcag("1.4.10"), viewportApplicability: ["all"] }],
+    official: [{ text: "Content must work at 320 CSS pixels without scrolling in two directions. Parts that need a two-dimensional layout, such as data tables, maps and diagrams, are exempt.", citation: wcag("1.4.10"), viewportApplicability: ["all"] }],
   }),
   modalWidth: entry({
     id: "modal-width",
@@ -674,7 +672,7 @@ export const e = {
     why: "A finger is less precise than a pointer and cannot hover. Those two facts change target size and what can be hidden behind hover, at any viewport.",
     commonMistakes: ["Actions that only appear on hover.", "Targets shrunk on desktop on the assumption that nobody touches a large screen.", "Tooltips as the only way to learn what an icon does."],
     official: [
-      { text: "The pointer target must be at least 24 by 24 CSS pixels.", citation: wcag("2.5.8"), viewportApplicability: ["all"], input: ["touch", "pointer"] },
+      { text: "Pointer targets need to be at least 24 by 24 CSS pixels, except where a smaller target has enough space around it, an equivalent control meets the size, the target sits inline in text, the browser sets the size, or the presentation is essential.", citation: wcag("2.5.8"), viewportApplicability: ["all"], input: ["touch", "pointer"] },
       { text: "Touch targets of at least 48 × 48 dp.", citation: cite.androidTargets, input: ["touch"] },
       { text: "A button needs a hit region of at least 44 × 44 pt.", citation: cite.appleButtons, input: ["touch"] },
     ],
@@ -755,7 +753,7 @@ export const e = {
     summary: "On a phone a small anchored list is hard to hit and easily cut off by the keyboard or the screen edge. The native picker, or a sheet, gives each option a full-width row.",
     why: "The list has to fit between the control and the edge of the screen. On a phone there is rarely room, and each option needs a touch-sized row.",
     commonMistakes: ["A custom desktop dropdown shipped unchanged to mobile.", "A list taller than the space below the control, with no scrolling.", "Options too short to tap."],
-    official: [{ text: "The pointer target must be at least 24 by 24 CSS pixels.", citation: wcag("2.5.8"), viewportApplicability: ["all"], input: ["touch", "pointer"] }],
+    official: [{ text: "Pointer targets need to be at least 24 by 24 CSS pixels, except where a smaller target has enough space around it, an equivalent control meets the size, the target sits inline in text, the browser sets the size, or the presentation is essential.", citation: wcag("2.5.8"), viewportApplicability: ["all"], input: ["touch", "pointer"] }],
   }),
   loadingDuration: entry({
     id: "loading-by-duration",
@@ -811,8 +809,8 @@ export const e = {
     ],
     commonMistakes: ["Icons from two sets with different stroke weights.", "An icon scaled to an odd size so its strokes blur.", "The icon and the tappable area treated as the same size."],
     official: [
-      { text: "Graphics needed to understand content, and the visual parts of controls, need at least 3:1 contrast against adjacent colours.", citation: wcag("1.4.11"), viewportApplicability: ["all"] },
-      { text: "The pointer target must be at least 24 by 24 CSS pixels.", citation: wcag("2.5.8"), viewportApplicability: ["all"], input: ["touch", "pointer"] },
+      { text: "Graphics needed to understand content, and the visual information needed to identify controls and their states, need at least 3:1 contrast against adjacent colours.", citation: wcag("1.4.11"), viewportApplicability: ["all"] },
+      { text: "Pointer targets need to be at least 24 by 24 CSS pixels, except where a smaller target has enough space around it, an equivalent control meets the size, the target sits inline in text, the browser sets the size, or the presentation is essential.", citation: wcag("2.5.8"), viewportApplicability: ["all"], input: ["touch", "pointer"] },
       { text: "Button icons must pass 3:1 contrast against their background in all interactive states.", citation: viewportCite.fluentButton },
     ],
     starter: { label: "Icon size", context: "Inside controls, desktop" },
@@ -862,7 +860,7 @@ export const craftSheets: CheatSheet[] = [
     description: "Working spacing scales, padding and gaps across mobile, tablet and desktop.",
     group: "Foundations",
     viewportSensitivity: "high",
-    dateUpdated: REVIEWED,
+    dateUpdated: FIRST_WRITTEN,
     sections: [
       { id: "scale", title: "Scale", rules: [], entries: [e.spacingScale, e.spacingRelationships] },
       { id: "padding", title: "Padding and sections", rules: [], entries: [e.padding, e.sectionSpacing] },
@@ -876,7 +874,7 @@ export const craftSheets: CheatSheet[] = [
     description: "Font sizing, hierarchy, line height and responsive type guidance.",
     group: "Foundations",
     viewportSensitivity: "partial",
-    dateUpdated: REVIEWED,
+    dateUpdated: FIRST_WRITTEN,
     sections: [
       { id: "sizes", title: "Sizes", rules: [], entries: [e.bodyText, e.pageTitle, e.typeAudit] },
       { id: "reading", title: "Line height and length", rules: [], entries: [e.lineHeight, e.lineLength] },
@@ -887,7 +885,7 @@ export const craftSheets: CheatSheet[] = [
     title: "Colour",
     description: "Neutrals, the roles a palette needs, and giving every colour a job.",
     group: "Foundations",
-    dateUpdated: REVIEWED,
+    dateUpdated: FIRST_WRITTEN,
     sections: [
       { id: "neutrals", title: "Neutrals", rules: [], entries: [e.neutrals] },
       { id: "roles", title: "Roles", rules: [], entries: [e.colourRoles, e.colourJob] },
@@ -898,7 +896,7 @@ export const craftSheets: CheatSheet[] = [
     title: "Border Radius",
     description: "How round, how many values, and when roundness starts to look templated.",
     group: "Foundations",
-    dateUpdated: REVIEWED,
+    dateUpdated: FIRST_WRITTEN,
     sections: [{ id: "radius", title: "Radius", rules: [], entries: [e.radius] }],
   },
   {
@@ -906,7 +904,7 @@ export const craftSheets: CheatSheet[] = [
     title: "Shadows and Borders",
     description: "An elevation ladder, and when a border, a shadow or neither is the right separator.",
     group: "Foundations",
-    dateUpdated: REVIEWED,
+    dateUpdated: FIRST_WRITTEN,
     sections: [
       { id: "elevation", title: "Shadows and elevation", rules: [], entries: [e.elevation] },
       { id: "borders", title: "Borders", rules: [], entries: [e.borders] },
@@ -919,7 +917,7 @@ export const craftSheets: CheatSheet[] = [
     description: "Containers, columns, content width and responsive behaviour across viewports.",
     group: "Foundations",
     viewportSensitivity: "high",
-    dateUpdated: REVIEWED,
+    dateUpdated: FIRST_WRITTEN,
     sections: [
       { id: "structure", title: "Structure", rules: [], entries: [e.alignment, e.columns, e.contentWidth] },
       { id: "hierarchy", title: "Hierarchy", rules: [], entries: [e.hierarchy, e.spacingRelationships] },
@@ -931,7 +929,7 @@ export const craftSheets: CheatSheet[] = [
     description: "Compact, comfortable or spacious: when to make it tighter, and how that changes with viewport.",
     group: "Foundations",
     viewportSensitivity: "partial",
-    dateUpdated: REVIEWED,
+    dateUpdated: FIRST_WRITTEN,
     sections: [{ id: "density", title: "Density", rules: [], entries: [e.density] }],
   },
   {
@@ -939,7 +937,7 @@ export const craftSheets: CheatSheet[] = [
     title: "Design Tokens",
     description: "A basic token set, how to name it, and how SGDS structures its own.",
     group: "Foundations",
-    dateUpdated: REVIEWED,
+    dateUpdated: FIRST_WRITTEN,
     sections: [{ id: "tokens", title: "Tokens", rules: [], entries: [e.tokenBasics] }],
   },
   {
@@ -949,7 +947,7 @@ export const craftSheets: CheatSheet[] = [
     description: "Height, touch targets, hierarchy, labels and the states people forget.",
     group: "Components",
     viewportSensitivity: "partial",
-    dateUpdated: REVIEWED,
+    dateUpdated: FIRST_WRITTEN,
     component: {
       anatomy: ["Container", "Label", "Optional icon"],
       states: ["Default", "Hover", "Focus", "Pressed", "Disabled", "Loading"],
@@ -967,7 +965,7 @@ export const craftSheets: CheatSheet[] = [
     description: "When a container helps, when it is noise, and what to use instead.",
     group: "Components",
     viewportSensitivity: "partial",
-    dateUpdated: REVIEWED,
+    dateUpdated: FIRST_WRITTEN,
     component: {
       anatomy: ["Container", "Optional media", "Title", "Supporting content", "Optional actions"],
       states: ["Default", "Hover, if clickable", "Focus, if clickable", "Selected", "Loading"],

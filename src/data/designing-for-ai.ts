@@ -1,4 +1,5 @@
 import type { Citation } from "@/types";
+import { contentCheckedOn } from "./verification";
 
 /**
  * Designing for AI: guidance for products that include AI features.
@@ -29,7 +30,7 @@ const ref = (sourceId: Citation["sourceId"], label: string, url: string): Citati
 
 export const aiReferences: Record<string, Citation & { note: string }> = {
   // Opened and checked on 7 Dec 2026: 18 guidelines in four groups, from the CHI 2019 paper.
-  msr: { ...ref("msr", "Guidelines for Human-AI Interaction (Amershi et al., CHI 2019)", "https://www.microsoft.com/en-us/research/project/guidelines-for-human-ai-interaction/"), dateVerified: "2026-12-07", note: "18 guidelines grouped by when they apply: initially, during interaction, when wrong, and over time. Peer-reviewed." },
+  msr: { ...ref("msr", "Guidelines for Human-AI Interaction (Amershi et al., CHI 2019)", "https://www.microsoft.com/en-us/research/project/guidelines-for-human-ai-interaction/"), dateVerified: contentCheckedOn("https://www.microsoft.com/en-us/research/project/guidelines-for-human-ai-interaction/"), note: "18 guidelines grouped by when they apply: initially, during interaction, when wrong, and over time. Peer-reviewed." },
   pair: { ...ref("pair", "People + AI Guidebook", "https://pair.withgoogle.com/guidebook/"), note: "Chapters on user needs, mental models, explainability and trust, feedback and control, and errors." },
   apple: { ...ref("apple", "Human Interface Guidelines: Machine learning", "https://developer.apple.com/design/human-interface-guidelines/machine-learning"), note: "Platform guidance on explicit and implicit feedback, mistakes, corrections and attribution." },
   nist: { ...ref("nist", "AI Risk Management Framework (AI RMF 1.0)", "https://www.nist.gov/itl/ai-risk-management-framework"), note: "A voluntary framework for managing AI risk. Organisational rather than interface guidance, but defines characteristics such as transparency and explainability." },

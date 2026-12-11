@@ -7,6 +7,7 @@ import { aiToolJobs, aiTools, toolComparisons, unverifiedTools } from "@/data/ai
 export const metadata: Metadata = { title: "AI Tools for Designers" };
 
 export default function AiToolsPage() {
+  const checkedCount = aiTools.filter((tool) => tool.dateVerified).length;
   return (
     <div className="page">
       <PageHeader trail={[{ href: "/ai", label: "AI & Design" }]}
@@ -16,7 +17,11 @@ export default function AiToolsPage() {
         <ul className="mt-5 max-w-read space-y-1.5 text-sm text-ink-2">
           <li>
             <span className="font-semibold text-ink">What each tool does </span>
-            restates its vendor&rsquo;s own pages, checked on the date shown.
+            is summarised from its vendor&rsquo;s own pages.{" "}
+            {checkedCount === 0
+              ? "None of these summaries has been compared with those pages yet, so each card says so, or shows when its link last opened."
+              : `${checkedCount} of ${aiTools.length} summaries have been compared with those pages; each card shows its own status.`}{" "}
+            Tools change often, so confirm a detail on the vendor&rsquo;s site before relying on it.
           </li>
           <li>
             <span className="font-semibold text-ink">Good for, less suitable for and the comparisons </span>

@@ -9,20 +9,19 @@ import type { Citation, OfficialNote, SourceId, Update } from "@/types";
  * The Design System Library, and what generative UI means for it.
  *
  * - `summary`, `explore` and each case study's `facts` restate the
- *   organisation's own pages, read on CHECKED.
+ *   organisation's own pages.
  * - `interesting`, `learn`, `lesson` and the Generative UI concepts are
  *   Shortcut editorial.
  * - A company is only called a "Public design system" when its own site
  *   publishes one. Everything else is a "Product design reference".
  */
-export const CHECKED = "2026-10-08";
 
 const at = (sourceId: SourceId, label: string, url: string, datePublished?: string): Citation => ({
   sourceId,
   label,
   url,
   datePublished,
-  dateVerified: CHECKED,
+  dateVerified: null,
 });
 
 export const systemCite = {
@@ -33,6 +32,7 @@ export const systemCite = {
   adsTokens: at("atlassian", "Atlassian Design System, Design tokens", "https://atlassian.design/foundations/tokens/design-tokens"),
   rovo: at("atlassian", "Atlassian Design System, Rovo UI", "https://atlassian.design/rovo-ui"),
   rovoGuidelines: at("atlassian", "Atlassian Design System, AI interaction guidelines", "https://atlassian.design/rovo-ui/ai-interaction-guidelines"),
+  // The www.atlassian.com posts below could not be reached from the checking environment, so their figures are not yet checked.
   adsStructured: at("atlassian", "Atlassian, Teaching AI to speak our design language", "https://www.atlassian.com/blog/ai-at-work/teaching-ai-to-speak-our-design-language", "2026-06-02"),
   adsDesignMd: at("atlassian", "Atlassian, DESIGN.md is here: what we learned testing portable design context in practice", "https://www.atlassian.com/blog/ai-at-work/atlassians-design-md-is-here-what-we-learned-testing-portable-design-context-in-practice", "2026-06-15"),
   adsCli: at("atlassian", "Atlassian, Giving AI agents design system context from the terminal", "https://www.atlassian.com/blog/ai-at-work/giving-ai-agents-design-system-context-from-the-terminal-what-we-learned-building-a-cli", "2026-09-16"),
@@ -48,7 +48,7 @@ export const systemUpdates: Update[] = [
     category: "AI",
     kind: "new",
     datePublished: "2026-10-07",
-    dateVerified: CHECKED,
+    dateVerified: null,
     summary:
       "OpenAI says GPT-6 in ChatGPT can answer with interactive interfaces: text, graphics, buttons, forms and charts, chosen to fit the question. A comparison may appear side by side; a simple question still gets text. OpenAI says a library of native components and a compiler render the interface as the model generates it.",
     whyItMatters:
@@ -154,7 +154,7 @@ export const systems: SystemProfile[] = [
     status: "profiled",
     officialUrl: "https://base.uber.com/",
     lastUpdated: "The site showed \"Styleguide updated 5 days ago\" when read.",
-    dateVerified: CHECKED,
+    dateVerified: null,
     caveat: "The section overviews are public. Detail pages, including Design tokens, Color 2.0, What's new and About Base 2.0, ask for Uber's staff login, so Shortcut describes the structure and not the guidance inside.",
     explore: [
       { area: "System principles", items: "Content principles, product inclusion, content heuristics. Design principles are marked coming soon.", access: "Public" },
@@ -194,7 +194,7 @@ export const systems: SystemProfile[] = [
     summary: "Atlassian describes it as a collection of design guidelines, foundations, tools and components, built and supported by its developers, designers and content designers.",
     status: "profiled",
     officialUrl: "https://atlassian.design/",
-    dateVerified: CHECKED,
+    dateVerified: null,
     explorerSystem: "atlassian",
     explore: [
       { area: "Get started", items: "Separate paths for design, development and content design.", access: "Public" },
@@ -244,8 +244,8 @@ export const systems: SystemProfile[] = [
     caseStudyIds: ["atlassian-structured-content", "atlassian-design-md", "atlassian-cli"],
   },
   // Systems already compared in the Explorer. Their guidance lives there.
-  { id: "sgds", name: "Singapore Government Design System", organisation: "GovTech Singapore", type: "Public design system", usedFor: "Singapore government digital services", summary: "Foundations, components, templates and blocks for government digital products.", status: "listed", officialUrl: "https://www.designsystem.tech.gov.sg/", dateVerified: "2026-10-07", explorerSystem: "sgds" },
-  { id: "govuk", name: "GOV.UK Design System", organisation: "UK Government Digital Service", type: "Public design system", usedFor: "UK government services", summary: "Components and patterns, each with the research behind it.", status: "listed", officialUrl: "https://design-system.service.gov.uk/", dateVerified: "2026-10-07", explorerSystem: "govuk" },
+  { id: "sgds", name: "Singapore Government Design System", organisation: "GovTech Singapore", type: "Public design system", usedFor: "Singapore government digital services", summary: "Foundations, components, templates and blocks for government digital products.", status: "listed", officialUrl: "https://www.designsystem.tech.gov.sg/", dateVerified: null, explorerSystem: "sgds" },
+  { id: "govuk", name: "GOV.UK Design System", organisation: "UK Government Digital Service", type: "Public design system", usedFor: "UK government services", summary: "Components and patterns, each with the research behind it.", status: "listed", officialUrl: "https://design-system.service.gov.uk/", dateVerified: null, explorerSystem: "govuk" },
   {
     id: "material",
     knownFor: ["A complete component set", "Breakpoints for any window", "Material 3 Expressive"],
@@ -256,7 +256,7 @@ export const systems: SystemProfile[] = [
     summary: "Google's open-source design system. Material 3 is the current version, and Material 3 Expressive is its 2025 update: new components, spring-based motion and stronger emphasis, without replacing Material 3.",
     status: "profiled",
     officialUrl: "https://m3.material.io/",
-    dateVerified: "2026-10-09",
+    dateVerified: null,
     explorerSystem: "material",
     caveat: "Shortcut has read the Overview page of all 36 components, the Breakpoints page and the Expressive announcement. It has not read Material's pages on tokens, colour, typography, shape or elevation, nor any component's Specs or Accessibility tab.",
     explore: [
@@ -276,13 +276,13 @@ export const systems: SystemProfile[] = [
       "How to evolve a system without a version break.",
     ],
   },
-  { id: "apple", name: "Human Interface Guidelines", organisation: "Apple", type: "Public design system", usedFor: "Apple platforms", summary: "Platform conventions for iOS, iPadOS, macOS, watchOS and visionOS.", status: "listed", officialUrl: "https://developer.apple.com/design/human-interface-guidelines/", dateVerified: "2026-10-07", explorerSystem: "apple" },
+  { id: "apple", name: "Human Interface Guidelines", organisation: "Apple", type: "Public design system", usedFor: "Apple platforms", summary: "Platform conventions for iOS, iPadOS, macOS, watchOS and visionOS.", status: "listed", officialUrl: "https://developer.apple.com/design/human-interface-guidelines/", dateVerified: null, explorerSystem: "apple" },
   // Named in the brief; profiles not written yet. Listed so the gap is visible.
-  { id: "fluent", name: "Fluent", organisation: "Microsoft", type: "Public design system", usedFor: "Windows and Microsoft 365", summary: "Microsoft's design system. Shortcut has read its layout, button and dialog pages.", status: "listed", officialUrl: "https://fluent2.microsoft.design/", dateVerified: "2026-10-09", explorerSystem: "fluent" },
-  { id: "carbon", name: "Carbon", organisation: "IBM", type: "Public design system", usedFor: "IBM products", summary: "IBM's design system. Shortcut has read its button, spacing, colour token and modal pages.", status: "listed", officialUrl: "https://carbondesignsystem.com/", dateVerified: CHECKED, explorerSystem: "carbon" },
-  { id: "polaris", name: "Polaris", organisation: "Shopify", type: "Public design system", usedFor: "Shopify admin and apps", summary: "Shopify's UI framework for apps on its platform.", status: "planned", officialUrl: "https://shopify.dev/docs/api/polaris", dateVerified: "2026-10-09", caveat: "The old Polaris site now redirects to a developer reference for web components. Shortcut found no design guidance pages there, so Polaris is not compared." },
-  { id: "primer", name: "Primer", organisation: "GitHub", type: "Public design system", usedFor: "GitHub", summary: "GitHub's design system. Shortcut has read its button and dialog guidelines.", status: "listed", officialUrl: "https://primer.style/", dateVerified: CHECKED, explorerSystem: "primer" },
-  { id: "uswds", name: "U.S. Web Design System", organisation: "U.S. General Services Administration", type: "Public design system", usedFor: "United States federal websites", summary: "The design system for federal websites. Shortcut has read its button, design token and modal pages.", status: "listed", officialUrl: "https://designsystem.digital.gov/", dateVerified: CHECKED, explorerSystem: "uswds" },
+  { id: "fluent", name: "Fluent", organisation: "Microsoft", type: "Public design system", usedFor: "Windows and Microsoft 365", summary: "Microsoft's design system. Shortcut has read its layout, button and dialog pages.", status: "listed", officialUrl: "https://fluent2.microsoft.design/", dateVerified: null, explorerSystem: "fluent" },
+  { id: "carbon", name: "Carbon", organisation: "IBM", type: "Public design system", usedFor: "IBM products", summary: "IBM's design system. Shortcut has read its button, spacing, colour token and modal pages.", status: "listed", officialUrl: "https://carbondesignsystem.com/", dateVerified: null, explorerSystem: "carbon" },
+  { id: "polaris", name: "Polaris", organisation: "Shopify", type: "Public design system", usedFor: "Shopify admin and apps", summary: "Shopify's UI framework for apps on its platform.", status: "planned", officialUrl: "https://shopify.dev/docs/api/polaris", dateVerified: null, caveat: "The old Polaris site now redirects to a developer reference for web components. Shortcut found no design guidance pages there, so Polaris is not compared." },
+  { id: "primer", name: "Primer", organisation: "GitHub", type: "Public design system", usedFor: "GitHub", summary: "GitHub's design system. Shortcut has read its button and dialog guidelines.", status: "listed", officialUrl: "https://primer.style/", dateVerified: null, explorerSystem: "primer" },
+  { id: "uswds", name: "U.S. Web Design System", organisation: "U.S. General Services Administration", type: "Public design system", usedFor: "United States federal websites", summary: "The design system for federal websites. Shortcut has read its button, design token and modal pages.", status: "listed", officialUrl: "https://designsystem.digital.gov/", dateVerified: null, explorerSystem: "uswds" },
   // Companies with useful design material and no verified public design system.
   ...referenceProfiles,
   gojekProfile,
@@ -327,7 +327,7 @@ export const responsiveGuidance: Record<string, ResponsiveGuidance> = {
     status: "read",
     label: "Responsive guidance read",
     topics: "Window size classes, touch targets, foldables",
-    notes: [...fromCell("breakpoints", "material"), { text: "Touch targets of at least 48 × 48 dp.", citation: cite.androidTargets, input: ["touch"] }, ...fromCell("foldables", "material").slice(0, 2)],
+    notes: [...fromCell("breakpoints", "material"), { text: "Recommends touch targets of at least 48 × 48 dp.", citation: cite.androidTargets, input: ["touch"] }, ...fromCell("foldables", "material").slice(0, 2)],
   },
   apple: {
     status: "read",
@@ -405,7 +405,7 @@ export const caseStudies: CaseStudy[] = [
       "It broke the guidance into consistent, machine-readable chunks with schemas for components, icons, tokens, lint rules and foundations, kept alongside the code.",
       "Each schema covers usage, code examples, props, content standards and accessibility requirements.",
       "The same source generates its MCP server, its agent skill and its DESIGN.md files.",
-      "Atlassian reports that agents using it produced 4.9% more accurate code with 11% fewer errors and finished tasks 34% faster than agents without it.",
+      "In its own tests, Atlassian reports that agents using it produced 4.9% more accurate code with 11% fewer errors and finished tasks 34% faster than agents without it. These are the company's figures for its own system.",
       "It says unstructured sources led to outdated patterns, missed accessibility requirements and invented components.",
     ],
     lesson:
@@ -421,7 +421,7 @@ export const caseStudies: CaseStudy[] = [
       "The first part lists design tokens in machine-readable form. The second is guidance for people and agents on colour, spacing, layout, elevation and components.",
       "Atlassian's summary of the problem it addresses: \"Generic in, generic out.\"",
       "In a one-shot demo in Figma Make, the file moved output from generic to recognisably Atlassian.",
-      "In a production test it used about 92% more tokens than the baseline and varied more between runs. Atlassian says these results are not conclusive.",
+      "In Atlassian's production test it used about 92% more tokens than the baseline and varied more between runs. Atlassian says these results are not conclusive.",
       "Agents given DESIGN.md were more likely to re-create components than use the existing library.",
       "Atlassian suggests it for art direction, quick prototyping and theming, and MCP servers or skills with lint rules for production work.",
     ],
@@ -438,7 +438,7 @@ export const caseStudies: CaseStudy[] = [
       "All three draw on one structured source, so they stay in step.",
       "The context covers component APIs and usage guidance, tokens, icons, accessibility guidance and lint rules.",
       "It added the command-line tool because many agents have no MCP client but can run a command.",
-      "Atlassian reports tasks finished about 8% faster with about 8% fewer tokens using it.",
+      "In its own tests, Atlassian reports tasks finished about 8% faster with about 8% fewer tokens using it.",
       "Its advice includes keeping these interfaces in sync, and reading agent transcripts alongside the metrics.",
     ],
     lesson:

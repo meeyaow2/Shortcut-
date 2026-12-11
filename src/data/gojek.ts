@@ -5,14 +5,13 @@ import type { SystemProfile } from "./systems";
  * Gojek: a brand and product design reference.
  *
  * Everything under `sections`, `gojekComponents` and `gojekAreas` restates
- * gojek.design, read on READ. The site shows its brand and names its
+ * gojek.design, read when the entry was written. The site shows its brand and names its
  * components, but publishes almost no usage guidance, so Shortcut records
  * what is absent as carefully as what is there. No colour value, spacing
  * value or rationale is filled in.
  */
-const READ = "2026-10-09";
 
-const gojek = (label: string, path: string): Citation => ({ sourceId: "gojek", label: `Gojek Design, ${label}`, url: `https://www.gojek.design${path}`, dateVerified: READ });
+const gojek = (label: string, path: string): Citation => ({ sourceId: "gojek", label: `Gojek Design, ${label}`, url: `https://www.gojek.design${path}`, dateVerified: null });
 
 export const gojekCite = {
   home: gojek("Home", "/"),
@@ -34,7 +33,7 @@ export const gojekProfile: SystemProfile = {
   summary: "Gojek's design site shows its brand: illustration, motion, tone of voice, typography and a list of design system components. It names the components but publishes no usage guidance for them, so Shortcut treats it as a brand reference, not a design system.",
   status: "profiled",
   officialUrl: "https://www.gojek.design/",
-  dateVerified: READ,
+  dateVerified: null,
   caveat: "The site is a showcase more than documentation. Several pages are mostly images, which Shortcut cannot read as text, and it does not describe what the images show. The footer is dated 2025; no page gives a publication date.",
   interesting: [
     "Tone of voice is split by who is reading: customers, drivers, merchants and corporate clients each get their own.",

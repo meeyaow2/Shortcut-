@@ -6,14 +6,15 @@ import { SourceMeta } from "@/components/source/Source";
 import { Bullets, OnThisPage, Section } from "@/components/ui/Article";
 import { PageHeader } from "@/components/ui/primitives";
 import { aiPatterns, aiPrinciples, aiReferences, type Maturity } from "@/data/designing-for-ai";
+import { ScrollRegion } from "@/components/ui/ScrollRegion";
 
 export const metadata: Metadata = {
   title: "Designing for AI",
-  description: "Designing products with AI features: setting expectations, uncertainty, sources, human control, errors, agent permissions, data and accessibility. Established and emerging practice labelled.",
+  description: "Designing products with AI features: setting expectations, uncertainty, sources, human control, errors, agent permissions, data and accessibility. Common and emerging practice labelled.",
 };
 
 function MaturityTag({ m }: { m: Maturity }) {
-  return <span className={`inline-flex items-center rounded-sm border px-2 py-0.5 text-xs font-semibold ${m === "Established" ? "border-ink text-ink" : "border-dashed border-ink-3 text-ink-2"}`}>{m} practice</span>;
+  return <span className={`inline-flex items-center rounded-sm border px-2 py-0.5 text-xs font-semibold ${m === "Established" ? "border-ink text-ink" : "border-dashed border-ink-3 text-ink-2"}`}>{m === "Established" ? "Common practice" : "Emerging"}</span>;
 }
 
 export default function DesigningForAiPage() {
@@ -36,7 +37,7 @@ export default function DesigningForAiPage() {
           <Section id="maturity" title="How to read this page">
             <div className="max-w-read space-y-2 text-ink-2">
               <p>Each principle is labelled <MaturityTag m="Established" /> or <MaturityTag m="Emerging" />.</p>
-              <p><strong className="text-ink">Established</strong> means the principle appears in several published human-AI interaction guidelines, listed under Sources. <strong className="text-ink">Emerging</strong> means practice is still changing and there is little agreement on how to do it; treat the advice as a reasonable starting point to test with your users.</p>
+              <p><strong className="text-ink">Common practice</strong> means the principle appears in several published human-AI interaction guidelines, listed under Sources. <strong className="text-ink">Emerging</strong> means practice is still changing and there is little agreement on how to do it; treat the advice as a reasonable starting point to test with your users.</p>
               <p>None of this replaces testing your AI feature with the people who will use it, or legal advice on the rules that apply to your product.</p>
             </div>
           </Section>
@@ -60,7 +61,7 @@ export default function DesigningForAiPage() {
           ))}
 
           <Section id="patterns" title="Interface patterns">
-            <div className="overflow-x-auto">
+            <ScrollRegion label="Interface patterns">
               <table className="w-full min-w-[36rem] text-left">
                 <thead>
                   <tr className="border-b border-line-strong text-sm text-ink-3">
@@ -79,7 +80,7 @@ export default function DesigningForAiPage() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollRegion>
           </Section>
 
           <Section id="example" title="Live example">

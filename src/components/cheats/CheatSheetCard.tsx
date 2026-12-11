@@ -8,7 +8,7 @@ import { FreshnessStatus, SourceBadge, UpdatedSinceViewed } from "../source/Sour
 
 export function CheatSheetCard({ sheet }: { sheet: CheatSheet }) {
   const { lastViewed } = useLibrary();
-  const { ruleCount, sourceIds, dateVerified } = sheetStats(sheet);
+  const { ruleCount, sourceIds, dateVerified, urls } = sheetStats(sheet);
   const viewed = lastViewed[sheet.slug];
   const updatedSinceViewed = Boolean(viewed) && sheet.dateUpdated > viewed;
 
@@ -37,7 +37,7 @@ export function CheatSheetCard({ sheet }: { sheet: CheatSheet }) {
         <span>
           {ruleCount} {ruleCount === 1 ? "rule" : "rules"}
         </span>
-        {updatedSinceViewed ? <UpdatedSinceViewed /> : <FreshnessStatus dateVerified={dateVerified} />}
+        {updatedSinceViewed ? <UpdatedSinceViewed /> : <FreshnessStatus dateVerified={dateVerified} urls={urls} />}
       </div>
     </article>
   );

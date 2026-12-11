@@ -1,4 +1,5 @@
 import type { Citation } from "@/types";
+import { contentCheckedOn } from "./verification";
 import type { CaseStudy, SystemProfile } from "./systems";
 
 /**
@@ -9,14 +10,13 @@ import type { CaseStudy, SystemProfile } from "./systems";
  * own article. `principle` and `context` are Shortcut's reading. The two are
  * shown apart.
  */
-const READ = "2026-10-08";
 
 const grab = (label: string, url: string, datePublished: string): Citation => ({
   sourceId: "grab",
   label: `Grab, ${label}`,
   url,
   datePublished,
-  dateVerified: READ,
+  dateVerified: contentCheckedOn(url),
 });
 
 export const refCite = {
@@ -24,7 +24,7 @@ export const refCite = {
   grabChat: grab("Reshaping Chat Support for Our Users", "https://engineering.grab.com/reshaping-chat-support", "2021-07-07"),
   grabJtbd: grab("Designing products and services based on Jobs to be Done", "https://engineering.grab.com/designing-products-and-services-based-on-jtbd", "2021-10-21"),
   grabAi: grab("How the design team at Grab is redefining creativity with AI", "https://www.grab.com/inside-grab/stories/how-the-design-team-at-grab-is-redefining-creativity-with-ai", "2025-06-12"),
-  granola: { sourceId: "granola", label: "Granola, Updates", url: "https://www.granola.ai/updates", dateVerified: READ } as Citation,
+  granola: { sourceId: "granola", label: "Granola, Updates", url: "https://www.granola.ai/updates", dateVerified: null } as Citation,
 };
 
 export interface UxBreakdown {
@@ -112,7 +112,7 @@ export const referenceProfiles: SystemProfile[] = [
     summary: "Grab publishes articles on how its designers and researchers work. Shortcut found no public Grab design system, so this is a reference to its published practice, not to a system.",
     status: "profiled",
     officialUrl: "https://engineering.grab.com/categories/design/",
-    dateVerified: READ,
+    dateVerified: null,
     caveat: "Three of the four articles used here date from 2019 to 2021. The product has changed since; the reasoning is what is worth reading.",
     interesting: [
       "It designs for conditions most design writing ignores: cracked screens, prepaid data, patchy networks.",
@@ -136,7 +136,7 @@ export const referenceProfiles: SystemProfile[] = [
     summary: "Granola publishes dated product updates. Shortcut found no public Granola design system, so this is a reference to its release notes, not to a system.",
     status: "profiled",
     officialUrl: "https://www.granola.ai/updates",
-    dateVerified: READ,
+    dateVerified: null,
     caveat: "Only refinements that Granola's own updates page describes are listed. It does not go into detail on keyboard behaviour, text wrapping or icons, so none of that is claimed here.",
     interesting: [
       "Small refinements are announced alongside large features, in the same changelog.",

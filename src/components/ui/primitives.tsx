@@ -67,10 +67,12 @@ interface PageHeaderProps {
 export function PageHeader({ title, lede, children, trail, save = true, saveTitle }: PageHeaderProps) {
   return (
     <header className="border-b border-line pb-7 pt-6 md:pt-8">
-      <div className="mb-4 flex min-h-9 flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        {trail ? <Breadcrumbs trail={trail} current={title} /> : <span />}
-        {save && <SaveButton title={saveTitle ?? title} />}
-      </div>
+      {(trail || save) && (
+        <div className="mb-4 flex min-h-9 flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          {trail ? <Breadcrumbs trail={trail} current={title} /> : <span />}
+          {save && <SaveButton title={saveTitle ?? title} />}
+        </div>
+      )}
       <h1 className="text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">{title}</h1>
       <p className="mt-3 max-w-read text-lg text-ink-2">{lede}</p>
       {children}

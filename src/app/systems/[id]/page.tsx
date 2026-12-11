@@ -72,7 +72,7 @@ async function Profile({ params }: Props) {
           <div>
             <dt className="text-sm text-ink-3">Last checked</dt>
             <dd>
-              <FreshnessStatus dateVerified={system.dateVerified} />
+              <FreshnessStatus dateVerified={system.dateVerified} urls={[system.officialUrl]} />
             </dd>
           </div>
           {isSystem && (

@@ -9,6 +9,7 @@ import { Bullets, OnThisPage, Section } from "@/components/ui/Article";
 import { ExternalLink, PageHeader } from "@/components/ui/primitives";
 import { PATTERN_LINKS_CHECKED, getPattern, patterns } from "@/data/patterns";
 import { levelLabels } from "@/lib/personal";
+import { ScrollRegion } from "@/components/ui/ScrollRegion";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -57,7 +58,7 @@ export default async function PatternPage({ params }: Props) {
       <div className="grid gap-x-12 gap-y-8 pt-8 lg:grid-cols-[minmax(0,1fr)_14rem]">
         <div className="min-w-0 space-y-10">
           <Section id="decide" title="Quick decision">
-            <div className="overflow-x-auto">
+            <ScrollRegion label="Quick decision">
               <table className="w-full min-w-[30rem] text-left">
                 <caption className="sr-only">If this is true, choose this option</caption>
                 <thead>
@@ -75,7 +76,7 @@ export default async function PatternPage({ params }: Props) {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollRegion>
           </Section>
 
           <Section id="example" title="Live example">

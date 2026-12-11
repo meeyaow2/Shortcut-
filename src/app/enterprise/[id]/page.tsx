@@ -9,6 +9,7 @@ import { Bullets, OnThisPage, Section } from "@/components/ui/Article";
 import { PageHeader } from "@/components/ui/primitives";
 import { enterpriseTopics, getEnterpriseTopic } from "@/data/enterprise";
 import { levelLabels } from "@/lib/personal";
+import { ScrollRegion } from "@/components/ui/ScrollRegion";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -70,7 +71,7 @@ export default async function EnterpriseTopicPage({ params }: Props) {
           </Section>
 
           <Section id="tradeoffs" title="Trade-offs">
-            <div className="overflow-x-auto">
+            <ScrollRegion label="Trade-offs">
               <table className="w-full min-w-[32rem] text-left">
                 <thead>
                   <tr className="border-b border-line-strong text-sm text-ink-3">
@@ -89,7 +90,7 @@ export default async function EnterpriseTopicPage({ params }: Props) {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollRegion>
           </Section>
 
           <Section id="accessibility" title="Accessibility"><Bullets items={t.accessibility} /></Section>

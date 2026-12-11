@@ -1,14 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AiStatus } from "@/components/ai/Ai";
 import { EditorialLabel } from "@/components/craft/Craft";
 import { DecisionHelper } from "@/components/figma/DecisionHelper";
 import { SourceMeta } from "@/components/source/Source";
 import { Tag } from "@/components/ui/Tag";
 import { ExternalLink, PageHeader } from "@/components/ui/primitives";
 import { UpdateCard } from "@/components/updates/UpdateCard";
-import { VERIFIED } from "@/data/citations";
 import { testFoldStates, testWidths } from "@/data/viewports";
 import {
   figmaAiCapabilities,
@@ -55,8 +53,7 @@ export default function FigmaPage() {
         lede="What each Figma tool is for, when to open it, and how they fit together. Figma Help explains how features work; this explains which one you need."
       >
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
-          <AiStatus dateVerified={VERIFIED} />
-          <p className="text-sm text-ink-2">Figma changes quickly. Descriptions restate Figma&rsquo;s own pages as of that date.</p>
+          <p className="text-sm text-ink-2">Figma changes quickly. Descriptions restate Figma&rsquo;s own pages, and each tool page shows when its source was last checked.</p>
         </div>
         <nav aria-label="On this page" className="-mx-4 mt-6 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
           {jump.map(([id, label]) => (

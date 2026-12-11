@@ -33,7 +33,7 @@ function SystemCard({ system }: { system: SystemProfile }) {
         </p>
       )}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-3 text-sm">
-        {system.dateVerified ? <FreshnessStatus dateVerified={system.dateVerified} /> : <span className="text-ink-3">Not yet read by Shortcut</span>}
+        <FreshnessStatus dateVerified={system.dateVerified} urls={[system.officialUrl]} />
         {system.status === "profiled" && (
           <Link href={`/systems/${system.id}`} className={`-my-2 inline-flex items-center gap-1 py-2 ${accent}`}>
             Open profile

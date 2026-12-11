@@ -16,7 +16,7 @@ This document records the state of Shortcut before the credibility and findabili
 | meeyaow2/Shortcut-#3 | Save button accessible name | Merged and deployed |
 | meeyaow2/Shortcut-#5 | Search benchmark and proposal; no change to search | Merged |
 | meeyaow2/Shortcut-#6 | These product documents | Merged |
-| meeyaow2/Shortcut-#4 | Credibility: check statuses, About page, WCAG wording, link repairs, tagline | In review, with refinements requested; not yet live |
+| meeyaow2/Shortcut-#4 | Credibility: check statuses, About page, WCAG wording, link repairs, tagline, guidance types | Merged |
 | Saved page focus fix | Keep focus in place after removing a saved item | In preparation |
 - **Fact.** There are no analytics, tracking or feedback forms. Saved pages, reviews and drafts are stored only in the browser.
 
@@ -84,12 +84,12 @@ This document records the state of Shortcut before the credibility and findabili
 
 | Issue | Evidence | Status |
 |---|---|---|
-| One shared "verified" date | `VERIFIED = "2026-10-07"` was applied to 103 citations. Several other files had their own undocumented dates. Nothing recorded that each source had been checked. | Fix in review: meeyaow2/Shortcut-#4 |
-| AI assistance not disclosed | Much of the content was drafted with AI. No page said so. No expert review has taken place. | Fix in review: About page in meeyaow2/Shortcut-#4 |
-| Rules stated without exceptions | "The pointer target must be at least 24 by 24 CSS pixels" appeared as official text in 4 places. WCAG 2.5.8 has five exceptions. | Fix in review: meeyaow2/Shortcut-#4 |
-| One broken link and 3 redirects | The Material 3 list-detail page returned 404; two Figma help articles and the Claude release notes had moved. | Fix in review: meeyaow2/Shortcut-#4 |
-| Company statistics | Grab's figures match the source (checked 11 Dec 2026). Atlassian's figures could not be checked, because the host is blocked from this environment. | Atlassian still unverified |
-| No way to report errors on the site | The README mentions GitHub issues, but no page linked to them. | Fix in review: About page links to Issues in meeyaow2/Shortcut-#4 |
+| One shared "verified" date | `VERIFIED = "2026-10-07"` was applied to 103 citations. Several other files had their own undocumented dates. Nothing recorded that each source had been checked. | Fixed in meeyaow2/Shortcut-#4 |
+| AI assistance not disclosed | Much of the content was drafted with AI. No page said so. No expert review has taken place. | Fixed: About page in meeyaow2/Shortcut-#4 |
+| Rules stated without exceptions | "The pointer target must be at least 24 by 24 CSS pixels" appeared as official text in 4 places. WCAG 2.5.8 has five exceptions. | Fixed in meeyaow2/Shortcut-#4 |
+| One broken link and 3 redirects | The Material 3 list-detail page returned 404; two Figma help articles and the Claude release notes had moved. | Fixed in meeyaow2/Shortcut-#4 |
+| Company statistics | Grab's figures match the source (checked 11 Dec 2026). Atlassian's figures could not be checked, because the host is blocked from this environment. | Atlassian still unverified. The figures are now worded as the company's own reported results, and the citations show "Not yet checked" |
+| No way to report errors on the site | The README mentions GitHub issues, but no page linked to them. | Fixed: About page links to Issues in meeyaow2/Shortcut-#4 |
 
 ## Link and source checks
 
