@@ -7,7 +7,8 @@ import { normaliseHref, savedStore, toggleSaved } from "@/lib/personal";
 
 /**
  * Saves the current page to this browser's Saved list, or removes it.
- * The label says what pressing it will do, and aria-pressed says the state.
+ * A toggle button: the label stays "Save" so its accessible name never changes;
+ * aria-pressed, the filled style and the check icon show the saved state.
  */
 export function SaveButton({ title, href: hrefProp }: { title: string; href?: string }) {
   const pathname = usePathname();
@@ -26,7 +27,7 @@ export function SaveButton({ title, href: hrefProp }: { title: string; href?: st
       }`}
     >
       {isSaved ? <BookmarkCheck aria-hidden className="size-4" /> : <Bookmark aria-hidden className="size-4" />}
-      {isSaved ? "Saved" : "Save"}
+      Save
       <span className="sr-only"> {title}</span>
     </button>
   );
