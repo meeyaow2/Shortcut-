@@ -26,7 +26,7 @@ npm run bench:search -- --write
 
 ## Method
 
-- **Source of the queries.** The 25 queries come from the December 2026 product audit. They were written by the auditor (AI-assisted expert review) to cover common tasks. They were not collected from users.
+- **Source of the queries.** The 25 queries come from the December 2026 product audit, an AI-assisted review directed by the project's author. It was not an independent human expert review. The queries were written to cover common tasks; they were not collected from users.
 - **What runs.** `searchDetailed(query, 6, "all")` is called, the same call the search page makes. Results are put in the order the page shows them: Global before Singapore, then by result group in `hitGroups` order, then by score.
 - **Relevance.** Each query lists the destinations that answer it directly. A destination is a path prefix, or a path plus a title pattern where several results share one path (all review checklists live at `/review`). Partly related results do not count.
 - **Pass.** A relevant destination appears in the first three results.
@@ -43,9 +43,20 @@ npm run bench:search -- --write
   - Top-three placement is a proxy for "found it".
   - Twenty-five queries is a small sample.
 
+## Fixed for future comparisons
+
+So that later results can be compared with this baseline:
+
+- **Do not change the method.** Keep `run.ts`'s scoring rule (a relevant result in the top three), the result ordering and the relevance destinations as they are. If the method has to change, keep this version, add the new one alongside it, and report both.
+- **Do not change the queries.** The 25 benchmark queries and the 15 holdout queries stay as written. New queries go in a new, dated set.
+- **Do not tune against the holdout.** Synonyms, stems and ranking must not be added because of a holdout query.
+- **No regressions.** A search change passes only if every query that passes today still passes, in both sets.
+
 ## Baseline (11 December 2026, main at `27ac502`)
 
-**17 of 25 pass. Holdout: 11 of 15.**
+**Benchmark: 17 of 25 pass. Holdout: 11 of 15. Target: 23 of 25.**
+
+These are automated relevance scores, not measures of what users find. Evidence about real searches will come only from the research plan in `docs/product/research-plan.md`.
 
 | Query | Outcome | Notes |
 |---|---|---|
