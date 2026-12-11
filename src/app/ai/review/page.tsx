@@ -11,10 +11,10 @@ const review = getPrompt("design-review");
 
 // The five kinds of finding, in order of how much weight they carry.
 const rubric = [
-  { type: "Standard requirement", meaning: "A criterion in a published standard such as WCAG.", act: "Look the criterion up. If it applies, fix it." },
+  { type: "Formal standard", meaning: "A criterion in a published standard such as WCAG.", act: "Look the criterion up. If it applies, fix it." },
   { type: "Design-system issue", meaning: "A departure from a rule in the system you have adopted.", act: "Check the system's own page. Fix it, or record why you differ." },
-  { type: "Industry convention", meaning: "A range or pattern many products use. Nobody requires it.", act: "Follow it unless you have a reason. Know the reason." },
-  { type: "Craft guidance", meaning: "Design-review judgement about hierarchy, spacing or clarity.", act: "Weigh it. A good reviewer would say the same, or would not." },
+  { type: "Common practice", meaning: "A range or pattern many products use. Nobody requires it.", act: "Follow it unless you have a reason. Know the reason." },
+  { type: "Context-dependent", meaning: "Design-review judgement about hierarchy, spacing or clarity.", act: "Weigh it. A good reviewer would say the same, or would not." },
   { type: "Subjective preference", meaning: "Taste.", act: "Yours to take or leave." },
 ];
 

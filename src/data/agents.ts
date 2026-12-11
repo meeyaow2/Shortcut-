@@ -10,7 +10,6 @@ import { cite, wcag } from "./citations";
  * the worked examples of chapter 08, which reuse citations already verified
  * elsewhere in Shortcut.
  */
-export const AGENTS_REVIEWED = "2026-10-09";
 
 export const agentsPrinciple = "Use agents to extend your process, not replace your judgement.";
 
@@ -146,7 +145,7 @@ export const claimKinds: { label: string; text: string }[] = [
   { label: "Standard", text: "A published requirement, such as a WCAG success criterion." },
   { label: "Platform guidance", text: "What Apple or Google recommend for their own platforms." },
   { label: "Design system", text: "A rule inside one organisation's system." },
-  { label: "Industry convention", text: "What many products do. Nobody requires it." },
+  { label: "Common practice", text: "What many products do. Nobody requires it." },
   { label: "Craft recommendation", text: "A senior designer's judgement." },
   { label: "Preference", text: "Taste." },
 ];
@@ -179,7 +178,7 @@ export const confidentWrong: ConfidentWrong[] = [
     id: "padding-24",
     claim: "\"Card padding should always be 24 px.\"",
     problem: "It presents a common habit as a rule.",
-    actual: [{ who: "Shortcut", says: "16–24 px is a common desktop range. No standard sets card padding.", kind: "Industry convention" }],
+    actual: [{ who: "Shortcut", says: "16–24 px is a common desktop range. No standard sets card padding.", kind: "Common practice" }],
     verdict: "A reasonable starting point stated as a requirement. Treat it as convention.",
     label: "Subjective",
   },

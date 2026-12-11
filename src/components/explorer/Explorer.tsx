@@ -33,7 +33,7 @@ function SystemColumn({ systemId, cell, selected }: { systemId: SourceId; cell?:
             <ExternalLink href={cell.citation.url}>{cell.citation.label}</ExternalLink>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <AuthorityLabel authority={citationAuthority(cell.citation)} />
-              <FreshnessStatus dateVerified={cell.citation.dateVerified} />
+              <FreshnessStatus dateVerified={cell.citation.dateVerified} urls={[cell.citation.url]} />
             </div>
           </div>
         </>

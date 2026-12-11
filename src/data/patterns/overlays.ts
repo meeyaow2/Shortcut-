@@ -204,7 +204,7 @@ export const overlayPatterns: PatternComparison[] = [
       { when: "An application people work inside, with many sections", choose: "Sidebar" },
       { when: "Both: a few product areas, each with many pages", choose: "Top navigation for areas, sidebar inside each area" },
     ],
-    accessibility: ["Wrap the navigation in a <nav> landmark with a label if there is more than one.", "Mark the current page with aria-current=\"page\" as well as a visual style.", "Provide a skip link to the main content.", "Keep navigation in the same place and order across pages (WCAG 3.2.3)."],
+    accessibility: ["Wrap the navigation in a <nav> landmark with a label if there is more than one.", "Mark the current page with aria-current=\"page\" as well as a visual style.", "Provide a skip link to the main content.", "Keep navigation that repeats across pages in the same relative order (WCAG 3.2.3). Keeping it in the same place is common practice."],
     mobile: ["Both usually collapse to a menu button on phones. Mobile apps often use a bottom bar for three to five primary destinations.", "Do not hide the only route to key tasks behind a menu if a visible link would fit."],
     enterprise: ["Sidebars dominate admin tools because sections multiply. Let people collapse the sidebar to icons, but keep labels available on focus and hover."],
     mistakes: ["A sidebar with only three items", "Top navigation with mega-menus hiding the whole site structure", "No indication of the current location", "Navigation that changes order between pages"],

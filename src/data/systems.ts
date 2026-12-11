@@ -9,20 +9,19 @@ import type { Citation, OfficialNote, SourceId, Update } from "@/types";
  * The Design System Library, and what generative UI means for it.
  *
  * - `summary`, `explore` and each case study's `facts` restate the
- *   organisation's own pages, read on CHECKED.
+ *   organisation's own pages.
  * - `interesting`, `learn`, `lesson` and the Generative UI concepts are
  *   Shortcut editorial.
  * - A company is only called a "Public design system" when its own site
  *   publishes one. Everything else is a "Product design reference".
  */
-export const CHECKED = "2026-10-08";
 
 const at = (sourceId: SourceId, label: string, url: string, datePublished?: string): Citation => ({
   sourceId,
   label,
   url,
   datePublished,
-  dateVerified: CHECKED,
+  dateVerified: null,
 });
 
 export const systemCite = {
@@ -48,7 +47,7 @@ export const systemUpdates: Update[] = [
     category: "AI",
     kind: "new",
     datePublished: "2026-10-07",
-    dateVerified: CHECKED,
+    dateVerified: null,
     summary:
       "OpenAI says GPT-6 in ChatGPT can answer with interactive interfaces: text, graphics, buttons, forms and charts, chosen to fit the question. A comparison may appear side by side; a simple question still gets text. OpenAI says a library of native components and a compiler render the interface as the model generates it.",
     whyItMatters:
@@ -154,7 +153,7 @@ export const systems: SystemProfile[] = [
     status: "profiled",
     officialUrl: "https://base.uber.com/",
     lastUpdated: "The site showed \"Styleguide updated 5 days ago\" when read.",
-    dateVerified: CHECKED,
+    dateVerified: null,
     caveat: "The section overviews are public. Detail pages, including Design tokens, Color 2.0, What's new and About Base 2.0, ask for Uber's staff login, so Shortcut describes the structure and not the guidance inside.",
     explore: [
       { area: "System principles", items: "Content principles, product inclusion, content heuristics. Design principles are marked coming soon.", access: "Public" },
@@ -194,7 +193,7 @@ export const systems: SystemProfile[] = [
     summary: "Atlassian describes it as a collection of design guidelines, foundations, tools and components, built and supported by its developers, designers and content designers.",
     status: "profiled",
     officialUrl: "https://atlassian.design/",
-    dateVerified: CHECKED,
+    dateVerified: null,
     explorerSystem: "atlassian",
     explore: [
       { area: "Get started", items: "Separate paths for design, development and content design.", access: "Public" },
@@ -244,8 +243,8 @@ export const systems: SystemProfile[] = [
     caseStudyIds: ["atlassian-structured-content", "atlassian-design-md", "atlassian-cli"],
   },
   // Systems already compared in the Explorer. Their guidance lives there.
-  { id: "sgds", name: "Singapore Government Design System", organisation: "GovTech Singapore", type: "Public design system", usedFor: "Singapore government digital services", summary: "Foundations, components, templates and blocks for government digital products.", status: "listed", officialUrl: "https://www.designsystem.tech.gov.sg/", dateVerified: "2026-10-07", explorerSystem: "sgds" },
-  { id: "govuk", name: "GOV.UK Design System", organisation: "UK Government Digital Service", type: "Public design system", usedFor: "UK government services", summary: "Components and patterns, each with the research behind it.", status: "listed", officialUrl: "https://design-system.service.gov.uk/", dateVerified: "2026-10-07", explorerSystem: "govuk" },
+  { id: "sgds", name: "Singapore Government Design System", organisation: "GovTech Singapore", type: "Public design system", usedFor: "Singapore government digital services", summary: "Foundations, components, templates and blocks for government digital products.", status: "listed", officialUrl: "https://www.designsystem.tech.gov.sg/", dateVerified: null, explorerSystem: "sgds" },
+  { id: "govuk", name: "GOV.UK Design System", organisation: "UK Government Digital Service", type: "Public design system", usedFor: "UK government services", summary: "Components and patterns, each with the research behind it.", status: "listed", officialUrl: "https://design-system.service.gov.uk/", dateVerified: null, explorerSystem: "govuk" },
   {
     id: "material",
     knownFor: ["A complete component set", "Breakpoints for any window", "Material 3 Expressive"],
@@ -256,7 +255,7 @@ export const systems: SystemProfile[] = [
     summary: "Google's open-source design system. Material 3 is the current version, and Material 3 Expressive is its 2025 update: new components, spring-based motion and stronger emphasis, without replacing Material 3.",
     status: "profiled",
     officialUrl: "https://m3.material.io/",
-    dateVerified: "2026-10-09",
+    dateVerified: null,
     explorerSystem: "material",
     caveat: "Shortcut has read the Overview page of all 36 components, the Breakpoints page and the Expressive announcement. It has not read Material's pages on tokens, colour, typography, shape or elevation, nor any component's Specs or Accessibility tab.",
     explore: [
@@ -276,13 +275,13 @@ export const systems: SystemProfile[] = [
       "How to evolve a system without a version break.",
     ],
   },
-  { id: "apple", name: "Human Interface Guidelines", organisation: "Apple", type: "Public design system", usedFor: "Apple platforms", summary: "Platform conventions for iOS, iPadOS, macOS, watchOS and visionOS.", status: "listed", officialUrl: "https://developer.apple.com/design/human-interface-guidelines/", dateVerified: "2026-10-07", explorerSystem: "apple" },
+  { id: "apple", name: "Human Interface Guidelines", organisation: "Apple", type: "Public design system", usedFor: "Apple platforms", summary: "Platform conventions for iOS, iPadOS, macOS, watchOS and visionOS.", status: "listed", officialUrl: "https://developer.apple.com/design/human-interface-guidelines/", dateVerified: null, explorerSystem: "apple" },
   // Named in the brief; profiles not written yet. Listed so the gap is visible.
-  { id: "fluent", name: "Fluent", organisation: "Microsoft", type: "Public design system", usedFor: "Windows and Microsoft 365", summary: "Microsoft's design system. Shortcut has read its layout, button and dialog pages.", status: "listed", officialUrl: "https://fluent2.microsoft.design/", dateVerified: "2026-10-09", explorerSystem: "fluent" },
-  { id: "carbon", name: "Carbon", organisation: "IBM", type: "Public design system", usedFor: "IBM products", summary: "IBM's design system. Shortcut has read its button, spacing, colour token and modal pages.", status: "listed", officialUrl: "https://carbondesignsystem.com/", dateVerified: CHECKED, explorerSystem: "carbon" },
-  { id: "polaris", name: "Polaris", organisation: "Shopify", type: "Public design system", usedFor: "Shopify admin and apps", summary: "Shopify's UI framework for apps on its platform.", status: "planned", officialUrl: "https://shopify.dev/docs/api/polaris", dateVerified: "2026-10-09", caveat: "The old Polaris site now redirects to a developer reference for web components. Shortcut found no design guidance pages there, so Polaris is not compared." },
-  { id: "primer", name: "Primer", organisation: "GitHub", type: "Public design system", usedFor: "GitHub", summary: "GitHub's design system. Shortcut has read its button and dialog guidelines.", status: "listed", officialUrl: "https://primer.style/", dateVerified: CHECKED, explorerSystem: "primer" },
-  { id: "uswds", name: "U.S. Web Design System", organisation: "U.S. General Services Administration", type: "Public design system", usedFor: "United States federal websites", summary: "The design system for federal websites. Shortcut has read its button, design token and modal pages.", status: "listed", officialUrl: "https://designsystem.digital.gov/", dateVerified: CHECKED, explorerSystem: "uswds" },
+  { id: "fluent", name: "Fluent", organisation: "Microsoft", type: "Public design system", usedFor: "Windows and Microsoft 365", summary: "Microsoft's design system. Shortcut has read its layout, button and dialog pages.", status: "listed", officialUrl: "https://fluent2.microsoft.design/", dateVerified: null, explorerSystem: "fluent" },
+  { id: "carbon", name: "Carbon", organisation: "IBM", type: "Public design system", usedFor: "IBM products", summary: "IBM's design system. Shortcut has read its button, spacing, colour token and modal pages.", status: "listed", officialUrl: "https://carbondesignsystem.com/", dateVerified: null, explorerSystem: "carbon" },
+  { id: "polaris", name: "Polaris", organisation: "Shopify", type: "Public design system", usedFor: "Shopify admin and apps", summary: "Shopify's UI framework for apps on its platform.", status: "planned", officialUrl: "https://shopify.dev/docs/api/polaris", dateVerified: null, caveat: "The old Polaris site now redirects to a developer reference for web components. Shortcut found no design guidance pages there, so Polaris is not compared." },
+  { id: "primer", name: "Primer", organisation: "GitHub", type: "Public design system", usedFor: "GitHub", summary: "GitHub's design system. Shortcut has read its button and dialog guidelines.", status: "listed", officialUrl: "https://primer.style/", dateVerified: null, explorerSystem: "primer" },
+  { id: "uswds", name: "U.S. Web Design System", organisation: "U.S. General Services Administration", type: "Public design system", usedFor: "United States federal websites", summary: "The design system for federal websites. Shortcut has read its button, design token and modal pages.", status: "listed", officialUrl: "https://designsystem.digital.gov/", dateVerified: null, explorerSystem: "uswds" },
   // Companies with useful design material and no verified public design system.
   ...referenceProfiles,
   gojekProfile,

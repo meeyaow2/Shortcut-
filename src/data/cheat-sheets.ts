@@ -1,5 +1,5 @@
 import type { CheatSheet, Comparison, Rule, SheetGroup } from "@/types";
-import { VERIFIED, cite, wcag } from "./citations";
+import { FIRST_WRITTEN, cite, wcag } from "./citations";
 import { craftSheets, e } from "./craft";
 import { figmaSheets } from "./figma";
 import { getGuidance, guidanceCitation, guidanceRule } from "./guidance";
@@ -11,14 +11,14 @@ const touchTargets: Comparison = {
   caption: "Touch target guidance by source",
   note: "Squares are drawn at 1 unit = 1 CSS px. CSS px, pt and dp are each platform's density-independent unit, so the sizes are comparable but not identical on a given device.",
   rows: [
-    { sourceId: "wcag", label: "WCAG 2.2 (AA)", value: "24 × 24", unit: "CSS px", qualifier: "Minimum, with spacing and inline exceptions", size: 24, citation: wcag("2.5.8") },
+    { sourceId: "wcag", label: "WCAG 2.2 (AA)", value: "24 × 24", unit: "CSS px", qualifier: "Minimum. Exceptions include spaced, inline and equivalent targets", size: 24, citation: wcag("2.5.8") },
     { sourceId: "wcag", label: "WCAG 2.2 (AAA)", value: "44 × 44", unit: "CSS px", qualifier: "Enhanced", size: 44, citation: wcag("2.5.5") },
     { sourceId: "apple", label: "Apple, iOS and iPadOS", value: "44 × 44", unit: "pt", qualifier: "Default control size. Minimum is 28 × 28 pt", size: 44, citation: cite.appleAccessibility },
     { sourceId: "material", label: "Android / Material", value: "48 × 48", unit: "dp", qualifier: "Recommended, with 8 dp or more between targets", size: 48, citation: cite.androidTargets },
     { sourceId: "sgds", label: "SGDS, Button", value: "Not stated", qualifier: "The Button page gives no minimum touch-target size", citation: cite.sgdsButton },
   ],
   takeaway:
-    "Treat 24 × 24 CSS px as the floor a standard requires, and the platform figures as the size to design to. SGDS's Button page states no minimum of its own. For a Singapore government web service, the WCAG figure is the one you are held to.",
+    "WCAG 2.5.8 (Level AA) asks for 24 × 24 CSS px unless an exception applies, such as enough space around a smaller target or a link inside a sentence. The Apple and Android figures are platform recommendations, not WCAG requirements, and are a sensible size to design to. SGDS's Button page states no minimum of its own. Meeting one figure does not by itself make a page conform.",
 };
 
 const textContrast: Comparison = {
@@ -76,7 +76,7 @@ const r = {
   targetSize: {
     id: "touch-target-size",
     title: "Touch target size",
-    body: "There is no single number. WCAG sets a floor for the web; Apple and Android recommend larger targets for their platforms. Design to the platform you are shipping on, and never below the WCAG minimum.",
+    body: "There is no single number. WCAG sets a minimum for the web, with exceptions; Apple and Android recommend larger targets for their platforms. Design to the platform you are shipping on, and go below 24 × 24 CSS px on the web only where a WCAG exception applies.",
     citations: [wcag("2.5.8"), wcag("2.5.5"), cite.appleAccessibility, cite.androidTargets],
     comparison: touchTargets,
     viewportApplicability: ["all"],
@@ -245,7 +245,7 @@ const sourcedSheets: CheatSheet[] = [
     slug: "accessibility",
     title: "Accessibility",
     description: "The numbers and rules designers reach for most: contrast, targets, keyboard and focus.",
-    dateUpdated: VERIFIED,
+    dateUpdated: FIRST_WRITTEN,
     sections: [
       {
         id: "colour-contrast",
@@ -276,7 +276,7 @@ const sourcedSheets: CheatSheet[] = [
     slug: "forms",
     title: "Forms",
     description: "Control height, labels, validation, field states and not asking for the same thing twice.",
-    dateUpdated: VERIFIED,
+    dateUpdated: FIRST_WRITTEN,
     viewportSensitivity: "partial",
     component: {
       anatomy: ["Label", "Required or optional marker", "Hint text", "Control", "Error message"],
@@ -296,7 +296,7 @@ const sourcedSheets: CheatSheet[] = [
     inThirty: ["Start from what people do with the table", "Desktop: the full table. Tablet: fewer columns. Mobile: a different pattern", "Do not shrink every column to fit a phone", "Use real header cells", "Never rely on colour alone"],
     title: "Tables",
     description: "Design data tables around what people do with them, then choose a pattern for each viewport.",
-    dateUpdated: VERIFIED,
+    dateUpdated: FIRST_WRITTEN,
     viewportSensitivity: "high",
     sections: [
       { id: "viewports", title: "Across viewports", rules: [], entries: [e.tablePatterns] },
@@ -345,7 +345,7 @@ const sourcedSheets: CheatSheet[] = [
     inThirty: ["Use a modal for a short task that must interrupt", "No standard sets a required width", "On mobile, go full width or full screen", "Always give an obvious way out, and keep keyboard users in control", "If people need to see the page, it is not a modal"],
     title: "Modals",
     description: "When interrupting is justified, how wide to make it at each viewport, and how to keep keyboard users in control.",
-    dateUpdated: VERIFIED,
+    dateUpdated: FIRST_WRITTEN,
     viewportSensitivity: "high",
     sections: [
       { id: "size", title: "Size and pattern", rules: [], entries: [e.modalWidth, e.overlayChoice] },
@@ -381,7 +381,7 @@ const sourcedSheets: CheatSheet[] = [
     inThirty: ["Decide what stays visible at each width before hiding the rest", "Bottom navigation suits three to five frequent destinations", "A menu button hides everything equally", "Keep navigation in the same place and order on every page", "It must work by keyboard"],
     title: "Navigation",
     description: "What stays visible at each viewport, plus consistency, wayfinding and keyboard access.",
-    dateUpdated: VERIFIED,
+    dateUpdated: FIRST_WRITTEN,
     viewportSensitivity: "high",
     sections: [
       { id: "viewports", title: "Across viewports", rules: [], entries: [e.navPatterns] },
@@ -437,7 +437,7 @@ const sourcedSheets: CheatSheet[] = [
     slug: "mobile",
     title: "Mobile",
     description: "Target sizes by platform, gestures and orientation.",
-    dateUpdated: VERIFIED,
+    dateUpdated: FIRST_WRITTEN,
     viewportSensitivity: "partial",
     sections: [
       { id: "targets", title: "Touch targets", rules: [r.targetSize] },
@@ -449,7 +449,7 @@ const sourcedSheets: CheatSheet[] = [
     slug: "dashboards",
     title: "Dashboards",
     description: "Charts, status colours and dense tables that stay readable.",
-    dateUpdated: VERIFIED,
+    dateUpdated: FIRST_WRITTEN,
     sections: [
       {
         id: "charts",
@@ -479,7 +479,7 @@ const sourcedSheets: CheatSheet[] = [
     slug: "ux-writing",
     title: "UX Writing",
     description: "Headings, labels, links, errors and tooltips that say what they mean.",
-    dateUpdated: VERIFIED,
+    dateUpdated: FIRST_WRITTEN,
     sections: [
       {
         id: "labels",
@@ -525,7 +525,7 @@ const sourcedSheets: CheatSheet[] = [
     slug: "empty-states",
     title: "Empty States",
     description: "What an empty screen should tell people, teach them and let them do.",
-    dateUpdated: VERIFIED,
+    dateUpdated: FIRST_WRITTEN,
     sections: [
       {
         id: "guidelines",
@@ -558,7 +558,7 @@ const sourcedSheets: CheatSheet[] = [
     slug: "error-states",
     title: "Error States",
     description: "Identify the problem, explain it in words and help people recover.",
-    dateUpdated: VERIFIED,
+    dateUpdated: FIRST_WRITTEN,
     sections: [
       { id: "identify", title: "Identify", rules: [r.errorId, r.colourAlone, r.errorNextToField, r.errorSummary] },
       { id: "explain", title: "Explain", rules: [r.errorWriting, r.errorSuggest] },
@@ -569,7 +569,7 @@ const sourcedSheets: CheatSheet[] = [
     slug: "ux-research",
     title: "UX Research",
     description: "Choosing a method for the phase you are in, and how many people to test with.",
-    dateUpdated: VERIFIED,
+    dateUpdated: FIRST_WRITTEN,
     sections: [
       {
         id: "choosing",
@@ -609,7 +609,7 @@ const sourcedSheets: CheatSheet[] = [
     slug: "design-handoff",
     title: "Design Handoff",
     description: "What Figma's Dev Mode gives you for marking, annotating and tracking handoff.",
-    dateUpdated: VERIFIED,
+    dateUpdated: FIRST_WRITTEN,
     sections: [
       {
         id: "dev-mode",

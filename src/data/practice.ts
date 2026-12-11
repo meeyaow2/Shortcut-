@@ -1,5 +1,5 @@
 import type { Citation } from "@/types";
-import { VERIFIED, cite } from "./citations";
+import { cite } from "./citations";
 import { moreGuides } from "./practice-more";
 
 /**
@@ -7,7 +7,7 @@ import { moreGuides } from "./practice-more";
  *
  * The guides are Shortcut editorial, written to be usable the day before a
  * session. Where a step rests on established research practice, the source is
- * in `references`, checked on VERIFIED. Mentor notes are craft advice and are
+ * in `references`. Mentor notes are craft advice and are
  * shown as such. Nothing here is a universal rule; where practice varies, the
  * guide says so.
  */
@@ -17,7 +17,7 @@ const nng = (label: string, slug: string, datePublished: string): Citation => ({
   label: `NN/g, ${label}`,
   url: `https://www.nngroup.com/articles/${slug}/`,
   datePublished,
-  dateVerified: VERIFIED,
+  dateVerified: null,
 });
 
 const govuk = (label: string, slug: string, datePublished: string): Citation => ({
@@ -25,7 +25,7 @@ const govuk = (label: string, slug: string, datePublished: string): Citation => 
   label: `GOV.UK Service Manual, ${label}`,
   url: `https://www.gov.uk/service-manual/user-research/${slug}`,
   datePublished,
-  dateVerified: VERIFIED,
+  dateVerified: null,
 });
 
 const ref = {
@@ -814,7 +814,7 @@ export interface OpenResource {
   useFor: string;
   why: string;
   /**
-   * The licence as reported by the project's own repository on VERIFIED, or
+   * The licence as reported by the project's own repository on the day it was added, or
    * null when it was not checked. Never inferred.
    */
   licence: string | null;

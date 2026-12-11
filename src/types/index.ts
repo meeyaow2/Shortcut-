@@ -54,8 +54,10 @@ export interface Source {
 
 /**
  * A pointer to the original guidance.
- * `dateVerified` is the day Shortcut last checked the claim against the live
- * page. `null` means nobody has checked it yet and the UI must say so.
+ * `dateVerified` is the day Shortcut last compared the claim with the live
+ * page, and must match a row in src/data/verification.ts. `null` means no
+ * such check is recorded and the UI says "Not yet checked". Whether the link
+ * opens is tracked separately in src/data/link-check.ts.
  */
 export interface Citation {
   sourceId: SourceId;
@@ -379,7 +381,6 @@ export interface CraftEntry extends ViewportScope {
   deviceReferences?: DeviceReference[];
   /** Present when the entry belongs on the Safe Starting Points table. */
   starter?: { label: string; context: string };
-  dateReviewed: string;
 }
 
 /** The QA block on a component cheat sheet. */
@@ -495,7 +496,8 @@ export interface AiTool {
   platform: string;
   /** Null until checked against the vendor's pricing page. */
   pricing: string | null;
-  dateVerified: string;
+  /** Null until a content check is recorded in verification.ts. */
+  dateVerified: string | null;
   officialUrl: string;
   /** The page the description was checked against. */
   sourceLabel: string;

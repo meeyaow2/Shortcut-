@@ -92,7 +92,7 @@ export function GuidanceCard({ guidance: g }: { guidance: Guidance }) {
           {g.appliesTo && <p className="mt-1 text-ink-2">Applies to: {g.appliesTo}</p>}
           <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-ink-2">
             {g.dateUpdated && <span>Source updated {formatDate(g.dateUpdated)}</span>}
-            <FreshnessStatus dateVerified={g.dateVerified} />
+            <FreshnessStatus dateVerified={g.dateVerified} urls={[g.sourceUrl]} />
             <ExternalLink href={g.sourceUrl}>View official guidance</ExternalLink>
           </div>
         </div>

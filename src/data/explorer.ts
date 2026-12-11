@@ -1,5 +1,5 @@
 import type { Citation, ExplorerTopic, SourceId } from "@/types";
-import { VERIFIED, cite } from "./citations";
+import { cite } from "./citations";
 import { viewportCite } from "./viewports";
 
 /** Systems compared in the Explorer, in column order. */
@@ -764,7 +764,7 @@ export const explorerTopics: ExplorerTopic[] = [
           "Components such as button groups apply a shape morph when pressed and selected.",
           "The announcement gives no duration values. Material's motion pages have not been read.",
         ],
-        citation: { sourceId: "material", label: "Material Design 3, Start building with Material 3 Expressive", url: "https://m3.material.io/blog/building-with-m3-expressive", datePublished: "2025-05-13", dateVerified: "2026-10-09" },
+        citation: { sourceId: "material", label: "Material Design 3, Start building with Material 3 Expressive", url: "https://m3.material.io/blog/building-with-m3-expressive", datePublished: "2025-05-13", dateVerified: null },
       },
       gojek: {
         headline: "Move with Purpose (brand reference)",
@@ -774,7 +774,7 @@ export const explorerTopics: ExplorerTopic[] = [
           "Describes its motion as functional, not flashy.",
           "No duration or easing values on the page.",
         ],
-        citation: { sourceId: "gojek", label: "Gojek Design, Motion", url: "https://www.gojek.design/motion-design", dateVerified: "2026-10-09" },
+        citation: { sourceId: "gojek", label: "Gojek Design, Motion", url: "https://www.gojek.design/motion-design", dateVerified: null },
       },
       apple: {
         headline: "Purposeful, brief and optional",
@@ -1684,7 +1684,7 @@ export const explorerTopics: ExplorerTopic[] = [
       },
     },
     takeaway:
-      "Apple and Android give touch sizes in their own units, and the numbers differ. On the web, WCAG's 24 by 24 CSS pixel minimum sits beneath both, and applies to a mouse as well as a finger. Design to the platform you ship on.",
+      "Apple and Android give touch sizes in their own units, and the numbers differ. On the web, WCAG's 24 by 24 CSS pixel minimum, which has exceptions, sits beneath both and applies to a mouse as well as a finger. Design to the platform you ship on.",
     themes: ["Both platforms give one minimum for anything tappable, not a size per component.", "The visible control can be smaller than the area that responds to touch."],
     differences: ["Units: Apple uses points, Android density-independent pixels. Neither is a CSS pixel.", "SGDS gives a default button height; the page read gives no separate touch target figure.", "Not read on this topic: GOV.UK, Atlassian, Carbon, Primer and USWDS."],
   },
@@ -1726,17 +1726,17 @@ export const explorerTopics: ExplorerTopic[] = [
 
 /** A citation for a page read on 8 October 2026, when the second set of systems was added. */
 function read(sourceId: SourceId, label: string, url: string): Citation {
-  return { sourceId, label, url, dateVerified: "2026-10-08" };
+  return { sourceId, label, url, dateVerified: null };
 }
 
-/** A citation for a page read on 9 October 2026. */
+/** A citation to a page added in the second batch. No check is recorded for it yet. */
 function read9(sourceId: SourceId, label: string, url: string): Citation {
-  return { sourceId, label, url, dateVerified: "2026-10-09" };
+  return { sourceId, label, url, dateVerified: null };
 }
 
-/** A citation for a page checked on VERIFIED. */
+/** A citation to a page. No check is recorded for it yet. */
 function src(sourceId: SourceId, label: string, url: string): Citation {
-  return { sourceId, label, url, dateVerified: VERIFIED };
+  return { sourceId, label, url, dateVerified: null };
 }
 
 export function getExplorerTopic(id: string): ExplorerTopic | undefined {

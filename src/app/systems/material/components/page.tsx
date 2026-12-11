@@ -25,7 +25,7 @@ export default function MaterialComponentsPage() {
         </p>
         <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
           <SourceBadge id="material" />
-          <FreshnessStatus dateVerified={materialCite.components.dateVerified} />
+          <FreshnessStatus dateVerified={materialCite.components.dateVerified} urls={[materialCite.components.url]} />
         </p>
         <p className="mt-5 max-w-read rounded-sm bg-warn-wash px-3 py-2 text-[0.9375rem] text-warn">
           <span className="font-semibold">What Shortcut read. </span>

@@ -6,23 +6,22 @@ import { viewportCite } from "./viewports";
  * Google and Material Design.
  *
  * `summary` and `points` restate each component's Overview page on
- * m3.material.io, read on READ. Only the Overview tab was read: anatomy,
+ * m3.material.io, read when the entry was written. Only the Overview tab was read: anatomy,
  * measurements, states and accessibility detail live on Material's Specs,
  * Guidelines and Accessibility tabs, and Shortcut links to them instead of
  * repeating or guessing them. `watch` is Shortcut's own note and is labelled
  * as such. Android guidance is kept apart from Material, because it is
  * platform guidance and does not apply to the web.
  */
-const READ = "2026-10-09";
 const M3 = "https://m3.material.io";
 
-const m3 = (label: string, path: string, datePublished?: string): Citation => ({ sourceId: "material", label: `Material Design 3, ${label}`, url: `${M3}${path}`, datePublished, dateVerified: READ });
+const m3 = (label: string, path: string, datePublished?: string): Citation => ({ sourceId: "material", label: `Material Design 3, ${label}`, url: `${M3}${path}`, datePublished, dateVerified: null });
 
 export const materialCite = {
   components: m3("Components", "/components"),
   expressive: m3("Start building with Material 3 Expressive", "/blog/building-with-m3-expressive", "2025-05-13"),
   breakpoints: m3("Breakpoints", "/foundations/layout/breakpoints/overview"),
-  geminiSources: { sourceId: "material", label: "Gemini Apps Help, View related sources", url: "https://support.google.com/gemini/answer/14143489", dateVerified: READ } as Citation,
+  geminiSources: { sourceId: "material", label: "Gemini Apps Help, View related sources", url: "https://support.google.com/gemini/answer/14143489", dateVerified: null } as Citation,
   figmaKit: { sourceId: "material", label: "Material Design, Figma Design Kit (linked from the Expressive announcement)", url: "https://goo.gle/42etJvz", dateVerified: null } as Citation,
 };
 

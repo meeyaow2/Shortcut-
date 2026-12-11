@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { RecentTracker } from "@/components/personal/RecentTracker";
 import { AuthorityLegend } from "@/components/source/Source";
@@ -9,8 +10,8 @@ const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-disp
 const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Shortcut", template: "%s | Shortcut" },
-  description: "The design companion I wish I had as a junior designer. A practical toolkit for UI/UX and product designers making decisions, researching, reviewing and handing off, especially when they are the only designer in the room.",
+  title: { default: "Shortcut: Everything UI/UX, without the rabbit hole", template: "%s | Shortcut" },
+  description: "Everything UI/UX, without the rabbit hole. A practical design companion for UI/UX and product designers, especially junior and solo designers: guidance, checks and tools, with official guidance linked to its source.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -31,10 +32,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
           <div className="page flex flex-col gap-2 py-8 text-sm text-ink-2 md:flex-row md:justify-between">
             <p>
-              Shortcut links every claim to its source. “Why it matters” and “What to do” are Shortcut’s reading, not
-              the source’s words.
+              Guidance from standards and design systems links to its source. “Why it matters” and “What to do” are
+              Shortcut’s reading, not the source’s words.
             </p>
-            <p className="whitespace-nowrap">A portfolio prototype.</p>
+            <p className="flex flex-wrap gap-x-4 gap-y-1 md:justify-end">
+              <Link href="/about" className="inline-flex min-h-11 items-center font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink md:min-h-0">
+                About Shortcut and how content is checked
+              </Link>
+              <span className="inline-flex min-h-11 items-center whitespace-nowrap md:min-h-0">A portfolio prototype.</span>
+            </p>
           </div>
         </footer>
       </body>

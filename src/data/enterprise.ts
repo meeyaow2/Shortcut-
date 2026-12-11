@@ -173,7 +173,7 @@ export const enterpriseTopics: EnterpriseTopic[] = [
     ],
     accessibility: [
       "Keep text at a readable size; density should come from spacing, not tiny fonts.",
-      "Interactive targets must still meet WCAG 2.2 target size (24 by 24 CSS px, or spaced).",
+      "Interactive targets must still meet WCAG 2.2 target size (24 by 24 CSS px, or one of its exceptions, such as spacing).",
       "Content must still reflow and zoom to 200% without loss.",
     ],
     mistakes: ["Shrinking text to fit more columns.", "Cards inside cards inside cards.", "Applying compact density to forms people fill in once."],

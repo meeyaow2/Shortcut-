@@ -11,11 +11,11 @@ export interface Authority {
 }
 
 const standard: Authority = {
-  label: "Standard requirement",
-  meaning: "A testable criterion in a published standard. Whether it is legally required depends on your jurisdiction and contract.",
+  label: "Formal standard",
+  meaning: "A testable criterion in a published standard such as WCAG. Whether you must meet it depends on your jurisdiction, contract or policy, and meeting one criterion does not make a product conform.",
 };
 const governmentControl: Authority = {
-  label: "Government control",
+  label: "Government requirement",
   meaning: "A control the issuing government expects its agencies and their partners to apply. It does not bind other organisations.",
 };
 const governmentRecommendation: Authority = {
@@ -23,12 +23,12 @@ const governmentRecommendation: Authority = {
   meaning: "The issuing government's suggested way to meet a control. Other ways may also meet it.",
 };
 const designSystem: Authority = {
-  label: "Design-system convention",
+  label: "Design-system specific",
   meaning: "How one design system does it. Binding only on teams that have adopted that system.",
 };
 const research: Authority = {
-  label: "Research-based best practice",
-  meaning: "Advice drawn from usability research. Persuasive, not mandatory.",
+  label: "Practitioner insight",
+  meaning: "Published by a research or practitioner organisation, such as NN/g or Baymard. Persuasive, not mandatory.",
 };
 const tool: Authority = {
   label: "Tool documentation",
@@ -60,8 +60,9 @@ export const authorityLegend: Authority[] = [
   designSystem,
   research,
   // The two kinds Shortcut writes itself. They sit last because they carry the least formal weight.
-  { label: "Industry convention", meaning: "A range many shipping products use. Written by Shortcut; no standard or organisation requires it." },
-  { label: "Craft guidance", meaning: "Judgement of the kind given in design review. Written by Shortcut; reasonable designers may disagree." },
+  { label: "Common practice", meaning: "What many shipping products do. Written by Shortcut; no standard or organisation requires it." },
+  { label: "Context-dependent", meaning: "Judgement that depends on your product, users and constraints. Written by Shortcut; reasonable designers may disagree." },
+  { label: "Emerging", meaning: "Practice that is still changing, with little agreement yet. Used for AI guidance. Test it with your users." },
 ];
 
 export const contextLabels: Record<ContextFilter, string> = {

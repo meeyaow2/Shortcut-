@@ -4,7 +4,8 @@ import { getSource } from "@/data/sources";
 import { useToday } from "@/hooks/useToday";
 import { authorityLegend, citationAuthority, contextLabels, type Authority } from "@/lib/authority";
 import { formatDate } from "@/lib/dates";
-import { getFreshness, getGuidanceAge, type FreshnessState } from "@/lib/freshness";
+import { linksCheckedOn } from "@/data/link-status";
+import { freshnessMeaning, getFreshness, getGuidanceAge, type FreshnessState } from "@/lib/freshness";
 import type { Citation, Context, SourceId } from "@/types";
 import { ExternalLink } from "../ui/primitives";
 
@@ -63,6 +64,7 @@ const dots: Record<FreshnessState, string> = {
   recent: "bg-ok",
   dated: "bg-ink-3",
   stale: "bg-warn",
+  link: "border border-ink-2",
   unverified: "border border-ink-3",
 };
 
@@ -71,18 +73,20 @@ const text: Record<FreshnessState, string> = {
   recent: "text-ink-2",
   dated: "text-ink-2",
   stale: "text-warn",
+  link: "text-ink-2",
   unverified: "text-ink-3",
 };
 
-/** When Shortcut last checked this against the source. Quiet unless there is a problem. */
-export function FreshnessStatus({ dateVerified }: { dateVerified: string | null }) {
+/**
+ * What Shortcut has checked about this source: the content, only the link,
+ * or nothing yet. Pass `urls` so a link check can be shown when there is no
+ * content check. Quiet unless there is a problem.
+ */
+export function FreshnessStatus({ dateVerified, urls = [] }: { dateVerified: string | null; urls?: readonly string[] }) {
   const today = useToday();
-  const freshness = getFreshness(dateVerified, today);
+  const freshness = getFreshness(dateVerified, today, linksCheckedOn(urls));
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap text-sm ${text[freshness.state]}`}
-      title={dateVerified ? `Last verified ${formatDate(dateVerified)}` : undefined}
-    >
+    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap text-sm ${text[freshness.state]}`} title={freshnessMeaning[freshness.state]}>
       <span aria-hidden className={`size-1.5 rounded-full ${dots[freshness.state]}`} />
       {freshness.label}
     </span>
@@ -128,9 +132,9 @@ function CitationRow({ citation }: { citation: Citation }) {
             </div>
           )}
           <div className="flex items-center gap-1.5">
-            <dt className="sr-only">Last verified</dt>
+            <dt className="sr-only">Checked</dt>
             <dd>
-              <FreshnessStatus dateVerified={citation.dateVerified} />
+              <FreshnessStatus dateVerified={citation.dateVerified} urls={[citation.url]} />
             </dd>
           </div>
         </dl>

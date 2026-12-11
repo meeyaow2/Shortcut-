@@ -61,8 +61,8 @@ Shortcut is my attempt to bring that knowledge into one place and make it quick 
 
 Shortcut mixes two kinds of content and keeps them visibly apart:
 
-- **Official references.** What a standard (such as WCAG), a government control, a design system or a vendor says. These link to the original page and show when Shortcut last checked them.
-- **Editorial guidance.** Conventions, craft advice, workflows and prompts that I wrote. These are labelled "Industry convention" or "Craft guidance" with a review date, and are never shown as verified or as a requirement.
+- **Official references.** What a standard (such as WCAG), a government control, a design system or a vendor says. These link to the original page and say what has been checked: the content against the source, only the link, or nothing yet.
+- **Editorial guidance.** Conventions, craft advice, workflows and prompts that I wrote. These are labelled "Common practice" or "Context-dependent", and are never shown as verified or as a requirement.
 
 Each citation also carries a weight label, so a WCAG requirement, a design system's recommendation and a research article are never presented as equal. Shortcut summarises and links rather than reproducing other sites. Design system names, documentation and trademarks belong to their owners, and the original pages remain the authority.
 

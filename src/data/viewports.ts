@@ -5,23 +5,22 @@ import type { Citation, FoldState, Viewport, ViewportFilter, ViewportKey } from 
  *
  * The ranges and reference widths are Shortcut's own quick-reference bands.
  * They are not breakpoints and no organisation defines them. Device facts are
- * restated from the maker's own page, read on READ. Anything said about how
+ * restated from the maker's own page, read when the entry was written. Anything said about how
  * to design for a device is Shortcut's reading unless it carries a citation.
  */
-const READ = "2026-10-09";
 
 export const viewportCite = {
-  duoHig: { sourceId: "apple", label: "Apple HIG, Designing for iPhone Duo", url: "https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo", datePublished: "2026-09-09", dateVerified: READ } as Citation,
-  atlassianGrid: { sourceId: "atlassian", label: "Atlassian Design System, Grid", url: "https://atlassian.design/foundations/grid", dateVerified: READ } as Citation,
-  fluentLayout: { sourceId: "fluent", label: "Fluent 2, Layout", url: "https://fluent2.microsoft.design/layout", dateVerified: READ } as Citation,
-  fluentButton: { sourceId: "fluent", label: "Fluent 2, Button usage", url: "https://fluent2.microsoft.design/components/web/react/core/button/usage", dateVerified: READ } as Citation,
-  fluentDialog: { sourceId: "fluent", label: "Fluent 2, Dialog usage", url: "https://fluent2.microsoft.design/components/web/react/core/dialog/usage", dateVerified: READ } as Citation,
-  primerLayout: { sourceId: "primer", label: "Primer, Layout", url: "https://primer.style/product/getting-started/foundations/layout/", dateVerified: READ } as Citation,
-  uswdsGrid: { sourceId: "uswds", label: "USWDS, Layout grid", url: "https://designsystem.digital.gov/utilities/layout-grid/", dateVerified: READ } as Citation,
-  nngResponse: { sourceId: "nng", label: "NN/g, Response Times: The 3 Important Limits", url: "https://www.nngroup.com/articles/response-times-3-important-limits/", datePublished: "1993-01-01", dateVerified: READ } as Citation,
-  duoSpecs: { sourceId: "apple", label: "Apple, iPhone Duo technical specifications", url: "https://www.apple.com/iphone-duo/specs/", dateVerified: READ } as Citation,
-  androidSizeClasses: { sourceId: "material", label: "Android Developers, Use window size classes", url: "https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes", dateVerified: READ } as Citation,
-  androidFoldables: { sourceId: "material", label: "Android Developers, Learn about foldables", url: "https://developer.android.com/develop/ui/compose/layouts/adaptive/foldables/learn-about-foldables", dateVerified: READ } as Citation,
+  duoHig: { sourceId: "apple", label: "Apple HIG, Designing for iPhone Duo", url: "https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo", datePublished: "2026-09-09", dateVerified: null } as Citation,
+  atlassianGrid: { sourceId: "atlassian", label: "Atlassian Design System, Grid", url: "https://atlassian.design/foundations/grid", dateVerified: null } as Citation,
+  fluentLayout: { sourceId: "fluent", label: "Fluent 2, Layout", url: "https://fluent2.microsoft.design/layout", dateVerified: null } as Citation,
+  fluentButton: { sourceId: "fluent", label: "Fluent 2, Button usage", url: "https://fluent2.microsoft.design/components/web/react/core/button/usage", dateVerified: null } as Citation,
+  fluentDialog: { sourceId: "fluent", label: "Fluent 2, Dialog usage", url: "https://fluent2.microsoft.design/components/web/react/core/dialog/usage", dateVerified: null } as Citation,
+  primerLayout: { sourceId: "primer", label: "Primer, Layout", url: "https://primer.style/product/getting-started/foundations/layout/", dateVerified: null } as Citation,
+  uswdsGrid: { sourceId: "uswds", label: "USWDS, Layout grid", url: "https://designsystem.digital.gov/utilities/layout-grid/", dateVerified: null } as Citation,
+  nngResponse: { sourceId: "nng", label: "NN/g, Response Times: The 3 Important Limits", url: "https://www.nngroup.com/articles/response-times-3-important-limits/", datePublished: "1993-01-01", dateVerified: null } as Citation,
+  duoSpecs: { sourceId: "apple", label: "Apple, iPhone Duo technical specifications", url: "https://www.apple.com/iphone-duo/specs/", dateVerified: null } as Citation,
+  androidSizeClasses: { sourceId: "material", label: "Android Developers, Use window size classes", url: "https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes", dateVerified: null } as Citation,
+  androidFoldables: { sourceId: "material", label: "Android Developers, Learn about foldables", url: "https://developer.android.com/develop/ui/compose/layouts/adaptive/foldables/learn-about-foldables", dateVerified: null } as Citation,
 };
 
 export interface ViewportInfo {
@@ -238,7 +237,7 @@ export interface ComponentComparison {
   sheet?: string;
 }
 
-/** Common ways one component changes with available width. Industry convention, written by Shortcut. */
+/** Common ways one component changes with available width. Common practice, written by Shortcut. */
 export const componentComparisons: ComponentComparison[] = [
   { component: "Card", mobile: "Full width, stacked in one column, tighter padding.", tablet: "Two across, or one wide card with media beside text.", desktop: "Two to four across, capped by a maximum width.", sheet: "cards" },
   { component: "Button", mobile: "Often full width at the bottom of a form, sized for touch.", tablet: "Content width, sized for touch.", desktop: "Content width, aligned with the form or toolbar it belongs to.", sheet: "buttons" },

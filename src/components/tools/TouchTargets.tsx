@@ -63,7 +63,7 @@ export function TouchTargetsTool() {
               </div>
             ))}
           </div>
-          <p className="mt-2 text-sm text-ink-2">Three targets in a row at double size. The dashed circles are the 24 px circles WCAG uses for the spacing exception; if circles overlap each other or a neighbouring target, an undersized target fails.</p>
+          <p className="mt-2 text-sm text-ink-2">Three targets in a row at double size. The dashed circles are the 24 px circles WCAG uses for the spacing exception; if circles overlap each other or a neighbouring target, an undersized target fails. The inline, equivalent, browser-default and essential exceptions need your judgement; this tool does not check them.</p>
         </Panel>
       </div>
     </div>

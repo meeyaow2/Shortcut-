@@ -1,10 +1,12 @@
 import type { Citation } from "@/types";
+import { contentCheckedOn } from "./verification";
 
 /**
- * The day the claims in this folder were last checked against the live pages.
- * Bump it only after re-checking; the freshness labels are computed from it.
+ * When the first cheat sheets and guides were written. An editing date shown
+ * as "updated", never a verification date. Verification dates come only from
+ * the content-check log in checks.ts.
  */
-export const VERIFIED = "2026-10-07";
+export const FIRST_WRITTEN = "2026-10-07";
 
 // WCAG 2.2, W3C Recommendation, 12 December 2024 edition.
 const WCAG_PUBLISHED = "2024-12-12";
@@ -47,6 +49,9 @@ const criteria = {
 
 export type Criterion = keyof typeof criteria;
 
+/** Criteria whose every Shortcut statement was compared with the spec. See verification.ts. */
+const FULLY_CHECKED = new Set<Criterion>(["2.5.5", "2.5.8"]);
+
 /** Citation for a WCAG 2.2 success criterion. */
 export function wcag(sc: Criterion): Citation {
   const [title, anchor] = criteria[sc];
@@ -55,7 +60,8 @@ export function wcag(sc: Criterion): Citation {
     label: `WCAG 2.2, SC ${sc} ${title}`,
     url: `https://www.w3.org/TR/WCAG22/#${anchor}`,
     datePublished: WCAG_PUBLISHED,
-    dateVerified: VERIFIED,
+    // Only the criteria whose statements were all reviewed carry the check date.
+    dateVerified: FULLY_CHECKED.has(sc) ? contentCheckedOn("https://www.w3.org/TR/WCAG22/") : null,
   };
 }
 
@@ -64,121 +70,121 @@ export const cite = {
     sourceId: "apple",
     label: "Apple HIG, Accessibility",
     url: "https://developer.apple.com/design/human-interface-guidelines/accessibility",
-    dateVerified: VERIFIED,
+    dateVerified: contentCheckedOn("https://developer.apple.com/design/human-interface-guidelines/accessibility"),
   },
   androidTargets: {
     sourceId: "material",
     label: "Android Accessibility Help, Touch target size (cites Material Design)",
     url: "https://support.google.com/accessibility/android/answer/7101858",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   govukErrorMessage: {
     sourceId: "govuk",
     label: "GOV.UK Design System, Error message",
     url: "https://design-system.service.gov.uk/components/error-message/",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   govukErrorSummary: {
     sourceId: "govuk",
     label: "GOV.UK Design System, Error summary",
     url: "https://design-system.service.gov.uk/components/error-summary/",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   nngTooltips: {
     sourceId: "nng",
     label: "NN/g, Tooltip Guidelines",
     url: "https://www.nngroup.com/articles/tooltip-guidelines/",
     datePublished: "2019-01-27",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   nngEmptyStates: {
     sourceId: "nng",
     label: "NN/g, Designing Empty States in Complex Applications: 3 Guidelines",
     url: "https://www.nngroup.com/articles/empty-state-interface-design/",
     datePublished: "2021-09-19",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   nngTables: {
     sourceId: "nng",
     label: "NN/g, Data Tables: Four Major User Tasks",
     url: "https://www.nngroup.com/articles/data-tables/",
     datePublished: "2022-04-03",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   nngModals: {
     sourceId: "nng",
     label: "NN/g, Modal & Nonmodal Dialogs: When (& When Not) to Use Them",
     url: "https://www.nngroup.com/articles/modal-nonmodal-dialog/",
     datePublished: "2017-04-23",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   nngMethods: {
     sourceId: "nng",
     label: "NN/g, When to Use Which User-Experience Research Methods",
     url: "https://www.nngroup.com/articles/which-ux-research-methods/",
     datePublished: "2022-07-17",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   nngFiveUsers: {
     sourceId: "nng",
     label: "NN/g, Why You Only Need to Test with 5 Users",
     url: "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/",
     datePublished: "2000-03-18",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   figmaDevMode: {
     sourceId: "figma",
     label: "Figma Help, Guide to Dev Mode",
-    url: "https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode",
-    dateVerified: VERIFIED,
+    url: "https://help.figma.com/hc/en-us/articles/15023124644247-Guide-to-Dev-Mode-in-Figma",
+    dateVerified: null,
   },
   govukQuestionPages: {
     sourceId: "govuk",
     label: "GOV.UK Design System, Question pages",
     url: "https://design-system.service.gov.uk/patterns/question-pages/",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   govukButton: {
     sourceId: "govuk",
     label: "GOV.UK Design System, Button",
     url: "https://design-system.service.gov.uk/components/button/",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   govukLayout: {
     sourceId: "govuk",
     label: "GOV.UK Design System, Layout, and GOV.UK Frontend Sass API ($govuk-breakpoints)",
     url: "https://design-system.service.gov.uk/styles/layout/",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   govukColour: {
     sourceId: "govuk",
     label: "GOV.UK Design System, Colour",
     url: "https://design-system.service.gov.uk/styles/colour/",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   appleButtons: {
     sourceId: "apple",
     label: "Apple HIG, Buttons",
     url: "https://developer.apple.com/design/human-interface-guidelines/buttons",
-    dateVerified: VERIFIED,
+    dateVerified: contentCheckedOn("https://developer.apple.com/design/human-interface-guidelines/buttons"),
   },
   appleLayout: {
     sourceId: "apple",
     label: "Apple HIG, Layout",
     url: "https://developer.apple.com/design/human-interface-guidelines/layout",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   appleColor: {
     sourceId: "apple",
     label: "Apple HIG, Color",
     url: "https://developer.apple.com/design/human-interface-guidelines/color",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   appleTextFields: {
     sourceId: "apple",
     label: "Apple HIG, Text fields",
     url: "https://developer.apple.com/design/human-interface-guidelines/text-fields",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   // Material's own site could not be read for checking, so Material entries
   // cite Google's Android developer documentation for Material 3 instead.
@@ -186,90 +192,90 @@ export const cite = {
     sourceId: "material",
     label: "Android Developers, Use window size classes",
     url: "https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   androidButton: {
     sourceId: "material",
     label: "Android Developers, Material 3 Button",
     url: "https://developer.android.com/develop/ui/compose/components/button",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   androidTheming: {
     sourceId: "material",
     label: "Android Developers, Material Design 3 in Compose",
     url: "https://developer.android.com/develop/ui/compose/designsystems/material3",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   androidValidate: {
     sourceId: "material",
     label: "Android Developers, Validate input as the user types",
     url: "https://developer.android.com/develop/ui/compose/quick-guides/content/validate-input",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   sgdsTokens: {
     sourceId: "sgds",
     label: "SGDS, Token architecture",
     url: "https://www.designsystem.tech.gov.sg/foundations/token-architecture",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   sgdsBreakpoint: {
     sourceId: "sgds",
     label: "SGDS, Layout, Breakpoint",
     url: "https://www.designsystem.tech.gov.sg/foundations/layout/breakpoint",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   sgdsColour: {
     sourceId: "sgds",
     label: "SGDS, Colour",
     url: "https://www.designsystem.tech.gov.sg/foundations/colour",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   sgdsButton: {
     sourceId: "sgds",
     label: "SGDS, Button",
     url: "https://www.designsystem.tech.gov.sg/components/button",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   sgdsInput: {
     sourceId: "sgds",
     label: "SGDS, Input",
     url: "https://www.designsystem.tech.gov.sg/components/input",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   sgdsSpacing: {
     sourceId: "sgds",
     label: "SGDS, Spacing",
     url: "https://www.designsystem.tech.gov.sg/foundations/spacing",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   sgdsBorder: {
     sourceId: "sgds",
     label: "SGDS, Border",
     url: "https://www.designsystem.tech.gov.sg/foundations/border",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   sgdsElevation: {
     sourceId: "sgds",
     label: "SGDS, Elevation",
     url: "https://www.designsystem.tech.gov.sg/foundations/elevation",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   sgdsTypography: {
     sourceId: "sgds",
     label: "SGDS, Typography",
     url: "https://www.designsystem.tech.gov.sg/foundations/typography",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   govukSpacing: {
     sourceId: "govuk",
     label: "GOV.UK Design System, Spacing",
     url: "https://design-system.service.gov.uk/styles/spacing/",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
   govukTypeScale: {
     sourceId: "govuk",
     label: "GOV.UK Design System, Type scale",
     url: "https://design-system.service.gov.uk/styles/type-scale/",
-    dateVerified: VERIFIED,
+    dateVerified: null,
   },
 } satisfies Record<string, Citation>;

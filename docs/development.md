@@ -88,7 +88,12 @@ Design tokens (colour, type, radii, widths) are in `src/app/globals.css`.
 
 ## Content and verification
 
-Every claim carries a `Citation` with a `dateVerified`. `VERIFIED` in `src/data/citations.ts` is the day the content was last checked against the live pages; bump it only after re-checking. A citation with `dateVerified: null` renders as "Not yet verified".
+Shortcut records two kinds of check, and never shows a date for a check that did not happen.
+
+- **Content check.** Someone opened the source and compared Shortcut's wording with it. Record it in `src/data/verification.ts` with the URL, date, scope and method, then let the citation take its date from `contentCheckedOn(url)`. Never type a date into `dateVerified` by hand, and never set one shared date for content that was not all checked that day. A test fails if a citation's date has no matching row.
+- **Link check.** `node scripts/check-links.mjs` (after `npm run build`; behind a proxy add `NODE_USE_ENV_PROXY=1`) requests every external link in `out/` and rewrites `src/data/link-check.generated.ts`. It only says a page opened. Links it cannot reach are listed as not checked, never as broken.
+
+The UI shows "Checked against source [date]", "Link checked [date]" or "Not yet checked". The About page (`/about`) explains the statuses and lists every content check.
 
 In updates, `summary` restates the source. `whyItMatters` and `designerAction` are editorial.
 
@@ -101,7 +106,7 @@ In updates, `summary` restates the source. `whyItMatters` and `designerAction` a
 
 ## Editorial guidance
 
-- `src/data/craft.ts` holds conventions and craft guidance written by Shortcut. Each entry is labelled "Industry convention" or "Craft guidance" and shows "Shortcut editorial, reviewed [date]", never "Verified". What official sources say on the same subject sits in a separate `official` list with citations. Do not move text between the two.
+- `src/data/craft.ts` holds conventions and craft guidance written by Shortcut. Each entry is labelled "Common practice" or "Context-dependent" and shows "Shortcut editorial", never a verification date. What official sources say on the same subject sits in a separate `official` list with citations. Do not move text between the two.
 - `src/data/checks.ts` holds the Design Checks, the Before You Send It checklist and the generated-UI quality check (`aiSignals`, route `/checks/ai-look`). Signals are grouped by the real problem (spacing, hierarchy, decoration, interactions, cards, density, content, consistency, colour). Do not add a signal that penalises a style only because it is associated with AI-generated interfaces.
 - Safe Starting Points is generated from craft entries that have a `starter` field, so it cannot disagree with the cheat sheets.
 
@@ -194,11 +199,11 @@ In updates, `summary` restates the source. `whyItMatters` and `designerAction` a
 | `/in-practice` | `src/data/in-practice/*` | Fictional scenarios only. |
 | `/enterprise` | `src/data/enterprise.ts`, `src/components/enterprise` | Examples fall back to pattern demos by key. |
 | `/practice/methods` | `src/data/methods.ts` | Every method page states that stakeholder, internal and AI-simulated feedback is not research with users. |
-| `/ai/designing-for-ai` | `src/data/designing-for-ai.ts` | Each principle is labelled Established or Emerging, with the reason. No confidence percentages. |
+| `/ai/designing-for-ai` | `src/data/designing-for-ai.ts` | Each principle is labelled Common practice or Emerging, with the reason. No confidence percentages. |
 | `/singapore/conventions` | `src/data/sg-conventions.ts`, `src/lib/sg.ts` | Every point carries an authority label. Not legal advice. |
 | `/ask` | `src/data/ask-guides.ts`, `src/data/answers.ts` | Guides are pointers written in advance; no AI is called. |
 
-Reference links added in V2 carry `dateVerified: null` and show as "Not yet verified" until someone opens each page and checks it. Set a date only after doing that.
+Reference links carry `dateVerified: null` and show as "Link checked" or "Not yet checked" until someone compares the content with the page and records it in `src/data/verification.ts`.
 
 ## Tests
 

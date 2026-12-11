@@ -1,9 +1,9 @@
 import type { Citation, Guidance, Rule } from "@/types";
-import { VERIFIED, cite, wcag } from "./citations";
+import { cite, wcag } from "./citations";
 
 /**
  * Singapore guidance. `officialText`, `officialRecommendation`, `rationale`,
- * `appliesTo` and `exceptions` restate the source, checked on VERIFIED.
+ * `appliesTo` and `exceptions` restate the source.
  * `summary`, `designerTakeaway`, `accessibilityNotes` and `example` are
  * Shortcut's words and are labelled as such wherever they appear.
  */
@@ -34,7 +34,7 @@ function control(input: ControlInput): Guidance {
     requirementLevel: "requirement",
     appliesTo: DSS_APPLIES,
     dateUpdated: BD_UPDATED,
-    dateVerified: VERIFIED,
+    dateVerified: null,
     sourceUrl: BD_URL,
     ...input,
   };
@@ -52,7 +52,7 @@ function sgds(input: SgdsInput): Guidance {
     sourceType: "design-system",
     requirementLevel: "design-system-guidance",
     category: "sgds",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     ...input,
   };
 }
@@ -222,7 +222,7 @@ export const guidance: Guidance[] = [
       "Use Shortcut's WCAG-based cheat sheets as your working reference, then check the matching control in the official catalogue before sign-off.",
     keywords: "singapore accessibility a11y wcag government",
     dateUpdated: "2026-03-26",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     sourceUrl: DSS_URL,
   },
   sgds({
@@ -270,7 +270,7 @@ export const guidance: Guidance[] = [
       "Three variants: Primary action, Outline and Ghost. Four tones: Brand (default), Neutral, Danger and Fixed light. Four sizes: Extra small, Small, Medium (default) and Large. \"Use a clear action label.\" \"Do not use button for navigation when a link would be clearer.\"",
     summary: "Variant sets the hierarchy, tone sets the meaning, and medium is the size for most actions.",
     designerTakeaway: "Use one primary-variant button for the main action, and a link, not a button, when the result is navigation.",
-    accessibilityNotes: "The Button page does not state a minimum touch-target size. Use the WCAG minimum as the floor.",
+    accessibilityNotes: "The Button page does not state a minimum touch-target size. On the web, WCAG 2.5.8 asks for 24 by 24 CSS px unless an exception applies.",
     related: [wcag("2.5.8")],
     keywords: "cta action",
     sourceUrl: cite.sgdsButton.url,

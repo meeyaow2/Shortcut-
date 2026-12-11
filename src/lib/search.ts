@@ -119,7 +119,7 @@ const index: Doc[] = [
               detail: entry.summary,
               href: `/cheat-sheets/${sheet.slug}#${entry.id}`,
               context: "global",
-              contentType: entry.kind === "industry-convention" ? "Industry convention" : "Craft guidance",
+              contentType: entry.kind === "industry-convention" ? "Common practice" : "Context-dependent",
             },
             `${sheet.title} ${entry.viewportValues ? "mobile tablet laptop desktop large viewport responsive screen size " + Object.values(entry.viewportValues).join(" ") : ""} ${(entry.viewportApplicability ?? []).join(" ")} ${(entry.input ?? []).join(" ")} ${(entry.deviceReferences ?? []).map((d) => d.device + " " + d.guidance).join(" ")} ${(entry.whenToUse ?? []).join(" ")} ${entry.commonRange ?? ""} ${entry.why} ${entry.mentorNote ?? ""} ${(entry.commonMistakes ?? []).join(" ")} ${(entry.scale ?? []).map((s) => `${s.label} ${s.use}`).join(" ")} ${(entry.official ?? []).map((o) => `${o.text} ${o.citation.label}`).join(" ")}`,
             undefined,
@@ -149,34 +149,34 @@ const index: Doc[] = [
   ]),
   ...designChecks.map((c) =>
     doc(
-      { type: "check", id: c.id, title: c.title, detail: `${c.category}. ${c.failure}`, href: `/checks#${c.id}`, context: "global", contentType: "Craft guidance" },
+      { type: "check", id: c.id, title: c.title, detail: `${c.category}. ${c.failure}`, href: `/checks#${c.id}`, context: "global", contentType: "Context-dependent" },
       `${c.why} ${c.fix} ${c.deeper} check`,
     ),
   ),
   ...aiSignals.map((s) =>
     doc(
-      { type: "check", id: s.id, title: `Generated-UI quality: ${s.label}`, detail: s.instead, href: `/checks/ai-look#${s.id}`, context: "global", contentType: "Craft guidance" },
+      { type: "check", id: s.id, title: `Generated-UI quality: ${s.label}`, detail: s.instead, href: `/checks/ai-look#${s.id}`, context: "global", contentType: "Context-dependent" },
       `${s.why} ${s.group} ai generated look ui design template generic`,
     ),
   ),
   doc(
-    { type: "cheatsheet", id: "iphone-duo", title: "Designing for iPhone Duo", detail: "Apple gives the outer display a compact width layout and the inner display a regular width one. Physical pixels are not the CSS viewport.", href: "/cheat-sheets/foldables#iphone-duo", context: "global", contentType: "Craft guidance" },
+    { type: "cheatsheet", id: "iphone-duo", title: "Designing for iPhone Duo", detail: "Apple gives the outer display a compact width layout and the inner display a regular width one. Physical pixels are not the CSS viewport.", href: "/cheat-sheets/foldables#iphone-duo", context: "global", contentType: "Context-dependent" },
     "apple hig foldable folding fold closed open outer inner display continuity hinge dual pane split view toolbar tab bar side vertical controls viewport resolution pixels",
   ),
   doc(
-    { type: "cheatsheet", id: "component-viewports", title: "Same component, different viewports", detail: "How cards, buttons, inputs, modals, navigation, tables, tabs, drawers and search change from mobile to tablet to desktop.", href: "/cheat-sheets/responsive-design#components", context: "global", contentType: "Industry convention" },
+    { type: "cheatsheet", id: "component-viewports", title: "Same component, different viewports", detail: "How cards, buttons, inputs, modals, navigation, tables, tabs, drawers and search change from mobile to tablet to desktop.", href: "/cheat-sheets/responsive-design#components", context: "global", contentType: "Common practice" },
     "responsive mobile tablet desktop search tabs card button input modal navigation table drawer viewport",
   ),
   doc(
-    { type: "cheatsheet", id: "test-matrix", title: "Responsive test matrix", detail: "320, 375, 390, 430, 768, 820, 1024, 1280, 1440 and 1920 px, foldable closed and open, and the widths between.", href: "/cheat-sheets/responsive-design#test-matrix", context: "global", contentType: "Craft guidance" },
+    { type: "cheatsheet", id: "test-matrix", title: "Responsive test matrix", detail: "320, 375, 390, 430, 768, 820, 1024, 1280, 1440 and 1920 px, foldable closed and open, and the widths between.", href: "/cheat-sheets/responsive-design#test-matrix", context: "global", contentType: "Context-dependent" },
     "responsive widths test testing breakpoints qa viewport foldable",
   ),
   doc(
-    { type: "check", id: "ai-look", title: "Generated-UI quality check", detail: "Spacing, hierarchy, decoration, interaction, density and colour problems common in generated UI, and what to try instead.", href: "/checks/ai-look", context: "global", contentType: "Craft guidance" },
+    { type: "check", id: "ai-look", title: "Generated-UI quality check", detail: "Spacing, hierarchy, decoration, interaction, density and colour problems common in generated UI, and what to try instead.", href: "/checks/ai-look", context: "global", contentType: "Context-dependent" },
     "ai look generated generic template design dashboard screen signals why does my ui look ai generated quality",
   ),
   doc(
-    { type: "check", id: "before-you-send-it", title: "Before You Send It checklist", detail: "A final design QA before your design lead sees it.", href: "/checks/before-you-send-it", context: "global", contentType: "Craft guidance" },
+    { type: "check", id: "before-you-send-it", title: "Before You Send It checklist", detail: "A final design QA before your design lead sees it.", href: "/checks/before-you-send-it", context: "global", contentType: "Context-dependent" },
     `handoff qa review ${beforeYouSendIt.map((section) => `${section.title} ${section.items.map((i) => i.label).join(" ")}`).join(" ")}`,
   ),
   ...systems
@@ -331,7 +331,7 @@ const index: Doc[] = [
   ),
   ...aiWorkflows.map((w) =>
     doc(
-      { type: "workflow", id: w.id, title: "AI for " + w.stage.toLowerCase(), detail: w.useWhen, href: "/ai/workflow#" + w.id, context: "global", contentType: "Craft guidance" },
+      { type: "workflow", id: w.id, title: "AI for " + w.stage.toLowerCase(), detail: w.useWhen, href: "/ai/workflow#" + w.id, context: "global", contentType: "Context-dependent" },
       [w.goodUse, w.weakUse, w.commonFailure, w.inputNeeded.join(" "), w.designerOwns.join(" "), "ai workflow ux"].join(" "),
     ),
   ),
@@ -343,7 +343,7 @@ const index: Doc[] = [
   ),
   ...lessons.map((l) =>
     doc(
-      { type: "workflow", id: l.id, title: "Lesson: " + l.title, detail: l.takeaway, href: "/ai/learn#" + l.id, context: "global", contentType: "Craft guidance" },
+      { type: "workflow", id: l.id, title: "Lesson: " + l.title, detail: l.takeaway, href: "/ai/learn#" + l.id, context: "global", contentType: "Context-dependent" },
       l.points.join(" ") + " ai learn",
     ),
   ),
@@ -484,7 +484,7 @@ index.push(
   ),
   ...conventions.map((c) =>
     doc(
-      { type: "guidance", id: `sg-${c.id}`, title: c.title, detail: c.summary, href: `/singapore/conventions#${c.id}`, context: "sg", contentType: "Local convention" },
+      { type: "guidance", id: `sg-${c.id}`, title: c.title, detail: c.summary, href: `/singapore/conventions#${c.id}`, context: "sg", contentType: "Local common practice" },
       [...c.points.map((p) => p.text), ...(c.examples ?? []), "singapore local sg"].join(" "),
     ),
   ),

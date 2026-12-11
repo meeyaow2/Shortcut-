@@ -7,7 +7,9 @@
  * target's circle (there are also exceptions for inline links, equivalent
  * controls, user-agent controls and essential presentation).
  * WCAG 2.2 SC 2.5.5 Target Size (Enhanced), level AAA: at least 44 by 44.
- * Apple's Human Interface Guidelines: at least 44 by 44 points.
+ * Apple's Human Interface Guidelines: Buttons says, as a general rule, a hit
+ * region of at least 44 by 44 pt; Accessibility lists 44 by 44 pt as the default
+ * control size on iOS and iPadOS, with a 28 by 28 pt minimum.
  * Material Design: touch targets of at least 48 by 48 dp.
  */
 
@@ -49,7 +51,7 @@ export function checkTarget(width: number, height: number, gap: number): TargetC
       kind: "WCAG success criterion",
       result: bigEnough || spaced ? "pass" : "fail",
       detail: bigEnough
-        ? "The target is at least 24 by 24."
+        ? "The target is at least 24 by 24. This checks size and spacing only; the page as a whole still needs testing against every criterion."
         : spaced
           ? `Smaller than 24 by 24, but passes through the spacing exception: ${smallest} px plus a ${g} px gap gives at least 24 px between centres.`
           : `Smaller than 24 by 24, and ${smallest} px plus a ${g} px gap is under 24 px between centres. Enlarge the target or add ${Math.ceil(24 - smallest - g)} px of space.`,
@@ -68,7 +70,7 @@ export function checkTarget(width: number, height: number, gap: number): TargetC
       requirement: "44 × 44 pt",
       kind: "Platform guidance",
       result: w >= 44 && h >= 44 ? "pass" : "fail",
-      detail: "Apple recommends a hit target of at least 44 by 44 points for controls on iOS and iPadOS.",
+      detail: "Apple's guidance, not a WCAG requirement: as a general rule a button needs a hit region of at least 44 by 44 pt. The default control size on iOS and iPadOS is 44 by 44 pt, with a 28 by 28 pt minimum.",
     },
     {
       id: "material",

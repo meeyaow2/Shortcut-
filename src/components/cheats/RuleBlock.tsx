@@ -63,7 +63,7 @@ export function ComparisonTable({ comparison }: { comparison: Comparison }) {
                   <p className="text-sm text-ink-2">{row.qualifier}</p>
                   <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
                     <AuthorityLabel authority={citationAuthority(row.citation)} />
-                    <FreshnessStatus dateVerified={row.citation.dateVerified} />
+                    <FreshnessStatus dateVerified={row.citation.dateVerified} urls={[row.citation.url]} />
                   </p>
                 </li>
               ))}
@@ -132,7 +132,7 @@ export function ComparisonTable({ comparison }: { comparison: Comparison }) {
                       <AuthorityLabel authority={citationAuthority(row.citation)} />
                     </td>
                     <td className="px-4 py-3">
-                      <FreshnessStatus dateVerified={row.citation.dateVerified} />
+                      <FreshnessStatus dateVerified={row.citation.dateVerified} urls={[row.citation.url]} />
                     </td>
                   </tr>
                 ))}
