@@ -121,7 +121,9 @@ Measured by \`npm run bench:search:perf -- --write\` on ${date}, in Node on the 
 | Query time, 95th percentile | ${measured.queryP95Ms} ms |
 ${routes.map((r) => `| JavaScript loaded first on \`${r}\`, gzipped | ${measured.jsKb[r] ?? "not built"} KB |`).join("\n")}
 
-Budgets are in [perf-budget.json](perf-budget.json). A search change that goes over a budget needs an explanation in its PR, or it is not merged.
+Budgets are in [perf-budget.json](perf-budget.json). They are regression guardrails, approved on 11 Dec 2026, not performance goals. A change that goes over a limit is reported in its PR with an explanation; limits are not raised silently.
+
+**Node is not the browser.** Load and query times here come from Node on a development machine. They show whether a change made search slower, not how fast it feels on a phone. Browser and mobile performance have not been measured.
 `,
   );
   console.log(`Wrote ${DIR}/perf.md`);
