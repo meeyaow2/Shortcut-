@@ -208,6 +208,7 @@ export type ContextFilter = "all" | Context;
 export type SourceType =
   | "standard"
   | "government-control"
+  | "platform"
   | "design-system"
   | "guideline"
   | "research"

@@ -7,6 +7,14 @@ One entry per decision, newest first.
 
 ---
 
+### 2026-12-11. Refine the guidance types
+
+- **Decision.** Supersedes "One classification vocabulary" below. Comparison tables call the column "Guidance type". The legend has two groups.
+  - **From published sources:** Formal standard; Government requirement (or Government recommendation); Platform guidance (Apple, Google); Design-system guidance; Practitioner insight; Published guidance. Two further types appear where they apply: Voluntary framework (for example NIST AI RMF) and Company case study.
+  - **Shortcut editorial:** Common practice; Context-dependent; Emerging.
+- **Why.** Platform recommendations, such as Apple's 44 pt, were labelled the same as an organisation's design system, and a voluntary framework was labelled a formal standard.
+- **Made by.** The author (refinements requested on meeyaow2/Shortcut-#4).
+
 ### 2026-12-11. Merge the Save fix, search benchmark and product documents; refine the credibility PR
 
 - **Decision.** Merge meeyaow2/Shortcut-#3, meeyaow2/Shortcut-#5 and meeyaow2/Shortcut-#6. Refine meeyaow2/Shortcut-#4 before it merges:

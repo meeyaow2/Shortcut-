@@ -28,9 +28,9 @@ export function TouchTargetsTool() {
             </div>
           </div>
           <div>
-            <label htmlFor={id + "g"} className={labelClass}>Space to the nearest other target (px)</label>
+            <label htmlFor={id + "g"} className={labelClass}>Space to the nearest other target (CSS px)</label>
             <input id={id + "g"} type="number" min={0} max={80} value={gap} onChange={(e) => setGap(Number(e.target.value))} className={fieldClass} />
-            <p className="mt-1 text-sm text-ink-2">Measure the clickable area, not the visible icon. At default zoom, an iOS point and an Android dp are roughly the same size as a CSS pixel.</p>
+            <p className="mt-1 text-sm text-ink-2">Measure the clickable area, not the visible icon. This checker uses CSS px for the web. iOS points and Android dp are different units, defined by each platform, so for native apps use the platform&rsquo;s own guidance.</p>
           </div>
         </div>
       </Panel>

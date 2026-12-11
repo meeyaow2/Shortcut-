@@ -62,6 +62,7 @@ export function ComparisonTable({ comparison }: { comparison: Comparison }) {
                   </div>
                   <p className="text-sm text-ink-2">{row.qualifier}</p>
                   <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <span className="sr-only">Guidance type: </span>
                     <AuthorityLabel authority={citationAuthority(row.citation)} />
                     <FreshnessStatus dateVerified={row.citation.dateVerified} urls={[row.citation.url]} />
                   </p>
@@ -72,14 +73,14 @@ export function ComparisonTable({ comparison }: { comparison: Comparison }) {
         ))}
       </div>
       <div className="hidden overflow-x-auto md:block">
-        <table className="w-full min-w-[40rem] border-collapse text-left">
+        <table className="w-full min-w-[38rem] border-collapse text-left">
           <caption className="sr-only">{comparison.caption}</caption>
           <thead>
             <tr className="bg-wash text-sm text-ink-2">
               <th scope="col" className="px-4 py-2 font-semibold">Source</th>
               <th scope="col" className="px-4 py-2 font-semibold">Guidance</th>
-              {drawable && <th scope="col" className="whitespace-nowrap px-4 py-2 font-semibold">To scale</th>}
-              <th scope="col" className="px-4 py-2 font-semibold">Weight</th>
+              {drawable && <th scope="col" className="px-4 py-2 font-semibold">Relative size</th>}
+              <th scope="col" className="px-4 py-2 font-semibold">Guidance type</th>
               <th scope="col" className="px-4 py-2 font-semibold">Checked</th>
             </tr>
           </thead>
@@ -104,7 +105,7 @@ export function ComparisonTable({ comparison }: { comparison: Comparison }) {
                         {row.label}
                       </ExternalLink>
                     </th>
-                    <td className="min-w-64 px-4 py-3">
+                    <td className="min-w-56 px-4 py-3">
                       {isFigure(row) ? (
                         <span className="font-display text-2xl font-semibold tabular-nums">{row.value}</span>
                       ) : (
@@ -129,10 +130,10 @@ export function ComparisonTable({ comparison }: { comparison: Comparison }) {
                       </td>
                     )}
                     <td className="px-4 py-3">
-                      <AuthorityLabel authority={citationAuthority(row.citation)} />
+                      <AuthorityLabel authority={citationAuthority(row.citation)} wrap />
                     </td>
                     <td className="px-4 py-3">
-                      <FreshnessStatus dateVerified={row.citation.dateVerified} urls={[row.citation.url]} />
+                      <FreshnessStatus dateVerified={row.citation.dateVerified} urls={[row.citation.url]} wrap />
                     </td>
                   </tr>
                 ))}

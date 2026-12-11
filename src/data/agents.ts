@@ -167,7 +167,7 @@ export const confidentWrong: ConfidentWrong[] = [
     problem: "It mixes three sources and attaches Apple's number to WCAG.",
     actual: [
       { who: "WCAG 2.2, Level AA", says: "At least 24 by 24 CSS pixels, with exceptions.", citation: wcag("2.5.8"), kind: "Standard" },
-      { who: "WCAG 2.2, Level AAA", says: "44 by 44 CSS pixels. AAA is rarely the level a product is held to.", citation: wcag("2.5.5"), kind: "Standard" },
+      { who: "WCAG 2.2, Level AAA", says: "44 by 44 CSS pixels, with four exceptions. This is the stricter Level AAA.", citation: wcag("2.5.5"), kind: "Standard" },
       { who: "Apple", says: "A hit region of at least 44 × 44 pt.", citation: cite.appleButtons, kind: "Platform guidance" },
       { who: "Android", says: "Touch targets of at least 48 × 48 dp.", citation: cite.androidTargets, kind: "Platform guidance" },
     ],

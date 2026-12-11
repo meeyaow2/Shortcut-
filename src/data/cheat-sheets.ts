@@ -9,10 +9,10 @@ import { getGuidance, guidanceCitation, guidanceRule } from "./guidance";
 
 const touchTargets: Comparison = {
   caption: "Touch target guidance by source",
-  note: "Squares are drawn at 1 unit = 1 CSS px. CSS px, pt and dp are each platform's density-independent unit, so the sizes are comparable but not identical on a given device.",
+  note: "CSS px (web), pt (Apple) and dp (Android) are different units, each defined by its own platform. The squares compare the nominal numbers only, drawn at 1 unit = 1 CSS px on this screen. Equal numbers in different units are not guaranteed to be the same physical size on a device.",
   rows: [
-    { sourceId: "wcag", label: "WCAG 2.2 (AA)", value: "24 × 24", unit: "CSS px", qualifier: "Minimum. Exceptions include spaced, inline and equivalent targets", size: 24, citation: wcag("2.5.8") },
-    { sourceId: "wcag", label: "WCAG 2.2 (AAA)", value: "44 × 44", unit: "CSS px", qualifier: "Enhanced", size: 44, citation: wcag("2.5.5") },
+    { sourceId: "wcag", label: "WCAG 2.2 (AA)", value: "24 × 24", unit: "CSS px", qualifier: "Minimum. Five exceptions: spacing, equivalent, inline, user agent control and essential. See the criterion", size: 24, citation: wcag("2.5.8") },
+    { sourceId: "wcag", label: "WCAG 2.2 (AAA)", value: "44 × 44", unit: "CSS px", qualifier: "Enhanced. Four exceptions: equivalent, inline, user agent control and essential. See the criterion", size: 44, citation: wcag("2.5.5") },
     { sourceId: "apple", label: "Apple, iOS and iPadOS", value: "44 × 44", unit: "pt", qualifier: "Default control size. Minimum is 28 × 28 pt", size: 44, citation: cite.appleAccessibility },
     { sourceId: "material", label: "Android / Material", value: "48 × 48", unit: "dp", qualifier: "Recommended, with 8 dp or more between targets", size: 48, citation: cite.androidTargets },
     { sourceId: "sgds", label: "SGDS, Button", value: "Not stated", qualifier: "The Button page gives no minimum touch-target size", citation: cite.sgdsButton },

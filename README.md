@@ -110,7 +110,7 @@ npm run build
 
 ## Feedback
 
-Shortcut is a personal portfolio project that I design and maintain on my own, so there is no formal contribution process. If you notice a broken link, an outdated source or an error, opening an issue is the most helpful thing you can do. Please open an issue before starting a pull request, so we can agree on the change first.
+Shortcut is an independent project that I design and maintain on my own, so there is no formal contribution process. If you notice a broken link, an outdated source or an error, opening an issue is the most helpful thing you can do. Please open an issue before starting a pull request, so we can agree on the change first.
 
 ## Licence
 

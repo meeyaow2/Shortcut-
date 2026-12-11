@@ -32,6 +32,7 @@ export const systemCite = {
   adsTokens: at("atlassian", "Atlassian Design System, Design tokens", "https://atlassian.design/foundations/tokens/design-tokens"),
   rovo: at("atlassian", "Atlassian Design System, Rovo UI", "https://atlassian.design/rovo-ui"),
   rovoGuidelines: at("atlassian", "Atlassian Design System, AI interaction guidelines", "https://atlassian.design/rovo-ui/ai-interaction-guidelines"),
+  // The www.atlassian.com posts below could not be reached from the checking environment, so their figures are not yet checked.
   adsStructured: at("atlassian", "Atlassian, Teaching AI to speak our design language", "https://www.atlassian.com/blog/ai-at-work/teaching-ai-to-speak-our-design-language", "2026-06-02"),
   adsDesignMd: at("atlassian", "Atlassian, DESIGN.md is here: what we learned testing portable design context in practice", "https://www.atlassian.com/blog/ai-at-work/atlassians-design-md-is-here-what-we-learned-testing-portable-design-context-in-practice", "2026-06-15"),
   adsCli: at("atlassian", "Atlassian, Giving AI agents design system context from the terminal", "https://www.atlassian.com/blog/ai-at-work/giving-ai-agents-design-system-context-from-the-terminal-what-we-learned-building-a-cli", "2026-09-16"),
@@ -404,7 +405,7 @@ export const caseStudies: CaseStudy[] = [
       "It broke the guidance into consistent, machine-readable chunks with schemas for components, icons, tokens, lint rules and foundations, kept alongside the code.",
       "Each schema covers usage, code examples, props, content standards and accessibility requirements.",
       "The same source generates its MCP server, its agent skill and its DESIGN.md files.",
-      "Atlassian reports that agents using it produced 4.9% more accurate code with 11% fewer errors and finished tasks 34% faster than agents without it.",
+      "In its own tests, Atlassian reports that agents using it produced 4.9% more accurate code with 11% fewer errors and finished tasks 34% faster than agents without it. These are the company's figures for its own system.",
       "It says unstructured sources led to outdated patterns, missed accessibility requirements and invented components.",
     ],
     lesson:
@@ -420,7 +421,7 @@ export const caseStudies: CaseStudy[] = [
       "The first part lists design tokens in machine-readable form. The second is guidance for people and agents on colour, spacing, layout, elevation and components.",
       "Atlassian's summary of the problem it addresses: \"Generic in, generic out.\"",
       "In a one-shot demo in Figma Make, the file moved output from generic to recognisably Atlassian.",
-      "In a production test it used about 92% more tokens than the baseline and varied more between runs. Atlassian says these results are not conclusive.",
+      "In Atlassian's production test it used about 92% more tokens than the baseline and varied more between runs. Atlassian says these results are not conclusive.",
       "Agents given DESIGN.md were more likely to re-create components than use the existing library.",
       "Atlassian suggests it for art direction, quick prototyping and theming, and MCP servers or skills with lint rules for production work.",
     ],
@@ -437,7 +438,7 @@ export const caseStudies: CaseStudy[] = [
       "All three draw on one structured source, so they stay in step.",
       "The context covers component APIs and usage guidance, tokens, icons, accessibility guidance and lint rules.",
       "It added the command-line tool because many agents have no MCP client but can run a command.",
-      "Atlassian reports tasks finished about 8% faster with about 8% fewer tokens using it.",
+      "In its own tests, Atlassian reports tasks finished about 8% faster with about 8% fewer tokens using it.",
       "Its advice includes keeping these interfaces in sync, and reading agent transcripts alongside the metrics.",
     ],
     lesson:

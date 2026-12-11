@@ -39,7 +39,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <Link href="/about" className="inline-flex min-h-11 items-center font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink md:min-h-0">
                 About Shortcut and how content is checked
               </Link>
-              <span className="inline-flex min-h-11 items-center whitespace-nowrap md:min-h-0">A portfolio prototype.</span>
+              <span className="inline-flex min-h-11 items-center md:min-h-0">An independent design reference project.</span>
             </p>
           </div>
         </footer>
