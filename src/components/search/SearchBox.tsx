@@ -8,6 +8,7 @@ import { useContentContext } from "@/hooks/useLibrary";
 import { useSearchModule } from "@/hooks/useSearch";
 import { useStore } from "@/hooks/useStore";
 import { addSearch, searchesStore } from "@/lib/personal";
+import { bestMatchCount } from "@/lib/search-shared";
 import { suggestedSearches } from "@/data/suggestions";
 import { Keycap } from "../ui/primitives";
 import { SearchResults } from "./SearchResults";
@@ -48,6 +49,7 @@ export function SearchBox({ variant, placeholder = "Search patterns, WCAG, tools
     [mod, trimmed, variant, context],
   );
   const total = outcome?.total ?? 0;
+  const bestCount = bestMatchCount(total, "dropdown");
   const hasQuery = trimmed.length > 0;
   const showPanel = open;
 
@@ -159,7 +161,7 @@ export function SearchBox({ variant, placeholder = "Search patterns, WCAG, tools
           {outcome.corrected.map((c) => `“${c.from}”`).join(", ")} exactly.
         </p>
       )}
-      <SearchResults results={outcome.results} terms={outcome.highlight} query={trimmed} onNavigate={onDone} />
+      <SearchResults results={outcome.results} terms={outcome.highlight} query={trimmed} onNavigate={onDone} bestCount={bestCount} />
       <Link
         href={`/search?q=${encodeURIComponent(trimmed)}`}
         onClick={() => {
@@ -253,7 +255,7 @@ export function SearchBox({ variant, placeholder = "Search patterns, WCAG, tools
       </p>
       {/* Tells screen-reader users how many results the live list holds. */}
       <p role="status" className="sr-only">
-        {hasQuery && outcome ? `${total} result${total === 1 ? "" : "s"}` : ""}
+        {hasQuery && outcome ? `${total} result${total === 1 ? "" : "s"}${bestCount > 0 ? `, best ${bestCount} first` : ""}` : ""}
       </p>
       {panel}
     </div>

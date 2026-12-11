@@ -8,7 +8,7 @@ import { EmptyState, PageHeader } from "@/components/ui/primitives";
 import { NothingFound } from "@/components/visual/Diagrams";
 import { ContextNotice } from "@/components/layout/ContextSwitch";
 import { useContentContext } from "@/hooks/useLibrary";
-import { searchDetailed } from "@/lib/search";
+import { bestMatchCount, searchDetailed } from "@/lib/search";
 import { useEffect } from "react";
 import { addSearch, searchesStore } from "@/lib/personal";
 
@@ -42,7 +42,7 @@ function Results() {
           </p>
         )}
         {total > 0 ? (
-          <SearchResults results={results} terms={highlight} query={query} />
+          <SearchResults results={results} terms={highlight} query={query} bestCount={bestMatchCount(total, "page")} />
         ) : (
           query && (
             <div className="mx-3">

@@ -75,6 +75,8 @@ Each step is its own small PR, measured on its own. It is merged only if both qu
   - *Search page:* 3 to 5 matches, depending on how many results there are.
   - *Search box dropdown:* the top 3.
 - **No duplicates.** A result shown in Best matches is not repeated in its group below.
+- **How they are chosen (as built).** Results scoring at least half the top score, kept in the usual display order, which puts patterns, tools and cheat sheets ahead of prompts, answers and news. Pure score order was tried first. It fixed two queries but pushed "error message" from 1st to 6th, because loosely related items repeated the query words in their titles. Bands of 0.5 and 0.6 gave the same results; 0.5 was chosen as the less aggressive. The band was chosen against the benchmark, never the holdout.
+- **Counts.** None when there are fewer than 4 results. The page shows 3 to 5 (one per three results, capped at 5); the dropdown shows 3.
 - **Accessibility.** The block has its own heading. Its result count goes through the existing live region, and keyboard order in the dropdown follows what is shown.
 - **Expected effect.** design handoff, grid columns and stakeholder disagrees, and possibly the sections query. The holdout query dashboard layout may also change, but it is not tuned for.
 

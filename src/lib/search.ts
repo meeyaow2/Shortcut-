@@ -560,7 +560,7 @@ export function searchDetailed(query: string, limitPerGroup = 6, context: Contex
   const highlightWords = [...new Set(expanded.flatMap((e) => e.alternatives.map((a) => a.word)))];
   const named = VIEWPORT_WORDS.find((word) => terms.includes(word));
   let total = 0;
-  for (const { doc: d } of scored) {
+  for (const { doc: d, score } of scored) {
     if (results[d.type].length >= limitPerGroup) continue;
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { titleText, bodyText, rawBody, requires, viewportTitles, ...hit } = d;
@@ -569,7 +569,7 @@ export function searchDetailed(query: string, limitPerGroup = 6, context: Contex
     // Bodies end with plain keyword lists for matching; those make poor snippets, so only prose is shown.
     const extra = candidate && /[A-Z]/.test(candidate) && /[.,;:]/.test(candidate) ? candidate : undefined;
     // "mobile card padding" should show the mobile value, not the general one.
-    results[d.type].push({ ...hit, title: named && viewportTitles?.[named] ? viewportTitles[named] : hit.title, snippet: extra });
+    results[d.type].push({ ...hit, title: named && viewportTitles?.[named] ? viewportTitles[named] : hit.title, snippet: extra, score });
     total++;
   }
   return { results, highlight: highlightWords, corrected, total };

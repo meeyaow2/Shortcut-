@@ -43,3 +43,30 @@ test("development queries are kept apart from the benchmark and holdout", () => 
   assert.equal(benchmark.length, 25);
   assert.equal(holdout.length, 15);
 });
+
+test("Best matches: 3 to 5 on the page, 3 in the dropdown, none for a handful", async () => {
+  const { bestMatchCount } = await import("@/lib/search-shared");
+  assert.equal(bestMatchCount(3, "page"), 0);
+  assert.equal(bestMatchCount(4, "page"), 3);
+  assert.equal(bestMatchCount(12, "page"), 4);
+  assert.equal(bestMatchCount(100, "page"), 5);
+  assert.equal(bestMatchCount(3, "dropdown"), 0);
+  assert.equal(bestMatchCount(100, "dropdown"), 3);
+});
+
+test("Best matches are strong matches, listed once, and nothing is lost", async () => {
+  const { BEST_BAND, displayLayout } = await import("@/lib/search-shared");
+  for (const q of ["error message", "design handoff", "form", "chatbot"]) {
+    const { results, total } = searchDetailed(q, 50, "all");
+    const all = displayOrder(results, "all");
+    const { best, blocks } = displayLayout(results, "all", 5);
+    const rest = blocks.flatMap((b) => b.groups.flatMap((g) => g.hits));
+    assert.equal(best.length + rest.length, total, q);
+    for (const hit of best) assert.ok(!rest.includes(hit), `${q}: ${hit.title} listed twice`);
+    const top = Math.max(...all.map((h) => h.score ?? 0));
+    for (const hit of best) assert.ok((hit.score ?? 0) >= BEST_BAND * top, q);
+    // Best matches keep the usual display order among themselves.
+    const positions = best.map((hit) => all.indexOf(hit));
+    assert.deepEqual(positions, [...positions].sort((a, b) => a - b), q);
+  }
+});
