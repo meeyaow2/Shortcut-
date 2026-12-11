@@ -10,6 +10,7 @@ These documents record what Shortcut is for, what is known about it, what is onl
 | [competitive-analysis.md](competitive-analysis.md) | What the alternatives do well and where Shortcut might complement them |
 | [research-plan.md](research-plan.md) | Interviews and usability evaluation: questions, tasks, consent and data handling |
 | [roadmap.md](roadmap.md) | Prioritised roadmap and backlog, including the Updates proposal and measurement |
+| [search-plan.md](search-plan.md) | Implementation plan for the search improvement milestone (proposal) |
 | [decisions.md](decisions.md) | Dated log of product decisions |
 
 The search benchmark has its own folder: [`benchmarks/search`](../../benchmarks/search/README.md).

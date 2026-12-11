@@ -1,0 +1,145 @@
+# Search improvement: implementation plan
+
+**Status: Proposal, for review.** Nothing in this plan has been built. It covers milestone M3 (Findability) in [roadmap.md](roadmap.md) and the proposal in [`benchmarks/search`](../../benchmarks/search/README.md).
+
+## Goal and limits
+
+**Goal.** People find the right guidance in the words they actually use, and when Shortcut has nothing, they can tell why.
+
+**Limits.**
+- No new major features, no information-architecture changes, no analytics, no search logging, no backend, no paid service and no new runtime dependency.
+- Search stays in the browser, using the existing index in `src/lib/search.ts`.
+- Ask UX uses the same `searchDetailed` function, so every change is checked there too.
+
+## How success is measured
+
+**Automated check.** These are scripted relevance scores, not evidence about users.
+
+| Measure | Baseline (11 Dec 2026) | Target |
+|---|---|---|
+| Benchmark, relevant result in the top 3 | 17 of 25 | 23 of 25 |
+| Holdout, the same rule | 11 of 15 | Reported, not targeted |
+| Queries that pass today | 17 + 11 | All still pass (no regressions) |
+| Broad results (over 50 for a short query) | 1 (chatbot) | 0 |
+
+- **Fixed rules.** The method, the 25 benchmark queries and the 15 holdout queries stay exactly as they are. Nothing is added or tuned because of a holdout query.
+- **No slack in the target.** Date picker and onboarding are content gaps, so reaching 23 of 25 requires all six other failures to be fixed. A clear empty state counts as done for the two gaps.
+- **Evidence about users.** Usability task 7 in [research-plan.md](research-plan.md) observes real search wording. Only research can show whether people find things more easily.
+
+## Why the 8 failures fail
+
+| Query | Cause | Kind | Planned fix |
+|---|---|---|---|
+| design handoff | Weak pattern matches are shown above the handoff tool and checklist, because groups are shown in a fixed order | Ranking | Step 2 |
+| grid columns | "Columns" on the layout cheat sheet is 5th, below patterns | Ranking | Step 2 |
+| stakeholder disagrees | Practice guides are shown before Design in Practice | Ranking | Step 2 |
+| how much space between sections | "sections" matches accordion and tabs patterns; "Section spacing" is a cheat-sheet entry, not a page title | Ranking and indexing | Steps 2 and 5 |
+| label placement | "placement" appears nowhere, and every word must match, so there are no results | Vocabulary | Step 3 |
+| dark mode | Figma variable modes rank first. Colour guidance does not say "dark mode" | Vocabulary, possibly content | Step 4 (only if a page covers dark themes) |
+| date picker | No page covers date pickers | Content gap | Step 6 |
+| onboarding | No first-run content | Content gap | Step 6 |
+
+## Steps
+
+Each step is its own small PR, measured on its own. It is merged only if both query sets show no regressions.
+
+### Step 1. Better measurement (no change to search)
+
+- **Report changes.** Add `npm run bench:search -- --compare`, which lists any query whose outcome or rank changed against `results.md`. A pass that turns into a fail stops the PR.
+- **Label each failure.** Each failure gets one kind:
+  - **Content gap:** the query is flagged in `queries.ts`.
+  - **Vocabulary:** no relevant page is returned at all.
+  - **Ranking:** a relevant page is returned, but below third.
+
+  This makes it clear whether a fix belongs in content or in search. It adds a column to the report and does not change the pass rule.
+- **Performance budget.** Record, in `benchmarks/search/perf.md`:
+  - time to build the index
+  - median and 95th-percentile query time over all 40 queries, in Node
+  - gzipped JavaScript on `/search` and `/ask` (about 460 KB today)
+- **Shared page order.** Move the code that puts results in page order into one function that the page and the benchmark both use. The rule "score what the page shows" stays the same; the benchmark then cannot drift from the page.
+
+### Step 2. Best matches
+
+- **What.** Above the grouped results, show a "Best matches" block of the top 3 to 5 results by score, from any group. The groups stay below, unchanged, so nothing is removed or moved.
+- **Where.** The search page, and the top of the search box dropdown.
+- **Accessibility.** The block has its own heading. Its result count goes through the existing live region, and keyboard order in the dropdown follows what is shown.
+- **Expected effect.** design handoff, grid columns and stakeholder disagrees, and possibly the sections query. The holdout query dashboard layout may also change, but it is not tuned for.
+
+### Step 3. Partial matches, labelled as such
+
+- **When.** The strict "every word must match" search returns fewer than 3 results.
+- **What.** Search again, requiring all but one meaningful word. Show those results below any strict matches, with a note: "Nothing matched 'placement'. Showing results for 'label'."
+- **Why it is safe.** Strict matches always rank first, so queries that pass today cannot lose their top results. The benchmark confirms this.
+- **Expected effect.** label placement.
+
+### Step 4. Word forms, synonyms and abbreviations
+
+- **Hyphens.** Join hyphenated compounds both ways, as a general rule: auto-save and autosave, e-mail and email, sign-up and signup.
+- **Synonyms.** Each one is traced to a page that actually uses the term. A unit test fails if a synonym points to a word that is not in the index.
+
+  | Term | Maps to | Condition |
+  |---|---|---|
+  | dark mode | dark theme | Only if the colour cheat sheet or another page covers dark themes; otherwise it is a content gap |
+  | IA | information architecture | |
+  | CTA | button | Already mapped; check it |
+  | a11y | accessibility | Already mapped |
+- **Excluded.** Stem pairs found only through the holdout diagnosis, such as competitor and competitive, are not added. Adding them would tune against the holdout.
+- **Expected effect.** dark mode, if content supports it.
+
+### Step 5. Index cheat-sheet entry titles
+
+- **What.** Give entries such as "Section spacing" and "Columns" title weight and their own anchors, so a query can land on the entry and not only the sheet.
+- **Cost.** This enlarges the index. The Step 1 budget decides whether it is acceptable.
+- **Expected effect.** how much space between sections and grid columns (supporting Step 2).
+
+### Step 6. Unsuccessful searches
+
+- **Name the word.** Say which word matched nothing.
+- **Closest pages.** Offer the closest page titles, using the existing typo-correction vocabulary.
+- **Ask UX.** Keep "Ask UX instead".
+- **Known gaps.** For a small, reviewed list of gaps in a data file (date picker and onboarding to start with), say plainly that Shortcut does not cover the topic yet and link the nearest related guidance, such as forms and empty states. No content is invented to fill a gap.
+- **Content decision.** Whether to write date-picker or onboarding guidance is a separate roadmap decision.
+
+### Step 7. Broad results
+
+- **What.** For short queries with more than 50 results, show Best matches and collapse each group to its top 2, with "Show more".
+- **Expected effect.** Clears chatbot's broad flag.
+
+## Natural-language queries
+
+Question-style searches ("how much space between sections", "what size should a button be") already work, because common question words are dropped as stop words.
+
+- Steps 2, 3 and 5 address what remains.
+- A separate development set of about 15 natural-language queries can be written for tuning. It is kept apart from the benchmark and the holdout, so neither becomes a training set.
+
+## Performance
+
+- **Budgets per step.**
+  - Index growth no more than 5% gzipped.
+  - 95th-percentile query time under 16 ms in Node for the 40 queries.
+  - No more than 10 KB gzipped added to `/search` or `/ask`.
+- **Loading.** Loading the index only when it is needed (in the roadmap's "Next" list) is a separate PR and does not change results.
+
+## Testing for every step
+
+- **Benchmark.** `npm run bench:search -- --compare` shows no regressions, with the holdout reported.
+- **Unit tests.** Tests for `text-search.ts` and `search.ts`: hyphen joining, the partial-match fallback, Best matches ordering, and that every synonym is backed by a word in the index.
+- **Accessibility and journeys.**
+  - axe on /search and /ask with results, with no results and with a known gap.
+  - Keyboard: the search box dropdown, Best matches, "Show more".
+  - The existing journeys: `/` focuses search, and Ask routing.
+- **Build checks.** Build, lint, types, the GitHub Pages base path, and no change to deployment configuration.
+
+## Decisions needed before Step 2
+
+1. Should Best matches appear in the search box dropdown as well as on the search page? Recommended: yes, as the top 3.
+2. Is showing partial matches with a "nothing matched …" note acceptable? The alternative is the current zero-results state.
+3. Approve the initial known-gap list: date picker and onboarding.
+
+## Out of scope
+
+- Analytics or logging of search text.
+- Server or third-party search.
+- New content to fill gaps.
+- Changes to the information architecture or navigation.
+- Changes to the benchmark method or queries.
