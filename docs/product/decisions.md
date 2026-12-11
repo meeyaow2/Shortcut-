@@ -7,6 +7,26 @@ One entry per decision, newest first.
 
 ---
 
+### 2026-12-11. Search Steps 1 and 2: measurement and Best matches
+
+- **Problem.** Search failed 8 of 25 benchmark queries. The benchmark also read results at a different limit from the page, so it could drift from what readers see.
+- **Baseline.** Benchmark 17 of 25, holdout 11 of 15 (automated relevance checks, not user research).
+- **Step 1 decisions (meeyaow2/Shortcut-#9).**
+  - **Shared layout.** One function, `displayLayout`, decides how results are laid out. The page renders it and the benchmark reads it.
+  - **Frozen baseline.** `results.md` and `baseline.json` stay frozen; `--compare` fails on any regression.
+  - **Measurement.** Development queries are kept apart from the fixed sets, and each failure is labelled by kind.
+  - **Performance budgets.** Index load 400 ms; query p95 8 ms; JavaScript 206 KB on `/`, 475 KB on `/search/` and 485 KB on `/ask/`, all gzipped. They are approved as regression guardrails, not goals, and are Node and build measurements, not browser or mobile ones.
+  - **Correction.** The page asks for 50 results per group, not 6. Outcomes and ranks are identical at either limit; only result counts changed.
+- **Step 2 decisions (meeyaow2/Shortcut-#10).**
+  - **Where.** Best matches appear on the search page (3 to 5) and in the dropdown (3), with no duplicates in the groups below.
+  - **How they are chosen.** Results scoring at least half the top score, in the usual display order.
+- **Considered and rejected: pure score order for Best matches.** It fixed "design handoff" and "grid columns" but pushed "error message" from 1st to 6th. Loosely related items (a prompt, an Ask UX answer, a design-system comparison) repeated both query words in their titles, so they outscored the pattern and cheat sheets that answer the question. The score does not know which kinds of content help most; the existing group order does.
+- **Considered: tighter score bands (0.67 to 1.0).** Each regressed "error message". Bands of 0.5 and 0.6 gave the same results; 0.5 was chosen as the less aggressive. The band was chosen against the benchmark, never the holdout.
+- **Measured result.** The benchmark rose from 17 of 25 to 19 of 25 ("design handoff" 4th to 1st; "grid columns" 5th to 3rd, a narrow pass). The holdout is unchanged at 11 of 15, with no regressions. These are automated relevance scores. They say nothing about whether people find things more easily or are more satisfied.
+- **Limitations.** The 0.5 band is a heuristic. "Grid columns" passes only just. Browser, screen-reader and real-device behaviour has not been tested.
+- **Validation needed.** Usability task 7 in the research plan: whether people notice and use Best matches, and what they actually type.
+- **Made by.** The author (approved 11 Dec 2026).
+
 ### 2026-12-11. Release credibility and Saved focus; approve the search plan
 
 - **Decision.**
