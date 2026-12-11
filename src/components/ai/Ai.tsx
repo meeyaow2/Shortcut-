@@ -10,6 +10,7 @@ import { useToday } from "@/hooks/useToday";
 import { daysBetween, formatDate } from "@/lib/dates";
 import type { AiTool, AiWorkflow, Prompt, ToolComparison } from "@/types";
 import { EditorialLabel, Why } from "../craft/Craft";
+import { FreshnessStatus } from "../source/Source";
 import { Tag } from "../ui/Tag";
 import { ExternalLink } from "../ui/primitives";
 
@@ -60,16 +61,18 @@ export function AiSubnav() {
  * not re-checked within AI_REVIEW_AFTER_DAYS is flagged instead of left to
  * look current.
  */
-export function AiStatus({ datePublished, dateVerified }: { datePublished?: string; dateVerified: string }) {
+export function AiStatus({ datePublished, dateVerified, urls = [] }: { datePublished?: string; dateVerified: string | null; urls?: readonly string[] }) {
   const today = useToday();
-  if (!today) return <span className="text-sm text-ink-2">Verified {formatDate(dateVerified)}</span>;
+  // With no recorded content check, say so plainly and make no claim that it is current.
+  if (!dateVerified) return <FreshnessStatus dateVerified={null} urls={urls} wrap />;
+  if (!today) return <span className="text-sm text-ink-2">Checked against source {formatDate(dateVerified)}</span>;
 
   const stale = daysBetween(dateVerified, today) > AI_REVIEW_AFTER_DAYS;
   const fresh = datePublished !== undefined && daysBetween(datePublished, today) <= 7;
   return (
     <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-2">
-      {stale ? <Tag tone="warn">Needs review</Tag> : fresh ? <Tag tone="accent">New</Tag> : <Tag tone="ok">Still current</Tag>}
-      <span className="whitespace-nowrap">Verified {formatDate(dateVerified)}</span>
+      {stale ? <Tag tone="warn">Needs review</Tag> : fresh ? <Tag tone="accent">New</Tag> : null}
+      <span>Checked against source {formatDate(dateVerified)}</span>
     </span>
   );
 }
@@ -240,7 +243,7 @@ export function ToolCard({ tool }: { tool: AiTool }) {
         <div>
           <dt className="sr-only">Status</dt>
           <dd>
-            <AiStatus dateVerified={tool.dateVerified} />
+            <AiStatus dateVerified={tool.dateVerified} urls={[tool.sourceUrl]} />
           </dd>
         </div>
       </dl>

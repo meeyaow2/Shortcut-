@@ -41,7 +41,7 @@ const extras: Record<string, { id: string; title: string }[]> = {
 export function CheatSheetView({ sheet }: { sheet: CheatSheet }) {
   const today = useToday();
   const router = useRouter();
-  const { ruleCount, sourceIds, dateVerified } = sheetStats(sheet);
+  const { ruleCount, sourceIds, dateVerified, urls } = sheetStats(sheet);
   const context = useContentContext();
   const aiLink = sheetAiLinks[sheet.slug];
   const { viewport, key } = useViewport();
@@ -91,7 +91,7 @@ export function CheatSheetView({ sheet }: { sheet: CheatSheet }) {
           <span>
             {ruleCount} rules, updated {formatDate(sheet.dateUpdated)}
           </span>
-          <FreshnessStatus dateVerified={dateVerified} />
+          <FreshnessStatus dateVerified={dateVerified} urls={urls} />
         </div>
         {aiLink && (
           <p className="mt-4 text-sm">

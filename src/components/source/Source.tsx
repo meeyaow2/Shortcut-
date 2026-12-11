@@ -2,9 +2,10 @@
 
 import { getSource } from "@/data/sources";
 import { useToday } from "@/hooks/useToday";
-import { authorityLegend, citationAuthority, contextLabels, type Authority } from "@/lib/authority";
+import { authorityLegend, citationAuthority, contextLabels, editorialLegend, type Authority } from "@/lib/authority";
 import { formatDate } from "@/lib/dates";
-import { getFreshness, getGuidanceAge, type FreshnessState } from "@/lib/freshness";
+import { linksCheckedOn } from "@/data/link-status";
+import { freshnessMeaning, getFreshness, getGuidanceAge, type FreshnessState } from "@/lib/freshness";
 import type { Citation, Context, SourceId } from "@/types";
 import { ExternalLink } from "../ui/primitives";
 
@@ -32,10 +33,10 @@ export function ContextTag({ context }: { context: Context }) {
   );
 }
 
-/** What kind of weight a piece of guidance carries: standard, control, convention or research. */
-export function AuthorityLabel({ authority }: { authority: Authority }) {
+/** The type of guidance: a formal standard, platform or design-system guidance, research, or Shortcut editorial. */
+export function AuthorityLabel({ authority, wrap = false }: { authority: Authority; wrap?: boolean }) {
   return (
-    <span title={authority.meaning} className="whitespace-nowrap text-sm text-ink-2 underline decoration-line-strong decoration-dotted underline-offset-4">
+    <span title={authority.meaning} className={`${wrap ? "" : "whitespace-nowrap "}text-sm text-ink-2 underline decoration-line-strong decoration-dotted underline-offset-4`}>
       {authority.label}
     </span>
   );
@@ -45,9 +46,19 @@ export function AuthorityLabel({ authority }: { authority: Authority }) {
 export function AuthorityLegend() {
   return (
     <details className="text-sm text-ink-2">
-      <summary className="cursor-pointer py-2.5 font-medium text-ink">These sources do not carry equal weight</summary>
-      <dl className="mt-2 space-y-1.5">
+      <summary className="cursor-pointer py-2.5 font-medium text-ink">What the guidance types mean</summary>
+      <p className="mt-2 font-semibold text-ink">From published sources</p>
+      <dl className="mt-1 space-y-1.5">
         {authorityLegend.map((authority) => (
+          <div key={authority.label}>
+            <dt className="inline font-semibold text-ink">{authority.label}. </dt>
+            <dd className="inline">{authority.meaning}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-3 font-semibold text-ink">Shortcut editorial</p>
+      <dl className="mt-1 space-y-1.5">
+        {editorialLegend.map((authority) => (
           <div key={authority.label}>
             <dt className="inline font-semibold text-ink">{authority.label}. </dt>
             <dd className="inline">{authority.meaning}</dd>
@@ -63,6 +74,7 @@ const dots: Record<FreshnessState, string> = {
   recent: "bg-ok",
   dated: "bg-ink-3",
   stale: "bg-warn",
+  link: "border border-ink-2",
   unverified: "border border-ink-3",
 };
 
@@ -71,19 +83,35 @@ const text: Record<FreshnessState, string> = {
   recent: "text-ink-2",
   dated: "text-ink-2",
   stale: "text-warn",
+  link: "text-ink-2",
   unverified: "text-ink-3",
 };
 
-/** When Shortcut last checked this against the source. Quiet unless there is a problem. */
-export function FreshnessStatus({ dateVerified }: { dateVerified: string | null }) {
+/**
+ * What Shortcut has checked about this source: the content, only the link,
+ * or nothing yet. Pass `urls` so a link check can be shown when there is no
+ * content check. Quiet unless there is a problem.
+ */
+export function FreshnessStatus({ dateVerified, urls = [], wrap = false, compact = false }: { dateVerified: string | null; urls?: readonly string[]; wrap?: boolean; compact?: boolean }) {
   const today = useToday();
-  const freshness = getFreshness(dateVerified, today);
+  const freshness = getFreshness(dateVerified, today, linksCheckedOn(urls));
+  const dot = <span aria-hidden className={`size-1.5 shrink-0 rounded-full ${dots[freshness.state]}`} />;
+  if (compact) {
+    // For a table column already headed "Checked": the date, then what was checked, with the full sentence for screen readers.
+    return (
+      <span className={`inline-flex items-start gap-1.5 text-sm ${text[freshness.state]}`} title={freshnessMeaning[freshness.state]}>
+        <span className="mt-[0.4375rem] flex">{dot}</span>
+        <span className="sr-only">{freshness.label}</span>
+        <span aria-hidden>
+          <span className="block whitespace-nowrap">{freshness.short[0]}</span>
+          <span className="block">{freshness.short[1]}</span>
+        </span>
+      </span>
+    );
+  }
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap text-sm ${text[freshness.state]}`}
-      title={dateVerified ? `Last verified ${formatDate(dateVerified)}` : undefined}
-    >
-      <span aria-hidden className={`size-1.5 rounded-full ${dots[freshness.state]}`} />
+    <span className={`inline-flex items-center gap-1.5 text-sm ${wrap ? "" : "whitespace-nowrap "}${text[freshness.state]}`} title={freshnessMeaning[freshness.state]}>
+      {dot}
       {freshness.label}
     </span>
   );
@@ -128,9 +156,9 @@ function CitationRow({ citation }: { citation: Citation }) {
             </div>
           )}
           <div className="flex items-center gap-1.5">
-            <dt className="sr-only">Last verified</dt>
+            <dt className="sr-only">Checked</dt>
             <dd>
-              <FreshnessStatus dateVerified={citation.dateVerified} />
+              <FreshnessStatus dateVerified={citation.dateVerified} urls={[citation.url]} />
             </dd>
           </div>
         </dl>

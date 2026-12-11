@@ -13,7 +13,7 @@ Everything here is a **Proposal** unless it is marked done. The order follows th
 | Milestone | Contents | Exit criteria | Status |
 |---|---|---|---|
 | M0. Agree direction | Positioning, principles, documentation | Brief and decision log approved | Done: meeyaow2/Shortcut-#6 |
-| M1. Credibility | Real check dates, About page, WCAG wording, link repairs, tagline, Save fix | No blanket dates; every check shown is recorded; About page live | Save fix merged (meeyaow2/Shortcut-#3); credibility changes in review (meeyaow2/Shortcut-#4) |
+| M1. Credibility | Real check dates, About page, WCAG wording, link repairs, tagline, Save fix | No blanket dates; every check shown is recorded; About page live | Done: meeyaow2/Shortcut-#3, meeyaow2/Shortcut-#4 |
 | M2. Research round 1 | Interviews and usability evaluation ([research-plan.md](research-plan.md)) | Assumptions A1–A6, A8 and A9 marked supported, weakened or unclear | Planned |
 | M3. Findability | Search improvements measured against the benchmark; consolidation decisions informed by M2 | 23 of 25 benchmark queries pass with no regressions, holdout reported alongside; each overlap has a decision log entry | Baseline merged (meeyaow2/Shortcut-#5); implementation plan in preparation |
 | M4. Upkeep | A sustainable routine for Updates, AI and Figma content, link checks and content checks | A routine written down and followed for one month | Planned |
@@ -25,11 +25,11 @@ Everything here is a **Proposal** unless it is marked done. The order follows th
 | Item | Why | Status |
 |---|---|---|
 | Fix the Save button accessible name | Its accessible name changed when pressed | Done: meeyaow2/Shortcut-#3 |
-| Replace the shared verification date with recorded checks | Dates claimed checks that had not happened | meeyaow2/Shortcut-#4 |
-| Fix the WCAG 2.5.8 wording and other overstatements | Rules were stated without their exceptions | meeyaow2/Shortcut-#4 |
-| About and editorial page | Discloses origins, AI assistance, no expert review and how checking works | meeyaow2/Shortcut-#4 |
-| Repair the broken link and redirects; add a link-check script | 1 broken link and 4 redirects (3 found in the audit, 1 by the new script) | meeyaow2/Shortcut-#4 |
-| Restore the tagline | It had been removed in V2 | meeyaow2/Shortcut-#4 |
+| Replace the shared verification date with recorded checks | Dates claimed checks that had not happened | Done: meeyaow2/Shortcut-#4 |
+| Fix the WCAG 2.5.8 wording and other overstatements | Rules were stated without their exceptions | Done: meeyaow2/Shortcut-#4 |
+| About and editorial page | Discloses origins, AI assistance, no expert review and how checking works | Done: meeyaow2/Shortcut-#4 |
+| Repair the broken link and redirects; add a link-check script | 1 broken link and 4 redirects (3 found in the audit, 1 by the new script) | Done: meeyaow2/Shortcut-#4 |
+| Restore the tagline | It had been removed in V2 | Done: meeyaow2/Shortcut-#4 |
 
 ### Next
 

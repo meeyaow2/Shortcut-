@@ -8,7 +8,6 @@
  * are written once.
  */
 
-export const SOLO_REVIEWED = "2026-11-20";
 
 export interface SoloCheckpoint {
   id: string;

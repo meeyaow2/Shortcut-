@@ -68,7 +68,7 @@ async function Tool({ params }: Props) {
         <p className="mt-3 max-w-read text-lg text-ink-2">{tool.tagline}</p>
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
           <SourceBadge id="figma" />
-          <AiStatus dateVerified={tool.docs.dateVerified ?? ""} />
+          <AiStatus dateVerified={tool.docs.dateVerified} urls={[tool.docs.url]} />
           <ExternalLink href={tool.docs.url} className="text-sm">
             Official documentation: {tool.docs.label}
           </ExternalLink>

@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { suggestedLineHeight, typeRatios, typeScale, typeScaleTokens, tokensToCSS, tokensToJSON } from "@/lib/scales";
 import { CopyButton, DownloadButton } from "../ui/CopyButton";
 import { Panel, fieldClass, labelClass } from "./ToolKit";
+import { ScrollRegion } from "../ui/ScrollRegion";
 
 export function TypeScaleTool() {
   const [base, setBase] = useState(16);
@@ -60,7 +61,7 @@ export function TypeScaleTool() {
 
       <div className="flex min-w-0 flex-col gap-6">
         <Panel title="Scale">
-          <div className="overflow-x-auto">
+          <ScrollRegion label="Type scale steps">
             <table className="w-full min-w-[34rem] text-left">
               <caption className="sr-only">Type scale steps with size and line height</caption>
               <thead>
@@ -86,7 +87,7 @@ export function TypeScaleTool() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
           <div className="mt-3 flex flex-wrap items-center gap-3">
             {Object.keys(overrides).length > 0 && <button type="button" onClick={() => setOverrides({})} className="min-h-10 text-sm font-medium text-accent underline underline-offset-4">Reset edited sizes</button>}
           </div>

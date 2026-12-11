@@ -1,11 +1,11 @@
 import type { AiTool, AiUpdateDetail, AiWorkflow, Lesson, ToolComparison, Update } from "@/types";
-import { VERIFIED } from "./citations";
 
 /**
  * AI + Design content.
  *
  * - Updates and tool descriptions restate each vendor's own release notes or
- *   documentation, checked on VERIFIED. Nothing is described from memory.
+ *   documentation. Nothing is described from memory. `dateVerified` stays
+ *   null until a check is recorded in checks.ts.
  * - Workflows, "good for / less suitable for", comparisons and lessons are
  *   Shortcut editorial and are labelled as craft guidance in the UI.
  * - AI content dates quickly. Records older than AI_REVIEW_AFTER_DAYS without
@@ -42,7 +42,7 @@ export const figmaOnlyUpdates: Update[] = [
     category: "Tools",
     kind: "tool",
     datePublished: "2026-09-25",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary: "Vertical auto layout can now wrap content into new columns, mirroring CSS flexbox behaviour.",
     whyItMatters: "Layouts that flow down and then across can be built with auto layout instead of faked with fixed frames.",
     designerAction: "Nothing has to change. Try it on any list you currently split into columns by hand.",
@@ -59,7 +59,7 @@ export const aiUpdates: Update[] = [
     category: "AI",
     kind: "tool",
     datePublished: "2026-11-11",
-    dateVerified: "2026-11-20",
+    dateVerified: null,
     summary: "A2UI 1.0 is the first stable version of Google's open protocol for generative UI. An agent describes what to show, such as a form to confirm or a chart, and each app draws it with its own native components. Renderer SDKs cover React, Angular, Lit, Flutter, SwiftUI and Jetpack Compose.",
     whyItMatters: "If you design an AI product, the agent's answers can be made of your own components rather than free-form text or one-off cards, so the design system decides what an agent is allowed to show.",
     designerAction: "List the components an agent may use in your product and, for each, what the user must confirm, how they undo it and what happens when it fails. Treat that list as part of the design system.",
@@ -82,7 +82,7 @@ export const aiUpdates: Update[] = [
     category: "AI",
     kind: "tool",
     datePublished: "2026-11-09",
-    dateVerified: "2026-11-20",
+    dateVerified: null,
     summary: "Figma's post describes six uses for its agent: bringing meeting notes in through connectors (such as Granola, Notion or Google Drive) and adding the feedback beside the relevant designs, summarising comments into next steps, building a custom shader, exploring layout variations with a team library, turning static screens into interactive code layers, and adding motion. It also points to skills: reusable instructions triggered with a slash command.",
     whyItMatters: "A designer working alone can cut feedback admin and repetitive file work without handing over product decisions. The feedback and skills examples are the most useful starting points.",
     designerAction: "Try one consented, non-confidential review transcript. Ask the agent to place the feedback beside the relevant frames, then label each note yourself as decided, needs confirmation or suggestion.",
@@ -102,7 +102,7 @@ export const aiUpdates: Update[] = [
     category: "AI",
     kind: "tool",
     datePublished: "2026-10-15",
-    dateVerified: "2026-11-20",
+    dateVerified: null,
     summary: "Figma's Build by Design announcement moves code layers into open beta, so teams can explore and build code-backed prototypes on the canvas. The same post describes importing code from a GitHub repository or npm package so the agent can build with a team's real components. Check whether that part is available on your plan; not every feature in the post is in open beta.",
     whyItMatters: "Code-backed prototypes are good for testing interaction ideas, but the design rationale and the gap between a prototype and production need to stay visible in review.",
     designerAction: "For your next code-backed prototype, note what is experimental and what is approved, and compare it with the design system before anyone treats it as a specification.",
@@ -122,7 +122,7 @@ export const aiUpdates: Update[] = [
     category: "AI",
     kind: "tool",
     datePublished: "2026-10-06",
-    dateVerified: "2026-10-09",
+    dateVerified: null,
     summary: "You can upload audio files to ChatGPT to create transcripts, summarise recordings and ask questions about their contents. OpenAI notes that transcripts may contain errors, and that it is available with paid subscriptions and workspaces.",
     whyItMatters: "An interview recording can become a transcript without a separate tool, which shortens the gap between a session and synthesis.",
     designerAction: "Try it on one recording you have consent to process, and check the transcript against the audio before quoting from it.",
@@ -142,7 +142,7 @@ export const aiUpdates: Update[] = [
     category: "AI",
     kind: "tool",
     datePublished: "2026-09-02",
-    dateVerified: "2026-10-09",
+    dateVerified: null,
     summary: "Webflow says you can now select any element inside an AI code component and style it like any other element. You can also add an element as context in a prompt, and edit text on the canvas.",
     whyItMatters: "Generated components stop being sealed boxes. Small fixes no longer need another prompt, which is where generated output usually drifts.",
     designerAction: "Generate one component, then make every refinement by hand and note which ones you would have struggled to describe in a prompt.",
@@ -161,7 +161,7 @@ export const aiUpdates: Update[] = [
     category: "Tools",
     kind: "tool",
     datePublished: "2026-09-02",
-    dateVerified: "2026-10-09",
+    dateVerified: null,
     summary: "Webflow's Designer can show breakpoints side by side, which it describes as giving instant visibility into cascading changes.",
     whyItMatters: "A change made at one width often breaks another. Seeing them together catches that while you are still editing.",
     designerAction: "Open a page you consider finished in the side-by-side view and look at the widths you did not design for.",
@@ -176,7 +176,7 @@ export const aiUpdates: Update[] = [
     category: "AI",
     kind: "tool",
     datePublished: "2026-10-06",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary: "Personal v0 accounts have been converted to team workspaces, which makes collaboration features available to every user.",
     whyItMatters: "A prototype built from a prompt no longer has to live in one person's account. Others can open and continue it.",
     designerAction: "If you prototype in v0, check who can now see your existing projects, and share one with a developer to test the handover.",
@@ -195,7 +195,7 @@ export const aiUpdates: Update[] = [
     category: "AI",
     kind: "tool",
     datePublished: "2026-09-22",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary: "Skills let you save instructions for your design system, writing style or CMS workflow and reuse them across tasks. The agent can reference pages, components and styles in your project.",
     whyItMatters: "Reusable instructions are how you stop an agent re-deciding your design system on every request.",
     designerAction: "After refining a page, ask the agent to capture the decisions as a skill, then test it on a new page.",
@@ -214,7 +214,7 @@ export const aiUpdates: Update[] = [
     category: "AI",
     kind: "tool",
     datePublished: "2026-09-17",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary: "A Figma node connects designs made in Figma Design to Figma Weave workflows. You choose which text and image layers become workflow inputs.",
     whyItMatters: "On-brand variations can be produced from a layout you designed, without the layout itself being regenerated.",
     designerAction: "Pick one template with clear text and image slots and try it as a workflow input before relying on it for a campaign.",
@@ -233,11 +233,11 @@ export const aiUpdates: Update[] = [
     category: "AI",
     kind: "tool",
     datePublished: "2026-09-16",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary: "You can ask for designs, decks or documents in any Claude conversation. The release notes describe Claude Design as offering on-canvas editing and importing your design system.",
     whyItMatters: "Importing a design system is the difference between a generic mock-up and one that starts from your components and tokens.",
     designerAction: "Import your design system before asking for a screen, and check the result for values that are not in it.",
-    sourceUrl: "https://support.claude.com/en/articles/12138966-release-notes",
+    sourceUrl: "https://claude.com/changelog",
     ai: {
       updateType: "New capability",
       useFor: ["Early layout exploration from a written brief", "Decks and documents that explain a design", "Variations on a screen using your own system"],
@@ -252,7 +252,7 @@ export const aiUpdates: Update[] = [
     category: "AI",
     kind: "tool",
     datePublished: "2026-08-27",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary: "Cloud agents now work without an external source-control connection. The changelog lists a live preview in the browser and access to design mode.",
     whyItMatters: "Starting a coded prototype no longer needs a repository set up first, which was the step that stopped many designers.",
     designerAction: "Try one interaction prototype from scratch, and note where you needed a developer's help.",
@@ -421,10 +421,10 @@ export const designerStillOwns = [
 
 export const aiToolJobs = ["Research", "UI generation", "Prototyping", "Coding", "Design critique", "UX writing", "Images", "Accessibility", "Documentation"];
 
-const tool = (input: Omit<AiTool, "pricing" | "dateVerified">): AiTool => ({ pricing: null, dateVerified: VERIFIED, ...input });
+const tool = (input: Omit<AiTool, "pricing" | "dateVerified">): AiTool => ({ pricing: null, dateVerified: null, ...input });
 
 /** Tools whose pages were read on a later day than the first pass. */
-const readLater = (input: Omit<AiTool, "pricing" | "dateVerified">): AiTool => ({ ...tool(input), dateVerified: "2026-10-09" });
+const readLater = (input: Omit<AiTool, "pricing" | "dateVerified">): AiTool => ({ ...tool(input), dateVerified: null });
 
 // Alphabetical by name. Every tool uses the same fields, from its own vendor's pages.
 export const aiTools: AiTool[] = [
@@ -486,7 +486,7 @@ export const aiTools: AiTool[] = [
     platform: "Web, desktop and mobile apps",
     officialUrl: "https://claude.ai/",
     sourceLabel: "Claude release notes",
-    sourceUrl: "https://support.claude.com/en/articles/12138966-release-notes",
+    sourceUrl: "https://claude.com/changelog",
   }),
   tool({
     id: "cursor",
@@ -523,15 +523,15 @@ export const aiTools: AiTool[] = [
     name: "Figma AI and the Figma agent",
     vendor: "Figma",
     jobs: ["UI generation", "UX writing", "Images"],
-    description: "AI tools inside Figma Design: First Draft, rename layers, rewrite and translate text, replace content, add interactions, and image generation and editing. The agent can follow guidelines you set for your libraries. Figma notes that AI outputs may be misleading or wrong.",
+    description: "AI tools inside Figma Design: rename layers, rewrite, translate and shorten text, replace content, add interactions, and make and edit images. The Figma agent generates and edits designs, uses and documents your design system, and gives feedback. Figma notes that AI outputs may be inaccurate or misleading.",
     goodFor: ["Work that stays in your Figma file and libraries", "Realistic placeholder content", "Tidying files: naming, translating, resizing copy"],
     lessSuitableFor: ["Prototypes that need real data or logic", "Final copy without review"],
     workflowExample: "Replace lorem ipsum across a screen with realistic content, then check the layout with the longest strings.",
     difficulty: "Low",
     platform: "Figma Design",
     officialUrl: "https://www.figma.com/ai/",
-    sourceLabel: "Figma Help, Use AI tools in Figma Design",
-    sourceUrl: "https://help.figma.com/hc/en-us/articles/23870272542231-Use-AI-tools-in-Figma-Design",
+    sourceLabel: "Figma Help, Get started with Figma AI",
+    sourceUrl: "https://help.figma.com/hc/en-us/articles/23870272542231-Get-started-with-Figma-AI",
   }),
   tool({
     id: "figma-make",

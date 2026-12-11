@@ -3,22 +3,52 @@ import { test } from "node:test";
 import { checkTarget, meetsSpacingException } from "../src/lib/targets.ts";
 import { onGrid, spacingScale, tokenName, tokensToCSS, tokensToJSON, typeScale, typeScaleTokens } from "../src/lib/scales.ts";
 
-const result = (w: number, h: number, gap: number, id: string) => checkTarget(w, h, gap).find((c) => c.id === id)!.result;
+const outcome = (p: "web" | "ios" | "android", w: number, h: number, gap: number, id: string) =>
+  checkTarget(p, w, h, gap).find((c) => c.id === id)!.outcome;
 
-test("WCAG 2.5.8: 24 px passes, smaller passes only with spacing", () => {
-  assert.equal(result(24, 24, 0, "wcag-aa"), "pass");
-  assert.equal(result(20, 20, 0, "wcag-aa"), "fail");
-  assert.equal(result(20, 20, 4, "wcag-aa"), "pass");
+test("WCAG 2.5.8: 24 px meets; smaller is only preliminary through spacing", () => {
+  assert.equal(outcome("web", 24, 24, 0, "wcag-aa"), "meets");
+  assert.equal(outcome("web", 20, 20, 0, "wcag-aa"), "below");
+  assert.equal(outcome("web", 20, 20, 4, "wcag-aa"), "preliminary");
+  // 16 px with 4 px: only clear of neighbours that are 24 px or larger.
+  assert.equal(outcome("web", 16, 16, 4, "wcag-aa"), "preliminary");
+  assert.equal(outcome("web", 16, 16, 3, "wcag-aa"), "below");
   assert.equal(meetsSpacingException(16, 7), false);
   assert.equal(meetsSpacingException(16, 8), true);
+  assert.equal(meetsSpacingException(16, 3, "large"), false);
+  assert.equal(meetsSpacingException(16, 4, "large"), true);
 });
 
-test("WCAG 2.5.5 and platform guidance use 44 and 48", () => {
-  assert.equal(result(44, 44, 0, "wcag-aaa"), "pass");
-  assert.equal(result(43, 44, 0, "wcag-aaa"), "fail");
-  assert.equal(result(44, 44, 0, "apple"), "pass");
-  assert.equal(result(44, 44, 0, "material"), "fail");
-  assert.equal(result(48, 48, 0, "material"), "pass");
+test("WCAG 2.5.5 (AAA) needs 44 px and has no spacing exception", () => {
+  assert.equal(outcome("web", 44, 44, 0, "wcag-aaa"), "meets");
+  assert.equal(outcome("web", 43, 44, 40, "wcag-aaa"), "below");
+});
+
+test("web results never claim WCAG conformance", () => {
+  for (const c of checkTarget("web", 48, 48, 0)) assert.match(c.detail, /does not show that a page conforms/);
+});
+
+test("iOS uses Apple's 44 pt default and 28 pt minimum, and no WCAG check", () => {
+  const ids = checkTarget("ios", 44, 44, 0).map((c) => c.id);
+  assert.deepEqual(ids, ["apple-size", "apple-spacing"]);
+  assert.equal(outcome("ios", 44, 44, 0, "apple-size"), "meets");
+  assert.equal(outcome("ios", 30, 30, 0, "apple-size"), "partial");
+  assert.equal(outcome("ios", 27, 44, 0, "apple-size"), "below");
+  assert.equal(outcome("ios", 44, 44, 0, "apple-spacing"), "advice");
+});
+
+test("Android uses 48 dp, with spacing not scored", () => {
+  const ids = checkTarget("android", 48, 48, 0).map((c) => c.id);
+  assert.deepEqual(ids, ["android-size", "android-spacing"]);
+  assert.equal(outcome("android", 48, 48, 0, "android-size"), "meets");
+  assert.equal(outcome("android", 44, 48, 0, "android-size"), "below");
+  assert.equal(outcome("android", 48, 48, 8, "android-spacing"), "advice");
+  for (const c of checkTarget("android", 20, 20, 0)) assert.match(c.detail, /not a WCAG requirement|not scored/);
+});
+
+test("platform guidance is never labelled as WCAG", () => {
+  for (const p of ["ios", "android"] as const)
+    for (const c of checkTarget(p, 10, 10, 0)) assert.doesNotMatch(c.kind, /WCAG/);
 });
 
 test("type scale steps multiply by the ratio and are ordered largest first", () => {

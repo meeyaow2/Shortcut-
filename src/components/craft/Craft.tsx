@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 import { resolveViewportValue, viewportKeyLabels } from "@/data/viewports";
 import { useViewport } from "@/hooks/useViewport";
 import { citationAuthority } from "@/lib/authority";
-import { formatDate } from "@/lib/dates";
 import type { ComponentQA, CraftEntry, EditorialKind, OfficialNote, ScaleStep } from "@/types";
 import { AuthorityLabel, SourceBadge } from "../source/Source";
 import { ExternalLink } from "../ui/primitives";
@@ -14,12 +13,12 @@ import { AppliesTo, DependsOn, ViewportTable, appliesTo } from "../viewport/Scop
 
 const editorial: Record<EditorialKind, { label: string; meaning: string }> = {
   "industry-convention": {
-    label: "Industry convention",
-    meaning: "A range many shipping products use. No standard or organisation requires it.",
+    label: "Common practice",
+    meaning: "What many shipping products do. No standard or organisation requires it.",
   },
   "craft-guidance": {
-    label: "Craft guidance",
-    meaning: "Judgement of the kind given in design review. Reasonable designers may disagree.",
+    label: "Context-dependent",
+    meaning: "Judgement that depends on your product, users and constraints. Reasonable designers may disagree.",
   },
 };
 
@@ -27,14 +26,14 @@ const editorial: Record<EditorialKind, { label: string; meaning: string }> = {
  * Marks guidance that Shortcut wrote itself. It never shows "Verified",
  * because there is no official page to verify it against.
  */
-export function EditorialLabel({ kind, dateReviewed }: { kind: EditorialKind; dateReviewed?: string }) {
+export function EditorialLabel({ kind }: { kind: EditorialKind }) {
   const { label, meaning } = editorial[kind];
   return (
     <span className="inline-flex flex-wrap items-center gap-x-2 text-sm text-ink-2" title={meaning}>
       <span className="inline-flex h-6 items-center whitespace-nowrap rounded-sm border border-dashed border-line-strong px-2 text-xs font-semibold text-ink-2">
         {label}
       </span>
-      {dateReviewed && <span className="whitespace-nowrap text-ink-3">Shortcut editorial, reviewed {formatDate(dateReviewed)}</span>}
+      <span className="whitespace-nowrap text-ink-3">Shortcut editorial</span>
     </span>
   );
 }
@@ -158,7 +157,7 @@ export function CraftBlock({ entry }: { entry: CraftEntry }) {
           <div>
             <h3 className="text-xl font-semibold">{entry.title}</h3>
             <div className="mt-1.5">
-              <EditorialLabel kind={entry.kind} dateReviewed={entry.dateReviewed} />
+              <EditorialLabel kind={entry.kind} />
             </div>
             <div className="mt-1">
               <AppliesTo scope={entry} values={entry.viewportValues} />

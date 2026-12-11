@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { FreshnessStatus } from "@/components/source/Source";
 import { Tag } from "@/components/ui/Tag";
 import { ExternalLink, PageHeader } from "@/components/ui/primitives";
-import { VERIFIED } from "@/data/citations";
 import { openCategories, openResources } from "@/data/practice";
 
 export const metadata: Metadata = { title: "Open Design Library" };
@@ -19,10 +17,9 @@ export default function LibraryPage() {
         <div className="mt-5 max-w-read space-y-1.5 text-sm text-ink-2">
           <p>
             <span className="font-semibold text-ink">Licences </span>
-            are what each project&rsquo;s own repository reported on the date shown. Where a licence was not checked,
+            are what each project&rsquo;s own repository reported when the entry was written. Where a licence was not checked,
             the entry says so. &ldquo;Free to read&rdquo; does not mean open source.
           </p>
-          <FreshnessStatus dateVerified={VERIFIED} />
         </div>
       </PageHeader>
 

@@ -5,7 +5,7 @@ import { EditorialLabel } from "@/components/craft/Craft";
 import { SourceBadge } from "@/components/source/Source";
 import { SoloKit } from "@/components/solo/SoloKit";
 import { ExternalLink, PageHeader } from "@/components/ui/primitives";
-import { SOLO_REVIEWED, soloCheckpoints, soloPrompts, soloUpdateIds } from "@/data/solo";
+import { soloCheckpoints, soloPrompts, soloUpdateIds } from "@/data/solo";
 import { updates } from "@/data/updates";
 import { formatDate } from "@/lib/dates";
 import type { Update } from "@/types";
@@ -37,7 +37,7 @@ export default function SoloDesignerPage() {
         trail={[{ href: "/tasks/start-a-project", label: "Start a project" }]}
       >
         <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <EditorialLabel kind="craft-guidance" dateReviewed={SOLO_REVIEWED} />
+          <EditorialLabel kind="craft-guidance" />
           <nav aria-label="On this page">
             <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
               {contents.map((item) => (

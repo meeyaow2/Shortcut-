@@ -15,7 +15,7 @@ Every assumption below is untested.
 | A5 | People return often enough for Saved, Recent and the Solo Designer Kit to matter | None | Low | Interviews; a later decision on privacy-preserving measurement | Untested |
 | A6 | Singapore-specific guidance is valuable to the main audience | The author's local context | Medium in Singapore, low elsewhere | Screener location question; interviews | Untested |
 | A7 | One person can keep about 240 pages and about 450 external links current | The Updates feed has had no new item since 6 Oct 2026 | Low | Log upkeep time for one month | Untested |
-| A8 | People can tell a formal standard from a recommendation when both are labelled | Labels redesigned in meeyaow2/Shortcut-#4 (in review) | Low | Credibility task in usability tests | Untested |
+| A8 | People can tell a formal standard from a recommendation when both are labelled | Labels redesigned in meeyaow2/Shortcut-#4 | Low | Credibility task in usability tests | Untested |
 | A9 | The everyday words designers search with differ from Shortcut's page titles | Automated check: 8 of 25 benchmark queries failed. Not evidence about users | Medium | Observe real searches during usability tests | Untested with users |
 
 ## Research questions
