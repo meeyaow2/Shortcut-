@@ -7,6 +7,18 @@ One entry per decision, newest first.
 
 ---
 
+### 2026-12-11. Release credibility and Saved focus; approve the search plan
+
+- **Decision.**
+  - Merge and deploy meeyaow2/Shortcut-#4 (after the refinements below passed QA) and meeyaow2/Shortcut-#7.
+  - Merge the search plan, meeyaow2/Shortcut-#8, as documentation, with its three decisions: Best matches on the page and in the dropdown; labelled partial matches; date picker and onboarding as known gaps.
+  - Build search one step per PR, running the benchmark after each step.
+- **Rules.**
+  - The benchmark, holdout and relevance criteria stay fixed.
+  - Relevance, presentation, coverage, performance and user experience are reported separately.
+  - A step is not merged if it regresses a passing query, breaks Search or Ask UX, adds an accessibility issue, or exceeds a performance budget without explanation.
+- **Made by.** The author.
+
 ### 2026-12-11. Touch Target Checker by platform; dates, not "today"; tables by container width
 
 - **Decision.** Approved as refinements to meeyaow2/Shortcut-#4.
