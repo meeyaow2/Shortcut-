@@ -12,7 +12,7 @@
  *
  * Results are read in the order the search page shows them, using
  * `displayOrder` from src/lib/search-shared.ts, which the results component
- * also uses. The page asks for up to 50 results per group; the search box
+ * also uses, including Best matches where the page or dropdown shows them. The page asks for up to 50 results per group; the search box
  * dropdown asks for 5.
  *
  * This is an automated relevance check against hand-written expectations. It
@@ -20,7 +20,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { searchDetailed } from "../../src/lib/search.ts";
-import { displayOrder, type SearchHit } from "../../src/lib/search-shared.ts";
+import { bestMatchCount, displayOrder, type SearchHit } from "../../src/lib/search-shared.ts";
 import { development } from "./dev-queries.ts";
 import { benchmark, holdout, type BenchmarkQuery, type Destination } from "./queries.ts";
 
@@ -69,11 +69,12 @@ function firstRelevant(hits: SearchHit[], query: BenchmarkQuery): number | null 
 export function run(queries: BenchmarkQuery[]): Row[] {
   return queries.map((query) => {
     const { results, total } = searchDetailed(query.query, PAGE_LIMIT, "all");
-    const hits = displayOrder(results, "all");
+    const hits = displayOrder(results, "all", bestMatchCount(total, "page"));
     const first = firstRelevant(hits, query);
     const outcome: Outcome = total === 0 ? "no results" : first !== null && first <= TOP ? "pass" : first === null ? "unrelated top results" : "relevant result ranked too low";
     const kind: FailureKind | null = outcome === "pass" ? null : query.contentGap ? "content gap" : first === null ? "vocabulary" : "ranking";
-    const dropdown = displayOrder(searchDetailed(query.query, DROPDOWN_LIMIT, "all").results, "all");
+    const drop = searchDetailed(query.query, DROPDOWN_LIMIT, "all");
+    const dropdown = displayOrder(drop.results, "all", bestMatchCount(drop.total, "dropdown"));
     const dropFirst = firstRelevant(dropdown, query);
     return { query, total, top: hits.slice(0, TOP), firstRelevant: first, outcome, kind, broad: total > BROAD_AFTER, dropdownPass: dropFirst !== null && dropFirst <= TOP };
   });

@@ -40,6 +40,8 @@ export interface SearchHit {
   contentType?: string;
   /** The part of the item's text that matched, for showing under the title. */
   snippet?: string;
+  /** How well the item matched the query; higher is better. Set by search. */
+  score?: number;
 }
 
 // The order groups appear in: things people act on first, news last.
@@ -118,7 +120,43 @@ export function displayBlocks(results: SearchResults, filter: ContextFilter = "a
   return regions.map((context) => ({ context, total: countHits(split[context]), groups: toGroups(split[context]) }));
 }
 
-/** Every result in the order a reader meets it on screen. */
-export function displayOrder(results: SearchResults, filter: ContextFilter = "all"): SearchHit[] {
-  return displayBlocks(results, filter).flatMap((block) => block.groups.flatMap((group) => group.hits));
+/**
+ * Best matches: a short list above the groups, drawn from any group.
+ *
+ * It takes the results whose score is at least BEST_BAND of the top score
+ * (dropping items that only mention a word in passing) and keeps them in the
+ * usual display order, which puts things people act on (patterns, tools,
+ * cheat sheets) ahead of prompts, answers and news. Pure score order was
+ * tried and rejected: it let loosely related items that happen to repeat the
+ * query words in their titles push the most useful result down.
+ */
+export const BEST_BAND = 0.5;
+
+/** How many Best matches to show: none for a handful of results, otherwise 3, or up to 5 on the page when there are many. */
+export function bestMatchCount(total: number, surface: "page" | "dropdown"): number {
+  if (total < 4) return 0;
+  if (surface === "dropdown") return 3;
+  return Math.min(5, Math.max(3, Math.floor(total / 3)));
+}
+
+export interface DisplayLayout {
+  best: SearchHit[];
+  /** The remaining results, with Best matches taken out so nothing is listed twice. */
+  blocks: DisplayBlock[];
+}
+
+export function displayLayout(results: SearchResults, filter: ContextFilter = "all", bestCount = 0): DisplayLayout {
+  if (bestCount <= 0) return { best: [], blocks: displayBlocks(results, filter) };
+  const order = displayBlocks(results, filter).flatMap((block) => block.groups.flatMap((group) => group.hits));
+  const top = Math.max(0, ...order.map((hit) => hit.score ?? 0));
+  const best = order.filter((hit) => (hit.score ?? 0) >= BEST_BAND * top).slice(0, bestCount);
+  const rest = emptyResults();
+  for (const type of Object.keys(results) as HitType[]) rest[type] = results[type].filter((hit) => !best.includes(hit));
+  return { best, blocks: displayBlocks(rest, filter) };
+}
+
+/** Every result in the order a reader meets it on screen, Best matches first. */
+export function displayOrder(results: SearchResults, filter: ContextFilter = "all", bestCount = 0): SearchHit[] {
+  const { best, blocks } = displayLayout(results, filter, bestCount);
+  return [...best, ...blocks.flatMap((block) => block.groups.flatMap((group) => group.hits))];
 }

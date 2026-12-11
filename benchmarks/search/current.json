@@ -4,7 +4,7 @@
     {
       "query": "button padding",
       "outcome": "pass",
-      "firstRelevant": 2
+      "firstRelevant": 1
     },
     {
       "query": "card spacing",
@@ -88,8 +88,8 @@
     },
     {
       "query": "design handoff",
-      "outcome": "relevant result ranked too low",
-      "firstRelevant": 4
+      "outcome": "pass",
+      "firstRelevant": 1
     },
     {
       "query": "user interview questions",
@@ -123,8 +123,8 @@
     },
     {
       "query": "grid columns",
-      "outcome": "relevant result ranked too low",
-      "firstRelevant": 5
+      "outcome": "pass",
+      "firstRelevant": 3
     }
   ],
   "holdout": [
@@ -161,7 +161,7 @@
     {
       "query": "line height",
       "outcome": "pass",
-      "firstRelevant": 2
+      "firstRelevant": 1
     },
     {
       "query": "usability test plan",
