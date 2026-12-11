@@ -1,0 +1,24 @@
+{
+  "measuredOn": "2026-12-11",
+  "note": "Regression guardrails, not long-term performance goals. Approved by the author on 11 Dec 2026. Baseline is main at fbf322d. All figures come from Node on the development container (load and query time) or from the static build's script tags (JavaScript); they are not browser or mobile measurements. Measure under the same conditions each time: after npm run build, on the same machine, with nothing else running. A change past a limit is reported in its PR with an explanation; limits are never raised silently.",
+  "baseline": {
+    "loadMs": 305,
+    "queryMedianMs": 1.6,
+    "queryP95Ms": 5.6,
+    "jsKb": {
+      "/": 203.6,
+      "/search/": 464.8,
+      "/ask/": 475.4
+    }
+  },
+  "limit": {
+    "loadMs": 400,
+    "queryP95Ms": 8,
+    "jsKb": {
+      "/": 206,
+      "/search/": 475,
+      "/ask/": 485
+    }
+  },
+  "status": "approved"
+}

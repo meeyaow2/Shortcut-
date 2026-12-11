@@ -12,7 +12,8 @@
     "lint": "eslint",
     "test": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/alias-loader.mjs --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
-    "bench:search": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/alias-loader.mjs benchmarks/search/run.ts"
+    "bench:search": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/alias-loader.mjs benchmarks/search/run.ts",
+    "bench:search:perf": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/alias-loader.mjs benchmarks/search/perf.ts"
   },
   "dependencies": {
     "lucide-react": "^1.52.0",

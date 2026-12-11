@@ -20,7 +20,7 @@
 | Benchmark, relevant result in the top 3 | 17 of 25 | 23 of 25 |
 | Holdout, the same rule | 11 of 15 | Reported, not targeted |
 | Queries that pass today | 17 + 11 | All still pass (no regressions) |
-| Broad results (over 50 for a short query) | 1 (chatbot) | 0 |
+| Broad results (over 50 on the page for a short query; a presentation measure) | Benchmark: 2 (chatbot, design handoff). Holdout: 1 (breadcrumbs). The original report gave 1; see the correction in the benchmark README | 0 in the benchmark |
 
 - **Fixed rules.** The method, the 25 benchmark queries and the 15 holdout queries stay exactly as they are. Nothing is added or tuned because of a holdout query.
 - **No slack in the target.** Date picker and onboarding are content gaps, so reaching 23 of 25 requires all six other failures to be fixed. A clear empty state counts as done for the two gaps.
@@ -120,7 +120,7 @@ Each step is its own small PR, measured on its own. It is merged only if both qu
 ### Step 7. Broad results
 
 - **What.** For short queries with more than 50 results, show Best matches and collapse each group to its top 2, with "Show more".
-- **Expected effect.** Clears chatbot's broad flag.
+- **Expected effect.** Clears the broad flags (chatbot and design handoff). This is a presentation change and is reported as one, not as relevance.
 
 ## Natural-language queries
 

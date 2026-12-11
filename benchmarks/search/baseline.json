@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-11",
+  "benchmark": [
+    {
+      "query": "button padding",
+      "outcome": "pass",
+      "firstRelevant": 2
+    },
+    {
+      "query": "card spacing",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "how much space between sections",
+      "outcome": "unrelated top results",
+      "firstRelevant": null
+    },
+    {
+      "query": "error message",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "date picker",
+      "outcome": "unrelated top results",
+      "firstRelevant": null
+    },
+    {
+      "query": "dark mode",
+      "outcome": "unrelated top results",
+      "firstRelevant": null
+    },
+    {
+      "query": "onboarding",
+      "outcome": "unrelated top results",
+      "firstRelevant": null
+    },
+    {
+      "query": "empty state",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "infinite scroll",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "label placement",
+      "outcome": "no results",
+      "firstRelevant": null
+    },
+    {
+      "query": "stakeholder disagrees",
+      "outcome": "relevant result ranked too low",
+      "firstRelevant": 4
+    },
+    {
+      "query": "contrast ratio",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "font size mobile",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "table on mobile",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "toast",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "chatbot",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "accessibility checklist",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "design handoff",
+      "outcome": "relevant result ranked too low",
+      "firstRelevant": 4
+    },
+    {
+      "query": "user interview questions",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "NRIC",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "password field",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "search results page",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "loading",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "navigation bar",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "grid columns",
+      "outcome": "relevant result ranked too low",
+      "firstRelevant": 5
+    }
+  ],
+  "holdout": [
+    {
+      "query": "modal or drawer",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "required field asterisk",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "skeleton screen",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "focus indicator",
+      "outcome": "pass",
+      "firstRelevant": 3
+    },
+    {
+      "query": "checkbox or switch",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "breadcrumbs",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "line height",
+      "outcome": "pass",
+      "firstRelevant": 2
+    },
+    {
+      "query": "usability test plan",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "PDPA consent",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "design token naming",
+      "outcome": "unrelated top results",
+      "firstRelevant": null
+    },
+    {
+      "query": "icon only button",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "tablet breakpoint",
+      "outcome": "pass",
+      "firstRelevant": 1
+    },
+    {
+      "query": "autosave",
+      "outcome": "unrelated top results",
+      "firstRelevant": null
+    },
+    {
+      "query": "dashboard layout",
+      "outcome": "unrelated top results",
+      "firstRelevant": null
+    },
+    {
+      "query": "competitor analysis",
+      "outcome": "no results",
+      "firstRelevant": null
+    }
+  ]
+}

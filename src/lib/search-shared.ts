@@ -1,4 +1,4 @@
-import type { Context } from "@/types";
+import type { Context, ContextFilter } from "@/types";
 
 // Types and helpers for search results. Kept apart from search.ts, which holds
 // the whole index, so components that only display results stay small.
@@ -83,4 +83,42 @@ export function splitByContext(results: SearchResults): Record<Context, SearchRe
 
 export function countHits(results: SearchResults): number {
   return Object.values(results).reduce((total, hits) => total + hits.length, 0);
+}
+
+/** Regions in the order the results page shows them. Matches `contexts` in authority.ts. */
+const regionOrder: Context[] = ["global", "sg"];
+
+export interface DisplayGroup {
+  type: HitType;
+  label: string;
+  hits: SearchHit[];
+}
+
+export interface DisplayBlock {
+  /** The region heading, or null when results are not split by region. */
+  context: Context | null;
+  total: number;
+  groups: DisplayGroup[];
+}
+
+/**
+ * How results are laid out on screen. When the reader is looking at all
+ * regions and both have results, Global and Singapore get a block each;
+ * otherwise there is one block. Within a block, groups follow `hitGroups`.
+ *
+ * The results component renders exactly these blocks, and the search
+ * benchmark reads `displayOrder`, so the two cannot drift apart.
+ */
+export function displayBlocks(results: SearchResults, filter: ContextFilter = "all"): DisplayBlock[] {
+  const toGroups = (r: SearchResults): DisplayGroup[] =>
+    hitGroups.map(({ type, label }) => ({ type, label, hits: r[type] ?? [] })).filter((g) => g.hits.length > 0);
+  const split = splitByContext(results);
+  const regions = regionOrder.filter((context) => countHits(split[context]) > 0);
+  if (filter !== "all" || regions.length < 2) return [{ context: null, total: countHits(results), groups: toGroups(results) }];
+  return regions.map((context) => ({ context, total: countHits(split[context]), groups: toGroups(split[context]) }));
+}
+
+/** Every result in the order a reader meets it on screen. */
+export function displayOrder(results: SearchResults, filter: ContextFilter = "all"): SearchHit[] {
+  return displayBlocks(results, filter).flatMap((block) => block.groups.flatMap((group) => group.hits));
 }
