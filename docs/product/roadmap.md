@@ -12,10 +12,10 @@ Everything here is a **Proposal** unless it is marked done. The order follows th
 
 | Milestone | Contents | Exit criteria | Status |
 |---|---|---|---|
-| M0. Agree direction | Positioning, principles, documentation | Brief and decision log approved | In review (this PR) |
-| M1. Credibility | Real check dates, About page, WCAG wording, link repairs, tagline, Save fix | No blanket dates; every check shown is recorded; About page live | In review: meeyaow2/Shortcut-#3, meeyaow2/Shortcut-#4 |
+| M0. Agree direction | Positioning, principles, documentation | Brief and decision log approved | Done: meeyaow2/Shortcut-#6 |
+| M1. Credibility | Real check dates, About page, WCAG wording, link repairs, tagline, Save fix | No blanket dates; every check shown is recorded; About page live | Save fix merged (meeyaow2/Shortcut-#3); credibility changes in review (meeyaow2/Shortcut-#4) |
 | M2. Research round 1 | Interviews and usability evaluation ([research-plan.md](research-plan.md)) | Assumptions A1–A6, A8 and A9 marked supported, weakened or unclear | Planned |
-| M3. Findability | Search improvements measured against the benchmark; consolidation decisions informed by M2 | 23 of 25 benchmark queries pass with no regressions, holdout reported alongside; each overlap has a decision log entry | Baseline in review: meeyaow2/Shortcut-#5 |
+| M3. Findability | Search improvements measured against the benchmark; consolidation decisions informed by M2 | 23 of 25 benchmark queries pass with no regressions, holdout reported alongside; each overlap has a decision log entry | Baseline merged (meeyaow2/Shortcut-#5); implementation plan in preparation |
 | M4. Upkeep | A sustainable routine for Updates, AI and Figma content, link checks and content checks | A routine written down and followed for one month | Planned |
 
 ## Backlog
@@ -24,7 +24,7 @@ Everything here is a **Proposal** unless it is marked done. The order follows th
 
 | Item | Why | Status |
 |---|---|---|
-| Fix the Save button accessible name | Its accessible name changed when pressed | meeyaow2/Shortcut-#3 |
+| Fix the Save button accessible name | Its accessible name changed when pressed | Done: meeyaow2/Shortcut-#3 |
 | Replace the shared verification date with recorded checks | Dates claimed checks that had not happened | meeyaow2/Shortcut-#4 |
 | Fix the WCAG 2.5.8 wording and other overstatements | Rules were stated without their exceptions | meeyaow2/Shortcut-#4 |
 | About and editorial page | Discloses origins, AI assistance, no expert review and how checking works | meeyaow2/Shortcut-#4 |
@@ -38,7 +38,7 @@ Everything here is a **Proposal** unless it is marked done. The order follows th
 | Work through content checks, starting with the most-viewed cheat sheets and WCAG references | Most citations now honestly say "Not yet checked" | Ongoing, small batches |
 | Search improvements from the benchmark proposal | 8 of 25 benchmark queries fail | Medium |
 | Load the search index lazily on `/search` and `/ask` | These pages load about 460 KB of JavaScript, against about 200 KB elsewhere | Low |
-| Keep focus in place after removing an item on the Saved page | Focus currently moves to the page body | Low |
+| Keep focus in place after removing an item on the Saved page | Focus currently moves to the page body | Low; in preparation |
 | Re-check the 87 links that could not be checked, from an environment that can reach them | Most could not be checked because of network limits | Low |
 | Verify the Atlassian statistics | The host was blocked during the audit | Low |
 

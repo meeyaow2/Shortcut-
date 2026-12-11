@@ -2,12 +2,22 @@
 
 This document records the state of Shortcut before the credibility and findability work. It summarises the December 2026 product audit. The full audit report is kept privately and is not in this repository.
 
-**The audit was an AI-assisted expert review** of the live site, the code and the cited sources. It did not include research with users. Judgements in it are labelled **Review finding**.
+**The audit was an AI-assisted product review** of the live site, the code and the cited sources, carried out by an AI model and directed by the author. It was not an independent human expert review, and it did not include research with users. Judgements in it are labelled **Review finding**.
 
 ## Release state
 
-- **Fact.** V2 merged to `main` on 7 Dec 2026 (meeyaow2/Shortcut-#2). The site is deployed from `main` to GitHub Pages; `main` was at `27ac502` on 11 Dec 2026.
-- **Fact.** The Save button accessibility fix was pushed to the V2 branch after it had merged, so it never reached production. It is now a separate PR (meeyaow2/Shortcut-#3).
+- **Fact.** V2 merged to `main` on 7 Dec 2026 (meeyaow2/Shortcut-#2). The site is deployed from `main` to GitHub Pages. This baseline describes `main` at `27ac502`, before the changes below.
+- **Fact.** The Save button accessibility fix was pushed to the V2 branch after it had merged, so it never reached production. It was merged separately on 11 Dec 2026 (meeyaow2/Shortcut-#3).
+
+### Status of the follow-up work (11 Dec 2026)
+
+| Pull request | What | Status |
+|---|---|---|
+| meeyaow2/Shortcut-#3 | Save button accessible name | Merged and deployed |
+| meeyaow2/Shortcut-#5 | Search benchmark and proposal; no change to search | Merged |
+| meeyaow2/Shortcut-#6 | These product documents | Merged |
+| meeyaow2/Shortcut-#4 | Credibility: check statuses, About page, WCAG wording, link repairs, tagline | In review, with refinements requested; not yet live |
+| Saved page focus fix | Keep focus in place after removing a saved item | In preparation |
 - **Fact.** There are no analytics, tracking or feedback forms. Saved pages, reviews and drafts are stored only in the browser.
 
 ## Inventory
@@ -74,12 +84,12 @@ This document records the state of Shortcut before the credibility and findabili
 
 | Issue | Evidence | Status |
 |---|---|---|
-| One shared "verified" date | `VERIFIED = "2026-10-07"` was applied to 103 citations. Several other files had their own undocumented dates. Nothing recorded that each source had been checked. | Addressed in meeyaow2/Shortcut-#4 |
-| AI assistance not disclosed | Much of the content was drafted with AI. No page said so. No expert review has taken place. | About page in meeyaow2/Shortcut-#4 |
-| Rules stated without exceptions | "The pointer target must be at least 24 by 24 CSS pixels" appeared as official text in 4 places. WCAG 2.5.8 has five exceptions. | Addressed in meeyaow2/Shortcut-#4 |
-| One broken link and 3 redirects | The Material 3 list-detail page returned 404; two Figma help articles and the Claude release notes had moved. | Addressed in meeyaow2/Shortcut-#4 |
+| One shared "verified" date | `VERIFIED = "2026-10-07"` was applied to 103 citations. Several other files had their own undocumented dates. Nothing recorded that each source had been checked. | Fix in review: meeyaow2/Shortcut-#4 |
+| AI assistance not disclosed | Much of the content was drafted with AI. No page said so. No expert review has taken place. | Fix in review: About page in meeyaow2/Shortcut-#4 |
+| Rules stated without exceptions | "The pointer target must be at least 24 by 24 CSS pixels" appeared as official text in 4 places. WCAG 2.5.8 has five exceptions. | Fix in review: meeyaow2/Shortcut-#4 |
+| One broken link and 3 redirects | The Material 3 list-detail page returned 404; two Figma help articles and the Claude release notes had moved. | Fix in review: meeyaow2/Shortcut-#4 |
 | Company statistics | Grab's figures match the source (checked 11 Dec 2026). Atlassian's figures could not be checked, because the host is blocked from this environment. | Atlassian still unverified |
-| No way to report errors on the site | The README mentions GitHub issues, but no page linked to them. | About page links to Issues in meeyaow2/Shortcut-#4 |
+| No way to report errors on the site | The README mentions GitHub issues, but no page linked to them. | Fix in review: About page links to Issues in meeyaow2/Shortcut-#4 |
 
 ## Link and source checks
 
@@ -97,9 +107,19 @@ This document records the state of Shortcut before the credibility and findabili
 ### Later on 11 Dec 2026, with the new script in meeyaow2/Shortcut-#4
 
 - **What was checked.** 454 unique external links (fragments removed).
-- **Results.** 367 opened, none were broken and 87 could not be checked:
-  - 15 GitHub links and 1 claude.ai link refuse automated requests.
-  - The rest are on hosts the environment's network does not allow.
+- **Results.** Each link gets exactly one outcome, so the counts do not overlap and add up to 454:
+
+  | Outcome | Links |
+  |---|---|
+  | Opened (2xx) | 367 |
+  | Redirected | 0 |
+  | Broken (404 or 410) | 0 |
+  | Not checked: host not reachable from this environment's network | 71 |
+  | Not checked: HTTP 403, refused automated requests (15 GitHub, 1 claude.ai) | 16 |
+  | Not checked: timed out or server error | 0 |
+  | **Total** | **454** |
+
+- **Why the audit's numbers differ.** The audit used a one-off method with different counting rules, so its numbers cannot be compared directly with these. The script's counts are the ones to compare against from now on.
 
 A link check only confirms that a page opens. Content checks are recorded separately, in `src/data/verification.ts`, in that PR.
 
@@ -151,9 +171,11 @@ A link check only confirms that a page opens. Content checks are recorded separa
 
 **Fact.** Search was measured on 11 Dec 2026, on `main` at `27ac502`.
 
+- **Automated check.** These are scripted relevance scores, not evidence about users.
 - **Benchmark:** 17 of 25 audit queries put relevant guidance in the top three.
 - **Holdout:** 11 of 15 queries passed.
-- **Method and results:** see [`benchmarks/search`](../../benchmarks/search/README.md) (meeyaow2/Shortcut-#5).
+- **Target:** 23 of 25, with no regressions on queries that pass today.
+- **Method and results:** see [`benchmarks/search`](../../benchmarks/search/README.md) (meeyaow2/Shortcut-#5, merged). The method and both query sets are fixed for future comparisons.
 
 **Review finding.** In its first pass by eye, the audit counted 18 of 25 good results. Scoring against written criteria found two more failures and one query that passes the top-three rule but returns very broad results.
 

@@ -7,6 +7,16 @@ One entry per decision, newest first.
 
 ---
 
+### 2026-12-11. Merge the Save fix, search benchmark and product documents; refine the credibility PR
+
+- **Decision.** Merge meeyaow2/Shortcut-#3, meeyaow2/Shortcut-#5 and meeyaow2/Shortcut-#6. Refine meeyaow2/Shortcut-#4 before it merges:
+  - Home page eyebrow "Your practical design companion", with a shorter supporting line and the search placeholder "Search design guidance..."
+  - Footer: "An independent design reference project."
+  - Comparison tables: the "Weight" column becomes "Guidance type"; labels separate formal standards, platform guidance, design-system guidance and editorial recommendations.
+  - Touch-target comparison: state that CSS px, pt and dp are different units.
+- **Also.** Fix focus loss on the Saved page in a separate PR. Prepare a search implementation plan for review before any search change.
+- **Made by.** The author.
+
 ### 2026-12-11. Keep product docs public, research private
 
 - **Decision.** The documents in `docs/product/` are public. The full audit report, research notes, recordings, consent forms and participant details stay in private storage. `research/private/` is ignored by git.

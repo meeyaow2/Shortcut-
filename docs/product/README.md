@@ -21,14 +21,15 @@ Every claim in these documents carries one of these labels, so it is clear how m
 | Label | Meaning |
 |---|---|
 | **Fact** | Confirmed by inspecting the code, the build or a source, with a date where it matters |
-| **Review finding** | From the AI-assisted expert review of December 2026. A judgement by one reviewer, not research with users |
+| **Automated check** | Produced by a script, such as the link check or the search benchmark. Not evidence about users |
+| **Review finding** | From the AI-assisted product review of December 2026. A judgement, not research with users |
 | **Experience** | The author's own experience as a sole UI/UX designer, which shaped Shortcut |
 | **Assumption** | Believed but not tested |
 | **Proposal** | A suggested change that has not been made |
 | **Planned research** | Research designed but not yet run |
 | **Completed research** | Research that has been run, summarised and anonymised. **None yet.** |
 
-The December 2026 audit was an AI-assisted expert review. It is not user research and is never described as such.
+The December 2026 audit was an AI-assisted product review: an AI model reviewed the site, code and sources, directed by the author. It was not an independent human expert review and not user research, and is never described as either.
 
 ## What stays out of this repository
 

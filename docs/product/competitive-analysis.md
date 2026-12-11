@@ -1,6 +1,6 @@
 # Competitive analysis
 
-Observed on 11 December 2026 as part of the AI-assisted expert review.
+Observed on 11 December 2026 as part of the AI-assisted product review. That review was not an independent human expert review.
 
 ## Evidence labels in this document
 

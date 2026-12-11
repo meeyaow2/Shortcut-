@@ -31,7 +31,7 @@ The study tests assumptions A1 to A6, A8 and A9 in [assumptions.md](assumptions.
   4. Country (this tests A6, the Singapore content)
   5. Where they last looked up a design question
 
-Five participants are enough to find the main usability problems, not to measure them. Report counts ("3 of 5"), never percentages.
+A sample this small can surface major usability problems but cannot measure them. Report counts ("3 of 5"), never percentages.
 
 ## Part 1: interview (30 minutes, no site shown)
 
@@ -72,7 +72,7 @@ The interview is about their work, not about Shortcut. Ask about recent, specifi
 |---|---|---|
 | 1 | Look at this page for 10 seconds. What is it for, and who is it for? | Describes a design reference or companion for designers. Any audience is acceptable; record what they say |
 | 2 | Your product manager wants a pop-up asking people to confirm before they delete a project. Find guidance on whether that is the right approach. | Reaches the confirmation or undo guidance and can explain a reason for the choice |
-| 3 | You are designing a small icon button for a mobile website. Find out how big it needs to be. How sure are you, and why? | Finds the WCAG 24 × 24 CSS px minimum and that it has exceptions, and can say whether 44 × 44 is a requirement or a platform recommendation |
+| 3 | You are designing a small icon button for a mobile website. Find out how big it needs to be. How sure are you, and why? | Finds the WCAG 2.5.8 (AA) minimum of 24 × 24 CSS px and that it has exceptions, and can say that 44 × 44 is the stricter AAA level (2.5.5) and a platform recommendation, not the AA minimum |
 | 4 | Before you hand off a sign-up form, check it for accessibility problems. Use the example form we give you. | Uses a review checklist or check, and records at least one issue |
 | 5 | A stakeholder wants to copy a competitor's feature. Find advice on how to respond. | Reaches relevant workplace guidance and names one thing they would say |
 | 6 | You have three days and no budget to learn why people drop off during sign-up. Choose how you would find out. | Chooses a suitable method and gives a reason |
