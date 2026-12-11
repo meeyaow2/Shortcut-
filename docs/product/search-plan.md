@@ -107,10 +107,16 @@ Each step is its own small PR, measured on its own. It is merged only if both qu
 
 ## Natural-language queries
 
-Question-style searches ("how much space between sections", "what size should a button be") already work, because common question words are dropped as stop words.
+Common question words ("how", "what", "should") are already dropped as stop words. Every remaining word must still match, so question-style searches are uneven. Tested on 11 Dec 2026, on `main`:
 
-- Steps 2, 3 and 5 address what remains.
-- A separate development set of about 15 natural-language queries can be written for tuning. It is kept apart from the benchmark and the holdout, so neither becomes a training set.
+| Query | Result |
+|---|---|
+| what size should a button be | 24 results; the Buttons cheat sheet is 3rd |
+| how much space between sections | 3 results, none relevant (benchmark failure) |
+| how big should a touch target be | 0 results: "big" matches nothing, so the touch-target guidance is never reached |
+
+- **The fix.** Steps 3 (partial matches) and 2 (Best matches) are the main remedies. A word such as "big" is better handled by the partial-match fallback than by a growing stop-word list.
+- **A separate development set.** Write about 15 natural-language queries, such as the third one above, for tuning. Keep them apart from the benchmark and the holdout, so neither becomes a training set.
 
 ## Performance
 
