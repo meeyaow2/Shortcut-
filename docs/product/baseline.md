@@ -16,8 +16,9 @@ This document records the state of Shortcut before the credibility and findabili
 | meeyaow2/Shortcut-#3 | Save button accessible name | Merged and deployed |
 | meeyaow2/Shortcut-#5 | Search benchmark and proposal; no change to search | Merged |
 | meeyaow2/Shortcut-#6 | These product documents | Merged |
-| meeyaow2/Shortcut-#4 | Credibility: check statuses, About page, WCAG wording, link repairs, tagline, guidance types | Merged |
-| Saved page focus fix | Keep focus in place after removing a saved item | In preparation |
+| meeyaow2/Shortcut-#4 | Credibility: check statuses, About page, WCAG wording, link repairs, tagline, guidance types, platform-aware Touch Target Checker | Merged and deployed |
+| meeyaow2/Shortcut-#7 | Saved page: keep focus in place after removing an item | Merged and deployed |
+| meeyaow2/Shortcut-#8 | Search implementation plan | Approved; merged as documentation |
 - **Fact.** There are no analytics, tracking or feedback forms. Saved pages, reviews and drafts are stored only in the browser.
 
 ## Inventory

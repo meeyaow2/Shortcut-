@@ -1,6 +1,6 @@
 # Search improvement: implementation plan
 
-**Status: Proposal, for review.** Nothing in this plan has been built. It covers milestone M3 (Findability) in [roadmap.md](roadmap.md) and the proposal in [`benchmarks/search`](../../benchmarks/search/README.md).
+**Status: Approved on 11 Dec 2026, with the three decisions below.** Implementation proceeds one step per PR. It covers milestone M3 (Findability) in [roadmap.md](roadmap.md) and the proposal in [`benchmarks/search`](../../benchmarks/search/README.md).
 
 ## Goal and limits
 
@@ -24,6 +24,16 @@
 
 - **Fixed rules.** The method, the 25 benchmark queries and the 15 holdout queries stay exactly as they are. Nothing is added or tuned because of a holdout query.
 - **No slack in the target.** Date picker and onboarding are content gaps, so reaching 23 of 25 requires all six other failures to be fixed. A clear empty state counts as done for the two gaps.
+- **Report each kind of change separately.**
+  - **Relevance:** benchmark and holdout scores.
+  - **Presentation:** for example, collapsing broad results.
+  - **Content coverage:** for example, known gaps.
+  - **Performance:** against the Step 1 budget.
+  - **User experience:** observed only through research.
+
+  A change in one is not reported as a change in another. For example, collapsing broad results improves presentation, not relevance.
+- **Original report preserved.** The baseline `benchmarks/search/results.md` is kept unchanged as the reference. Each step's results are written to a separate file.
+- **Development queries are separate.** Any query used while building a step lives in its own development list, never in the benchmark or the holdout.
 - **Evidence about users.** Usability task 7 in [research-plan.md](research-plan.md) observes real search wording. Only research can show whether people find things more easily.
 
 ## Why the 8 failures fail
@@ -60,15 +70,21 @@ Each step is its own small PR, measured on its own. It is merged only if both qu
 
 ### Step 2. Best matches
 
-- **What.** Above the grouped results, show a "Best matches" block of the top 3 to 5 results by score, from any group. The groups stay below, unchanged, so nothing is removed or moved.
-- **Where.** The search page, and the top of the search box dropdown.
+- **What.** Above the grouped results, show a "Best matches" block of the top results by score, from any group.
+- **Where.**
+  - *Search page:* 3 to 5 matches, depending on how many results there are.
+  - *Search box dropdown:* the top 3.
+- **No duplicates.** A result shown in Best matches is not repeated in its group below.
 - **Accessibility.** The block has its own heading. Its result count goes through the existing live region, and keyboard order in the dropdown follows what is shown.
 - **Expected effect.** design handoff, grid columns and stakeholder disagrees, and possibly the sections query. The holdout query dashboard layout may also change, but it is not tuned for.
 
 ### Step 3. Partial matches, labelled as such
 
 - **When.** The strict "every word must match" search returns fewer than 3 results.
-- **What.** Search again, requiring all but one meaningful word. Show those results below any strict matches, with a note: "Nothing matched 'placement'. Showing results for 'label'."
+- **What.** Search again, requiring all but one meaningful word. Show those results below any strict matches, labelled as related, never as an answer.
+- **Wording.**
+  - *Only when there are no exact matches at all:* "No exact matches. Showing related guidance."
+  - *When exact matches exist:* the partial results go in a separate, lower group headed "Related guidance".
 - **Why it is safe.** Strict matches always rank first, so queries that pass today cannot lose their top results. The benchmark confirms this.
 - **Expected effect.** label placement.
 
@@ -97,7 +113,8 @@ Each step is its own small PR, measured on its own. It is merged only if both qu
 - **Name the word.** Say which word matched nothing.
 - **Closest pages.** Offer the closest page titles, using the existing typo-correction vocabulary.
 - **Ask UX.** Keep "Ask UX instead".
-- **Known gaps.** For a small, reviewed list of gaps in a data file (date picker and onboarding to start with), say plainly that Shortcut does not cover the topic yet and link the nearest related guidance, such as forms and empty states. No content is invented to fill a gap.
+- **Known gaps.** A small, reviewed list of gaps is kept in a data file: date picker and onboarding to start with. For these, Shortcut says plainly that it does not cover the topic yet. It then offers related guidance, without implying that it answers the question. No content is invented to fill a gap.
+- **Heading order.** Fix the heading-order issue in the zero-results state, which axe reports.
 - **Content decision.** Whether to write date-picker or onboarding guidance is a separate roadmap decision.
 
 ### Step 7. Broad results
@@ -136,11 +153,17 @@ Common question words ("how", "what", "should") are already dropped as stop word
   - The existing journeys: `/` focuses search, and Ask routing.
 - **Build checks.** Build, lint, types, the GitHub Pages base path, and no change to deployment configuration.
 
-## Decisions needed before Step 2
+## Decisions (approved 11 Dec 2026)
 
-1. Should Best matches appear in the search box dropdown as well as on the search page? Recommended: yes, as the top 3.
-2. Is showing partial matches with a "nothing matched …" note acceptable? The alternative is the current zero-results state.
-3. Approve the initial known-gap list: date picker and onboarding.
+1. **Best matches.** On both the search page (3 to 5) and the dropdown (top 3), with no duplicates between Best matches and the groups.
+2. **Partial matches.** Yes. "No exact matches. Showing related guidance." is used only when there are no exact matches at all. Different wording is used when exact and related results appear together. Weak results are never presented as authoritative.
+3. **Known gaps.** Date picker and onboarding.
+
+**Stop rules.** A search change is not merged if any of these happen:
+- a passing query regresses;
+- a performance budget is exceeded without explanation;
+- Search or Ask UX breaks;
+- an accessibility issue is introduced.
 
 ## Out of scope
 
