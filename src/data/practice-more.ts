@@ -5,13 +5,12 @@ import type { PracticeGuide } from "./practice";
  * The second set of UX Practice guides, written on 9 October 2026.
  *
  * Like the first set they are Shortcut editorial. Each lists the reference it
- * leans on, read on READ. A guide is only written when a reference could be
+ * leans on, read when the entry was written. A guide is only written when a reference could be
  * opened and read; the ones still unwritten are in `plannedGuides`.
  */
-const READ = "2026-10-09";
 
-const nng = (label: string, slug: string, datePublished: string): Citation => ({ sourceId: "nng", label: `NN/g, ${label}`, url: `https://www.nngroup.com/articles/${slug}/`, datePublished, dateVerified: READ });
-const govuk = (label: string, slug: string, datePublished: string): Citation => ({ sourceId: "govuk", label: `GOV.UK Service Manual, ${label}`, url: `https://www.gov.uk/service-manual/user-research/${slug}`, datePublished, dateVerified: READ });
+const nng = (label: string, slug: string, datePublished: string): Citation => ({ sourceId: "nng", label: `NN/g, ${label}`, url: `https://www.nngroup.com/articles/${slug}/`, datePublished, dateVerified: null });
+const govuk = (label: string, slug: string, datePublished: string): Citation => ({ sourceId: "govuk", label: `GOV.UK Service Manual, ${label}`, url: `https://www.gov.uk/service-manual/user-research/${slug}`, datePublished, dateVerified: null });
 
 const ref = {
   participants: govuk("Finding participants for user research", "find-user-research-participants", "2016-03-01"),
@@ -25,7 +24,7 @@ const ref = {
   remoteTools: nng("Tools for Remote UX Workshops", "tools-remote-ux-workshops", "2020-03-08"),
   asyncIdeation: nng("Remote Ideation: Synchronous vs. Asynchronous", "synchronous-asynchronous-ideation", "2019-07-28"),
   // A checklist from W3C's accessibility initiative. Guidance, not a standard, and the page read gives no date.
-  accessibleEvents: { sourceId: "wai", label: "W3C WAI, Making Events Accessible", url: "https://www.w3.org/WAI/teach-advocate/accessible-presentations/", dateVerified: READ } as Citation,
+  accessibleEvents: { sourceId: "wai", label: "W3C WAI, Making Events Accessible", url: "https://www.w3.org/WAI/teach-advocate/accessible-presentations/", dateVerified: null } as Citation,
   hmw: nng("Using \"How Might We\" Questions to Ideate on the Right Problems", "how-might-we-questions", "2021-01-17"),
 };
 

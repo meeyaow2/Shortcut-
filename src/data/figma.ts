@@ -1,34 +1,34 @@
 import type { CheatSheet, Citation, CraftEntry } from "@/types";
-import { VERIFIED } from "./citations";
+import { FIRST_WRITTEN } from "./citations";
 
 /**
  * The Figma Guide. It does not repeat Figma Help; it says what each tool is
  * for and when to open it.
  *
  * - `what` and `keyFeatures` restate Figma's own product and help pages,
- *   checked on VERIFIED. Figma changes quickly, so treat these as dated.
+ *   Figma changes quickly, so treat these as dated.
  * - `bestFor`, `notFor`, `overlaps`, the decision helper, comparisons,
  *   recipes and checklists are Shortcut editorial.
  */
 
-const fig = (label: string, url: string): Citation => ({ sourceId: "figma", label, url, dateVerified: VERIFIED });
+const fig = (label: string, url: string): Citation => ({ sourceId: "figma", label, url, dateVerified: null });
 
 const HELP = "https://help.figma.com/hc/en-us/articles/";
 
 /** A Figma Help page read on 9 October 2026. */
-const figLater = (label: string, url: string): Citation => ({ ...fig(label, url), dateVerified: "2026-10-09" });
+const figLater = (label: string, url: string): Citation => ({ ...fig(label, url), dateVerified: null });
 
 export const figmaCite = {
   devMode: figLater("Figma Help, Guide to Dev Mode", `${HELP}15023124644247-Guide-to-Dev-Mode-in-Figma`),
   prototyping: figLater("Figma Help, Guide to prototyping", `${HELP}360040314193-Guide-to-prototyping-in-Figma`),
-  autoLayout: fig("Figma Help, Guide to auto layout", `${HELP}360040451373-Guide-to-auto-layout`),
+  autoLayout: fig("Figma Help, Guide to auto layout in Figma", `${HELP}360040451373-Guide-to-auto-layout-in-Figma`),
   variables: fig("Figma Help, Guide to variables", `${HELP}15339657135383-Guide-to-variables-in-Figma`),
   variablesVsStyles: fig("Figma Help, The difference between variables and styles", `${HELP}15871097384471-The-difference-between-variables-and-styles`),
   components: fig("Figma Help, Guide to components", `${HELP}360038662654-Guide-to-components-in-Figma`),
   properties: fig("Figma Help, Explore component properties", `${HELP}5579474826519-Explore-component-properties`),
   libraries: fig("Figma Help, Guide to libraries", `${HELP}360041051154-Guide-to-libraries-in-Figma`),
   codeConnect: fig("Figma Help, Code Connect", `${HELP}23920389749655-Code-Connect`),
-  aiTools: fig("Figma Help, Use AI tools in Figma Design", `${HELP}23870272542231-Use-AI-tools-in-Figma-Design`),
+  aiTools: fig("Figma Help, Get started with Figma AI", `${HELP}23870272542231-Get-started-with-Figma-AI`),
   make: fig("Figma, Make", "https://www.figma.com/make/"),
   ai: fig("Figma, AI", "https://www.figma.com/ai/"),
   releaseNotes: fig("Figma release notes", "https://www.figma.com/release-notes/"),
@@ -235,8 +235,8 @@ export const figmaTools: FigmaTool[] = [
     name: "Figma AI tools",
     kind: "Capability",
     tagline: "Single-purpose AI actions in Figma Design.",
-    what: "Actions inside Figma Design, including First Draft, rename layers, replace content, rewrite and translate text, add interactions, and image generation and editing. Figma notes that AI outputs may be misleading or wrong and should be verified.",
-    keyFeatures: ["First Draft", "Replace content", "Rewrite, translate and shorten text", "Rename layers", "Add interactions", "Make and edit images, remove backgrounds, boost resolution, vectorise"],
+    what: "Actions inside Figma Design, including rename layers, replace content, rewrite, translate and shorten text, add interactions, and making and editing images. Figma notes that AI outputs may be misleading or wrong and should be verified.",
+    keyFeatures: ["Replace content", "Rewrite, translate and shorten text", "Rename layers", "Add interactions", "Make and edit images, remove backgrounds, boost resolution, vectorise"],
     bestFor: ["Realistic placeholder content", "Tidying a file", "Quick image fixes without leaving Figma"],
     notFor: ["Final copy", "Translation you will ship unreviewed"],
     whenToUse: "For small, bounded tasks where checking the result is quick.",
@@ -523,7 +523,7 @@ export const figmaAiCapabilities = [
   },
   {
     id: "first-draft",
-    name: "First Draft",
+    name: "Generate a first draft with the agent",
     useFor: "Getting past a blank canvas, or seeing a typical layout to react against.",
     dontRelyOn: "A design. It is a typical screen, not yours.",
     workflow: "Generate a draft, list what is wrong with it for your users, and design from that list.",
@@ -563,10 +563,8 @@ export const figmaHandoverChecklist = [
 
 // --- Cheat sheets ----------------------------------------------------------------
 
-/** `writtenLater` marks entries written on 9 October 2026, after the first review pass. */
-const entry = ({ dateReviewedOverride, ...input }: Omit<CraftEntry, "dateReviewed" | "kind"> & { kind?: CraftEntry["kind"]; dateReviewedOverride?: boolean }): CraftEntry => ({
+const entry = (input: Omit<CraftEntry, "kind"> & { kind?: CraftEntry["kind"] }): CraftEntry => ({
   kind: "craft-guidance",
-  dateReviewed: dateReviewedOverride ? "2026-10-09" : VERIFIED,
   ...input,
 });
 
@@ -702,7 +700,6 @@ const f = {
   devMode: entry({
     id: "figma-dev-mode",
     title: "What Dev Mode is for",
-    dateReviewedOverride: true,
     summary: "Dev Mode is the view developers use to read a design: sizes, properties, generated code, assets and what changed. It only helps them if the file was prepared for it.",
     why: "A developer in Dev Mode sees exactly what you built, including the detached instances and hard-coded values. The file is the spec.",
     whenToUse: ["The design is decided and someone is about to build it.", "Developers need to compare a frame with its previous version.", "You want design linked to tickets, documentation or code components."],
@@ -717,7 +714,6 @@ const f = {
   readyForDev: entry({
     id: "figma-ready-for-dev",
     title: "Marking work ready for development",
-    dateReviewedOverride: true,
     safeStartingPoint: "One section per deliverable",
     summary: "Ready for dev is a status, not a feeling. Mark the frames that are decided, group them in a section, and leave everything else unmarked.",
     why: "It tells a developer where to look and what to ignore, and it gives you a record of what you actually handed over.",
@@ -731,7 +727,6 @@ const f = {
   prototypeFlows: entry({
     id: "figma-prototype-flows",
     title: "Flows and starting points",
-    dateReviewedOverride: true,
     safeStartingPoint: "One flow per task",
     summary: "A flow is one path through your frames with a named place to start. Make one for each task you want someone to try, not one prototype of everything.",
     why: "A test participant or stakeholder needs to start in the right place and reach an end. A flow per task makes each one a link you can send.",
@@ -746,7 +741,6 @@ const f = {
   prototypeScope: entry({
     id: "figma-prototype-scope",
     title: "How much to prototype",
-    dateReviewedOverride: true,
     summary: "Prototype what you need an answer about, and nothing else. A prototype is a question put to a user or a stakeholder.",
     why: "Every connection you add has to be maintained when the design changes. A prototype of everything is out of date within a week.",
     scale: [
@@ -760,7 +754,6 @@ const f = {
   systemSetup: entry({
     id: "figma-system-setup",
     title: "Setting up a design system file, in order",
-    dateReviewedOverride: true,
     safeStartingPoint: "Foundations before components",
     summary: "The order matters more than the tooling. Each step depends on the one before, and skipping ahead to components is why most libraries get rebuilt.",
     why: "A component built before its variables exist carries hard-coded values that someone has to find and replace later.",
@@ -779,7 +772,7 @@ export const figmaSheets: CheatSheet[] = [
     title: "Figma Auto Layout",
     description: "Hug, Fill and Fixed; direction and wrap; padding, gap and min/max.",
     group: "Figma",
-    dateUpdated: VERIFIED,
+    dateUpdated: FIRST_WRITTEN,
     sections: [
       { id: "sizing", title: "Sizing", rules: [], entries: [f.sizing] },
       { id: "flow", title: "Flow", rules: [], entries: [f.flow] },
@@ -791,7 +784,7 @@ export const figmaSheets: CheatSheet[] = [
     title: "Figma Variables",
     description: "What variables hold, and how collections, modes and aliases fit together.",
     group: "Figma",
-    dateUpdated: VERIFIED,
+    dateUpdated: FIRST_WRITTEN,
     sections: [
       { id: "basics", title: "Basics", rules: [], entries: [f.variableBasics] },
       { id: "structure", title: "Structure", rules: [], entries: [f.variableModes] },
@@ -802,7 +795,7 @@ export const figmaSheets: CheatSheet[] = [
     title: "Figma Components",
     description: "Main components and instances, variants and properties, and libraries.",
     group: "Figma",
-    dateUpdated: VERIFIED,
+    dateUpdated: FIRST_WRITTEN,
     sections: [
       { id: "basics", title: "Components", rules: [], entries: [f.componentBasics] },
       { id: "properties", title: "Variants and properties", rules: [], entries: [f.componentProperties] },

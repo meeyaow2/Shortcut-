@@ -9,5 +9,6 @@ export function sheetStats(sheet: CheatSheet) {
   // A sheet is only as fresh as its least recently checked citation.
   const verified = citations.map((c) => c.dateVerified);
   const dateVerified = verified.includes(null) ? null : ((verified as string[]).sort()[0] ?? null);
-  return { ruleCount: rules.length + entries.length, sourceIds, dateVerified, editorial: entries.length > 0 };
+  const urls = [...new Set(citations.map((c) => c.url))];
+  return { ruleCount: rules.length + entries.length, sourceIds, dateVerified, urls, editorial: entries.length > 0 };
 }

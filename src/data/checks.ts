@@ -216,7 +216,7 @@ export const designChecks: DesignCheck[] = [
     title: "Are touch targets large enough for the platform?",
     why: "Small targets cause mis-taps, and are harder still for people with motor impairments.",
     failure: "16 px icon buttons with 4 px between them.",
-    fix: "Give each a hit area of at least 24 px on the web, 44 pt on iOS, 48 dp on Android.",
+    fix: "Give each a hit area of 24 by 24 CSS px on the web unless a WCAG exception applies, 44 pt on iOS and 48 dp on Android.",
     deeper: "The hit area can be larger than the visible icon.",
     citations: [wcag("2.5.8"), cite.appleButtons, cite.androidTargets],
     sheet: "mobile",

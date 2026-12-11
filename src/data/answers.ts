@@ -66,11 +66,11 @@ export const answers: Answer[] = [
     triggers: ["touch", "target", "tap", "size", "minimum", "button"],
     shortAnswer: "24 × 24 CSS px under WCAG 2.2 AA. Platforms recommend more.",
     explanation:
-      "WCAG 2.2 asks for 24 by 24 CSS pixels at Level AA, with exceptions for spacing and inline links, and 44 by 44 at AAA. Apple's default control is 44 × 44 pt, with a 28 × 28 pt minimum. Android recommends 48 × 48 dp, at least 8 dp apart. Different rules for different platforms, not rival versions of one.",
+      "WCAG 2.2 asks for 24 by 24 CSS pixels at Level AA, with exceptions for spaced, inline, equivalent, browser-default and essential targets, and 44 by 44 at AAA. Apple's default control is 44 × 44 pt, with a 28 × 28 pt minimum. Android recommends at least 48 × 48 dp for touch. Different rules for different platforms, not rival versions of one.",
     checklist: [
-      "Never below 24 × 24 CSS px on the web",
+      "24 × 24 CSS px on the web, unless a WCAG exception applies",
       "44 × 44 pt as the default on iOS",
-      "48 × 48 dp, 8 dp apart, on Android",
+      "At least 48 × 48 dp for touch on Android",
       "Small icons get a larger hit area than their visible size",
     ],
     citations: [wcag("2.5.8"), wcag("2.5.5"), cite.appleAccessibility, cite.androidTargets],
@@ -119,7 +119,7 @@ export const answers: Answer[] = [
     checklist: [
       "Body text at 4.5:1 or higher",
       "Large text at 3:1 or higher",
-      "Borders, icons and focus rings at 3:1 or higher",
+      "Borders needed to identify controls, meaningful icons and focus indicators at 3:1 or higher",
       "Checked in both light and dark appearances",
     ],
     citations: [wcag("1.4.3"), wcag("1.4.11"), cite.appleAccessibility],
@@ -422,7 +422,7 @@ answers.push(
     triggers: ["button", "tall", "height", "touch", "tap", "mobile"],
     shortAnswer: "40–48 px visible, with a touch area of at least 44 or 48.",
     explanation:
-      "Two measurements. The visible button is commonly 40–48 px tall. The touch area is set by the platform: 44 by 44 pt on Apple, 48 by 48 dp on Android, and at least 24 by 24 CSS px on the web. A 40 px button can meet the larger target through the space around it.",
+      "Two measurements. The visible button is commonly 40–48 px tall. The touch area is set by the platform: 44 by 44 pt on Apple, 48 by 48 dp on Android, and at least 24 by 24 CSS px on the web unless a WCAG exception applies. A 40 px button can meet the larger target through the space around it.",
     director: {
       commonPractice: "40–48 px visible height on any viewport. On touch, make sure the tappable area reaches the platform minimum.",
       whenToBreak: "Dense desktop toolbars use 28–32 px with a pointer. That is a density choice, not a lower accessibility bar.",

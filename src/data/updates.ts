@@ -1,11 +1,10 @@
 import type { Update } from "@/types";
 import { aiDetails, aiUpdates, figmaOnlyUpdates } from "./ai";
-import { VERIFIED } from "./citations";
 import { systemUpdates } from "./systems";
 
 /**
  * Titles, dates and "summary" come from each source's own changelog or article
- * listing, checked on VERIFIED. "whyItMatters" and "designerAction" are
+ * listing. "whyItMatters" and "designerAction" are
  * Shortcut's editorial reading and are labelled as such in the UI.
  * Replace this array with an API or RSS ingest; the shape stays the same.
  */
@@ -20,7 +19,7 @@ const baseUpdates: Update[] = [
     category: "Design Systems",
     kind: "guideline",
     datePublished: "2026-03-05",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary:
       "The Baseline Design Practices in Singapore's Digital Service Standards show a last-updated date of 5 March 2026. The page lists nine controls, BD-1 to BD-9, and does not say what changed.",
     whyItMatters:
@@ -36,7 +35,7 @@ const baseUpdates: Update[] = [
     category: "AI",
     kind: "tool",
     datePublished: "2026-10-06",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary:
       "The Figma agent has left beta. The release notes list improved latency, file search and configurable guidelines for design libraries.",
     whyItMatters:
@@ -52,7 +51,7 @@ const baseUpdates: Update[] = [
     category: "Tools",
     kind: "tool",
     datePublished: "2026-10-05",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary: "A single Figma plan can now be linked to more than one GitHub organization.",
     whyItMatters:
       "Teams whose code lives across several organizations no longer have to pick one to connect to their design files.",
@@ -67,7 +66,7 @@ const baseUpdates: Update[] = [
     category: "Research",
     kind: "research",
     datePublished: "2026-10-02",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary:
       "NN/g describes empathy maps as a way for UX teams to visualise user attitudes and behaviours, build a shared understanding of users and expose gaps in existing user data.",
     whyItMatters:
@@ -83,7 +82,7 @@ const baseUpdates: Update[] = [
     category: "AI",
     kind: "research",
     datePublished: "2026-10-02",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary:
       "NN/g argues that because AI makes building nearly free, users grow agentic systems piece by piece into fragile setups they no longer understand.",
     whyItMatters:
@@ -99,7 +98,7 @@ const baseUpdates: Update[] = [
     category: "UX",
     kind: "research",
     datePublished: "2026-10-02",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary:
       "Baymard published a guide to designing search interfaces, grounded in its usability research.",
     whyItMatters:
@@ -115,7 +114,7 @@ const baseUpdates: Update[] = [
     category: "Tools",
     kind: "tool",
     datePublished: "2026-09-30",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary:
       "Figma Motion gained reusable animation styles, audio on the timeline, character-level text animation and Lottie export.",
     whyItMatters:
@@ -131,7 +130,7 @@ const baseUpdates: Update[] = [
     category: "AI",
     kind: "research",
     datePublished: "2026-09-25",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary:
       "NN/g proposes five factors for deciding whether to disclose AI use: policy, audience, context, expectations and degree of AI contribution. It finds no universal rule, and that proactive disclosure is the safer approach.",
     whyItMatters:
@@ -147,7 +146,7 @@ const baseUpdates: Update[] = [
     category: "Accessibility",
     kind: "new",
     datePublished: "2026-09-25",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary:
       "W3C WAI Director Shawn Lawton Henry wrote about the challenges of developing WCAG 3.",
     whyItMatters:
@@ -163,7 +162,7 @@ const baseUpdates: Update[] = [
     category: "UI",
     kind: "research",
     datePublished: "2026-09-23",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary:
       "Baymard published research-backed practices for badge copy, placement and visual hierarchy, aimed at preventing clutter.",
     whyItMatters:
@@ -179,7 +178,7 @@ const baseUpdates: Update[] = [
     category: "Research",
     kind: "research",
     datePublished: "2026-09-22",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary:
       "Baymard covers structuring key research roles, building a tool stack, running efficient research workflows and measuring the business impact of UX.",
     whyItMatters:
@@ -195,7 +194,7 @@ const baseUpdates: Update[] = [
     category: "Product Design",
     kind: "updated",
     datePublished: "2026-09-17",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary:
       "The HIG page is now titled Apple In-App Purchase, with guidance refined to reflect current best practices.",
     whyItMatters:
@@ -211,7 +210,7 @@ const baseUpdates: Update[] = [
     category: "Accessibility",
     kind: "guideline",
     datePublished: "2026-09-10",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary:
       "The WCAG 3.0 Working Draft was updated with a list of changes and review questions on the conformance model. W3C is asking for feedback by email or GitHub.",
     whyItMatters:
@@ -227,7 +226,7 @@ const baseUpdates: Update[] = [
     category: "UI",
     kind: "new",
     datePublished: "2026-09-09",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary:
       "A new page introduces the fundamentals of designing for iPhone Duo: device poses, dynamic layouts across dual displays, and toolbars and tab bars on the vertical axis.",
     whyItMatters:
@@ -245,7 +244,7 @@ const baseUpdates: Update[] = [
     category: "UI",
     kind: "updated",
     datePublished: "2026-09-09",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary: "Apple updated the Layout page to reflect current best practices.",
     whyItMatters:
       "Layout is the page most other HIG guidance leans on, so changes here can affect margins, safe areas and adaptivity across your app.",
@@ -260,7 +259,7 @@ const baseUpdates: Update[] = [
     category: "Design Systems",
     kind: "new",
     datePublished: "2026-08-27",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary:
       "The release adds a Feedback component for gathering feedback from users, and a Language navigation component that lets users switch between the languages a service offers.",
     whyItMatters:
@@ -276,7 +275,7 @@ const baseUpdates: Update[] = [
     category: "Accessibility",
     kind: "guideline",
     datePublished: "2026-07-23",
-    dateVerified: VERIFIED,
+    dateVerified: null,
     summary:
       "WCAG-EM 2.0 is a W3C Group Note describing a step-by-step process for evaluating conformance to WCAG 2. Version 1 covered websites and web pages; version 2 also applies to apps and other digital products.",
     whyItMatters:

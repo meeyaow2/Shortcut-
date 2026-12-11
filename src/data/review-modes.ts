@@ -38,7 +38,7 @@ const quick: ReviewItem[] = [
 
 const accessibility: ReviewItem[] = [
   i("a-contrast-text", "Perceivable", "Body text has at least 4.5:1 contrast, large text at least 3:1 (WCAG 1.4.3)", undefined, { href: "/tools/contrast-checker", label: "Contrast Checker" }),
-  i("a-contrast-ui", "Perceivable", "Control boundaries, focus indicators and meaningful icons have at least 3:1 contrast (WCAG 1.4.11)"),
+  i("a-contrast-ui", "Perceivable", "Visual information needed to identify controls and their states, including focus indicators, and meaningful icons have at least 3:1 contrast (WCAG 1.4.11)"),
   i("a-colour", "Perceivable", "Colour is never the only way to convey meaning, such as errors or status (WCAG 1.4.1)", "Look at the design in greyscale."),
   i("a-reflow", "Perceivable", "Content reflows at 320 CSS px wide without horizontal scrolling, except data tables and similar (WCAG 1.4.10)"),
   i("a-zoom", "Perceivable", "Text can be enlarged to 200% without loss of content (WCAG 1.4.4)"),
@@ -46,11 +46,11 @@ const accessibility: ReviewItem[] = [
   i("a-keyboard", "Operable", "Everything can be done with a keyboard, with no traps (WCAG 2.1.1, 2.1.2)", "Unplug the mouse and complete the main task."),
   i("a-focus-visible", "Operable", "Focus is always visible and not hidden behind sticky headers (WCAG 2.4.7, 2.4.11)"),
   i("a-focus-order", "Operable", "Focus order follows the visual and reading order (WCAG 2.4.3)"),
-  i("a-targets", "Operable", "Targets are at least 24 by 24 CSS px, or spaced (WCAG 2.5.8)", undefined, { href: "/tools/touch-targets", label: "Touch Target Checker" }),
+  i("a-targets", "Operable", "Targets are at least 24 by 24 CSS px, or meet an exception such as spacing (WCAG 2.5.8)", undefined, { href: "/tools/touch-targets", label: "Touch Target Checker" }),
   i("a-drag", "Operable", "Anything done by dragging also has a single-pointer alternative (WCAG 2.5.7)"),
   i("a-labels", "Understandable", "Every input has a visible label, and the label is its accessible name (WCAG 3.3.2, 2.5.3)"),
   i("a-errors", "Understandable", "Errors are described in text and say how to fix them (WCAG 3.3.1, 3.3.3)", undefined, { href: "/patterns/inline-submit-validation", label: "Validation patterns" }),
-  i("a-redundant", "Understandable", "People are not asked for the same information twice in one process (WCAG 3.3.7)"),
+  i("a-redundant", "Understandable", "Information already entered in one process is filled in or offered, unless re-entry is essential or needed for security (WCAG 3.3.7)"),
   i("a-auth", "Understandable", "Sign-in does not rely on remembering or transcribing, or offers an alternative (WCAG 3.3.8)"),
   i("a-names", "Robust", "Custom controls have a name, role and state that assistive technology can read"),
   i("a-status", "Robust", "Status messages are announced without moving focus (WCAG 4.1.3)"),

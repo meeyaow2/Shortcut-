@@ -55,15 +55,15 @@ export default function HomePage() {
   return (
     <div className="page">
       <section aria-labelledby="hero" className="pb-10 pt-8 md:pb-12 md:pt-12">
-        <p className="text-sm font-medium text-ink-3">Shortcut, for UI/UX and product designers</p>
+        <p className="text-sm font-medium text-ink-3">Your practical design companion</p>
         <h1 id="hero" className="mt-2 max-w-3xl text-[2rem] font-semibold leading-[1.1] tracking-[-0.025em] sm:text-4xl lg:text-[2.875rem]">
-          The design companion I wish I had as a junior designer.
+          Everything UI/UX, without the rabbit hole.
         </h1>
         <p className="mt-3 max-w-read text-lg text-ink-2">
-          A practical toolkit for design decisions, research, accessibility and everyday problems, especially when you are the only designer in the room.
+          Practical guidance, design checks and tools for everyday UX decisions. Built with junior and solo designers in mind, useful at every level.
         </p>
         <div className="mt-6 max-w-3xl">
-          <SearchBox variant="hero" placeholder="Search patterns, WCAG, tools, templates…" />
+          <SearchBox variant="hero" placeholder="Search design guidance..." />
         </div>
         <div className="mt-3 flex max-w-3xl flex-wrap items-center gap-x-1 gap-y-1.5">
           <span className="mr-1 text-sm text-ink-3">Common searches:</span>

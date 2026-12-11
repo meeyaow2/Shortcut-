@@ -5,7 +5,6 @@ import type { Prompt } from "@/types";
  * not tested against a benchmark, and "whyItWorks" is reasoning, not a
  * measured result. Square brackets mark what the reader must fill in.
  */
-export const REVIEWED_PROMPTS = "2026-10-07";
 
 // Lines every review-style prompt ends with, so the model does not invent authority.
 const HONESTY = `Do not invent WCAG requirements, design-system rules or research findings. If you are unsure whether something is a rule, say so.`;
@@ -173,10 +172,10 @@ Do not redesign it immediately.
 First evaluate: information hierarchy, alignment, spacing, typography, colour, accessibility, interaction states, information density, consistency and responsive behaviour.
 
 Give every finding one type:
-1. Standard requirement (name the standard and criterion)
+1. Formal standard (name the standard and criterion)
 2. Design-system issue (name the rule)
-3. Industry convention
-4. Craft guidance
+3. Common practice
+4. Context-dependent
 5. Subjective preference
 
 For every finding explain what you noticed, why it matters, its severity, and what I could try.

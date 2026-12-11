@@ -7,6 +7,25 @@ One entry per decision, newest first.
 
 ---
 
+### 2026-12-11. Touch Target Checker by platform; dates, not "today"; tables by container width
+
+- **Decision.** Approved as refinements to meeyaow2/Shortcut-#4.
+  - **Touch Target Checker.** Add a platform choice: Web (CSS px), iOS and iPadOS (pt), Android (dp). Each platform is checked only in its own unit.
+    - *Web.* Shows WCAG 2.5.8 (AA) and 2.5.5 (AAA) separately. A target under 24 px that passes only through spacing is marked preliminary, because one gap cannot describe a real layout. The other exceptions are listed, not scored.
+    - *iOS and Android.* Shows platform guidance: Apple's 44 pt default and 28 pt minimum; Android's recommended 48 dp. Spacing is advice and is not scored. No WCAG result is shown, because the tool does not convert units.
+  - **Freshness.** Labels always show the recorded check date, never "today", "yesterday" or "N days ago". The viewer's date only decides colour and the 90-day flag.
+  - **Comparison tables.** Switch between the table and the stacked layout on the figure's own width (a container query), not the viewport's. Any other table that has to scroll sideways becomes a named, focusable region with a visible hint.
+- **Why.** A relative date can be wrong on a mis-set clock, in a cached copy or in a screenshot. The Checked column was cut off at intermediate widths. The checker mixed units and could read as a WCAG verdict.
+- **Made by.** The author.
+
+### 2026-12-11. Refine the guidance types
+
+- **Decision.** Supersedes "One classification vocabulary" below. Comparison tables call the column "Guidance type". The legend has two groups.
+  - **From published sources:** Formal standard; Government requirement (or Government recommendation); Platform guidance (Apple, Google); Design-system guidance; Practitioner insight; Published guidance. Two further types appear where they apply: Voluntary framework (for example NIST AI RMF) and Company case study.
+  - **Shortcut editorial:** Common practice; Context-dependent; Emerging.
+- **Why.** Platform recommendations, such as Apple's 44 pt, were labelled the same as an organisation's design system, and a voluntary framework was labelled a formal standard.
+- **Made by.** The author (refinements requested on meeyaow2/Shortcut-#4).
+
 ### 2026-12-11. Merge the Save fix, search benchmark and product documents; refine the credibility PR
 
 - **Decision.** Merge meeyaow2/Shortcut-#3, meeyaow2/Shortcut-#5 and meeyaow2/Shortcut-#6. Refine meeyaow2/Shortcut-#4 before it merges:
