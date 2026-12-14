@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ReviewPage() {
   return (
-    <div className="page">
+    <div className="page voice-ui">
       <PageHeader variant="workspace"
         trail={[]}
         title="Design Review"

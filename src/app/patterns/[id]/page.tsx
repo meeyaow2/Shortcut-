@@ -30,8 +30,8 @@ export default async function PatternPage({ params }: Props) {
   const next = patterns[index + 1];
 
   const toc = [
-    ["decide", "Quick decision"],
     ["example", "Live example"],
+    ["decide", "Quick decision"],
     ["options", "The options compared"],
     ["accessibility", "Accessibility"],
     ["mobile", "Mobile"],
@@ -44,34 +44,47 @@ export default async function PatternPage({ params }: Props) {
   return (
     <div className="page">
       <PageHeader trail={[{ href: "/library", label: "Library" }, { href: "/patterns", label: "Pattern Decision Library" }]} title={p.title} lede={p.question}>
-        <div className="mt-4 max-w-read rounded-md border-l-4 border-ink bg-wash p-4">
-          <p className="text-sm font-semibold text-ink-3">The short answer</p>
-          <p className="mt-1 text-ink">{p.summary}</p>
+        <div className="mt-6 max-w-[46rem] border-l border-ink pl-5">
+          <p className="kicker">The short answer</p>
+          <p className="mt-1 font-display text-2xl leading-snug text-ink md:text-[1.75rem]">{p.summary}</p>
         </div>
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-2">
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-2">
           <span>{p.category}</span>
           <span>{levelLabels[p.level]}</span>
           <EditorialLabel kind="craft-guidance" />
         </div>
       </PageHeader>
 
-      <div className="grid gap-x-12 gap-y-8 pt-8 lg:grid-cols-[minmax(0,1fr)_14rem]">
+      {/* The comparison opens with the thing itself: a working example, full width, before the reading. */}
+      <section aria-labelledby="example" className="anchor-target lab-grid -mx-4 mt-8 scroll-mt-24 px-4 py-6 sm:mx-0 sm:rounded-lg sm:px-6 md:py-8">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+          <h2 id="example" className="text-3xl">
+            Live example
+          </h2>
+          <p className="kicker normal-case tracking-normal">Fig. 1 · Fictional data. Try it with a keyboard as well as a mouse.</p>
+        </div>
+        <div className="mt-4 rounded-md border border-line-strong bg-paper p-3 sm:p-5">
+          <PatternDemo demo={p.demo} />
+        </div>
+      </section>
+
+      <div className="grid gap-x-12 gap-y-8 pt-10 lg:grid-cols-[minmax(0,1fr)_13rem]">
         <div className="min-w-0 space-y-10">
           <Section id="decide" title="Quick decision">
             <ScrollRegion label="Quick decision">
               <table className="w-full min-w-[30rem] text-left">
                 <caption className="sr-only">If this is true, choose this option</caption>
                 <thead>
-                  <tr className="border-b border-line-strong text-sm text-ink-3">
-                    <th scope="col" className="py-2 pr-4 font-semibold">If this is true</th>
-                    <th scope="col" className="py-2 font-semibold">Lean towards</th>
+                  <tr className="border-b border-ink">
+                    <th scope="col" className="kicker py-2 pr-4 font-normal">If this is true</th>
+                    <th scope="col" className="kicker py-2 font-normal">Lean towards</th>
                   </tr>
                 </thead>
                 <tbody>
                   {p.decide.map((d) => (
                     <tr key={d.when} className="border-b border-line align-top">
                       <td className="py-2.5 pr-4 text-ink-2">{d.when}</td>
-                      <td className="py-2.5 font-medium">{d.choose}</td>
+                      <td className="py-2.5 font-display text-lg leading-snug">{d.choose}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -79,16 +92,12 @@ export default async function PatternPage({ params }: Props) {
             </ScrollRegion>
           </Section>
 
-          <Section id="example" title="Live example">
-            <p className="mb-3 max-w-read text-ink-2">A working example with fictional data. Try it with a keyboard as well as a mouse.</p>
-            <PatternDemo demo={p.demo} />
-          </Section>
-
           <Section id="options" title="The options compared">
-            <div className={`grid gap-4 ${p.options.length > 2 ? "xl:grid-cols-3" : "md:grid-cols-2"}`}>
-              {p.options.map((o) => (
-                <article key={o.name} className="rounded-md border border-line p-4">
-                  <h3 className="text-lg font-semibold">{o.name}</h3>
+            <div className={`grid gap-x-8 gap-y-8 ${p.options.length > 2 ? "xl:grid-cols-3" : "md:grid-cols-2"}`}>
+              {p.options.map((o, i) => (
+                <article key={o.name} className="border-t border-ink pt-3">
+                  <p className="kicker">Option {String.fromCharCode(65 + i)}</p>
+                  <h3 className="mt-1 text-2xl">{o.name}</h3>
                   <p className="mt-1 text-[0.9375rem] text-ink-2">{o.definition}</p>
                   <h4 className="mt-4 text-sm font-semibold">Use when</h4>
                   <Bullets items={o.useWhen} tone="yes" />
@@ -129,7 +138,7 @@ export default async function PatternPage({ params }: Props) {
 
           {p.related && p.related.length > 0 && (
             <section aria-labelledby="related" className="border-t border-line pt-6">
-              <h2 id="related" className="text-xl font-semibold">Related in Shortcut</h2>
+              <h2 id="related" className="text-2xl">Related in Shortcut</h2>
               <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
                 {p.related.map((r) => <li key={r.href}><Link href={r.href} className="inline-flex min-h-10 items-center font-medium text-accent underline underline-offset-4">{r.label}</Link></li>)}
               </ul>

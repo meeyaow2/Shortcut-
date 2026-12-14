@@ -190,6 +190,16 @@
 }
 
 @layer components {
+  /* Small capitals label in the mono face, used for kickers and annotations.
+     In the components layer so utilities such as normal-case can adjust it. */
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+
   /* Vertical rhythm between major sections. One value per width band, used
      everywhere, so pages do not each pick their own. Smaller gaps inside a
      section come from the spacing scale: 4, 8, 12, 16, 20, 24, 32. */
@@ -360,14 +370,7 @@ dialog::backdrop {
   background-size: 16px 16px;
 }
 
-/* Small capitals label in the mono face, used for kickers and annotations. */
-.kicker {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-ink-3);
-}
+
 
 /* The wordmark. The cut redraws itself on hover; reduced motion removes it. */
 .wordmark {
@@ -610,3 +613,11 @@ dialog::backdrop {
 .illo .obj:nth-of-type(4) .body { animation-delay: 180ms; }
 .illo .obj:nth-of-type(5) .body { animation-delay: 240ms; }
 .illo .obj:nth-of-type(6) .body { animation-delay: 300ms; }
+
+/* Tools, the workspace and search speak in the interface face: headings inside
+   them are sans and firm, so the page reads as an instrument, not an essay. */
+.voice-ui :is(h2, h3):not(.font-display) {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}

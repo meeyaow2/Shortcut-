@@ -137,7 +137,7 @@ function RefineSearch({ query }: { query: string }) {
 
 export default function SearchPage() {
   return (
-    <div className="page">
+    <div className="page voice-ui">
       <Suspense>
         <Results />
       </Suspense>

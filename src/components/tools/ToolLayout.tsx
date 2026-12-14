@@ -7,7 +7,7 @@ import { PageHeader } from "../ui/primitives";
 export function ToolLayout({ slug, children, after }: { slug: string; children: ReactNode; after?: ReactNode }) {
   const tool = getDesignTool(slug)!;
   return (
-    <div className="page">
+    <div className="page voice-ui">
       <PageHeader variant="tool" trail={[{ href: "/tools", label: "Design Tools" }]} title={tool.title} lede={tool.summary} />
       <div className="pt-8">{children}</div>
       <div className="mt-12 grid gap-8 border-t border-line pt-6 md:grid-cols-2">
