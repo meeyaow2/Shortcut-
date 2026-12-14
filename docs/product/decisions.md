@@ -7,6 +7,17 @@ One entry per decision, newest first.
 
 ---
 
+### 2026-12-14. Playground direction, first pass: home page, cheat sheets and tools (pending review)
+
+- **Decision.** Start again from the pre-redesign site (`df8681f`), which already had every functional and search improvement, and give it a playful but practical identity. The editorial redesign (draft PR #16) is kept for reference only.
+- **Colour.** Six hues (coral, mint, violet, sky, pink, sun), each with a solid for shapes, a tint for surfaces and a deep shade for text on the tint. Cobalt stays the colour of interaction. Sun (yellow) appears at most once or twice a page. One night surface carries the home lessons.
+- **Type.** Sans throughout: Bricolage Grotesque for headings, Instrument Sans for everything else. No serif display type and no oversized headlines.
+- **Home.** A fan of six specimen cards (spacing, contrast, tap targets, forms, type scale, patterns), each a small working example drawn in type and solid shapes, linking to its page. The three interactive lessons on the night band, where options are pills and the drawing moves between values. Tasks grouped by phase on three tints. Quick answers, read from the cheat-sheet data. All CSS: no JavaScript added to the home page.
+- **Inner pages.** Cheat sheets and tools open with a toned header panel (mint and violet) holding one fact on a tilted card. The reading and tool layouts below it are unchanged. The Accessibility, Forms and Mobile sheets open with a lesson.
+- **Appearance.** Dark follows the system setting through the same token names.
+- **Not yet applied.** Other templates (patterns, research, search, workspace) keep the earlier look until this pass is approved.
+- **Made by.** Pending the author's review of the pull request.
+
 ### 2026-12-14. Search Step 7: broad results, and what Save saves on the search page
 
 - **Problem.**
