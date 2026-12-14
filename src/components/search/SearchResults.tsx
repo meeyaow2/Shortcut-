@@ -6,6 +6,7 @@ import { useContentContext } from "@/hooks/useLibrary";
 import { contextLabels } from "@/lib/authority";
 import { addSearch, searchesStore } from "@/lib/personal";
 import { displayLayout, hitGroups, type DisplayGroup, type SearchHit, type SearchResults as Results } from "@/lib/search-shared";
+import type { KnownGap } from "@/data/search-gaps";
 import { Highlight } from "./Highlight";
 
 /** Region, source and content type, so a result's standing is clear before it is opened. */
@@ -194,4 +195,29 @@ export function RelatedResults({ hits, noExact, terms, query, onNavigate }: Rela
       </ul>
     </section>
   );
+}
+
+/** Says plainly that Shortcut has no guidance on a topic, so nearby results are not mistaken for an answer. */
+export function GapNotice({ gap, compact }: { gap: KnownGap; compact?: boolean }) {
+  if (compact) return <p className="px-3 pb-2 text-sm font-medium text-ink">Shortcut does not cover {gap.topic} yet.</p>;
+  return (
+    <div role="note" className="mx-3 mb-6 rounded-md border border-line-strong bg-wash px-4 py-3">
+      <p className="font-semibold text-ink">Shortcut does not cover {gap.topic} yet.</p>
+      {gap.note && <p className="mt-1 text-sm text-ink-2">{gap.note}</p>}
+      {gap.nearest && (
+        <p className="mt-2 text-sm">
+          Nearest:{" "}
+          <Link href={gap.nearest.href} className="font-medium text-accent underline underline-offset-4">
+            {gap.nearest.label}
+          </Link>
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** "Nothing on Shortcut mentions “zzqxv”." for words that appear nowhere, even allowing for typos. */
+export function unknownWordsMessage(unknown: string[]): string | null {
+  if (unknown.length === 0) return null;
+  return `Nothing on Shortcut mentions ${unknown.map((w) => `“${w}”`).join(" or ")}.`;
 }

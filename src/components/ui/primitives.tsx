@@ -38,15 +38,18 @@ interface EmptyStateProps {
   title: string;
   children: ReactNode;
   action?: ReactNode;
+  /** The title's heading level, so it follows the headings above it. */
+  headingLevel?: 2 | 3;
 }
 
 /** Says why the area is empty, what belongs here, and offers the way to fill it. */
-export function EmptyState({ title, children, action, visual }: EmptyStateProps) {
+export function EmptyState({ title, children, action, visual, headingLevel = 3 }: EmptyStateProps) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <div className="rounded-md border border-dashed border-line-strong px-6 py-10 text-center">
       {visual}
-      <h3 className="text-lg font-semibold">{title}</h3>
-      <p className="mx-auto mt-2 max-w-md text-ink-2">{children}</p>
+      <Heading className="text-lg font-semibold">{title}</Heading>
+      <div className="mx-auto mt-2 max-w-md text-ink-2">{children}</div>
       {action && <div className="mt-5 flex justify-center">{action}</div>}
     </div>
   );

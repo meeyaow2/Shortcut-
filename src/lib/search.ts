@@ -522,6 +522,8 @@ export interface SearchOutcome {
    * it does not match. Never mixed into `results` or Best matches.
    */
   partial: SearchHit[];
+  /** Query words, as typed, that appear nowhere on Shortcut, even allowing for synonyms and typos. */
+  unknown: string[];
 }
 
 /** Below this many strict results, related guidance (partial matches) is offered. */
@@ -541,15 +543,17 @@ const PARTIAL_MAX = 10;
 export function searchDetailed(query: string, limitPerGroup = 6, context: ContextFilter = "all"): SearchOutcome {
   const results = emptyResults();
   const terms = queryTerms(query);
-  if (terms.length === 0) return { results, highlight: [], corrected: [], total: 0, partial: [] };
+  if (terms.length === 0) return { results, highlight: [], corrected: [], total: 0, partial: [], unknown: [] };
   const sources = termSources(query);
 
   const corrected: SearchOutcome["corrected"] = [];
-  const expanded = terms.map((term) => {
+  const unknown: string[] = [];
+  const expanded = terms.map((term, i) => {
     const e = expandTerm(term);
     if (!e.alternatives.some((a) => inVocabulary(a.word))) {
       const fixes = corrections(term, vocabulary());
       if (fixes[0]) corrected.push({ from: term, to: fixes[0] });
+      else unknown.push(sources[i] ?? term);
       for (const fix of fixes) e.alternatives.push({ word: fix, weight: 0.6, kind: "typo" });
     }
     return e;
@@ -609,7 +613,7 @@ export function searchDetailed(query: string, limitPerGroup = 6, context: Contex
       .slice(0, PARTIAL_MAX)
       .map(({ doc, score, missing }) => ({ ...toHit(doc, score), missing: [sources[missing] ?? terms[missing]] }));
   }
-  return { results, highlight: highlightWords, corrected, total, partial };
+  return { results, highlight: highlightWords, corrected, total, partial, unknown };
 }
 
 export function search(query: string, limitPerGroup = 6, context: ContextFilter = "all"): SearchResults {

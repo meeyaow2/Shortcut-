@@ -7,6 +7,31 @@ One entry per decision, newest first.
 
 ---
 
+### 2026-12-14. Search Step 6: unsuccessful searches and known gaps
+
+- **Problem.**
+  - *Known gaps:* searches for topics Shortcut does not cover (date picker, onboarding) return loosely related pages that can look like an answer.
+  - *Unknown words:* words that appear nowhere on the site were not named.
+  - *Heading order:* the zero-results state skipped a heading level (h1 to h3).
+- **Baseline.** After Step 4: benchmark 21 of 25, holdout 14 of 15. Date picker and onboarding are flagged content gaps, and dark mode is a gap in practice.
+- **Decisions.**
+  - *Known-gaps file:* a small, hand-reviewed list in `src/data/search-gaps.ts`. Each entry gives a plain note, what the results do and do not offer, and one nearest page.
+  - *Dark mode:* added to the list, because no page covers dark themes.
+  - *Unknown words:* named in the message.
+  - *Heading order:* the zero-results title is now an h2.
+  - *Backlog:* dark-theme guidance added to the roadmap alongside date picker and onboarding.
+- **Considered and rejected.**
+  - *Hiding results for gap queries.* Some are still useful (the Singapore date formats page); hiding them removes working functionality.
+  - *Writing stub guidance to fill the gaps.* That would be inventing content.
+  - *Marking these queries as passes in the benchmark.* A notice is not relevant guidance.
+- **Measured result.** Benchmark 21 of 25 and holdout 14 of 15, both unchanged, with no rank changes. This step changes what unsuccessful searches say, not ranking. The three gap queries still fail, now with an explicit "not covered yet" message.
+- **Limitations.**
+  - *Exact patterns only:* the list covers just the patterns written into it, so a gap phrased differently is missed.
+  - *Nearest page:* chosen by hand.
+  - *Testing:* Chromium only; no screen reader or real devices.
+- **Validation needed.** Whether readers understand the notice and find the nearest page useful.
+- **Made by.** Proposed by Claude Code for the author's review.
+
 ### 2026-12-14. Search Steps 4 and 5: vocabulary
 
 - **Problem.** Some queries fail because the reader's words differ from the page's: "space" for spacing, "handing off" for handoff, hyphenated spellings, "IA", and question words such as "where" and "go" that match unrelated pages.

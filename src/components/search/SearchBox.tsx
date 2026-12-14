@@ -11,7 +11,8 @@ import { addSearch, searchesStore } from "@/lib/personal";
 import { bestMatchCount, PARTIAL_DROPDOWN } from "@/lib/search-shared";
 import { suggestedSearches } from "@/data/suggestions";
 import { Keycap } from "../ui/primitives";
-import { RelatedResults, SearchResults } from "./SearchResults";
+import { knownGap } from "@/data/search-gaps";
+import { GapNotice, RelatedResults, SearchResults, unknownWordsMessage } from "./SearchResults";
 
 
 interface SearchBoxProps {
@@ -51,6 +52,8 @@ export function SearchBox({ variant, placeholder = "Search patterns, WCAG, tools
   const total = outcome?.total ?? 0;
   const bestCount = bestMatchCount(total, "dropdown");
   const related = outcome?.partial.slice(0, PARTIAL_DROPDOWN) ?? [];
+  const gap = trimmed ? knownGap(trimmed) : undefined;
+  const unknownMessage = unknownWordsMessage(outcome?.unknown ?? []);
   const hasQuery = trimmed.length > 0;
   const showPanel = open;
 
@@ -156,6 +159,7 @@ export function SearchBox({ variant, placeholder = "Search patterns, WCAG, tools
     <p className="px-3 py-4 text-ink-2">Loading search…</p>
   ) : total > 0 ? (
     <>
+      {gap && <GapNotice gap={gap} compact />}
       {outcome.corrected.length > 0 && (
         <p className="px-3 pb-2 text-sm text-ink-2">
           Showing matches for {outcome.corrected.map((c) => `“${c.to}”`).join(", ")}. Nothing matched{" "}
@@ -178,7 +182,10 @@ export function SearchBox({ variant, placeholder = "Search patterns, WCAG, tools
     </>
   ) : related.length > 0 ? (
     <>
-      <p className="px-3 pb-2 text-sm text-ink-2">No exact matches. Showing related guidance.</p>
+      {gap && <GapNotice gap={gap} compact />}
+      <p className="px-3 pb-2 text-sm text-ink-2">
+        No exact matches. Showing related guidance.{unknownMessage && ` ${unknownMessage}`}
+      </p>
       <RelatedResults hits={related} noExact terms={outcome.highlight} query={trimmed} onNavigate={onDone} />
       <Link
         href={`/ask?q=${encodeURIComponent(trimmed)}`}
@@ -191,7 +198,8 @@ export function SearchBox({ variant, placeholder = "Search patterns, WCAG, tools
     </>
   ) : (
     <div className="px-3 py-4 text-ink-2">
-      <p>Nothing matches “{trimmed}”.</p>
+      {gap && <p className="mb-1 font-medium text-ink">Shortcut does not cover {gap.topic} yet.</p>}
+      <p>Nothing matches “{trimmed}”.{unknownMessage && ` ${unknownMessage}`}</p>
       <p className="mt-1 text-sm">
         Try one word, a pattern name such as “table”, or a source such as “WCAG”. Or{" "}
         <Link href={`/ask?q=${encodeURIComponent(trimmed)}`} onClick={onDone} data-result className="font-medium text-accent underline underline-offset-4">
@@ -270,6 +278,7 @@ export function SearchBox({ variant, placeholder = "Search patterns, WCAG, tools
       </p>
       {/* Tells screen-reader users how many results the live list holds. */}
       <p role="status" className="sr-only">
+        {hasQuery && gap ? `Shortcut does not cover ${gap.topic} yet. ` : ""}
         {hasQuery && outcome
           ? total === 0 && related.length > 0
             ? `No exact matches. ${related.length} related result${related.length === 1 ? "" : "s"}`
