@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { contexts } from "@/lib/authority";
 import { searchDetailed } from "@/lib/search";
-import { displayBlocks, displayOrder, hitGroups, type SearchHit } from "@/lib/search-shared";
+import { bestMatchCount, displayBlocks, displayOrder, hitGroups, isBroad, shownInGroup, visibleOrder, type SearchHit } from "@/lib/search-shared";
 import { development } from "../benchmarks/search/dev-queries.ts";
 import { benchmark, holdout } from "../benchmarks/search/queries.ts";
 
@@ -69,4 +69,21 @@ test("Best matches are strong matches, listed once, and nothing is lost", async 
     const positions = best.map((hit) => all.indexOf(hit));
     assert.deepEqual(positions, [...positions].sort((a, b) => a - b), q);
   }
+});
+
+test("broad results: groups collapse to their top results, order unchanged", () => {
+  assert.equal(isBroad(50), false);
+  assert.equal(isBroad(51), true);
+  assert.equal(shownInGroup(26, true), 2);
+  assert.equal(shownInGroup(3, true), 3); // hiding one result would save nothing
+  assert.equal(shownInGroup(26, false), 26);
+  const { results, total } = searchDetailed("design handoff", 50, "all");
+  const best = bestMatchCount(total, "page");
+  const { shown, hidden } = visibleOrder(results, "all", best, isBroad(total));
+  assert.equal(shown.length + hidden.length, total);
+  assert.ok(shown.length < total);
+  // Collapsing never changes what comes first.
+  const full = displayOrder(results, "all", best);
+  assert.deepEqual(shown.slice(0, best), full.slice(0, best));
+  assert.deepEqual(new Set([...shown, ...hidden]), new Set(full));
 });

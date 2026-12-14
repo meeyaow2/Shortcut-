@@ -21,7 +21,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { searchDetailed } from "../../src/lib/search.ts";
 import { knownGap } from "../../src/data/search-gaps.ts";
-import { PARTIAL_DROPDOWN, PARTIAL_PAGE, bestMatchCount, displayOrder, type SearchHit } from "../../src/lib/search-shared.ts";
+import { PARTIAL_DROPDOWN, PARTIAL_PAGE, bestMatchCount, displayOrder, isBroad, visibleOrder, type SearchHit } from "../../src/lib/search-shared.ts";
 import { development } from "./dev-queries.ts";
 import { benchmark, holdout, type BenchmarkQuery, type Destination } from "./queries.ts";
 
@@ -48,6 +48,8 @@ interface Row {
   outcome: Outcome;
   kind: FailureKind | null;
   broad: boolean;
+  /** Results shown before any group is expanded. */
+  visible: number;
   /** Whether a relevant result is in the first three of the dropdown. */
   dropdownPass: boolean;
   /** The first relevant result is related guidance (a partial match), not a strict match. */
@@ -73,7 +75,9 @@ function firstRelevant(hits: SearchHit[], query: BenchmarkQuery): number | null 
 export function run(queries: BenchmarkQuery[]): Row[] {
   return queries.map((query) => {
     const { results, total, partial } = searchDetailed(query.query, PAGE_LIMIT, "all");
-    const strict = displayOrder(results, "all", bestMatchCount(total, "page"));
+    // In the order a reader meets results before expanding any group (Step 7), then the hidden ones.
+    const { shown, hidden } = visibleOrder(results, "all", bestMatchCount(total, "page"), isBroad(total));
+    const strict = [...shown, ...hidden];
     const hits = [...strict, ...partial.slice(0, PARTIAL_PAGE)];
     const first = firstRelevant(hits, query);
     const outcome: Outcome = hits.length === 0 ? "no results" : first !== null && first <= TOP ? "pass" : first === null ? "unrelated top results" : "relevant result ranked too low";
@@ -81,7 +85,7 @@ export function run(queries: BenchmarkQuery[]): Row[] {
     const drop = searchDetailed(query.query, DROPDOWN_LIMIT, "all");
     const dropdown = [...displayOrder(drop.results, "all", bestMatchCount(drop.total, "dropdown")), ...drop.partial.slice(0, PARTIAL_DROPDOWN)];
     const dropFirst = firstRelevant(dropdown, query);
-    return { query, total, top: hits.slice(0, TOP), firstRelevant: first, outcome, kind, broad: total > BROAD_AFTER, dropdownPass: dropFirst !== null && dropFirst <= TOP, viaRelated: first !== null && first > strict.length };
+    return { query, total, top: hits.slice(0, TOP), firstRelevant: first, outcome, kind, broad: total > BROAD_AFTER, visible: shown.length, dropdownPass: dropFirst !== null && dropFirst <= TOP, viaRelated: first !== null && first > strict.length };
   });
 }
 
@@ -103,7 +107,7 @@ function summary(name: string, rows: Row[]) {
   console.log(`${name.padEnd(10)} ${passed(rows)}/${rows.length} with relevant guidance in the top ${TOP} (dropdown: ${rows.filter((r) => r.dropdownPass).length}/${rows.length})`);
   for (const r of rows.filter((r) => r.outcome !== "pass"))
     console.log(`  FAIL  ${r.query.query.padEnd(34)} ${r.kind?.padEnd(11)} ${r.outcome}${r.firstRelevant ? ` (first relevant at ${r.firstRelevant})` : ""}${knownGap(r.query.query) ? "; says it is not covered yet" : ""}`);
-  for (const r of rows.filter((r) => r.broad)) console.log(`  BROAD ${r.query.query.padEnd(34)} ${r.total} results on the page`);
+  for (const r of rows.filter((r) => r.broad)) console.log(`  BROAD ${r.query.query.padEnd(34)} ${r.total} results on the page; ${r.visible} shown before expanding groups`);
   for (const r of rows.filter((r) => r.outcome === "pass" && r.viaRelated)) console.log(`  RELATED ${r.query.query.padEnd(32)} passes through related guidance (a partial match), not a strict match`);
 }
 

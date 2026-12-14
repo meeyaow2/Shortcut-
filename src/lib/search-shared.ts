@@ -161,6 +161,41 @@ export function displayLayout(results: SearchResults, filter: ContextFilter = "a
   return { best, blocks: displayBlocks(rest, filter) };
 }
 
+/**
+ * Broad results. Above BROAD_ABOVE matches, the search page shows each
+ * group's top COLLAPSED_SIZE results with a "Show all" button, and offers a
+ * filter by type. A group is only collapsed when that hides at least two
+ * results: hiding one would save no space. Presentation only: what matches
+ * and in which order is unchanged.
+ */
+export const BROAD_ABOVE = 50;
+export const COLLAPSED_SIZE = 2;
+
+export function isBroad(total: number): boolean {
+  return total > BROAD_ABOVE;
+}
+
+/** How many of a group's results show before it is expanded. */
+export function shownInGroup(count: number, broad: boolean): number {
+  return broad && count > COLLAPSED_SIZE + 1 ? COLLAPSED_SIZE : count;
+}
+
+/**
+ * Results in the order a reader meets them on screen before expanding any
+ * group, then the hidden ones. With `broad` false this is displayOrder.
+ */
+export function visibleOrder(results: SearchResults, filter: ContextFilter = "all", bestCount = 0, broad = false): { shown: SearchHit[]; hidden: SearchHit[] } {
+  const { best, blocks } = displayLayout(results, filter, bestCount);
+  const shown = [...best];
+  const hidden: SearchHit[] = [];
+  for (const group of blocks.flatMap((block) => block.groups)) {
+    const n = shownInGroup(group.hits.length, broad);
+    shown.push(...group.hits.slice(0, n));
+    hidden.push(...group.hits.slice(n));
+  }
+  return { shown, hidden };
+}
+
 /** Every result in the order a reader meets it on screen, Best matches first. */
 export function displayOrder(results: SearchResults, filter: ContextFilter = "all", bestCount = 0): SearchHit[] {
   const { best, blocks } = displayLayout(results, filter, bestCount);

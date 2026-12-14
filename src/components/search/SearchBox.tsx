@@ -11,7 +11,6 @@ import { addSearch, searchesStore } from "@/lib/personal";
 import { bestMatchCount, PARTIAL_DROPDOWN } from "@/lib/search-shared";
 import { suggestedSearches } from "@/data/suggestions";
 import { Keycap } from "../ui/primitives";
-import { knownGap } from "@/data/search-gaps";
 import { GapNotice, RelatedResults, SearchResults, unknownWordsMessage } from "./SearchResults";
 
 
@@ -52,7 +51,8 @@ export function SearchBox({ variant, placeholder = "Search patterns, WCAG, tools
   const total = outcome?.total ?? 0;
   const bestCount = bestMatchCount(total, "dropdown");
   const related = outcome?.partial.slice(0, PARTIAL_DROPDOWN) ?? [];
-  const gap = trimmed ? knownGap(trimmed) : undefined;
+  // From the lazily loaded search module, so the list stays out of every page's bundle.
+  const gap = mod && trimmed ? mod.knownGap(trimmed) : undefined;
   const unknownMessage = unknownWordsMessage(outcome?.unknown ?? []);
   const hasQuery = trimmed.length > 0;
   const showPanel = open;

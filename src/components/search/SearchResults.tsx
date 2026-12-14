@@ -2,10 +2,11 @@
 
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { useId, useState } from "react";
 import { useContentContext } from "@/hooks/useLibrary";
 import { contextLabels } from "@/lib/authority";
 import { addSearch, searchesStore } from "@/lib/personal";
-import { displayLayout, hitGroups, type DisplayGroup, type SearchHit, type SearchResults as Results } from "@/lib/search-shared";
+import { displayLayout, emptyResults, hitGroups, shownInGroup, type DisplayGroup, type HitType, type SearchHit, type SearchResults as Results } from "@/lib/search-shared";
 import type { KnownGap } from "@/data/search-gaps";
 import { Highlight } from "./Highlight";
 
@@ -74,28 +75,64 @@ interface GroupsProps {
   region?: string;
   /** Sits under another h2 (such as "More results"), so groups take h3. */
   nested?: boolean;
+  /** Show each group's top results with a button for the rest. See shownInGroup. */
+  broad?: boolean;
 }
 
 /** Groups inside a `region` sit under that region's h2, so they take the next heading level and name the region in their label. */
-function Groups({ groups, terms, query, onNavigate, region, nested }: GroupsProps) {
+function Groups({ groups, terms, query, onNavigate, region, nested, broad = false }: GroupsProps) {
   const Heading = region || nested ? "h3" : "h2";
   return (
     <div className="space-y-4">
-      {groups.map(({ type, label, hits }) => (
-        <section key={type} aria-label={region ? `${region}: ${label}` : label}>
-          <Heading className="px-3 pb-1 font-sans text-sm font-semibold tracking-normal text-ink-3">
-            {label} <span className="font-normal">({hits.length})</span>
-          </Heading>
-          <ul>
-            {hits.map((hit) => (
-              <li key={`${hit.type}:${hit.id}`}>
-                <Hit hit={hit} terms={terms} query={query} onNavigate={onNavigate} />
-              </li>
-            ))}
-          </ul>
-        </section>
+      {groups.map((group) => (
+        <Group key={group.type} group={group} Heading={Heading} region={region} broad={broad} terms={terms} query={query} onNavigate={onNavigate} />
       ))}
     </div>
+  );
+}
+
+interface GroupProps {
+  group: DisplayGroup;
+  Heading: "h2" | "h3";
+  region?: string;
+  broad: boolean;
+  terms?: string[];
+  query?: string;
+  onNavigate?: () => void;
+}
+
+function Group({ group: { label, hits }, Heading, region, broad, terms, query, onNavigate }: GroupProps) {
+  const [expanded, setExpanded] = useState(false);
+  const listId = useId();
+  const limit = shownInGroup(hits.length, broad);
+  const collapsible = limit < hits.length;
+  const visible = collapsible && !expanded ? hits.slice(0, limit) : hits;
+  const name = region ? `${region}: ${label}` : label;
+  return (
+    <section aria-label={name}>
+      <Heading className="px-3 pb-1 font-sans text-sm font-semibold tracking-normal text-ink-3">
+        {label} <span className="font-normal">({hits.length})</span>
+      </Heading>
+      <ul id={listId}>
+        {visible.map((hit) => (
+          <li key={`${hit.type}:${hit.id}`}>
+            <Hit hit={hit} terms={terms} query={query} onNavigate={onNavigate} />
+          </li>
+        ))}
+      </ul>
+      {collapsible && (
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-controls={listId}
+          onClick={() => setExpanded((v) => !v)}
+          className="mx-3 mt-1 min-h-11 rounded-sm text-sm font-medium text-accent underline-offset-4 hover:underline md:min-h-8"
+        >
+          {expanded ? `Show fewer ${label.toLowerCase()}` : `Show all ${hits.length} ${label.toLowerCase()}`}
+          {region && <span className="sr-only"> ({region})</span>}
+        </button>
+      )}
+    </section>
   );
 }
 
@@ -108,6 +145,8 @@ interface SearchResultsProps {
   onNavigate?: () => void;
   /** How many Best matches to show above the groups; 0 for none. See bestMatchCount. */
   bestCount?: number;
+  /** Many results: collapse groups and offer a filter by type. Search page only. */
+  broad?: boolean;
 }
 
 /**
@@ -116,14 +155,48 @@ interface SearchResultsProps {
  * one, the rest are split into Global and Singapore blocks so the two can be
  * compared. The layout comes from `displayLayout`, which the search
  * benchmark also uses.
+ *
+ * With `broad`, each group shows its top results with a "Show all" button,
+ * and a filter by type narrows the list to one kind of content.
  */
-export function SearchResults({ results, terms, query, onNavigate, bestCount = 0 }: SearchResultsProps) {
+export function SearchResults({ results, terms, query, onNavigate, bestCount = 0, broad = false }: SearchResultsProps) {
   const filter = useContentContext();
-  const { best, blocks } = displayLayout(results, filter, bestCount);
+  const [only, setOnly] = useState<HitType | "all">("all");
+  const filterId = useId();
+  const present = hitGroups.filter((g) => results[g.type].length > 0);
+  const total = present.reduce((sum, g) => sum + results[g.type].length, 0);
+  const filtering = broad && only !== "all" && results[only].length > 0;
+  const shownResults = filtering ? { ...emptyResults(), [only]: results[only] } : results;
+  const { best, blocks } = displayLayout(shownResults, filter, filtering ? 0 : bestCount);
   const split = !(blocks.length === 1 && blocks[0].context === null);
+  const onlyLabel = filtering ? hitGroups.find((g) => g.type === only)!.label : "";
 
   return (
     <div className="space-y-6">
+      {broad && present.length > 2 && (
+        // A select, not a row of buttons: broad results can span 15 or more types, which as buttons pushed results off a phone screen.
+        <div className="flex flex-wrap items-center gap-2 px-3">
+          <label htmlFor={filterId} className="text-sm font-semibold text-ink">
+            Show
+          </label>
+          <select
+            id={filterId}
+            value={filtering ? only : "all"}
+            onChange={(event) => setOnly(event.target.value as HitType | "all")}
+            className="min-h-11 max-w-full rounded-sm border border-line-strong bg-paper px-2 text-sm text-ink md:min-h-9"
+          >
+            <option value="all">All types ({total})</option>
+            {present.map((g) => (
+              <option key={g.type} value={g.type}>
+                {g.label} ({results[g.type].length})
+              </option>
+            ))}
+          </select>
+          <p role="status" className="sr-only">
+            {filtering ? `Showing ${results[only].length} of ${total}: ${onlyLabel}` : ""}
+          </p>
+        </div>
+      )}
       {best.length > 0 && (
         <section aria-label="Best matches">
           <h2 className="px-3 pb-1 font-sans text-sm font-semibold tracking-normal text-ink">
@@ -142,17 +215,17 @@ export function SearchResults({ results, terms, query, onNavigate, bestCount = 0
         ? blocks[0] && blocks[0].groups.length > 0 && (
             <div>
               {best.length > 0 && <h2 className="sr-only">More results</h2>}
-              <Groups groups={blocks[0].groups} terms={terms} query={query} onNavigate={onNavigate} nested={best.length > 0} />
+              <Groups groups={blocks[0].groups} terms={terms} query={query} onNavigate={onNavigate} nested={best.length > 0} broad={broad && !filtering} />
             </div>
           )
-        : blocks.map(({ context, total, groups }) => {
+        : blocks.map(({ context, total: blockTotal, groups }) => {
             const label = contextLabels[context!];
             return (
               <section key={context} aria-label={`${label} results`}>
                 <h2 className="mx-3 mb-3 border-b-2 border-ink pb-2 font-display text-lg font-semibold">
-                  {label} <span className="font-sans text-sm font-normal text-ink-3">({total})</span>
+                  {label} <span className="font-sans text-sm font-normal text-ink-3">({blockTotal})</span>
                 </h2>
-                <Groups groups={groups} terms={terms} query={query} onNavigate={onNavigate} region={label} />
+                <Groups groups={groups} terms={terms} query={query} onNavigate={onNavigate} region={label} broad={broad && !filtering} />
               </section>
             );
           })}

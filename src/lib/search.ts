@@ -620,3 +620,4 @@ export function search(query: string, limitPerGroup = 6, context: ContextFilter 
   return searchDetailed(query, limitPerGroup, context).results;
 }
 
+export { knownGap } from "@/data/search-gaps";
