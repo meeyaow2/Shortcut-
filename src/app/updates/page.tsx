@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { UpdatesView } from "@/components/updates/UpdatesView";
-import { PageHeader } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = { title: "Updates" };
 

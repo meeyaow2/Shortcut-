@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import { DataControls } from "@/components/personal/DataControls";
 import { RecentList, SavedList } from "@/components/personal/SavedView";
-import { PageHeader } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
   title: "Saved",
-  description: "Pages you saved, pages you viewed recently, and the data Shortcut keeps in this browser.",
+  description:
+    "Pages you saved, pages you viewed recently, and the data Shortcut keeps in this browser.",
 };
 
 export default function SavedPage() {
   return (
     <div className="page">
       <PageHeader
+        area="workspace"
         title="Saved"
         lede="Pages you saved, what you looked at recently, and everything Shortcut keeps in this browser."
         save={false}

@@ -1,86 +1,112 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import type { Tone } from "./Lessons";
+import { areas, type AreaId } from "@/data/areas";
 
 /*
- * The home hero's fan of specimen cards: each card is a tiny working example
- * of one thing Shortcut helps with, drawn in type and solid shapes, and links
- * to the page about it. CSS only (see .fan in globals.css).
+ * The Shortcut deck: one card for each knowledge area, in the area's colour,
+ * so the fan doubles as the key to the colours used across the site. Each card
+ * shows one principle from its area as a small drawing in type and solid
+ * shapes, and links to where that principle is explained. CSS only (see .fan).
  */
 
 interface Card {
+  area: AreaId;
+  short: string;
+  principle: string;
   href: string;
-  label: string;
-  tone: Tone;
   art: ReactNode;
 }
 
 const cards: Card[] = [
   {
-    href: "/cheat-sheets/spacing",
-    label: "Spacing",
-    tone: "mint",
+    area: "research",
+    short: "Research",
+    principle: "Group what you hear",
+    href: "/practice/methods",
     art: (
-      <span className="flex w-full flex-col gap-[0.3em]">
-        {[30, 55, 80].map((w) => (
-          <span key={w} className="block h-[0.55em] rounded-full bg-current opacity-90" style={{ width: `${w}%` }} />
+      <span className="fan-art grid grid-cols-[repeat(2,auto)] gap-x-[0.5em] gap-y-[0.2em]">
+        {[0, 1, 2, 3].map((n) => (
+          <span key={n} className="flex gap-[0.15em]">
+            <span className="size-[0.7em] rounded-[0.15em] bg-current" />
+            <span className="size-[0.7em] rounded-[0.15em] bg-current opacity-60" />
+          </span>
         ))}
       </span>
     ),
   },
   {
-    href: "/tools/contrast-checker",
-    label: "Contrast",
-    tone: "coral",
+    area: "ui",
+    short: "UI fundamentals",
+    principle: "Space in steps of 8",
+    href: "/cheat-sheets/spacing",
     art: (
-      <span className="leading-none">
-        <span className="block text-[2.1em] font-bold tracking-tight">Aa</span>
-        <span className="mt-[0.2em] block text-[0.8em] font-semibold tabular-nums">4.5 : 1</span>
+      <span className="fan-art flex items-end gap-[0.25em]">
+        {[0.5, 1, 1.5, 2].map((h) => (
+          <span
+            key={h}
+            className="w-[0.55em] rounded-[0.15em] bg-current"
+            style={{ height: `${h}em` }}
+          />
+        ))}
       </span>
     ),
   },
   {
-    href: "/tools/touch-targets",
-    label: "Tap targets",
-    tone: "sky",
+    area: "workspace",
+    short: "Workspace",
+    principle: "Know the next step",
+    href: "/solo-designer",
     art: (
-      <span className="relative grid size-[3.4em] place-items-center">
-        <span className="absolute inset-0 rounded-[40%] border-2 border-dashed border-current opacity-70" />
-        <span className="size-[1.6em] rounded-[0.35em] bg-current" />
+      <span className="fan-art flex w-full flex-col gap-[0.25em]">
+        {[1, 1, 0].map((done, n) => (
+          <span key={n} className="flex items-center gap-[0.3em]">
+            <span
+              className={`size-[0.7em] rounded-[0.18em] border-2 border-current ${done ? "bg-current" : ""}`}
+            />
+            <span
+              className={`h-[0.3em] flex-1 rounded-full bg-current ${done ? "opacity-40" : ""}`}
+            />
+          </span>
+        ))}
       </span>
     ),
   },
   {
-    href: "/cheat-sheets/forms",
-    label: "Forms",
-    tone: "sun",
+    area: "a11y",
+    short: "Accessibility",
+    principle: "Body text at 4.5:1",
+    href: "/cheat-sheets/accessibility",
     art: (
-      <span className="flex w-full flex-col gap-[0.3em]">
-        <span className="block h-[0.4em] w-[45%] rounded-full bg-current" />
-        <span className="block h-[1.5em] rounded-[0.35em] border-2 border-current bg-white/50" />
-        <span className="block h-[1.5em] w-[60%] rounded-[0.35em] bg-current" />
+      <span className="fan-art flex items-baseline gap-[0.2em] leading-none">
+        <span className="text-[2em] font-bold tracking-tight">Aa</span>
+        <span className="text-[1.3em] font-bold tracking-tight opacity-75">
+          Aa
+        </span>
       </span>
     ),
   },
   {
-    href: "/tools/type-scale",
-    label: "Type scale",
-    tone: "violet",
-    art: (
-      <span className="flex items-baseline gap-[0.15em] font-bold leading-none tracking-tight">
-        <span className="text-[0.8em]">A</span>
-        <span className="text-[1.3em]">A</span>
-        <span className="text-[2em]">A</span>
-      </span>
-    ),
-  },
-  {
+    area: "patterns",
+    short: "UX patterns",
+    principle: "Keep context in a drawer",
     href: "/patterns/modal-drawer-page",
-    label: "Patterns",
-    tone: "pink",
     art: (
-      <span className="relative block h-[3em] w-full rounded-[0.35em] bg-white/45">
-        <span className="absolute inset-y-[0.3em] right-[0.3em] w-[40%] rounded-[0.25em] bg-current" />
+      <span className="fan-art relative block h-[2.6em] w-full rounded-[0.3em] border-2 border-current">
+        <span className="absolute inset-y-[0.2em] right-[0.2em] w-[40%] rounded-[0.18em] bg-current" />
+      </span>
+    ),
+  },
+  {
+    area: "tools",
+    short: "Tools",
+    principle: "Scale type by a ratio",
+    href: "/tools/type-scale",
+    art: (
+      <span className="fan-art flex items-baseline gap-[0.12em] font-bold leading-none tracking-tight">
+        <span className="text-[0.75em]">A</span>
+        <span className="text-[1.15em]">A</span>
+        <span className="text-[1.75em]">A</span>
+        <span className="text-[2.6em]">A</span>
       </span>
     ),
   },
@@ -88,11 +114,29 @@ const cards: Card[] = [
 
 export function Fan() {
   return (
-    <nav aria-label="Start with a topic" className="fan">
+    <nav aria-label="Areas of Shortcut" className="fan">
       {cards.map((card, i) => (
-        <Link key={card.href} href={card.href} className={`fan-tile tone-${card.tone}`} style={{ "--i": i } as CSSProperties}>
-          <span className="text-[0.8125rem] font-semibold leading-tight sm:text-sm">{card.label}</span>
-          <span aria-hidden className="flex w-full max-w-[4.75rem] flex-1 items-end text-[0.95rem] sm:text-[1.2rem]">
+        <Link
+          key={card.href}
+          href={card.href}
+          className={`fan-tile tone-${areas[card.area].tone}`}
+          style={
+            {
+              "--i": i,
+              zIndex: 6 - Math.round(Math.abs(i - 2.5)),
+            } as CSSProperties
+          }
+        >
+          <span className="block max-w-[4.75rem] text-xs font-medium leading-tight">
+            {card.short}
+          </span>
+          <span className="mt-0.5 block max-w-[4.75rem] text-[0.8125rem] font-bold leading-tight">
+            {card.principle}
+          </span>
+          <span
+            aria-hidden
+            className="mt-auto flex w-full max-w-[4.5rem] text-[0.85rem] sm:text-[1.05rem]"
+          >
             {card.art}
           </span>
         </Link>

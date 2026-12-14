@@ -41,15 +41,17 @@
   --color-pink: #ff6fae;
   --color-pink-tint: #ffe1ee;
   --color-pink-deep: #8c1d4e;
-  --color-sun: #ffc83d;
-  --color-sun-tint: #fff1c9;
-  --color-sun-deep: #6e4700;
+  --color-sun: #ecbb4c;
+  --color-sun-tint: #f9efd6;
+  --color-sun-deep: #664400;
   --color-night: #1d1a3d;
   /* Text on the bright solids, the same in both appearances. */
   --color-on-bright: #16141f;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    var(--font-display-face), var(--font-body), ui-sans-serif, system-ui,
+    sans-serif;
 
   /* Three radii: controls and tags, cards, overlays. */
   --radius-sm: 4px;
@@ -115,8 +117,8 @@
       --color-sky-deep: #b8c3ff;
       --color-pink-tint: #3b1a2b;
       --color-pink-deep: #ffb0d2;
-      --color-sun-tint: #3a2f12;
-      --color-sun-deep: #ffd98a;
+      --color-sun-tint: #322914;
+      --color-sun-deep: #f1d08a;
     }
   }
 
@@ -160,7 +162,8 @@
   button,
   summary,
   select {
-    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+    transition-property:
+      color, background-color, border-color, box-shadow, transform, opacity;
     transition-duration: var(--duration-fast);
     transition-timing-function: var(--ease-standard);
   }
@@ -273,7 +276,11 @@
   /* The item a search result pointed at gets a highlighter stripe. */
   .anchor-target:target {
     box-shadow: inset 4px 0 0 var(--color-accent);
-    background: linear-gradient(to right, var(--color-accent-wash), transparent 60%);
+    background: linear-gradient(
+      to right,
+      var(--color-accent-wash),
+      transparent 60%
+    );
   }
 
   .skeleton {
@@ -300,7 +307,9 @@
 
   /* Layout demonstrations: widths and positions move over the slow duration. */
   .demo-motion {
-    transition-property: width, height, flex-basis, padding, opacity, transform, grid-template-columns;
+    transition-property:
+      width, height, flex-basis, padding, opacity, transform,
+      grid-template-columns;
     transition-duration: var(--duration-slow);
     transition-timing-function: var(--ease-standard);
   }
@@ -359,12 +368,42 @@ dialog::backdrop {
    --------------------------------------------------------------------------- */
 
 /* A tone names one hue of the palette for a block and everything in it. */
-.tone-coral { --tone: var(--color-coral); --tone-tint: var(--color-coral-tint); --tone-deep: var(--color-coral-deep); --tone-on: var(--color-on-bright); }
-.tone-mint { --tone: var(--color-mint); --tone-tint: var(--color-mint-tint); --tone-deep: var(--color-mint-deep); --tone-on: var(--color-on-bright); }
-.tone-violet { --tone: var(--color-violet); --tone-tint: var(--color-violet-tint); --tone-deep: var(--color-violet-deep); --tone-on: #ffffff; }
-.tone-sky { --tone: var(--color-sky); --tone-tint: var(--color-sky-tint); --tone-deep: var(--color-sky-deep); --tone-on: #ffffff; }
-.tone-pink { --tone: var(--color-pink); --tone-tint: var(--color-pink-tint); --tone-deep: var(--color-pink-deep); --tone-on: var(--color-on-bright); }
-.tone-sun { --tone: var(--color-sun); --tone-tint: var(--color-sun-tint); --tone-deep: var(--color-sun-deep); --tone-on: var(--color-on-bright); }
+.tone-coral {
+  --tone: var(--color-coral);
+  --tone-tint: var(--color-coral-tint);
+  --tone-deep: var(--color-coral-deep);
+  --tone-on: var(--color-on-bright);
+}
+.tone-mint {
+  --tone: var(--color-mint);
+  --tone-tint: var(--color-mint-tint);
+  --tone-deep: var(--color-mint-deep);
+  --tone-on: var(--color-on-bright);
+}
+.tone-violet {
+  --tone: var(--color-violet);
+  --tone-tint: var(--color-violet-tint);
+  --tone-deep: var(--color-violet-deep);
+  --tone-on: #ffffff;
+}
+.tone-sky {
+  --tone: var(--color-sky);
+  --tone-tint: var(--color-sky-tint);
+  --tone-deep: var(--color-sky-deep);
+  --tone-on: #ffffff;
+}
+.tone-pink {
+  --tone: var(--color-pink);
+  --tone-tint: var(--color-pink-tint);
+  --tone-deep: var(--color-pink-deep);
+  --tone-on: var(--color-on-bright);
+}
+.tone-sun {
+  --tone: var(--color-sun);
+  --tone-tint: var(--color-sun-tint);
+  --tone-deep: var(--color-sun-deep);
+  --tone-on: var(--color-on-bright);
+}
 
 .tone-chip {
   display: inline-grid;
@@ -422,7 +461,9 @@ dialog::backdrop {
   color: var(--color-ink);
   rotate: -6deg;
   box-shadow: 0 12px 28px -14px rgb(22 20 31 / 0.45);
-  transition: rotate var(--duration-slow) var(--ease-standard), translate var(--duration-slow) var(--ease-standard);
+  transition:
+    rotate var(--duration-slow) var(--ease-standard),
+    translate var(--duration-slow) var(--ease-standard);
 }
 
 .tone-panel:hover .tone-art::before {
@@ -434,10 +475,10 @@ dialog::backdrop {
   translate: 0 -3px;
 }
 
-/* The home fan: six specimen cards. On phones they sit in a loose grid; from
-   40rem they fan out on an arc that opens a little further when the pointer
-   arrives, and the card under the pointer lifts. Card content sits at the
-   left, the part the next card never covers. */
+/* The home fan, the Shortcut deck. On phones the cards sit in a loose grid,
+   each tilted a little; from 40rem they fan out on an arc over a soft ground
+   shadow. The card under the pointer lifts and its neighbours step aside.
+   Card content sits at the left, the part the next card never covers. */
 .fan {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,16 +491,18 @@ dialog::backdrop {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  height: 7rem;
+  height: 8.5rem;
   padding: 0.75rem;
   border-radius: 16px;
   background: var(--tone);
   color: var(--tone-on);
   rotate: calc((var(--i) - 2.5) * 1.6deg);
-  box-shadow: 0 1px 0 rgb(22 20 31 / 0.06), 0 14px 26px -16px rgb(22 20 31 / 0.5);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 14px 26px -16px rgb(22 20 31 / 0.5);
   transition:
     rotate var(--duration-slow) var(--ease-standard),
-    translate var(--duration-normal) var(--ease-standard),
+    translate var(--duration-slow) var(--ease-standard),
     box-shadow var(--duration-normal) var(--ease-standard);
   animation: fan-in 640ms var(--ease-standard) backwards;
   animation-delay: calc(var(--i) * 55ms + 120ms);
@@ -467,42 +510,96 @@ dialog::backdrop {
 
 .fan-tile:hover,
 .fan-tile:focus-visible {
-  z-index: 10;
+  z-index: 10 !important;
   translate: 0 -0.625rem;
-  box-shadow: 0 1px 0 rgb(22 20 31 / 0.06), 0 22px 34px -16px rgb(22 20 31 / 0.55);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 24px 36px -16px rgb(22 20 31 / 0.55);
 }
 
 .fan-tile:focus-visible {
   outline-offset: 3px;
 }
 
+.fan-art {
+  transition: scale var(--duration-slow) var(--ease-standard);
+  transform-origin: left bottom;
+}
+
+.fan-tile:hover .fan-art,
+.fan-tile:focus-visible .fan-art {
+  scale: 1.12;
+}
+
 @media (min-width: 40rem) {
   .fan {
-    --fan-step: 8.5deg;
+    --fan-step: 9.75deg;
     --tile-w: 7.5rem;
-    --tile-h: 10rem;
+    --tile-h: 10.25rem;
     display: block;
     position: relative;
-    height: calc(var(--tile-h) + 4.5rem);
+    height: calc(var(--tile-h) + 4.75rem);
     padding: 0;
+  }
+
+  /* The ground the deck sits on. */
+  .fan::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0.25rem;
+    width: min(30rem, 80%);
+    height: 1.75rem;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgb(22 20 31 / 0.14),
+      transparent
+    );
   }
 
   .fan-tile {
     position: absolute;
     left: 50%;
-    bottom: 2.75rem;
+    bottom: 2.5rem;
     width: var(--tile-w);
     height: var(--tile-h);
     margin-left: calc(var(--tile-w) / -2);
     padding: 0.875rem;
     border-radius: 20px;
-    transform-origin: 50% 420%;
+    transform-origin: 50% 400%;
     rotate: calc((var(--i) - 2.5) * var(--fan-step));
   }
 
-  .fan:hover,
-  .fan:focus-within {
-    --fan-step: 9deg;
+  .fan-tile:hover,
+  .fan-tile:focus-visible {
+    translate: 0 -1.125rem;
+  }
+
+  /* The deck is highest in the middle, so the right-hand cards are covered
+     on their left: their content mirrors to the right edge. */
+  .fan-tile:nth-child(n + 4) {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .fan-tile:nth-child(n + 4) > :last-child {
+    justify-content: flex-end;
+  }
+
+  .fan-tile:nth-child(n + 4) .fan-art {
+    transform-origin: right bottom;
+  }
+
+  .fan-tile:hover ~ .fan-tile,
+  .fan-tile:focus-visible ~ .fan-tile {
+    translate: 0.625rem 0;
+  }
+
+  .fan-tile:has(~ .fan-tile:hover),
+  .fan-tile:has(~ .fan-tile:focus-visible) {
+    translate: -0.625rem 0;
   }
 }
 
@@ -583,19 +680,43 @@ dialog::backdrop {
   display: none;
 }
 
-.choice:has(.choice-opts > :nth-child(1) input:checked) { --v: var(--v1); }
-.choice:has(.choice-opts > :nth-child(2) input:checked) { --v: var(--v2); }
-.choice:has(.choice-opts > :nth-child(3) input:checked) { --v: var(--v3); }
-.choice:has(.choice-opts > :nth-child(4) input:checked) { --v: var(--v4); }
-.choice:has(.choice-opts > :nth-child(5) input:checked) { --v: var(--v5); }
-.choice:has(.choice-opts > :nth-child(6) input:checked) { --v: var(--v6); }
+.choice:has(.choice-opts > :nth-child(1) input:checked) {
+  --v: var(--v1);
+}
+.choice:has(.choice-opts > :nth-child(2) input:checked) {
+  --v: var(--v2);
+}
+.choice:has(.choice-opts > :nth-child(3) input:checked) {
+  --v: var(--v3);
+}
+.choice:has(.choice-opts > :nth-child(4) input:checked) {
+  --v: var(--v4);
+}
+.choice:has(.choice-opts > :nth-child(5) input:checked) {
+  --v: var(--v5);
+}
+.choice:has(.choice-opts > :nth-child(6) input:checked) {
+  --v: var(--v6);
+}
 
-.choice:has(.choice-opts > :nth-child(1) input:checked) .choice-views > :nth-child(1),
-.choice:has(.choice-opts > :nth-child(2) input:checked) .choice-views > :nth-child(2),
-.choice:has(.choice-opts > :nth-child(3) input:checked) .choice-views > :nth-child(3),
-.choice:has(.choice-opts > :nth-child(4) input:checked) .choice-views > :nth-child(4),
-.choice:has(.choice-opts > :nth-child(5) input:checked) .choice-views > :nth-child(5),
-.choice:has(.choice-opts > :nth-child(6) input:checked) .choice-views > :nth-child(6) {
+.choice:has(.choice-opts > :nth-child(1) input:checked)
+  .choice-views
+  > :nth-child(1),
+.choice:has(.choice-opts > :nth-child(2) input:checked)
+  .choice-views
+  > :nth-child(2),
+.choice:has(.choice-opts > :nth-child(3) input:checked)
+  .choice-views
+  > :nth-child(3),
+.choice:has(.choice-opts > :nth-child(4) input:checked)
+  .choice-views
+  > :nth-child(4),
+.choice:has(.choice-opts > :nth-child(5) input:checked)
+  .choice-views
+  > :nth-child(5),
+.choice:has(.choice-opts > :nth-child(6) input:checked)
+  .choice-views
+  > :nth-child(6) {
   display: block;
   animation: pop-in var(--duration-normal) var(--ease-standard);
 }
@@ -603,7 +724,9 @@ dialog::backdrop {
 .tap-target {
   width: var(--v);
   height: var(--v);
-  transition: width var(--duration-slow) var(--ease-standard), height var(--duration-slow) var(--ease-standard);
+  transition:
+    width var(--duration-slow) var(--ease-standard),
+    height var(--duration-slow) var(--ease-standard);
 }
 
 .contrast-sample {
@@ -641,13 +764,18 @@ dialog::backdrop {
 .choice:has(.choice-opts > :nth-child(4) input:checked) [data-part="4"],
 .choice:has(.choice-opts > :nth-child(5) input:checked) [data-part="5"],
 .choice:has(.choice-opts > :nth-child(6) input:checked) [data-part="6"] {
-  box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 4px var(--tone, var(--color-accent));
+  box-shadow:
+    0 0 0 2px var(--color-paper),
+    0 0 0 4px var(--tone, var(--color-accent));
 }
 
 /* The dotted grid behind live drawings. */
 .lab-grid {
   background-color: var(--color-wash);
-  background-image: radial-gradient(var(--color-line-strong) 1px, transparent 1px);
+  background-image: radial-gradient(
+    var(--color-line-strong) 1px,
+    transparent 1px
+  );
   background-size: 12px 12px;
 }
 
@@ -667,7 +795,10 @@ dialog::backdrop {
 
 /* Quick answers: a marker sweeps under the figure on hover and focus. */
 .answer-mark {
-  background-image: linear-gradient(var(--tone, var(--color-mark)), var(--tone, var(--color-mark)));
+  background-image: linear-gradient(
+    var(--tone, var(--color-mark)),
+    var(--tone, var(--color-mark))
+  );
   background-repeat: no-repeat;
   background-position: 0 85%;
   background-size: 0% 0.3em;
@@ -696,8 +827,310 @@ dialog::backdrop {
     translate: none;
   }
 
-  .fan:hover,
-  .fan:focus-within {
-    --fan-step: 8.5deg;
+  .fan-tile:hover ~ .fan-tile,
+  .fan-tile:has(~ .fan-tile:hover),
+  .fan-tile:focus-visible ~ .fan-tile,
+  .fan-tile:has(~ .fan-tile:focus-visible) {
+    translate: none;
+  }
+
+  .fan-tile:hover .fan-art,
+  .fan-tile:focus-visible .fan-art {
+    scale: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Area identity: page headers, colour keys and shared controls.
+   --------------------------------------------------------------------------- */
+
+/* The colour key: a small rounded square in the area's colour. */
+.area-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tone-deep, var(--color-ink-2));
+}
+
+.area-tag::before,
+.area-keys a::before {
+  content: "";
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 3px;
+  background: var(--tone, var(--color-ink-3));
+}
+
+/* A strip header: compact, on paper, closed by a rule that starts in the
+   area's colour. */
+.page-head {
+  position: relative;
+  padding-block: 1.5rem 1.75rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.page-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 4.5rem;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--tone, var(--color-accent));
+}
+
+@media (min-width: 48rem) {
+  .page-head {
+    padding-top: 2rem;
+  }
+}
+
+/* A panel header without a fact: three tiles of the area, stacked loosely. */
+.tone-art-tiles {
+  position: absolute;
+  right: 2.75rem;
+  top: 2.5rem;
+  width: 7rem;
+  height: 6rem;
+}
+
+.tone-art-tiles span {
+  position: absolute;
+  width: 4.25rem;
+  height: 5.25rem;
+  border-radius: 14px;
+  box-shadow: 0 12px 24px -14px rgb(22 20 31 / 0.45);
+  transition:
+    rotate var(--duration-slow) var(--ease-standard),
+    translate var(--duration-slow) var(--ease-standard);
+}
+
+.tone-art-tiles span:nth-child(1) {
+  left: 0;
+  top: 0.5rem;
+  rotate: -12deg;
+  background: var(--color-paper);
+}
+.tone-art-tiles span:nth-child(2) {
+  left: 1.25rem;
+  top: 0;
+  rotate: -2deg;
+  background: var(--tone-deep);
+  opacity: 0.9;
+}
+.tone-art-tiles span:nth-child(3) {
+  left: 2.5rem;
+  top: 0.75rem;
+  rotate: 10deg;
+  background: var(--color-paper);
+}
+
+.tone-panel:hover .tone-art-tiles span:nth-child(1) {
+  rotate: -18deg;
+  translate: -6px 0;
+}
+.tone-panel:hover .tone-art-tiles span:nth-child(3) {
+  rotate: 16deg;
+  translate: 6px 0;
+}
+
+/* Colour keys on links, by where they lead. Contains-matches keep this
+   independent of the site's base path; later rules win for longer paths. */
+@layer components {
+  .area-keys a {
+    display: flex;
+    gap: 0.625rem;
+    align-items: baseline;
+  }
+}
+
+.area-keys a::before {
+  translate: 0 -0.0625rem;
+}
+.area-keys a[href*="/cheat-sheets"],
+.area-keys a[href*="/starting-points"],
+.area-keys a[href*="/figma"],
+.area-keys a[href*="/singapore"] {
+  --tone: var(--color-coral);
+}
+.area-keys a[href*="/checks"],
+.area-keys a[href*="/cheat-sheets/accessibility"] {
+  --tone: var(--color-mint);
+}
+.area-keys a[href*="/patterns"],
+.area-keys a[href*="/systems"],
+.area-keys a[href*="/explorer"] {
+  --tone: var(--color-sky);
+}
+.area-keys a[href*="/practice"],
+.area-keys a[href*="/enterprise"],
+.area-keys a[href*="/cheat-sheets/ux-research"] {
+  --tone: var(--color-pink);
+}
+.area-keys a[href*="/solo-designer"],
+.area-keys a[href*="/review"],
+.area-keys a[href*="/templates"],
+.area-keys a[href*="/saved"],
+.area-keys a[href*="/resources"] {
+  --tone: var(--color-sun);
+}
+.area-keys a[href*="/tools"],
+.area-keys a[href*="/ai"] {
+  --tone: var(--color-violet);
+}
+
+/* Menus: one surface style for every pop-over list. */
+.nav-pop {
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-paper);
+  padding: 0.5rem;
+  box-shadow: 0 16px 36px -18px rgb(22 20 31 / 0.4);
+}
+
+/* Lesson options: one segmented track, the chosen segment in the lesson's colour. */
+.choice-opts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-wash);
+}
+
+.theme-night .choice-opts {
+  background: rgb(0 0 0 / 0.2);
+}
+
+.choice-opt {
+  border: 0;
+  border-radius: var(--radius-md);
+}
+
+.choice-opt:hover {
+  background: var(--color-paper);
+}
+
+/* Pressing any enabled button gives a little. */
+:is(button, summary):active:not(:disabled) {
+  scale: 0.98;
+}
+
+/* More lessons. --w carries a second value per option, like --v. */
+.choice:has(.choice-opts > :nth-child(1) input:checked) {
+  --w: var(--w1);
+}
+.choice:has(.choice-opts > :nth-child(2) input:checked) {
+  --w: var(--w2);
+}
+.choice:has(.choice-opts > :nth-child(3) input:checked) {
+  --w: var(--w3);
+}
+.choice:has(.choice-opts > :nth-child(4) input:checked) {
+  --w: var(--w4);
+}
+.choice:has(.choice-opts > :nth-child(5) input:checked) {
+  --w: var(--w5);
+}
+
+/* Spacing: the gap between groups is drawn, so the space itself is visible. */
+.space-gap {
+  height: var(--v);
+  background: color-mix(in oklab, var(--tone) 45%, transparent);
+  transition: height var(--duration-slow) var(--ease-standard);
+}
+
+.type-h1 {
+  font-size: var(--v);
+  transition: font-size var(--duration-slow) var(--ease-standard);
+}
+
+.type-h2 {
+  font-size: var(--w);
+  transition: font-size var(--duration-slow) var(--ease-standard);
+}
+
+/* Responsive: the frame changes width and its contents answer to the frame,
+   through a container query, as a real layout answers to the viewport. */
+.rwd-frame {
+  width: var(--v);
+  container-type: inline-size;
+  transition: width var(--duration-slow) var(--ease-standard);
+}
+
+.rwd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.375rem;
+}
+
+.rwd-links {
+  display: none;
+}
+
+@container (min-width: 11rem) {
+  .rwd-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 17rem) {
+  .rwd-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rwd-links {
+    display: flex;
+  }
+  .rwd-menu {
+    display: none;
+  }
+}
+
+/* States: one button drawn in the chosen state. */
+.state-btn {
+  transition:
+    background-color var(--duration-normal) var(--ease-standard),
+    box-shadow var(--duration-normal) var(--ease-standard),
+    scale var(--duration-normal) var(--ease-standard),
+    opacity var(--duration-normal) var(--ease-standard);
+}
+
+.choice:has(.choice-opts > :nth-child(2) input:checked) .state-btn {
+  background: var(--color-accent-strong);
+}
+.choice:has(.choice-opts > :nth-child(3) input:checked) .state-btn {
+  box-shadow:
+    0 0 0 2px var(--color-paper),
+    0 0 0 4px var(--color-accent);
+}
+.choice:has(.choice-opts > :nth-child(4) input:checked) .state-btn {
+  background: var(--color-accent-strong);
+  scale: 0.95;
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.3);
+}
+.choice:has(.choice-opts > :nth-child(5) input:checked) .state-btn {
+  opacity: 0.4;
+}
+
+/* A stage for live examples: the area's tint under a dot grid, so the
+   example reads as something to try rather than a picture. */
+.lab-stage {
+  padding: 0.75rem;
+  border-radius: var(--radius-xl);
+  background-color: var(--tone-tint);
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--tone) 35%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 14px 14px;
+}
+
+@media (min-width: 48rem) {
+  .lab-stage {
+    padding: 1.25rem;
   }
 }

@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import { ComparisonBlock, ToolCard } from "@/components/ai/Ai";
 import { EditorialLabel } from "@/components/craft/Craft";
-import { PageHeader } from "@/components/ui/primitives";
-import { aiToolJobs, aiTools, toolComparisons, unverifiedTools } from "@/data/ai";
+import { PageHeader } from "@/components/ui/PageHeader";
+import {
+  aiToolJobs,
+  aiTools,
+  toolComparisons,
+  unverifiedTools,
+} from "@/data/ai";
 
 export const metadata: Metadata = { title: "AI Tools for Designers" };
 
@@ -10,7 +15,9 @@ export default function AiToolsPage() {
   const checkedCount = aiTools.filter((tool) => tool.dateVerified).length;
   return (
     <div className="page">
-      <PageHeader trail={[{ href: "/ai", label: "AI & Design" }]}
+      <PageHeader
+        area="tools"
+        trail={[{ href: "/ai", label: "AI & Design" }]}
         title="AI tools for designers"
         lede="A short list, organised by the work you are trying to do. No tool is best at everything, so each comparison says when to reach for which."
       >
@@ -21,11 +28,15 @@ export default function AiToolsPage() {
             {checkedCount === 0
               ? "None of these summaries has been compared with those pages yet, so each card says so, or shows when its link last opened."
               : `${checkedCount} of ${aiTools.length} summaries have been compared with those pages; each card shows its own status.`}{" "}
-            Tools change often, so confirm a detail on the vendor&rsquo;s site before relying on it.
+            Tools change often, so confirm a detail on the vendor&rsquo;s site
+            before relying on it.
           </li>
           <li>
-            <span className="font-semibold text-ink">Good for, less suitable for and the comparisons </span>
-            are Shortcut&rsquo;s reading. Tools are listed alphabetically and use the same template.
+            <span className="font-semibold text-ink">
+              Good for, less suitable for and the comparisons{" "}
+            </span>
+            are Shortcut&rsquo;s reading. Tools are listed alphabetically and
+            use the same template.
           </li>
         </ul>
       </PageHeader>
@@ -45,13 +56,18 @@ export default function AiToolsPage() {
       </section>
 
       <section aria-labelledby="all-tools" className="section-gap">
-        <h2 id="all-tools" className="border-b-2 border-ink pb-2 text-2xl font-semibold md:text-3xl">
+        <h2
+          id="all-tools"
+          className="border-b-2 border-ink pb-2 text-2xl font-semibold md:text-3xl"
+        >
           Tools by job
         </h2>
         <div className="space-y-10 pt-6">
           {aiToolJobs.map((job) => {
             const tools = aiTools.filter((tool) => tool.jobs[0] === job);
-            const also = aiTools.filter((tool) => tool.jobs.includes(job) && tool.jobs[0] !== job);
+            const also = aiTools.filter(
+              (tool) => tool.jobs.includes(job) && tool.jobs[0] !== job,
+            );
             if (tools.length === 0 && also.length === 0) return null;
             return (
               <section key={job} aria-label={job}>
@@ -62,7 +78,10 @@ export default function AiToolsPage() {
                     {also.map((tool, index) => (
                       <span key={tool.id}>
                         {index > 0 && ", "}
-                        <a href={`#${tool.id}`} className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
+                        <a
+                          href={`#${tool.id}`}
+                          className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
+                        >
                           {tool.name}
                         </a>
                       </span>
@@ -83,8 +102,8 @@ export default function AiToolsPage() {
         {unverifiedTools.length > 0 && (
           <p className="mt-10 max-w-read text-sm text-ink-2">
             <span className="font-semibold text-ink">Not listed yet: </span>
-            {unverifiedTools.join(", ")}. Their official pages could not be read for checking, so Shortcut does not
-            describe them from memory.
+            {unverifiedTools.join(", ")}. Their official pages could not be read
+            for checking, so Shortcut does not describe them from memory.
           </p>
         )}
       </section>

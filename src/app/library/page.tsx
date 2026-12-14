@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { LibraryBrowser } from "@/components/library/LibraryBrowser";
-import { PageHeader } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { areas, catalog } from "@/data/catalog";
 
 export const metadata: Metadata = {
   title: "Knowledge Library",
-  description: "Every main Shortcut resource, filterable by type and experience level.",
+  description:
+    "Every main Shortcut resource, filterable by type and experience level.",
 };
 
 export default function LibraryPage() {

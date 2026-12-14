@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { UpdateCard } from "@/components/updates/UpdateCard";
 import { toolChangelogs } from "@/data/ai";
 import { ExternalLink } from "@/components/ui/primitives";
@@ -10,7 +10,9 @@ export const metadata: Metadata = { title: "AI Updates" };
 export default function AiUpdatesPage() {
   return (
     <div className="page">
-      <PageHeader trail={[{ href: "/updates", label: "Updates" }]}
+      <PageHeader
+        area="tools"
+        trail={[{ href: "/updates", label: "Updates" }]}
         title="AI updates for designers"
         lede="New AI capabilities that change design work, taken from each vendor's own release notes. General AI news is left out."
       />
@@ -23,12 +25,18 @@ export default function AiUpdatesPage() {
         ))}
       </div>
       <section aria-labelledby="changelogs" className="section-gap max-w-3xl">
-        <h2 id="changelogs" className="border-b-2 border-ink pb-2 text-2xl font-semibold">
+        <h2
+          id="changelogs"
+          className="border-b-2 border-ink pb-2 text-2xl font-semibold"
+        >
           Where these tools publish changes
         </h2>
         <dl className="divide-y divide-line">
           {toolChangelogs.map((item) => (
-            <div key={item.tool} className="grid gap-x-6 gap-y-1 py-3.5 sm:grid-cols-[8rem_1fr]">
+            <div
+              key={item.tool}
+              className="grid gap-x-6 gap-y-1 py-3.5 sm:grid-cols-[8rem_1fr]"
+            >
               <dt className="font-semibold">{item.tool}</dt>
               <dd>
                 <p className="text-ink-2">{item.note}</p>
