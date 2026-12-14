@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { getSource } from "@/data/sources";
 import { useToday } from "@/hooks/useToday";
 import { authorityLegend, citationAuthority, contextLabels, editorialLegend, type Authority } from "@/lib/authority";
@@ -15,8 +16,8 @@ export function SourceBadge({ id }: { id: SourceId }) {
   return (
     <span
       title={source.name}
-      className="inline-flex h-6 items-center whitespace-nowrap rounded-sm px-2 text-xs font-semibold"
-      style={{ color: source.color, backgroundColor: source.tint }}
+      className="source-badge inline-flex h-6 items-center whitespace-nowrap rounded-sm px-2 text-xs font-semibold"
+      style={{ "--src": source.color, "--src-tint": source.tint } as CSSProperties}
     >
       {source.short}
     </span>

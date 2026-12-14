@@ -621,3 +621,17 @@ dialog::backdrop {
   font-weight: 600;
   letter-spacing: -0.01em;
 }
+
+/* Source badges carry each source's own colour; the dark appearance mixes it
+   into the page so the badge keeps its identity without glowing. */
+.source-badge {
+  color: var(--src);
+  background-color: var(--src-tint);
+}
+
+@media (prefers-color-scheme: dark) {
+  .source-badge {
+    color: color-mix(in oklab, var(--src) 35%, white);
+    background-color: color-mix(in oklab, var(--src) 30%, var(--color-paper));
+  }
+}

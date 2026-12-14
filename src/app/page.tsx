@@ -177,7 +177,7 @@ export default function HomePage() {
       </div>
 
       <div className="page">
-        <div className="section-space grid gap-10 rounded-lg bg-blush p-5 md:p-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div className="section-space grid gap-10 rounded-lg bg-blush p-5 [--color-ink-3:var(--color-ink-2)] md:p-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
           <section aria-labelledby="solo">
             <SectionHeading id="solo" title="Solo Designer Kit" href="/solo-designer" linkLabel="Open the kit" />
             <SoloKitTeaser />

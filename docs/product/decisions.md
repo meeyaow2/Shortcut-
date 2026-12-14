@@ -7,6 +7,16 @@ One entry per decision, newest first.
 
 ---
 
+### 2026-12-14. Visual redesign from the approved hybrid direction (pending review)
+
+- **Decision.** Apply the hybrid creative direction (concept commit 40c8bb1 on `design/creative-direction`) to the live site through tokens, shared components and page templates. Content, routes, search and locally saved data are unchanged.
+- **Identity.** Wordmark (the long way round, the shortcut across it, one yellow dot) and an original rabbit illustration, used on the home page only. Yellow is limited to the wordmark dot and one point in the home illustration; the highlighter colour is now a warm blush.
+- **Type.** Newsreader (headings), Instrument Sans (interface), Geist Mono (labels). All SIL Open Font License, self-hosted by `next/font`.
+- **Appearance.** A dark appearance follows the system setting, through the same token names. Every text token passes WCAG AA on paper and wash in both appearances.
+- **Page voices.** Knowledge pages are editorial (serif). Comparisons open with the live example. Tools, the workspace and search use the interface face.
+- **Interactive lessons.** Three lessons (tap target size, text contrast, form-field anatomy) on the home page, and on the Accessibility, Forms and Mobile cheat sheets. They use radio buttons and CSS only, so the home page JavaScript stays within its 206 KB budget.
+- **Made by.** Pending the author's review of the pull request.
+
 ### 2026-12-14. Search Step 7: broad results, and what Save saves on the search page
 
 - **Problem.**

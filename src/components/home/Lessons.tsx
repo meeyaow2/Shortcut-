@@ -131,7 +131,7 @@ export function TapTargetLesson({ n, wide }: LessonProps) {
 export function ContrastLesson({ n, wide }: LessonProps) {
   return (
     <Lesson n={n} wide={wide} title="Is this grey readable?" href="/tools/contrast-checker" more="Check any two colours">
-      <Options name="lesson-contrast" legend="Text colour on warm paper" options={["Pale", "Light", "Mid", "Dark", "Ink"]} initial={2} />
+      <Options name="lesson-contrast" legend="Text colour on warm paper" options={["Pale", "Light", "Mid", "Dark", "Ink"]} initial={3} />
       <div className="choice-views" aria-live="polite">
         {greys.map((hex) => {
           const { ratio, verdict } = contrastVerdict(hex);
