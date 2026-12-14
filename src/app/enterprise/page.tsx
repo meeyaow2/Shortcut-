@@ -27,47 +27,28 @@ export default function EnterprisePage() {
         </div>
       </PageHeader>
 
-      <section
-        aria-labelledby="why"
-        className="mt-8 max-w-read border-l-2 border-ink pl-4"
-      >
+      <section aria-labelledby="why" className="mt-8 max-w-read border-l-2 border-ink pl-4">
         <h2 id="why" className="text-lg font-semibold">
           How enterprise products differ
         </h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-ink-2">
-          <li>
-            People use them for hours, so small inefficiencies add up and expert
-            speed matters.
-          </li>
+          <li>People use them for hours, so small inefficiencies add up and expert speed matters.</li>
           <li>Different roles see and can do different things.</li>
-          <li>
-            Work passes between people, and the record of who did what matters.
-          </li>
+          <li>Work passes between people, and the record of who did what matters.</li>
           <li>Data sets are large, and mistakes in bulk are costly.</li>
-          <li>
-            The buyer is often not the user, so user needs must be argued for.
-          </li>
+          <li>The buyer is often not the user, so user needs must be argued for.</li>
         </ul>
       </section>
 
       <ul className="mt-8 divide-y divide-line border-y border-line">
         {enterpriseTopics.map((t) => (
           <li key={t.id}>
-            <Link
-              href={`/enterprise/${t.id}`}
-              className="group grid gap-x-6 gap-y-0.5 py-3 sm:grid-cols-[minmax(0,1fr)_9rem]"
-            >
+            <Link href={`/enterprise/${t.id}`} className="group grid gap-x-6 gap-y-0.5 py-3 sm:grid-cols-[minmax(0,1fr)_9rem]">
               <span className="min-w-0">
-                <span className="font-medium group-hover:text-accent group-hover:underline group-hover:underline-offset-4">
-                  {t.title}
-                </span>
-                <span className="block text-[0.9375rem] text-ink-2">
-                  {t.summary}
-                </span>
+                <span className="font-medium group-hover:text-accent group-hover:underline group-hover:underline-offset-4">{t.title}</span>
+                <span className="block text-[0.9375rem] text-ink-2">{t.summary}</span>
               </span>
-              <span className="text-sm text-ink-3 sm:pt-0.5 sm:text-right">
-                {levelLabels[t.level]}
-              </span>
+              <span className="text-sm text-ink-3 sm:pt-0.5 sm:text-right">{levelLabels[t.level]}</span>
             </Link>
           </li>
         ))}
@@ -75,10 +56,7 @@ export default function EnterprisePage() {
 
       <p className="mt-6 max-w-read text-ink-2">
         Reviewing an enterprise screen? The{" "}
-        <Link
-          href="/review"
-          className="font-medium text-accent underline underline-offset-4"
-        >
+        <Link href="/review" className="font-medium text-accent underline underline-offset-4">
           Design Review workspace
         </Link>{" "}
         has an enterprise mode with a checklist covering these topics.

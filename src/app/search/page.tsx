@@ -3,12 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Suspense } from "react";
-import {
-  GapNotice,
-  RelatedResults,
-  SearchResults,
-  unknownWordsMessage,
-} from "@/components/search/SearchResults";
+import { GapNotice, RelatedResults, SearchResults, unknownWordsMessage } from "@/components/search/SearchResults";
 import { knownGap } from "@/data/search-gaps";
 import { ButtonLink } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/primitives";
@@ -24,8 +19,7 @@ import { addSearch, searchesStore } from "@/lib/personal";
 function Results() {
   const query = (useSearchParams().get("q") ?? "").trim();
   const context = useContentContext();
-  const { results, highlight, corrected, total, partial, unknown } =
-    searchDetailed(query, 50, context);
+  const { results, highlight, corrected, total, partial, unknown } = searchDetailed(query, 50, context);
   const related = partial.slice(0, PARTIAL_PAGE);
   const gap = query ? knownGap(query) : undefined;
   const broad = isBroad(total);
@@ -62,9 +56,7 @@ function Results() {
         {gap && <GapNotice gap={gap} />}
         {corrected.length > 0 && total > 0 && (
           <p className="mx-3 mb-4 text-ink-2">
-            Nothing matched {corrected.map((c) => `“${c.from}”`).join(", ")}{" "}
-            exactly, so these are matches for{" "}
-            {corrected.map((c) => `“${c.to}”`).join(", ")}.
+            Nothing matched {corrected.map((c) => `“${c.from}”`).join(", ")} exactly, so these are matches for {corrected.map((c) => `“${c.to}”`).join(", ")}.
           </p>
         )}
         {total > 0 ? (
@@ -77,30 +69,15 @@ function Results() {
               bestCount={bestMatchCount(total, "page")}
               broad={broad}
             />
-            <RelatedResults
-              hits={related}
-              noExact={false}
-              terms={highlight}
-              query={query}
-            />
+            <RelatedResults hits={related} noExact={false} terms={highlight} query={query} />
           </>
         ) : related.length > 0 ? (
           <>
-            {unknownMessage && (
-              <p className="mx-3 mb-4 text-ink-2">{unknownMessage}</p>
-            )}
-            <RelatedResults
-              hits={related}
-              noExact
-              terms={highlight}
-              query={query}
-            />
+            {unknownMessage && <p className="mx-3 mb-4 text-ink-2">{unknownMessage}</p>}
+            <RelatedResults hits={related} noExact terms={highlight} query={query} />
             <p className="mx-3 mt-4 text-ink-2">
               Not what you need?{" "}
-              <Link
-                href={`/ask?q=${encodeURIComponent(query)}`}
-                className="font-medium text-accent underline underline-offset-4"
-              >
+              <Link href={`/ask?q=${encodeURIComponent(query)}`} className="font-medium text-accent underline underline-offset-4">
                 Ask UX instead
               </Link>{" "}
               or try fewer words.
@@ -113,17 +90,10 @@ function Results() {
                 visual={<NothingFound />}
                 title="Nothing matches that search"
                 headingLevel={2}
-                action={
-                  <ButtonLink href={`/ask?q=${encodeURIComponent(query)}`}>
-                    Ask UX instead
-                  </ButtonLink>
-                }
+                action={<ButtonLink href={`/ask?q=${encodeURIComponent(query)}`}>Ask UX instead</ButtonLink>}
               >
                 {unknownMessage && <p className="mb-2">{unknownMessage}</p>}
-                <p>
-                  Search looks for every word you type. Try fewer words, a
-                  pattern name such as “table”, or a source such as “WCAG”.
-                </p>
+                <p>Search looks for every word you type. Try fewer words, a pattern name such as “table”, or a source such as “WCAG”.</p>
               </EmptyState>
             </div>
           )

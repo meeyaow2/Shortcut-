@@ -3,23 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EditorialLabel, MentorNote } from "@/components/craft/Craft";
 import { PageHeader } from "@/components/ui/PageHeader";
-import {
-  mentorNotes,
-  openResources,
-  plannedGuides,
-  practiceGuides,
-  practiceTemplates,
-} from "@/data/practice";
+import { mentorNotes, openResources, plannedGuides, practiceGuides, practiceTemplates } from "@/data/practice";
 
 export const metadata: Metadata = { title: "UX Practice" };
 
-const link =
-  "inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium text-ink-2 hover:text-accent";
+const link = "inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium text-ink-2 hover:text-accent";
 
 // The checklist from each guide, for the night before.
-const beforeSession = practiceGuides.filter((g) =>
-  ["user-interview", "usability-test", "workshop"].includes(g.id),
-);
+const beforeSession = practiceGuides.filter((g) => ["user-interview", "usability-test", "workshop"].includes(g.id));
 
 export default function PracticePage() {
   return (
@@ -49,14 +40,10 @@ export default function PracticePage() {
 
       <p className="mt-6 max-w-read rounded-md border border-line p-4 text-ink-2">
         <span className="font-semibold text-ink">Choosing a method? </span>
-        <Link
-          href="/practice/methods"
-          className="font-medium text-accent underline underline-offset-4"
-        >
+        <Link href="/practice/methods" className="font-medium text-accent underline underline-offset-4">
           Research Methods
         </Link>{" "}
-        compares fourteen methods by what you need to learn, with a lightweight
-        version of each for one designer.
+        compares fourteen methods by what you need to learn, with a lightweight version of each for one designer.
       </p>
 
       <section aria-labelledby="guides" className="pt-8">
@@ -69,17 +56,11 @@ export default function PracticePage() {
         <ul className="grid gap-4 pt-5 sm:grid-cols-2 lg:grid-cols-3">
           {practiceGuides.map((guide) => (
             <li key={guide.id}>
-              <Link
-                href={`/practice/${guide.id}`}
-                className="flex h-full flex-col rounded-md border border-line p-4 transition-colors hover:border-ink sm:p-5"
-              >
-                <span className="font-display text-xl font-semibold tracking-tight">
-                  {guide.title}
-                </span>
+              <Link href={`/practice/${guide.id}`} className="flex h-full flex-col rounded-md border border-line p-4 transition-colors hover:border-ink sm:p-5">
+                <span className="font-display text-xl font-semibold tracking-tight">{guide.title}</span>
                 <span className="mt-2 flex-1 text-ink-2">{guide.overview}</span>
                 <span className="mt-3 border-t border-line pt-3 text-sm text-ink-3">
-                  {guide.steps.length} steps, {guide.checklist.length}-item
-                  checklist, {guide.references.length}{" "}
+                  {guide.steps.length} steps, {guide.checklist.length}-item checklist, {guide.references.length}{" "}
                   {guide.references.length === 1 ? "reference" : "references"}
                 </span>
               </Link>
@@ -95,29 +76,20 @@ export default function PracticePage() {
       </section>
 
       <section aria-labelledby="before" className="section-gap">
-        <h2
-          id="before"
-          className="border-b-2 border-ink pb-2 text-2xl font-semibold md:text-3xl"
-        >
+        <h2 id="before" className="border-b-2 border-ink pb-2 text-2xl font-semibold md:text-3xl">
           Before your next session
         </h2>
         <div className="grid gap-x-10 gap-y-6 pt-5 md:grid-cols-3">
           {beforeSession.map((guide) => (
             <div key={guide.id}>
               <h3 className="font-sans text-base font-semibold tracking-normal">
-                <Link
-                  href={`/practice/${guide.id}#checklist`}
-                  className="hover:text-accent"
-                >
+                <Link href={`/practice/${guide.id}#checklist`} className="hover:text-accent">
                   {guide.action}
                 </Link>
               </h3>
               <ul className="mt-2 space-y-1.5">
                 {guide.checklist.map((item) => (
-                  <li
-                    key={item}
-                    className="border-l border-line-strong pl-3 text-ink-2"
-                  >
+                  <li key={item} className="border-l border-line-strong pl-3 text-ink-2">
                     {item}
                   </li>
                 ))}
@@ -162,17 +134,13 @@ export default function PracticePage() {
           </Link>
         </div>
         <p className="mt-3 max-w-read text-ink-2">
-          Free and open design systems, research guides, accessibility tools,
-          icons and fonts. Each shows the licence its own repository reports, or
-          says it was not checked.
+          Free and open design systems, research guides, accessibility tools, icons and fonts. Each shows the licence its own repository reports, or says it was
+          not checked.
         </p>
       </section>
 
       <section aria-labelledby="notes" className="section-gap">
-        <h2
-          id="notes"
-          className="border-b-2 border-ink pb-2 text-2xl font-semibold md:text-3xl"
-        >
+        <h2 id="notes" className="border-b-2 border-ink pb-2 text-2xl font-semibold md:text-3xl">
           What senior colleagues tell you
         </h2>
         <div className="grid gap-x-10 gap-y-5 pt-5 md:grid-cols-2">

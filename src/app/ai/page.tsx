@@ -18,8 +18,7 @@ const withAi = [
   {
     href: "/ai/agents",
     title: "Designing with agents",
-    detail:
-      "Working with AI agents across the design process, without giving up judgement.",
+    detail: "Working with AI agents across the design process, without giving up judgement.",
   },
   {
     href: "/ai/prompts",
@@ -58,33 +57,22 @@ const forAi = [
   {
     href: "/ai/generative-ui",
     title: "Generative UI",
-    detail:
-      "Interfaces composed around user intent, and what that does to consistency.",
+    detail: "Interfaces composed around user intent, and what that does to consistency.",
   },
   {
     href: "/review",
     title: "Review an AI product",
-    detail:
-      "The Design Review workspace has an AI product mode with a saved checklist.",
+    detail: "The Design Review workspace has an AI product mode with a saved checklist.",
   },
 ];
 
-function Doors({
-  items,
-}: {
-  items: { href: string; title: string; detail: string }[];
-}) {
+function Doors({ items }: { items: { href: string; title: string; detail: string }[] }) {
   return (
     <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((door) => (
         <li key={door.href}>
-          <Link
-            href={door.href}
-            className="flex h-full flex-col rounded-md border border-line p-4 transition-colors hover:border-ink"
-          >
-            <span className="font-display text-lg font-semibold tracking-tight">
-              {door.title}
-            </span>
+          <Link href={door.href} className="flex h-full flex-col rounded-md border border-line p-4 transition-colors hover:border-ink">
+            <span className="font-display text-lg font-semibold tracking-tight">{door.title}</span>
             <span className="mt-1 text-ink-2">{door.detail}</span>
           </Link>
         </li>
@@ -109,10 +97,7 @@ export default function AiPage() {
           <h2 id="week" className="text-2xl font-semibold md:text-3xl">
             What changed this week
           </h2>
-          <Link
-            href="/ai/updates"
-            className="-my-2 inline-flex items-center gap-1 whitespace-nowrap py-2 text-sm font-medium text-ink-2 hover:text-accent"
-          >
+          <Link href="/ai/updates" className="-my-2 inline-flex items-center gap-1 whitespace-nowrap py-2 text-sm font-medium text-ink-2 hover:text-accent">
             All AI updates
             <ArrowRight aria-hidden className="size-4" />
           </Link>
@@ -121,51 +106,31 @@ export default function AiPage() {
       </section>
 
       <section aria-labelledby="for" className="section-space">
-        <h2
-          id="for"
-          className="border-b-2 border-ink pb-2 text-2xl font-semibold md:text-3xl"
-        >
+        <h2 id="for" className="border-b-2 border-ink pb-2 text-2xl font-semibold md:text-3xl">
           Designing for AI
         </h2>
-        <p className="mt-2 max-w-read text-ink-2">
-          When the product you are designing has AI features: what people need
-          to know, see and control.
-        </p>
+        <p className="mt-2 max-w-read text-ink-2">When the product you are designing has AI features: what people need to know, see and control.</p>
         <Doors items={forAi} />
       </section>
 
       <section aria-labelledby="use" className="section-space">
-        <h2
-          id="use"
-          className="border-b-2 border-ink pb-2 text-2xl font-semibold md:text-3xl"
-        >
+        <h2 id="use" className="border-b-2 border-ink pb-2 text-2xl font-semibold md:text-3xl">
           Designing with AI
         </h2>
-        <p className="mt-2 max-w-read text-ink-2">
-          When you use AI tools in your own design work: where they help, and
-          what still needs your judgement.
-        </p>
+        <p className="mt-2 max-w-read text-ink-2">When you use AI tools in your own design work: where they help, and what still needs your judgement.</p>
         <Doors items={withAi} />
       </section>
 
-      <section
-        aria-labelledby="owns"
-        className="section-space max-w-3xl border-l-2 border-ink pl-4 sm:pl-5"
-      >
+      <section aria-labelledby="owns" className="section-space max-w-3xl border-l-2 border-ink pl-4 sm:pl-5">
         <h2 id="owns" className="text-xl font-semibold">
           The designer still owns
         </h2>
         <p className="mt-1.5 text-ink-2">
-          Use AI to increase the quality and speed of your thinking. It can
-          explore, surface what you missed, critique and organise. These stay
-          with you:
+          Use AI to increase the quality and speed of your thinking. It can explore, surface what you missed, critique and organise. These stay with you:
         </p>
         <ul className="mt-3 flex flex-wrap gap-1.5">
           {designerStillOwns.map((item) => (
-            <li
-              key={item}
-              className="rounded-sm bg-wash px-2.5 py-1 text-[0.9375rem]"
-            >
+            <li key={item} className="rounded-sm bg-wash px-2.5 py-1 text-[0.9375rem]">
               {item}
             </li>
           ))}

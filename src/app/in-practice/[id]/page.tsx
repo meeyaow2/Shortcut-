@@ -20,15 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return s ? { title: s.title, description: s.summary } : {};
 }
 
-function Block({
-  id,
-  title,
-  children,
-}: {
-  id: string;
-  title: string;
-  children: ReactNode;
-}) {
+function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className="border-t border-line pt-6">
       <h2 id={id} className="text-xl font-semibold">
@@ -66,14 +58,8 @@ export default async function SituationPage({ params }: Props) {
       </PageHeader>
 
       <div className="max-w-read space-y-8 pt-8">
-        <section
-          aria-labelledby="scenario"
-          className="rounded-md bg-wash p-4 md:p-5"
-        >
-          <h2
-            id="scenario"
-            className="text-sm font-semibold uppercase tracking-wide text-ink-3"
-          >
+        <section aria-labelledby="scenario" className="rounded-md bg-wash p-4 md:p-5">
+          <h2 id="scenario" className="text-sm font-semibold uppercase tracking-wide text-ink-3">
             The situation
           </h2>
           <p className="mt-2 text-lg">{s.scenario}</p>
@@ -103,10 +89,7 @@ export default async function SituationPage({ params }: Props) {
         <Block id="conversation" title="Example conversation">
           <dl className="space-y-3">
             {s.conversation.map((c, n) => (
-              <div
-                key={n}
-                className={`rounded-md border p-3 ${c.who === "You" ? "border-accent/40 bg-accent-wash" : "border-line"}`}
-              >
+              <div key={n} className={`rounded-md border p-3 ${c.who === "You" ? "border-accent/40 bg-accent-wash" : "border-line"}`}>
                 <dt className="text-sm font-semibold">{c.who}</dt>
                 <dd className="mt-0.5">“{c.says}”</dd>
               </div>
@@ -120,9 +103,7 @@ export default async function SituationPage({ params }: Props) {
               <CopyButton text={s.template.body} />
               <DownloadButton filename={`${s.id}.md`} text={s.template.body} />
             </div>
-            <pre className="overflow-x-auto whitespace-pre-wrap break-words p-4 font-sans text-[0.9375rem] leading-relaxed">
-              {s.template.body}
-            </pre>
+            <pre className="overflow-x-auto whitespace-pre-wrap break-words p-4 font-sans text-[0.9375rem] leading-relaxed">{s.template.body}</pre>
           </div>
         </Block>
 
@@ -147,10 +128,7 @@ export default async function SituationPage({ params }: Props) {
             <ul className="flex flex-wrap gap-x-6 gap-y-1">
               {s.related.map((r) => (
                 <li key={r.href}>
-                  <Link
-                    href={r.href}
-                    className="inline-flex min-h-10 items-center font-medium text-accent underline underline-offset-4"
-                  >
+                  <Link href={r.href} className="inline-flex min-h-10 items-center font-medium text-accent underline underline-offset-4">
                     {r.label}
                   </Link>
                 </li>
@@ -159,20 +137,12 @@ export default async function SituationPage({ params }: Props) {
           </Block>
         )}
 
-        <nav
-          aria-label={`More in ${s.group}`}
-          className="flex flex-wrap justify-between gap-4 border-t border-line pt-6"
-        >
+        <nav aria-label={`More in ${s.group}`} className="flex flex-wrap justify-between gap-4 border-t border-line pt-6">
           {prev ? (
-            <Link
-              href={`/in-practice/${prev.id}`}
-              className="inline-flex min-h-11 items-center gap-2 font-medium hover:text-accent"
-            >
+            <Link href={`/in-practice/${prev.id}`} className="inline-flex min-h-11 items-center gap-2 font-medium hover:text-accent">
               <ArrowLeft aria-hidden className="size-4" />
               <span>
-                <span className="block text-sm font-normal text-ink-3">
-                  Previous
-                </span>
+                <span className="block text-sm font-normal text-ink-3">Previous</span>
                 {prev.title}
               </span>
             </Link>
@@ -180,14 +150,9 @@ export default async function SituationPage({ params }: Props) {
             <span />
           )}
           {next && (
-            <Link
-              href={`/in-practice/${next.id}`}
-              className="inline-flex min-h-11 items-center gap-2 text-right font-medium hover:text-accent"
-            >
+            <Link href={`/in-practice/${next.id}`} className="inline-flex min-h-11 items-center gap-2 text-right font-medium hover:text-accent">
               <span>
-                <span className="block text-sm font-normal text-ink-3">
-                  Next
-                </span>
+                <span className="block text-sm font-normal text-ink-3">Next</span>
                 {next.title}
               </span>
               <ArrowRight aria-hidden className="size-4" />

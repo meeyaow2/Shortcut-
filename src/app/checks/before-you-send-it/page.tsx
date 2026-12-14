@@ -18,13 +18,8 @@ export default function BeforeYouSendItPage() {
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
           <EditorialLabel kind="craft-guidance" />
           <p className="text-sm">
-            <span className="font-semibold text-ink-3">
-              AI-assisted review{" "}
-            </span>
-            <Link
-              href="/ai/review"
-              className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
-            >
+            <span className="font-semibold text-ink-3">AI-assisted review </span>
+            <Link href="/ai/review" className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
               Run a structured critique before handoff
             </Link>
           </p>

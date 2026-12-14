@@ -28,18 +28,7 @@ interface PageHeaderProps {
   fact?: { value: string; label: string };
 }
 
-export function PageHeader({
-  title,
-  lede,
-  children,
-  trail,
-  save = true,
-  saveTitle,
-  saveHref,
-  area,
-  variant = "strip",
-  fact,
-}: PageHeaderProps) {
+export function PageHeader({ title, lede, children, trail, save = true, saveTitle, saveHref, area, variant = "strip", fact }: PageHeaderProps) {
   const id =
     area ??
     [...(trail ?? [])]
@@ -56,9 +45,7 @@ export function PageHeader({
   const body = (
     <>
       {info && <p className="area-tag">{info.label}</p>}
-      <h1 className="mt-1.5 text-3xl font-bold tracking-[-0.025em] md:text-[2.5rem] md:leading-[1.1]">
-        {title}
-      </h1>
+      <h1 className="mt-1.5 text-3xl font-bold tracking-[-0.025em] md:text-[2.5rem] md:leading-[1.1]">{title}</h1>
       <p className="mt-2 max-w-read text-lg text-ink-2">{lede}</p>
       {children}
     </>
@@ -67,18 +54,12 @@ export function PageHeader({
   if (variant === "panel" && info) {
     return (
       <header className="pt-4 md:pt-6">
-        <div
-          className={`tone-panel tone-${info.tone} px-5 pb-6 pt-4 md:px-8 md:pb-8 md:pr-64`}
-        >
+        <div className={`tone-panel tone-${info.tone} px-5 pb-6 pt-4 md:px-8 md:pb-8 md:pr-64`}>
           <div aria-hidden className="tone-art hidden md:block">
             {fact ? (
               <div className="tone-art-card">
-                <span className="font-display text-3xl font-bold leading-none tracking-tight">
-                  {fact.value}
-                </span>
-                <span className="mt-1 text-xs font-semibold text-ink-3">
-                  {fact.label}
-                </span>
+                <span className="font-display text-3xl font-bold leading-none tracking-tight">{fact.value}</span>
+                <span className="mt-1 text-xs font-semibold text-ink-3">{fact.label}</span>
               </div>
             ) : (
               <div className="tone-art-tiles">

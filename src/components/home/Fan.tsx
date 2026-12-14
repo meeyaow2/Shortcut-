@@ -42,11 +42,7 @@ const cards: Card[] = [
     art: (
       <span className="fan-art flex items-end gap-[0.25em]">
         {[0.5, 1, 1.5, 2].map((h) => (
-          <span
-            key={h}
-            className="w-[0.55em] rounded-[0.15em] bg-current"
-            style={{ height: `${h}em` }}
-          />
+          <span key={h} className="w-[0.55em] rounded-[0.15em] bg-current" style={{ height: `${h}em` }} />
         ))}
       </span>
     ),
@@ -60,12 +56,8 @@ const cards: Card[] = [
       <span className="fan-art flex w-full flex-col gap-[0.25em]">
         {[1, 1, 0].map((done, n) => (
           <span key={n} className="flex items-center gap-[0.3em]">
-            <span
-              className={`size-[0.7em] rounded-[0.18em] border-2 border-current ${done ? "bg-current" : ""}`}
-            />
-            <span
-              className={`h-[0.3em] flex-1 rounded-full bg-current ${done ? "opacity-40" : ""}`}
-            />
+            <span className={`size-[0.7em] rounded-[0.18em] border-2 border-current ${done ? "bg-current" : ""}`} />
+            <span className={`h-[0.3em] flex-1 rounded-full bg-current ${done ? "opacity-40" : ""}`} />
           </span>
         ))}
       </span>
@@ -79,9 +71,7 @@ const cards: Card[] = [
     art: (
       <span className="fan-art flex items-baseline gap-[0.2em] leading-none">
         <span className="text-[2em] font-bold tracking-tight">Aa</span>
-        <span className="text-[1.3em] font-bold tracking-tight opacity-75">
-          Aa
-        </span>
+        <span className="text-[1.3em] font-bold tracking-tight opacity-75">Aa</span>
       </span>
     ),
   },
@@ -127,16 +117,9 @@ export function Fan() {
             } as CSSProperties
           }
         >
-          <span className="block max-w-[4.75rem] text-xs font-medium leading-tight">
-            {card.short}
-          </span>
-          <span className="mt-0.5 block max-w-[4.75rem] text-[0.8125rem] font-bold leading-tight">
-            {card.principle}
-          </span>
-          <span
-            aria-hidden
-            className="mt-auto flex w-full max-w-[4.5rem] text-[0.85rem] sm:text-[1.05rem]"
-          >
+          <span className="block max-w-[4.75rem] text-xs font-medium leading-tight">{card.short}</span>
+          <span className="mt-0.5 block max-w-[4.75rem] text-[0.8125rem] font-bold leading-tight">{card.principle}</span>
+          <span aria-hidden className="mt-auto flex w-full max-w-[4.5rem] text-[0.85rem] sm:text-[1.05rem]">
             {card.art}
           </span>
         </Link>

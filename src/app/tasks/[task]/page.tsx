@@ -21,18 +21,12 @@ export default async function TaskPage({ params }: Props) {
   const hub = getTaskHub((await params).task);
   if (!hub) notFound();
   const stepHrefs = new Set(hub.steps.map((s) => s.href));
-  const more = catalog.filter(
-    (item) => item.tasks.includes(hub.id) && !stepHrefs.has(item.href),
-  );
+  const more = catalog.filter((item) => item.tasks.includes(hub.id) && !stepHrefs.has(item.href));
   const others = taskHubs.filter((h) => h.id !== hub.id);
 
   return (
     <div className="page">
-      <PageHeader
-        title={hub.title}
-        lede={hub.question}
-        trail={[{ href: "/#tasks", label: "What do you need help with?" }]}
-      >
+      <PageHeader title={hub.title} lede={hub.question} trail={[{ href: "/#tasks", label: "What do you need help with?" }]}>
         <p className="mt-2 max-w-read text-ink-2">{hub.summary}</p>
       </PageHeader>
 
@@ -42,20 +36,13 @@ export default async function TaskPage({ params }: Props) {
             <h2 id="path" className="text-2xl font-semibold">
               A good order to work in
             </h2>
-            <p className="mt-1 max-w-read text-ink-2">
-              Shortcut&apos;s suggestion. Skip what you already have.
-            </p>
+            <p className="mt-1 max-w-read text-ink-2">Shortcut&apos;s suggestion. Skip what you already have.</p>
             <ol className="mt-4 space-y-0 border-t border-line">
               {hub.steps.map((step, i) => {
                 const item = getCatalogItem(step.href);
                 return (
-                  <li
-                    key={step.href}
-                    className="grid grid-cols-[2.25rem_1fr] gap-x-2 border-b border-line py-4"
-                  >
-                    <span className="font-mono text-sm text-ink-3">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
+                  <li key={step.href} className="grid grid-cols-[2.25rem_1fr] gap-x-2 border-b border-line py-4">
+                    <span className="font-mono text-sm text-ink-3">{String(i + 1).padStart(2, "0")}</span>
                     <div>
                       <Link
                         href={step.href}
@@ -84,10 +71,7 @@ export default async function TaskPage({ params }: Props) {
         </div>
 
         <aside aria-labelledby="other-tasks" className="lg:pt-1">
-          <h2
-            id="other-tasks"
-            className="font-sans text-sm font-semibold tracking-normal text-ink-3"
-          >
+          <h2 id="other-tasks" className="font-sans text-sm font-semibold tracking-normal text-ink-3">
             Other things you might need
           </h2>
           <ul className="mt-2 space-y-1">

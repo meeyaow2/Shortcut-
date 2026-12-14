@@ -7,14 +7,7 @@
 
 export type Tone = "coral" | "mint" | "violet" | "sky" | "pink" | "sun";
 
-export type AreaId =
-  | "ui"
-  | "a11y"
-  | "patterns"
-  | "research"
-  | "tools"
-  | "workspace"
-  | "singapore";
+export type AreaId = "ui" | "a11y" | "patterns" | "research" | "tools" | "workspace" | "singapore";
 
 export const areas: Record<AreaId, { label: string; tone: Tone }> = {
   ui: { label: "UI fundamentals", tone: "coral" },
@@ -54,11 +47,7 @@ export function areaFor(href: string): AreaId | undefined {
   let best: [string, AreaId] | undefined;
   for (const entry of prefixes) {
     const [prefix] = entry;
-    if (
-      (href === prefix || href.startsWith(prefix + "/")) &&
-      (!best || prefix.length > best[0].length)
-    )
-      best = entry;
+    if ((href === prefix || href.startsWith(prefix + "/")) && (!best || prefix.length > best[0].length)) best = entry;
   }
   return best?.[1];
 }

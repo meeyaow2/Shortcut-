@@ -11,8 +11,7 @@ import type { DesignCheck } from "@/types";
 
 export const metadata: Metadata = { title: "Design Checks" };
 
-const slug = (category: string) =>
-  category.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const slug = (category: string) => category.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 function Field({ label, children }: { label: string; children: string }) {
   return (
@@ -26,10 +25,7 @@ function Field({ label, children }: { label: string; children: string }) {
 function CheckCard({ check }: { check: DesignCheck }) {
   const sheet = check.sheet ? getCheatSheet(check.sheet) : undefined;
   return (
-    <article
-      id={check.id}
-      className="anchor-target border-t border-line py-5 first:border-t-0"
-    >
+    <article id={check.id} className="anchor-target border-t border-line py-5 first:border-t-0">
       <h3 className="text-xl font-semibold">{check.title}</h3>
       <dl className="mt-2 divide-y divide-line">
         <Field label="Why it matters">{check.why}</Field>
@@ -40,17 +36,12 @@ function CheckCard({ check }: { check: DesignCheck }) {
       <div className="mt-3 space-y-3">
         <Why label="Deeper explanation">
           <p>{check.deeper}</p>
-          {check.citations && (
-            <SourceMeta citations={check.citations} heading="Official source" />
-          )}
+          {check.citations && <SourceMeta citations={check.citations} heading="Official source" />}
         </Why>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <EditorialLabel kind={check.kind} />
           {sheet && (
-            <Link
-              href={`/cheat-sheets/${sheet.slug}`}
-              className="inline-flex items-center gap-1 text-sm font-medium text-ink-2 hover:text-accent"
-            >
+            <Link href={`/cheat-sheets/${sheet.slug}`} className="inline-flex items-center gap-1 text-sm font-medium text-ink-2 hover:text-accent">
               {sheet.title} cheat sheet
               <ArrowRight aria-hidden className="size-4" />
             </Link>
@@ -79,28 +70,19 @@ export default function ChecksPage() {
             Before you send it
             <ArrowRight aria-hidden className="size-4" />
           </Link>
-          <Link
-            href="/checks/ai-look"
-            className="inline-flex min-h-11 items-center rounded-sm border border-line-strong px-4 font-medium hover:border-ink"
-          >
+          <Link href="/checks/ai-look" className="inline-flex min-h-11 items-center rounded-sm border border-line-strong px-4 font-medium hover:border-ink">
             Generated-UI quality check
           </Link>
         </div>
       </PageHeader>
 
       <div className="grid gap-10 pt-8 lg:grid-cols-[13rem_1fr]">
-        <nav
-          aria-label="Check categories"
-          className="hidden lg:sticky lg:top-24 lg:block lg:self-start"
-        >
+        <nav aria-label="Check categories" className="hidden lg:sticky lg:top-24 lg:block lg:self-start">
           <p className="text-sm font-semibold">Check an area</p>
           <ul className="mt-2 space-y-0.5 border-l border-line">
             {checkCategories.map((category) => (
               <li key={category}>
-                <a
-                  href={`#${slug(category)}`}
-                  className="-ml-px block border-l border-transparent py-1 pl-3 text-ink-2 hover:border-ink hover:text-ink"
-                >
+                <a href={`#${slug(category)}`} className="-ml-px block border-l border-transparent py-1 pl-3 text-ink-2 hover:border-ink hover:text-ink">
                   {category}
                 </a>
               </li>
@@ -110,15 +92,8 @@ export default function ChecksPage() {
 
         <div className="max-w-3xl stack-sections">
           {checkCategories.map((category) => (
-            <section
-              key={category}
-              id={slug(category)}
-              aria-labelledby={`${slug(category)}-title`}
-            >
-              <h2
-                id={`${slug(category)}-title`}
-                className="border-b-2 border-ink pb-2 text-2xl font-semibold"
-              >
+            <section key={category} id={slug(category)} aria-labelledby={`${slug(category)}-title`}>
+              <h2 id={`${slug(category)}-title`} className="border-b-2 border-ink pb-2 text-2xl font-semibold">
                 {category}
               </h2>
               <div className="pt-2">

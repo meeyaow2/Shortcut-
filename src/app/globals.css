@@ -49,9 +49,7 @@
   --color-on-bright: #16141f;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display:
-    var(--font-display-face), var(--font-body), ui-sans-serif, system-ui,
-    sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, system-ui, sans-serif;
 
   /* Three radii: controls and tags, cards, overlays. */
   --radius-sm: 4px;
@@ -162,8 +160,7 @@
   button,
   summary,
   select {
-    transition-property:
-      color, background-color, border-color, box-shadow, transform, opacity;
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
     transition-duration: var(--duration-fast);
     transition-timing-function: var(--ease-standard);
   }
@@ -276,11 +273,7 @@
   /* The item a search result pointed at gets a highlighter stripe. */
   .anchor-target:target {
     box-shadow: inset 4px 0 0 var(--color-accent);
-    background: linear-gradient(
-      to right,
-      var(--color-accent-wash),
-      transparent 60%
-    );
+    background: linear-gradient(to right, var(--color-accent-wash), transparent 60%);
   }
 
   .skeleton {
@@ -307,9 +300,7 @@
 
   /* Layout demonstrations: widths and positions move over the slow duration. */
   .demo-motion {
-    transition-property:
-      width, height, flex-basis, padding, opacity, transform,
-      grid-template-columns;
+    transition-property: width, height, flex-basis, padding, opacity, transform, grid-template-columns;
     transition-duration: var(--duration-slow);
     transition-timing-function: var(--ease-standard);
   }
@@ -552,11 +543,7 @@ dialog::backdrop {
     height: 1.75rem;
     translate: -50% 0;
     border-radius: 50%;
-    background: radial-gradient(
-      closest-side,
-      rgb(22 20 31 / 0.14),
-      transparent
-    );
+    background: radial-gradient(closest-side, rgb(22 20 31 / 0.14), transparent);
   }
 
   .fan-tile {
@@ -699,24 +686,12 @@ dialog::backdrop {
   --v: var(--v6);
 }
 
-.choice:has(.choice-opts > :nth-child(1) input:checked)
-  .choice-views
-  > :nth-child(1),
-.choice:has(.choice-opts > :nth-child(2) input:checked)
-  .choice-views
-  > :nth-child(2),
-.choice:has(.choice-opts > :nth-child(3) input:checked)
-  .choice-views
-  > :nth-child(3),
-.choice:has(.choice-opts > :nth-child(4) input:checked)
-  .choice-views
-  > :nth-child(4),
-.choice:has(.choice-opts > :nth-child(5) input:checked)
-  .choice-views
-  > :nth-child(5),
-.choice:has(.choice-opts > :nth-child(6) input:checked)
-  .choice-views
-  > :nth-child(6) {
+.choice:has(.choice-opts > :nth-child(1) input:checked) .choice-views > :nth-child(1),
+.choice:has(.choice-opts > :nth-child(2) input:checked) .choice-views > :nth-child(2),
+.choice:has(.choice-opts > :nth-child(3) input:checked) .choice-views > :nth-child(3),
+.choice:has(.choice-opts > :nth-child(4) input:checked) .choice-views > :nth-child(4),
+.choice:has(.choice-opts > :nth-child(5) input:checked) .choice-views > :nth-child(5),
+.choice:has(.choice-opts > :nth-child(6) input:checked) .choice-views > :nth-child(6) {
   display: block;
   animation: pop-in var(--duration-normal) var(--ease-standard);
 }
@@ -772,10 +747,7 @@ dialog::backdrop {
 /* The dotted grid behind live drawings. */
 .lab-grid {
   background-color: var(--color-wash);
-  background-image: radial-gradient(
-    var(--color-line-strong) 1px,
-    transparent 1px
-  );
+  background-image: radial-gradient(var(--color-line-strong) 1px, transparent 1px);
   background-size: 12px 12px;
 }
 
@@ -795,10 +767,7 @@ dialog::backdrop {
 
 /* Quick answers: a marker sweeps under the figure on hover and focus. */
 .answer-mark {
-  background-image: linear-gradient(
-    var(--tone, var(--color-mark)),
-    var(--tone, var(--color-mark))
-  );
+  background-image: linear-gradient(var(--tone, var(--color-mark)), var(--tone, var(--color-mark)));
   background-repeat: no-repeat;
   background-position: 0 85%;
   background-size: 0% 0.3em;
@@ -1122,10 +1091,7 @@ dialog::backdrop {
   padding: 0.75rem;
   border-radius: var(--radius-xl);
   background-color: var(--tone-tint);
-  background-image: radial-gradient(
-    color-mix(in oklab, var(--tone) 35%, transparent) 1px,
-    transparent 1px
-  );
+  background-image: radial-gradient(color-mix(in oklab, var(--tone) 35%, transparent) 1px, transparent 1px);
   background-size: 14px 14px;
 }
 

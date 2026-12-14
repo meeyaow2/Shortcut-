@@ -5,8 +5,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
   title: "Saved",
-  description:
-    "Pages you saved, pages you viewed recently, and the data Shortcut keeps in this browser.",
+  description: "Pages you saved, pages you viewed recently, and the data Shortcut keeps in this browser.",
 };
 
 export default function SavedPage() {

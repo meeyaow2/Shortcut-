@@ -65,10 +65,7 @@ export default async function EnterpriseTopicPage({ params }: Props) {
           <Section id="principles" title="Principles">
             <dl className="grid gap-4 md:grid-cols-2">
               {t.principles.map((p) => (
-                <div
-                  key={p.title}
-                  className="rounded-md border border-line p-4"
-                >
+                <div key={p.title} className="rounded-md border border-line p-4">
                   <dt className="font-semibold">{p.title}</dt>
                   <dd className="mt-1 text-[0.9375rem] text-ink-2">{p.body}</dd>
                 </div>
@@ -77,10 +74,7 @@ export default async function EnterpriseTopicPage({ params }: Props) {
           </Section>
 
           <Section id="example" title="Live example">
-            <p className="mb-3 max-w-read text-ink-2">
-              {t.demoCaption} Fictional data; try it with a keyboard as well as
-              a mouse.
-            </p>
+            <p className="mb-3 max-w-read text-ink-2">{t.demoCaption} Fictional data; try it with a keyboard as well as a mouse.</p>
             <EnterpriseDemo demo={t.demo} />
           </Section>
 
@@ -102,10 +96,7 @@ export default async function EnterpriseTopicPage({ params }: Props) {
                 </thead>
                 <tbody>
                   {t.tradeoffs.map((d) => (
-                    <tr
-                      key={d.choice}
-                      className="border-b border-line align-top"
-                    >
+                    <tr key={d.choice} className="border-b border-line align-top">
                       <th scope="row" className="py-2.5 pr-4 font-medium">
                         {d.choice}
                       </th>
@@ -126,12 +117,8 @@ export default async function EnterpriseTopicPage({ params }: Props) {
           </Section>
           <Section id="checklist" title="Checklist">
             <p className="max-w-read text-ink-2">
-              Use these as review questions. For a saved, shareable review, use
-              the enterprise mode of the{" "}
-              <Link
-                href="/review"
-                className="font-medium text-accent underline underline-offset-4"
-              >
+              Use these as review questions. For a saved, shareable review, use the enterprise mode of the{" "}
+              <Link href="/review" className="font-medium text-accent underline underline-offset-4">
                 Design Review workspace
               </Link>
               .
@@ -142,27 +129,18 @@ export default async function EnterpriseTopicPage({ params }: Props) {
           {t.references && (
             <Section id="sources" title="Sources">
               <SourceMeta citations={t.references} heading="Source" />
-              <p className="mt-3 max-w-read text-sm text-ink-3">
-                The guidance on this page is Shortcut&apos;s; these sources go
-                deeper on specific parts.
-              </p>
+              <p className="mt-3 max-w-read text-sm text-ink-3">The guidance on this page is Shortcut&apos;s; these sources go deeper on specific parts.</p>
             </Section>
           )}
 
-          <section
-            aria-labelledby="related"
-            className="border-t border-line pt-6"
-          >
+          <section aria-labelledby="related" className="border-t border-line pt-6">
             <h2 id="related" className="text-xl font-semibold">
               Related in Shortcut
             </h2>
             <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
               {t.related.map((r) => (
                 <li key={r.href}>
-                  <Link
-                    href={r.href}
-                    className="inline-flex min-h-10 items-center font-medium text-accent underline underline-offset-4"
-                  >
+                  <Link href={r.href} className="inline-flex min-h-10 items-center font-medium text-accent underline underline-offset-4">
                     {r.label}
                   </Link>
                 </li>
@@ -170,20 +148,12 @@ export default async function EnterpriseTopicPage({ params }: Props) {
             </ul>
           </section>
 
-          <nav
-            aria-label="More enterprise topics"
-            className="flex flex-wrap justify-between gap-4 border-t border-line pt-6"
-          >
+          <nav aria-label="More enterprise topics" className="flex flex-wrap justify-between gap-4 border-t border-line pt-6">
             {prev ? (
-              <Link
-                href={`/enterprise/${prev.id}`}
-                className="inline-flex min-h-11 items-center gap-2 font-medium hover:text-accent"
-              >
+              <Link href={`/enterprise/${prev.id}`} className="inline-flex min-h-11 items-center gap-2 font-medium hover:text-accent">
                 <ArrowLeft aria-hidden className="size-4" />
                 <span>
-                  <span className="block text-sm font-normal text-ink-3">
-                    Previous
-                  </span>
+                  <span className="block text-sm font-normal text-ink-3">Previous</span>
                   {prev.title}
                 </span>
               </Link>
@@ -191,14 +161,9 @@ export default async function EnterpriseTopicPage({ params }: Props) {
               <span />
             )}
             {next && (
-              <Link
-                href={`/enterprise/${next.id}`}
-                className="inline-flex min-h-11 items-center gap-2 text-right font-medium hover:text-accent"
-              >
+              <Link href={`/enterprise/${next.id}`} className="inline-flex min-h-11 items-center gap-2 text-right font-medium hover:text-accent">
                 <span>
-                  <span className="block text-sm font-normal text-ink-3">
-                    Next
-                  </span>
+                  <span className="block text-sm font-normal text-ink-3">Next</span>
                   {next.title}
                 </span>
                 <ArrowRight aria-hidden className="size-4" />

@@ -22,20 +22,12 @@ export default function ToolsPage() {
       <ul className="mt-8 grid gap-4 md:grid-cols-2">
         {designTools.map((t) => (
           <li key={t.slug}>
-            <Link
-              href={`/tools/${t.slug}`}
-              className="group flex h-full gap-4 rounded-md border border-line p-4 hover:border-ink"
-            >
-              <span
-                aria-hidden
-                className="grid size-9 shrink-0 place-items-center rounded-sm bg-wash font-mono text-sm font-semibold text-ink-2"
-              >
+            <Link href={`/tools/${t.slug}`} className="group flex h-full gap-4 rounded-md border border-line p-4 hover:border-ink">
+              <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-sm bg-wash font-mono text-sm font-semibold text-ink-2">
                 {t.letter}
               </span>
               <span>
-                <span className="block text-lg font-semibold group-hover:text-accent group-hover:underline group-hover:underline-offset-4">
-                  {t.title}
-                </span>
+                <span className="block text-lg font-semibold group-hover:text-accent group-hover:underline group-hover:underline-offset-4">{t.title}</span>
                 <span className="mt-1 block text-ink-2">{t.summary}</span>
               </span>
             </Link>
@@ -44,17 +36,11 @@ export default function ToolsPage() {
       </ul>
       <p className="mt-8 max-w-read text-sm text-ink-2">
         Looking for a checklist rather than a tool? The{" "}
-        <Link
-          href="/review"
-          className="font-medium text-accent underline underline-offset-4"
-        >
+        <Link href="/review" className="font-medium text-accent underline underline-offset-4">
           Design Review
         </Link>{" "}
         workspace has seven review modes, and{" "}
-        <Link
-          href="/templates"
-          className="font-medium text-accent underline underline-offset-4"
-        >
+        <Link href="/templates" className="font-medium text-accent underline underline-offset-4">
           Templates
         </Link>{" "}
         has editable documents.

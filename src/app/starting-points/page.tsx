@@ -12,11 +12,7 @@ const starters = craftEntries.filter((entry) => entry.starter);
 /** The first sheet each entry appears on, for its "full entry" link. */
 const sheets = Object.fromEntries(
   starters.flatMap((entry) => {
-    const sheet = cheatSheets.find((s) =>
-      s.sections.some((section) =>
-        section.entries?.some((item) => item.id === entry.id),
-      ),
-    );
+    const sheet = cheatSheets.find((s) => s.sections.some((section) => section.entries?.some((item) => item.id === entry.id)));
     return sheet ? [[entry.id, { slug: sheet.slug, title: sheet.title }]] : [];
   }),
 );

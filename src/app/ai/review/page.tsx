@@ -38,13 +38,7 @@ const rubric = [
   },
 ];
 
-const provide = [
-  "A screenshot or frame",
-  "Product type",
-  "Intended user and task",
-  "Platform and target viewport",
-  "The design system in use",
-];
+const provide = ["A screenshot or frame", "Product type", "Intended user and task", "Platform and target viewport", "The design system in use"];
 
 const reviewed = [
   "Hierarchy",
@@ -77,46 +71,31 @@ export default function AiReviewPage() {
       <div className="grid gap-10 pt-8 lg:grid-cols-[1fr_20rem]">
         <div className="min-w-0 max-w-3xl space-y-10">
           <section aria-labelledby="prompt">
-            <h2
-              id="prompt"
-              className="border-b-2 border-ink pb-2 text-2xl font-semibold"
-            >
+            <h2 id="prompt" className="border-b-2 border-ink pb-2 text-2xl font-semibold">
               1. Run this prompt
             </h2>
-            <p className="mt-3 text-ink-2">
-              Attach your screen, fill in the brackets, and send it.
-            </p>
+            <p className="mt-3 text-ink-2">Attach your screen, fill in the brackets, and send it.</p>
             <div className="mt-4">
               <PromptBlock text={review.prompt} />
             </div>
             <p className="mt-3">
-              <Link
-                href="/ai/prompts#builder"
-                className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
-              >
+              <Link href="/ai/prompts#builder" className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
                 Narrow it to a few areas with the Prompt Builder
               </Link>
             </p>
           </section>
 
           <section aria-labelledby="rubric">
-            <h2
-              id="rubric"
-              className="border-b-2 border-ink pb-2 text-2xl font-semibold"
-            >
+            <h2 id="rubric" className="border-b-2 border-ink pb-2 text-2xl font-semibold">
               2. Read each finding by its type
             </h2>
             <p className="mt-3 text-ink-2">
-              The prompt makes the model label every finding. The label tells
-              you how much weight it carries. Never let a subjective point pass
-              as an accessibility rule.
+              The prompt makes the model label every finding. The label tells you how much weight it carries. Never let a subjective point pass as an
+              accessibility rule.
             </p>
             <dl className="mt-4 divide-y divide-line rounded-md border border-line">
               {rubric.map((row) => (
-                <div
-                  key={row.type}
-                  className="grid gap-x-6 gap-y-1 px-4 py-3 md:grid-cols-[12rem_1fr]"
-                >
+                <div key={row.type} className="grid gap-x-6 gap-y-1 px-4 py-3 md:grid-cols-[12rem_1fr]">
                   <dt className="font-semibold">{row.type}</dt>
                   <dd>
                     <span className="text-ink-2">{row.meaning} </span>
@@ -128,10 +107,7 @@ export default function AiReviewPage() {
           </section>
 
           <section aria-labelledby="verify">
-            <h2
-              id="verify"
-              className="border-b-2 border-ink pb-2 text-2xl font-semibold"
-            >
+            <h2 id="verify" className="border-b-2 border-ink pb-2 text-2xl font-semibold">
               3. Verify before you act
             </h2>
             <ul className="mt-4 space-y-2">
@@ -148,61 +124,42 @@ export default function AiReviewPage() {
                 >
                   Before You Send It
                 </Link>{" "}
-                yourself. A model&rsquo;s review is a first reader, not a
-                sign-off.
+                yourself. A model&rsquo;s review is a first reader, not a sign-off.
               </li>
             </ul>
           </section>
         </div>
 
-        <aside
-          aria-label="What goes in and what is reviewed"
-          className="space-y-6 lg:sticky lg:top-24 lg:self-start"
-        >
+        <aside aria-label="What goes in and what is reviewed" className="space-y-6 lg:sticky lg:top-24 lg:self-start">
           <div>
-            <h2 className="font-sans text-sm font-semibold tracking-normal">
-              Give it
-            </h2>
+            <h2 className="font-sans text-sm font-semibold tracking-normal">Give it</h2>
             <ul className="mt-2 space-y-1">
               {provide.map((item) => (
-                <li
-                  key={item}
-                  className="border-l border-line-strong pl-3 text-ink-2"
-                >
+                <li key={item} className="border-l border-line-strong pl-3 text-ink-2">
                   {item}
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h2 className="font-sans text-sm font-semibold tracking-normal">
-              It reviews
-            </h2>
+            <h2 className="font-sans text-sm font-semibold tracking-normal">It reviews</h2>
             <ul className="mt-2 flex flex-wrap gap-1.5">
               {reviewed.map((item) => (
-                <li
-                  key={item}
-                  className="rounded-sm bg-wash px-2 py-0.5 text-sm text-ink-2"
-                >
+                <li key={item} className="rounded-sm bg-wash px-2 py-0.5 text-sm text-ink-2">
                   {item}
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h2 className="font-sans text-sm font-semibold tracking-normal">
-              It cannot
-            </h2>
+            <h2 className="font-sans text-sm font-semibold tracking-normal">It cannot</h2>
             <ul className="mt-2 space-y-1">
               {[
                 "Measure contrast or pixel values reliably from an image",
                 "Test with a keyboard or screen reader",
                 "Know your users or constraints unless you tell it",
               ].map((item) => (
-                <li
-                  key={item}
-                  className="border-l border-line-strong pl-3 text-ink-2"
-                >
+                <li key={item} className="border-l border-line-strong pl-3 text-ink-2">
                   {item}
                 </li>
               ))}

@@ -14,34 +14,17 @@ import type { Tone } from "@/data/areas";
 export type { Tone };
 
 function values(list: (string | number)[]): CSSProperties {
-  return Object.fromEntries(
-    list.map((v, i) => [`--v${i + 1}`, typeof v === "number" ? `${v}px` : v]),
-  ) as CSSProperties;
+  return Object.fromEntries(list.map((v, i) => [`--v${i + 1}`, typeof v === "number" ? `${v}px` : v])) as CSSProperties;
 }
 
-function Options({
-  name,
-  legend,
-  options,
-  initial,
-}: {
-  name: string;
-  legend: string;
-  options: string[];
-  initial: number;
-}) {
+function Options({ name, legend, options, initial }: { name: string; legend: string; options: string[]; initial: number }) {
   return (
     <fieldset>
       <legend className="mb-2 text-sm font-medium text-ink-3">{legend}</legend>
       <div className="choice-opts flex flex-wrap gap-1.5">
         {options.map((label, i) => (
           <label key={label} className="choice-opt">
-            <input
-              type="radio"
-              name={name}
-              defaultChecked={i === initial}
-              className="sr-only"
-            />
+            <input type="radio" name={name} defaultChecked={i === initial} className="sr-only" />
             {label}
           </label>
         ))}
@@ -53,20 +36,9 @@ function Options({
 const sizes = [16, 24, 32, 44, 56];
 
 function tapVerdict(size: number): [string, string] {
-  if (size < 24)
-    return [
-      "Below the WCAG 2.2 minimum.",
-      "SC 2.5.8 (AA) asks for at least 24 × 24 px, unless the target is spaced well apart from others.",
-    ];
-  if (size < 44)
-    return [
-      "Meets the AA minimum.",
-      "SC 2.5.5 (AAA) asks for 44 × 44 px; primary actions on touch screens benefit from it.",
-    ];
-  return [
-    "Meets AAA.",
-    "At least 44 × 44 px under SC 2.5.5. Comfortable to tap.",
-  ];
+  if (size < 24) return ["Below the WCAG 2.2 minimum.", "SC 2.5.8 (AA) asks for at least 24 × 24 px, unless the target is spaced well apart from others."];
+  if (size < 44) return ["Meets the AA minimum.", "SC 2.5.5 (AAA) asks for 44 × 44 px; primary actions on touch screens benefit from it."];
+  return ["Meets AAA.", "At least 44 × 44 px under SC 2.5.5. Comfortable to tap."];
 }
 
 /** The sample is always drawn on light paper, so its ratios hold in both appearances. */
@@ -135,20 +107,14 @@ function Lesson({
   style?: CSSProperties;
 }) {
   return (
-    <article
-      className={`choice tone-${tone} flex flex-col rounded-xl bg-paper p-5 md:p-6 ${wide ? "choice-wide" : ""}`}
-      style={style}
-    >
+    <article className={`choice tone-${tone} flex flex-col rounded-xl bg-paper p-5 md:p-6 ${wide ? "choice-wide" : ""}`} style={style}>
       <div className="flex items-center gap-3">
         <span className="tone-chip">{n}</span>
         <h3 className="text-xl font-semibold">{title}</h3>
       </div>
       <div className="mt-4 flex flex-1 flex-col gap-4">{children}</div>
       {!noLink && (
-        <Link
-          href={href}
-          className="group mt-4 inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-accent"
-        >
+        <Link href={href} className="group mt-4 inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-accent">
           {more}
           <span aria-hidden className="nudge">
             →
@@ -161,24 +127,10 @@ function Lesson({
 
 export function TapTargetLesson(props: LessonProps) {
   return (
-    <Lesson
-      {...props}
-      title="How small can a tap target be?"
-      href="/tools/touch-targets"
-      more="Check your own targets"
-      style={values(sizes)}
-    >
-      <Options
-        name={`lesson-tap-${props.n}`}
-        legend="Target size"
-        options={sizes.map((s) => `${s} px`)}
-        initial={1}
-      />
+    <Lesson {...props} title="How small can a tap target be?" href="/tools/touch-targets" more="Check your own targets" style={values(sizes)}>
+      <Options name={`lesson-tap-${props.n}`} legend="Target size" options={sizes.map((s) => `${s} px`)} initial={1} />
       <div className="choice-stage">
-        <div
-          aria-hidden
-          className="lab-grid relative flex h-36 items-center justify-center rounded-lg"
-        >
+        <div aria-hidden className="lab-grid relative flex h-36 items-center justify-center rounded-lg">
           <span className="tap-target block rounded-md bg-[var(--tone)]" />
           {/* A fingertip's contact area, drawn over the target for scale. */}
           <span className="absolute left-1/2 top-1/2 h-14 w-11 -translate-x-1/2 -translate-y-1/2 rounded-[50%] border-2 border-dashed border-ink-2" />
@@ -188,8 +140,7 @@ export function TapTargetLesson(props: LessonProps) {
             const [head, body] = tapVerdict(size);
             return (
               <p key={size} className="text-[0.9375rem] text-ink-2">
-                <strong className="font-semibold text-ink">{head}</strong>{" "}
-                {body}
+                <strong className="font-semibold text-ink">{head}</strong> {body}
               </p>
             );
           })}
@@ -201,40 +152,19 @@ export function TapTargetLesson(props: LessonProps) {
 
 export function ContrastLesson(props: LessonProps) {
   return (
-    <Lesson
-      {...props}
-      title="Is this grey readable?"
-      href="/tools/contrast-checker"
-      more="Check any two colours"
-      style={values(greys)}
-    >
-      <Options
-        name={`lesson-contrast-${props.n}`}
-        legend="Text colour on light paper"
-        options={["Pale", "Light", "Mid", "Dark", "Ink"]}
-        initial={3}
-      />
+    <Lesson {...props} title="Is this grey readable?" href="/tools/contrast-checker" more="Check any two colours" style={values(greys)}>
+      <Options name={`lesson-contrast-${props.n}`} legend="Text colour on light paper" options={["Pale", "Light", "Mid", "Dark", "Ink"]} initial={3} />
       <div className="choice-stage">
-        <div
-          className="contrast-sample flex h-36 flex-col justify-center rounded-lg px-5"
-          style={{ background: samplePaper }}
-        >
-          <p className="font-display text-2xl font-semibold leading-tight">
-            Large text, 24 px
-          </p>
-          <p className="mt-1 text-base">
-            Body text, the size of most hints and captions.
-          </p>
+        <div className="contrast-sample flex h-36 flex-col justify-center rounded-lg px-5" style={{ background: samplePaper }}>
+          <p className="font-display text-2xl font-semibold leading-tight">Large text, 24 px</p>
+          <p className="mt-1 text-base">Body text, the size of most hints and captions.</p>
         </div>
         <div className="choice-views" aria-live="polite">
           {greys.map((hex) => {
             const { ratio, verdict } = contrastVerdict(hex);
             return (
               <p key={hex} className="text-[0.9375rem] text-ink-2">
-                <strong className="font-semibold tabular-nums text-ink">
-                  {ratio}
-                </strong>{" "}
-                {verdict}
+                <strong className="font-semibold tabular-nums text-ink">{ratio}</strong> {verdict}
               </p>
             );
           })}
@@ -246,23 +176,10 @@ export function ContrastLesson(props: LessonProps) {
 
 export function FieldAnatomyLesson(props: LessonProps) {
   return (
-    <Lesson
-      {...props}
-      title="What does a form field need?"
-      href="/cheat-sheets/forms"
-      more="Read the Forms cheat sheet"
-    >
-      <Options
-        name={`lesson-anatomy-${props.n}`}
-        legend="Part of a field"
-        options={parts.map((p) => p.label)}
-        initial={0}
-      />
+    <Lesson {...props} title="What does a form field need?" href="/cheat-sheets/forms" more="Read the Forms cheat sheet">
+      <Options name={`lesson-anatomy-${props.n}`} legend="Part of a field" options={parts.map((p) => p.label)} initial={0} />
       <div className="choice-pair">
-        <div
-          aria-hidden
-          className="choice-mock lab-grid flex h-36 flex-col justify-center gap-1 rounded-lg px-5"
-        >
+        <div aria-hidden className="choice-mock lab-grid flex h-36 flex-col justify-center gap-1 rounded-lg px-5">
           <p className="flex items-baseline gap-2 text-sm">
             <span data-part="1" className="font-medium text-ink">
               Work email
@@ -274,10 +191,7 @@ export function FieldAnatomyLesson(props: LessonProps) {
           <p data-part="3" className="text-xs text-ink-3">
             For example, name@company.com
           </p>
-          <span
-            data-part="4"
-            className="block h-10 rounded-md border border-danger bg-paper px-2.5 text-sm leading-10 text-ink"
-          >
+          <span data-part="4" className="block h-10 rounded-md border border-danger bg-paper px-2.5 text-sm leading-10 text-ink">
             name@company
           </span>
           <p data-part="5" className="text-xs font-medium text-danger">
@@ -287,8 +201,7 @@ export function FieldAnatomyLesson(props: LessonProps) {
         <div className="choice-views" aria-live="polite">
           {parts.map((part) => (
             <p key={part.label} className="text-[0.9375rem] text-ink-2">
-              <strong className="font-semibold text-ink">{part.label}.</strong>{" "}
-              {part.text}
+              <strong className="font-semibold text-ink">{part.label}.</strong> {part.text}
             </p>
           ))}
         </div>
@@ -300,54 +213,24 @@ export function FieldAnatomyLesson(props: LessonProps) {
 const outerGaps = [4, 8, 16, 24, 32];
 
 function spacingVerdict(gap: number): [string, string] {
-  if (gap < 8)
-    return [
-      "The groups merge.",
-      "With less space between fields than inside them, each label sits closer to the field above than to its own.",
-    ];
+  if (gap < 8) return ["The groups merge.", "With less space between fields than inside them, each label sits closer to the field above than to its own."];
   if (gap === 8)
-    return [
-      "Nothing groups.",
-      "Equal space everywhere makes every gap mean the same thing, so the eye cannot tell which label goes with which field.",
-    ];
-  if (gap < 24)
-    return [
-      "The groups read clearly.",
-      "Twice the space between fields as inside them is enough for each label to belong to its own field.",
-    ];
-  return [
-    "Clear, and roomier.",
-    "More space still separates the groups. Keep the biggest gaps for sections, so the levels stay distinct.",
-  ];
+    return ["Nothing groups.", "Equal space everywhere makes every gap mean the same thing, so the eye cannot tell which label goes with which field."];
+  if (gap < 24) return ["The groups read clearly.", "Twice the space between fields as inside them is enough for each label to belong to its own field."];
+  return ["Clear, and roomier.", "More space still separates the groups. Keep the biggest gaps for sections, so the levels stay distinct."];
 }
 
 /** Proximity: the space between groups against the space inside them. */
 export function SpacingLesson(props: LessonProps) {
   return (
-    <Lesson
-      {...props}
-      title="Which label goes with which field?"
-      href="/cheat-sheets/spacing"
-      more="Read the Spacing cheat sheet"
-      style={values(outerGaps)}
-    >
-      <Options
-        name={`lesson-space-${props.n}`}
-        legend="Space between fields (8 px inside each)"
-        options={outerGaps.map((g) => `${g} px`)}
-        initial={0}
-      />
+    <Lesson {...props} title="Which label goes with which field?" href="/cheat-sheets/spacing" more="Read the Spacing cheat sheet" style={values(outerGaps)}>
+      <Options name={`lesson-space-${props.n}`} legend="Space between fields (8 px inside each)" options={outerGaps.map((g) => `${g} px`)} initial={0} />
       <div className="choice-stage">
-        <div
-          aria-hidden
-          className="lab-grid flex h-44 flex-col justify-center rounded-lg px-5"
-        >
+        <div aria-hidden className="lab-grid flex h-44 flex-col justify-center rounded-lg px-5">
           {["Name", "Email"].map((label, i) => (
             <div key={label}>
               {i > 0 && <span className="space-gap block rounded-sm" />}
-              <span className="block text-sm font-medium text-ink">
-                {label}
-              </span>
+              <span className="block text-sm font-medium text-ink">{label}</span>
               <span className="mt-2 block h-9 rounded-md border border-line-strong bg-paper" />
             </div>
           ))}
@@ -357,8 +240,7 @@ export function SpacingLesson(props: LessonProps) {
             const [head, body] = spacingVerdict(gap);
             return (
               <p key={gap} className="text-[0.9375rem] text-ink-2">
-                <strong className="font-semibold text-ink">{head}</strong>{" "}
-                {body}
+                <strong className="font-semibold text-ink">{head}</strong> {body}
               </p>
             );
           })}
@@ -381,38 +263,16 @@ const px = (n: number) => Math.round(n * 10) / 10;
 export function TypeScaleLesson(props: LessonProps) {
   const style = {
     ...values(ratios.map((x) => px(16 * x.r ** 3))),
-    ...Object.fromEntries(
-      ratios.map((x, i) => [`--w${i + 1}`, `${px(16 * x.r ** 2)}px`]),
-    ),
+    ...Object.fromEntries(ratios.map((x, i) => [`--w${i + 1}`, `${px(16 * x.r ** 2)}px`])),
   } as CSSProperties;
   return (
-    <Lesson
-      {...props}
-      title="How much bigger should a heading be?"
-      href="/tools/type-scale"
-      more="Build a scale with the Type Scale tool"
-      style={style}
-    >
-      <Options
-        name={`lesson-type-${props.n}`}
-        legend="Scale ratio"
-        options={ratios.map((x) => `${x.r}`)}
-        initial={2}
-      />
+    <Lesson {...props} title="How much bigger should a heading be?" href="/tools/type-scale" more="Build a scale with the Type Scale tool" style={style}>
+      <Options name={`lesson-type-${props.n}`} legend="Scale ratio" options={ratios.map((x) => `${x.r}`)} initial={2} />
       <div className="choice-stage">
-        <div
-          aria-hidden
-          className="lab-grid flex h-44 flex-col justify-center overflow-hidden rounded-lg px-5"
-        >
-          <span className="type-h1 block font-bold leading-[1.1] tracking-[-0.02em] text-ink">
-            Heading
-          </span>
-          <span className="type-h2 mt-1 block font-semibold leading-[1.15] text-ink">
-            Subheading
-          </span>
-          <span className="mt-1 block text-base text-ink-2">
-            Body text stays at 16 px.
-          </span>
+        <div aria-hidden className="lab-grid flex h-44 flex-col justify-center overflow-hidden rounded-lg px-5">
+          <span className="type-h1 block font-bold leading-[1.1] tracking-[-0.02em] text-ink">Heading</span>
+          <span className="type-h2 mt-1 block font-semibold leading-[1.15] text-ink">Subheading</span>
+          <span className="mt-1 block text-base text-ink-2">Body text stays at 16 px.</span>
         </div>
         <div className="choice-views" aria-live="polite">
           {ratios.map((x) => (
@@ -461,17 +321,9 @@ export function ResponsiveLesson(props: LessonProps) {
       more="Read the Responsive cheat sheet"
       style={values(frames.map((f) => f.width))}
     >
-      <Options
-        name={`lesson-rwd-${props.n}`}
-        legend="Screen"
-        options={frames.map((f) => f.label)}
-        initial={0}
-      />
+      <Options name={`lesson-rwd-${props.n}`} legend="Screen" options={frames.map((f) => f.label)} initial={0} />
       <div className="choice-stage">
-        <div
-          aria-hidden
-          className="lab-grid flex h-44 items-center justify-center rounded-lg p-3"
-        >
+        <div aria-hidden className="lab-grid flex h-44 items-center justify-center rounded-lg p-3">
           <div className="rwd-frame h-full overflow-hidden rounded-md border border-line-strong bg-paper p-2">
             <div className="rwd-bar flex items-center justify-between gap-2">
               <span className="h-2 w-8 rounded-full bg-ink" />
@@ -488,10 +340,7 @@ export function ResponsiveLesson(props: LessonProps) {
             </div>
             <div className="rwd-grid mt-2">
               {[0, 1, 2].map((n) => (
-                <span
-                  key={n}
-                  className="block h-10 rounded-sm bg-[var(--tone)] opacity-80"
-                />
+                <span key={n} className="block h-10 rounded-sm bg-[var(--tone)] opacity-80" />
               ))}
             </div>
           </div>
@@ -499,8 +348,7 @@ export function ResponsiveLesson(props: LessonProps) {
         <div className="choice-views" aria-live="polite">
           {frames.map((f) => (
             <p key={f.label} className="text-[0.9375rem] text-ink-2">
-              <strong className="font-semibold text-ink">{f.label}.</strong>{" "}
-              {f.text}
+              <strong className="font-semibold text-ink">{f.label}.</strong> {f.text}
             </p>
           ))}
         </div>
@@ -535,32 +383,16 @@ const states = [
 /** Component states: one button through the states it must design for. */
 export function StatesLesson(props: LessonProps) {
   return (
-    <Lesson
-      {...props}
-      title="What states does a button need?"
-      href="/tools/component-states"
-      more="List the states with the Component State tool"
-    >
-      <Options
-        name={`lesson-states-${props.n}`}
-        legend="State"
-        options={states.map((x) => x.label)}
-        initial={0}
-      />
+    <Lesson {...props} title="What states does a button need?" href="/tools/component-states" more="List the states with the Component State tool">
+      <Options name={`lesson-states-${props.n}`} legend="State" options={states.map((x) => x.label)} initial={0} />
       <div className="choice-stage">
-        <div
-          aria-hidden
-          className="lab-grid grid h-44 place-items-center rounded-lg"
-        >
-          <span className="state-btn inline-flex h-11 items-center rounded-md bg-accent px-5 font-semibold text-paper">
-            Save changes
-          </span>
+        <div aria-hidden className="lab-grid grid h-44 place-items-center rounded-lg">
+          <span className="state-btn inline-flex h-11 items-center rounded-md bg-accent px-5 font-semibold text-paper">Save changes</span>
         </div>
         <div className="choice-views" aria-live="polite">
           {states.map((x) => (
             <p key={x.label} className="text-[0.9375rem] text-ink-2">
-              <strong className="font-semibold text-ink">{x.label}.</strong>{" "}
-              {x.text}
+              <strong className="font-semibold text-ink">{x.label}.</strong> {x.text}
             </p>
           ))}
         </div>
@@ -577,17 +409,11 @@ export function Lessons() {
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
           <div>
             <p className="text-sm font-semibold text-ink-3">The playground</p>
-            <h2
-              id="lessons-title"
-              className="mt-1 text-3xl font-semibold md:text-[2.25rem]"
-            >
+            <h2 id="lessons-title" className="mt-1 text-3xl font-semibold md:text-[2.25rem]">
               Learn it by using it
             </h2>
           </div>
-          <p className="max-w-md text-ink-2">
-            Three rules designers look up most, as things you can change. Each
-            links to the full guidance and its source.
-          </p>
+          <p className="max-w-md text-ink-2">Three rules designers look up most, as things you can change. Each links to the full guidance and its source.</p>
         </div>
 
         <div className="mt-8 grid gap-4 lg:grid-cols-3">
@@ -622,15 +448,10 @@ export function Lessons() {
 export function LessonFigure({ children }: { children: ReactNode }) {
   return (
     <section aria-labelledby="try-it" className="rounded-xl bg-wash p-2 md:p-3">
-      <h2
-        id="try-it"
-        className="px-3 pb-2 pt-2 text-sm font-semibold text-ink-2"
-      >
+      <h2 id="try-it" className="px-3 pb-2 pt-2 text-sm font-semibold text-ink-2">
         Try it before you read it
       </h2>
-      <div className="grid gap-2 md:gap-3 xl:grid-cols-2 [&>*:only-child]:col-span-full">
-        {children}
-      </div>
+      <div className="grid gap-2 md:gap-3 xl:grid-cols-2 [&>*:only-child]:col-span-full">{children}</div>
     </section>
   );
 }

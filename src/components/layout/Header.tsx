@@ -12,11 +12,7 @@ import { ContextSwitch } from "./ContextSwitch";
 import { currentHref, currentSection, nav, type NavSection } from "./nav";
 
 function isTyping(target: EventTarget | null): boolean {
-  return (
-    target instanceof HTMLElement &&
-    (target.isContentEditable ||
-      ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
-  );
+  return target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
 }
 
 export function Header() {
@@ -35,8 +31,7 @@ export function Header() {
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      const commandK =
-        (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
+      const commandK = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
       const slash = event.key === "/" && !isTyping(event.target);
       if (commandK || slash) {
         event.preventDefault();
@@ -48,9 +43,7 @@ export function Header() {
   }, []);
 
   const hydrated = useHydrated();
-  const isMac =
-    hydrated &&
-    /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  const isMac = hydrated && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   const active = currentHref(pathname);
   const section = currentSection(pathname);
 
@@ -64,14 +57,8 @@ export function Header() {
           Skip to content
         </a>
         <div className="page flex h-14 items-center gap-4 nav:gap-6">
-          <Link
-            href="/"
-            className="flex min-h-11 items-center gap-2 font-display text-lg font-semibold tracking-tight"
-          >
-            <span
-              aria-hidden
-              className="inline-flex size-7 items-center justify-center rounded-sm border border-b-[3px] border-ink bg-mark text-sm"
-            >
+          <Link href="/" className="flex min-h-11 items-center gap-2 font-display text-lg font-semibold tracking-tight">
+            <span aria-hidden className="inline-flex size-7 items-center justify-center rounded-sm border border-b-[3px] border-ink bg-mark text-sm">
               S
             </span>
             Shortcut
@@ -82,19 +69,10 @@ export function Header() {
             <ul className="flex items-center gap-1">
               {nav.map((item) =>
                 item.groups ? (
-                  <NavMenu
-                    key={item.label}
-                    item={item}
-                    active={active}
-                    current={section === item.label}
-                  />
+                  <NavMenu key={item.label} item={item} active={active} current={section === item.label} />
                 ) : (
                   <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      aria-current={active === item.href ? "page" : undefined}
-                      className={linkClass(section === item.label)}
-                    >
+                    <Link href={item.href} aria-current={active === item.href ? "page" : undefined} className={linkClass(section === item.label)}>
                       {item.label}
                     </Link>
                   </li>
@@ -144,28 +122,16 @@ export function Header() {
         <dialog
           ref={dialog}
           aria-label="Search Shortcut"
-          onClick={(event) =>
-            event.target === dialog.current && dialog.current?.close()
-          }
+          onClick={(event) => event.target === dialog.current && dialog.current?.close()}
           onClose={() => opener.current?.focus()}
           className="m-auto mt-[10vh] w-[min(44rem,calc(100vw-2rem))] overflow-hidden rounded-lg border border-line-strong bg-paper p-0 text-ink shadow-[0_24px_60px_-24px_rgb(20_23_31/0.5)]"
         >
-          <SearchBox
-            key={session}
-            variant="palette"
-            autoFocus
-            onDone={() => dialog.current?.close()}
-            hint={<Keycap>esc</Keycap>}
-          />
+          <SearchBox key={session} variant="palette" autoFocus onDone={() => dialog.current?.close()} hint={<Keycap>esc</Keycap>} />
         </dialog>
       </header>
 
       {/* Scrolls away with the page; the choice it sets is remembered. */}
-      <div
-        role="region"
-        aria-label="Guidance region"
-        className="border-b border-line"
-      >
+      <div role="region" aria-label="Guidance region" className="border-b border-line">
         <div className="page flex h-14 items-center justify-start md:h-11 nav:justify-end">
           <ContextSwitch />
         </div>
@@ -175,22 +141,12 @@ export function Header() {
 }
 
 function linkClass(current: boolean): string {
-  const state = current
-    ? "font-semibold text-ink after:absolute after:inset-x-2.5 after:bottom-0 after:h-0.5 after:bg-ink"
-    : "text-ink-2 hover:text-ink";
+  const state = current ? "font-semibold text-ink after:absolute after:inset-x-2.5 after:bottom-0 after:h-0.5 after:bg-ink" : "text-ink-2 hover:text-ink";
   return `relative flex h-14 items-center gap-1.5 whitespace-nowrap px-2.5 text-[0.9375rem] transition-colors ${state}`;
 }
 
 /** A nav item that opens a menu of grouped pages. Closes on Escape, an outside click, or choosing a page. */
-function NavMenu({
-  item,
-  active,
-  current,
-}: {
-  item: NavSection;
-  active: string | null;
-  current: boolean;
-}) {
+function NavMenu({ item, active, current }: { item: NavSection; active: string | null; current: boolean }) {
   const [open, setOpen] = useState(false);
   const wrapper = useRef<HTMLLIElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -222,22 +178,12 @@ function NavMenu({
       className="relative"
       onBlur={(event) => {
         // Tabbing out of the open menu closes it.
-        if (open && !wrapper.current?.contains(event.relatedTarget as Node))
-          setOpen(false);
+        if (open && !wrapper.current?.contains(event.relatedTarget as Node)) setOpen(false);
       }}
     >
-      <button
-        ref={button}
-        type="button"
-        aria-expanded={open}
-        onClick={() => setOpen((value) => !value)}
-        className={linkClass(current)}
-      >
+      <button ref={button} type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)} className={linkClass(current)}>
         {item.label}
-        <ChevronDown
-          aria-hidden
-          className={`size-4 transition-transform ${open ? "rotate-180" : ""}`}
-        />
+        <ChevronDown aria-hidden className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
         <div
@@ -247,9 +193,7 @@ function NavMenu({
         >
           {groups.map((group) => (
             <div key={group.label} className="break-inside-avoid pb-2">
-              <p className="px-2.5 pb-0.5 pt-1.5 text-sm font-semibold text-ink-3">
-                {group.label}
-              </p>
+              <p className="px-2.5 pb-0.5 pt-1.5 text-sm font-semibold text-ink-3">{group.label}</p>
               <ul>
                 {group.links.map((link) => (
                   <li key={link.href}>
@@ -261,11 +205,7 @@ function NavMenu({
                     >
                       <span>
                         {link.label}
-                        {link.hint && (
-                          <span className="block text-sm font-normal text-ink-3">
-                            {link.hint}
-                          </span>
-                        )}
+                        {link.hint && <span className="block text-sm font-normal text-ink-3">{link.hint}</span>}
                       </span>
                     </Link>
                   </li>
@@ -294,9 +234,7 @@ function MobileMenu({ ref, active, section }: MobileMenuProps) {
   const close = () => ref.current?.close();
   const linkClassFor = (href: string, nested: boolean) =>
     `flex min-h-12 items-center rounded-sm px-3 text-[1.0625rem] ${nested ? "pl-5" : "font-medium"} ${
-      active === href
-        ? "bg-wash font-semibold text-ink"
-        : "text-ink-2 hover:bg-wash hover:text-ink"
+      active === href ? "bg-wash font-semibold text-ink" : "text-ink-2 hover:bg-wash hover:text-ink"
     }`;
 
   return (
@@ -307,15 +245,8 @@ function MobileMenu({ ref, active, section }: MobileMenuProps) {
       className="my-0 ml-auto mr-0 h-dvh max-h-none w-[min(22rem,100vw)] max-w-none overflow-y-auto border-l border-line-strong bg-paper p-0 text-ink nav:hidden"
     >
       <div className="flex h-14 items-center justify-between border-b border-line pl-5 pr-3">
-        <p className="font-display text-lg font-semibold tracking-tight">
-          Menu
-        </p>
-        <button
-          type="button"
-          onClick={close}
-          autoFocus
-          className="inline-flex size-11 items-center justify-center rounded-sm hover:bg-wash"
-        >
+        <p className="font-display text-lg font-semibold tracking-tight">Menu</p>
+        <button type="button" onClick={close} autoFocus className="inline-flex size-11 items-center justify-center rounded-sm hover:bg-wash">
           <X aria-hidden className="size-6" />
           <span className="sr-only">Close menu</span>
         </button>
@@ -328,28 +259,19 @@ function MobileMenu({ ref, active, section }: MobileMenuProps) {
                 <details open={section === item.label} className="group">
                   <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-sm px-3 text-[1.0625rem] font-medium text-ink hover:bg-wash [&::-webkit-details-marker]:hidden">
                     {item.label}
-                    <ChevronDown
-                      aria-hidden
-                      className="size-5 text-ink-3 transition-transform group-open:rotate-180"
-                    />
+                    <ChevronDown aria-hidden className="size-5 text-ink-3 transition-transform group-open:rotate-180" />
                   </summary>
                   <div className="pb-2">
                     {item.groups.map((group) => (
                       <div key={group.label}>
-                        {item.groups!.length > 1 && (
-                          <p className="px-5 pb-0.5 pt-2 text-sm text-ink-3">
-                            {group.label}
-                          </p>
-                        )}
+                        {item.groups!.length > 1 && <p className="px-5 pb-0.5 pt-2 text-sm text-ink-3">{group.label}</p>}
                         <ul className="space-y-0.5">
                           {group.links.map((link) => (
                             <li key={link.href}>
                               <Link
                                 href={link.href}
                                 onClick={close}
-                                aria-current={
-                                  active === link.href ? "page" : undefined
-                                }
+                                aria-current={active === link.href ? "page" : undefined}
                                 className={linkClassFor(link.href, true)}
                               >
                                 {link.label}
@@ -364,24 +286,14 @@ function MobileMenu({ ref, active, section }: MobileMenuProps) {
               </li>
             ) : (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={close}
-                  aria-current={active === item.href ? "page" : undefined}
-                  className={linkClassFor(item.href, false)}
-                >
+                <Link href={item.href} onClick={close} aria-current={active === item.href ? "page" : undefined} className={linkClassFor(item.href, false)}>
                   {item.label}
                 </Link>
               </li>
             ),
           )}
           <li>
-            <Link
-              href="/saved"
-              onClick={close}
-              aria-current={active === "/saved" ? "page" : undefined}
-              className={linkClassFor("/saved", false)}
-            >
+            <Link href="/saved" onClick={close} aria-current={active === "/saved" ? "page" : undefined} className={linkClassFor("/saved", false)}>
               Saved
             </Link>
           </li>

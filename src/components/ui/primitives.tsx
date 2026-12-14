@@ -11,15 +11,7 @@ export function Keycap({ children }: { children: ReactNode }) {
 }
 
 /** Link to a page outside Shortcut. Always opens in a new tab and says so. */
-export function ExternalLink({
-  href,
-  children,
-  className = "",
-}: {
-  href: string;
-  children: ReactNode;
-  className?: string;
-}) {
+export function ExternalLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
   return (
     <a
       href={href}
@@ -49,13 +41,7 @@ interface EmptyStateProps {
 }
 
 /** Says why the area is empty, what belongs here, and offers the way to fill it. */
-export function EmptyState({
-  title,
-  children,
-  action,
-  visual,
-  headingLevel = 3,
-}: EmptyStateProps) {
+export function EmptyState({ title, children, action, visual, headingLevel = 3 }: EmptyStateProps) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <div className="rounded-md border border-dashed border-line-strong px-6 py-10 text-center">
@@ -75,12 +61,7 @@ interface FilterGroupProps<T extends string> {
 }
 
 /** A single-choice filter rendered as toggle buttons. */
-export function FilterGroup<T extends string>({
-  legend,
-  options,
-  value,
-  onChange,
-}: FilterGroupProps<T>) {
+export function FilterGroup<T extends string>({ legend, options, value, onChange }: FilterGroupProps<T>) {
   return (
     <fieldset>
       <legend className="mb-2 text-sm font-semibold text-ink">{legend}</legend>
@@ -94,9 +75,7 @@ export function FilterGroup<T extends string>({
               aria-pressed={selected}
               onClick={() => onChange(option.value)}
               className={`min-h-11 rounded-sm border px-3 text-sm transition-colors md:min-h-8 md:px-2.5 ${
-                selected
-                  ? "border-ink bg-ink font-medium text-paper"
-                  : "border-line bg-paper text-ink-2 hover:border-line-strong hover:text-ink"
+                selected ? "border-ink bg-ink font-medium text-paper" : "border-line bg-paper text-ink-2 hover:border-line-strong hover:text-ink"
               }`}
             >
               {option.label}

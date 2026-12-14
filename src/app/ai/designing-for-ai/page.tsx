@@ -5,12 +5,7 @@ import { EditorialLabel } from "@/components/craft/Craft";
 import { SourceMeta } from "@/components/source/Source";
 import { Bullets, OnThisPage, Section } from "@/components/ui/Article";
 import { PageHeader } from "@/components/ui/PageHeader";
-import {
-  aiPatterns,
-  aiPrinciples,
-  aiReferences,
-  type Maturity,
-} from "@/data/designing-for-ai";
+import { aiPatterns, aiPrinciples, aiReferences, type Maturity } from "@/data/designing-for-ai";
 import { ScrollRegion } from "@/components/ui/ScrollRegion";
 
 export const metadata: Metadata = {
@@ -52,10 +47,7 @@ export default function DesigningForAiPage() {
           <EditorialLabel kind="craft-guidance" />
           <span>
             Looking for how to use AI in your own design work? See{" "}
-            <Link
-              href="/ai/workflow"
-              className="font-medium text-accent underline underline-offset-4"
-            >
+            <Link href="/ai/workflow" className="font-medium text-accent underline underline-offset-4">
               Designing with AI
             </Link>
             .
@@ -68,23 +60,14 @@ export default function DesigningForAiPage() {
           <Section id="maturity" title="How to read this page">
             <div className="max-w-read space-y-2 text-ink-2">
               <p>
-                Each principle is labelled <MaturityTag m="Established" /> or{" "}
-                <MaturityTag m="Emerging" />.
+                Each principle is labelled <MaturityTag m="Established" /> or <MaturityTag m="Emerging" />.
               </p>
               <p>
-                <strong className="text-ink">Common practice</strong> means the
-                principle appears in several published human-AI interaction
-                guidelines, listed under Sources.{" "}
-                <strong className="text-ink">Emerging</strong> means practice is
-                still changing and there is little agreement on how to do it;
-                treat the advice as a reasonable starting point to test with
-                your users.
+                <strong className="text-ink">Common practice</strong> means the principle appears in several published human-AI interaction guidelines, listed
+                under Sources. <strong className="text-ink">Emerging</strong> means practice is still changing and there is little agreement on how to do it;
+                treat the advice as a reasonable starting point to test with your users.
               </p>
-              <p>
-                None of this replaces testing your AI feature with the people
-                who will use it, or legal advice on the rules that apply to your
-                product.
-              </p>
+              <p>None of this replaces testing your AI feature with the people who will use it, or legal advice on the rules that apply to your product.</p>
             </div>
           </Section>
 
@@ -117,12 +100,7 @@ export default function DesigningForAiPage() {
               </div>
               <h3 className="mt-4 font-semibold">Review questions</h3>
               <Bullets items={p.review} />
-              {p.refs.length > 0 && (
-                <p className="mt-3 text-sm text-ink-3">
-                  Covered in:{" "}
-                  {p.refs.map((r) => aiReferences[r].label).join("; ")}
-                </p>
-              )}
+              {p.refs.length > 0 && <p className="mt-3 text-sm text-ink-3">Covered in: {p.refs.map((r) => aiReferences[r].label).join("; ")}</p>}
             </Section>
           ))}
 
@@ -162,9 +140,8 @@ export default function DesigningForAiPage() {
 
           <Section id="example" title="Live example">
             <p className="mb-3 max-w-read text-ink-2">
-              A suggested rewrite that states what it used and what it could not
-              check, with equal weight on using and rejecting it. The suggestion
-              is written in advance; nothing here calls an AI service.
+              A suggested rewrite that states what it used and what it could not check, with equal weight on using and rejecting it. The suggestion is written
+              in advance; nothing here calls an AI service.
             </p>
             <AiOutputDemo />
           </Section>
@@ -179,15 +156,11 @@ export default function DesigningForAiPage() {
               ))}
             </ul>
             <p className="mt-3 max-w-read text-sm text-ink-3">
-              The principles above are Shortcut&apos;s summary. Read the sources
-              for the full guidance and its evidence.
+              The principles above are Shortcut&apos;s summary. Read the sources for the full guidance and its evidence.
             </p>
           </Section>
 
-          <section
-            aria-labelledby="related"
-            className="border-t border-line pt-6"
-          >
+          <section aria-labelledby="related" className="border-t border-line pt-6">
             <h2 id="related" className="text-xl font-semibold">
               Related in Shortcut
             </h2>
@@ -205,10 +178,7 @@ export default function DesigningForAiPage() {
                 },
               ].map((r) => (
                 <li key={r.href}>
-                  <Link
-                    href={r.href}
-                    className="inline-flex min-h-10 items-center font-medium text-accent underline underline-offset-4"
-                  >
+                  <Link href={r.href} className="inline-flex min-h-10 items-center font-medium text-accent underline underline-offset-4">
                     {r.label}
                   </Link>
                 </li>

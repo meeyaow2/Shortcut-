@@ -46,9 +46,7 @@ function fromRule(question: string, id: string): Answer {
 }
 
 const target = findRule("touch-target-size");
-const targetRow = target.rule.comparison!.rows.find(
-  (row) => row.label === "WCAG 2.2 (AA)",
-)!;
+const targetRow = target.rule.comparison!.rows.find((row) => row.label === "WCAG 2.2 (AA)")!;
 
 export const answers: Answer[] = [
   fromRule("What contrast does body text need?", "contrast-normal-text"),
@@ -72,24 +70,12 @@ export function Answers() {
   return (
     <ol className="divide-y divide-line border-y border-line">
       {answers.map((a) => (
-        <li
-          key={a.href}
-          className={`tone-${toneFor(a.href.split("#")[0]) ?? "coral"}`}
-        >
-          <Link
-            href={a.href}
-            className="answer group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-0.5 py-3.5"
-          >
-            <span className="font-medium group-hover:text-accent">
-              {a.question}
-            </span>
+        <li key={a.href} className={`tone-${toneFor(a.href.split("#")[0]) ?? "coral"}`}>
+          <Link href={a.href} className="answer group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-0.5 py-3.5">
+            <span className="font-medium group-hover:text-accent">{a.question}</span>
             <span className="row-span-2 whitespace-nowrap text-right font-display text-[2rem] font-semibold leading-none tracking-[-0.03em] tabular-nums md:text-[2.25rem]">
               <span className="answer-mark">{a.figure}</span>
-              {a.unit && (
-                <span className="ml-1 align-top font-sans text-sm font-medium tracking-normal text-ink-3">
-                  {a.unit}
-                </span>
-              )}
+              {a.unit && <span className="ml-1 align-top font-sans text-sm font-medium tracking-normal text-ink-3">{a.unit}</span>}
             </span>
             <span className="text-xs text-ink-3">{a.source}</span>
           </Link>

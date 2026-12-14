@@ -6,8 +6,7 @@ import { templates } from "@/data/templates";
 
 export const metadata: Metadata = {
   title: "Templates",
-  description:
-    "Editable templates for briefs, research, decisions, reviews and handoff. Copy them, download them as Markdown, or edit them in your browser.",
+  description: "Editable templates for briefs, research, decisions, reviews and handoff. Copy them, download them as Markdown, or edit them in your browser.",
 };
 
 export default function TemplatesPage() {
@@ -21,9 +20,7 @@ export default function TemplatesPage() {
       >
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-2">
           <EditorialLabel kind="craft-guidance" />
-          <span>
-            Edits are saved in this browser only. Back them up from Saved.
-          </span>
+          <span>Edits are saved in this browser only. Back them up from Saved.</span>
         </div>
       </PageHeader>
       <div className="pt-8">

@@ -21,8 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return m ? { title: m.title, description: m.what } : {};
 }
 
-const linkClass =
-  "inline-flex min-h-10 items-center font-medium text-accent underline underline-offset-4";
+const linkClass = "inline-flex min-h-10 items-center font-medium text-accent underline underline-offset-4";
 
 export default async function MethodPage({ params }: Props) {
   const m = getMethod((await params).id);
@@ -104,10 +103,7 @@ export default async function MethodPage({ params }: Props) {
           <Section id="examples" title="Example questions">
             <ul className="space-y-2">
               {m.examples.map((q) => (
-                <li
-                  key={q}
-                  className="rounded-sm border-l-2 border-line-strong bg-wash px-3 py-2"
-                >
+                <li key={q} className="rounded-sm border-l-2 border-line-strong bg-wash px-3 py-2">
                   {q}
                 </li>
               ))}
@@ -132,19 +128,14 @@ export default async function MethodPage({ params }: Props) {
             <Bullets items={m.mistakes} tone="no" />
           </Section>
           <Section id="solo" title="Lightweight solo version">
-            <p className="max-w-read rounded-md border border-line p-4">
-              {m.solo}
-            </p>
+            <p className="max-w-read rounded-md border border-line p-4">{m.solo}</p>
             <div className="mt-4">
               <NotResearch />
             </div>
           </Section>
 
           {(m.guide || m.templates) && (
-            <section
-              aria-labelledby="related"
-              className="border-t border-line pt-6"
-            >
+            <section aria-labelledby="related" className="border-t border-line pt-6">
               <h2 id="related" className="text-xl font-semibold">
                 Guides and templates
               </h2>
@@ -173,20 +164,12 @@ export default async function MethodPage({ params }: Props) {
             </Section>
           )}
 
-          <nav
-            aria-label="More methods"
-            className="flex flex-wrap justify-between gap-4 border-t border-line pt-6"
-          >
+          <nav aria-label="More methods" className="flex flex-wrap justify-between gap-4 border-t border-line pt-6">
             {prev ? (
-              <Link
-                href={`/practice/methods/${prev.id}`}
-                className="inline-flex min-h-11 items-center gap-2 font-medium hover:text-accent"
-              >
+              <Link href={`/practice/methods/${prev.id}`} className="inline-flex min-h-11 items-center gap-2 font-medium hover:text-accent">
                 <ArrowLeft aria-hidden className="size-4" />
                 <span>
-                  <span className="block text-sm font-normal text-ink-3">
-                    Previous
-                  </span>
+                  <span className="block text-sm font-normal text-ink-3">Previous</span>
                   {prev.title}
                 </span>
               </Link>
@@ -194,14 +177,9 @@ export default async function MethodPage({ params }: Props) {
               <span />
             )}
             {next && (
-              <Link
-                href={`/practice/methods/${next.id}`}
-                className="inline-flex min-h-11 items-center gap-2 text-right font-medium hover:text-accent"
-              >
+              <Link href={`/practice/methods/${next.id}`} className="inline-flex min-h-11 items-center gap-2 text-right font-medium hover:text-accent">
                 <span>
-                  <span className="block text-sm font-normal text-ink-3">
-                    Next
-                  </span>
+                  <span className="block text-sm font-normal text-ink-3">Next</span>
                   {next.title}
                 </span>
                 <ArrowRight aria-hidden className="size-4" />

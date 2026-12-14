@@ -4,11 +4,7 @@ import { SgInputDemo } from "@/components/singapore/SgInputDemo";
 import { SourceMeta } from "@/components/source/Source";
 import { OnThisPage, Section } from "@/components/ui/Article";
 import { PageHeader } from "@/components/ui/PageHeader";
-import {
-  authorityInfo,
-  conventions,
-  type Authority,
-} from "@/data/sg-conventions";
+import { authorityInfo, conventions, type Authority } from "@/data/sg-conventions";
 
 export const metadata: Metadata = {
   title: "Singapore local conventions",
@@ -30,10 +26,7 @@ function AuthorityTag({ a }: { a: Authority }) {
 }
 
 export default function ConventionsPage() {
-  const toc = [
-    ["labels", "How to read the labels"],
-    ...conventions.map((c) => [c.id, c.title]),
-  ];
+  const toc = [["labels", "How to read the labels"], ...conventions.map((c) => [c.id, c.title])];
   return (
     <div className="page">
       <PageHeader
@@ -48,10 +41,8 @@ export default function ConventionsPage() {
         <div className="mt-6 max-w-read border-l-2 border-ink pl-4 text-ink-2">
           <p className="font-semibold text-ink">Not legal advice</p>
           <p className="mt-1">
-            Shortcut summarises and simplifies. Laws and official guidance
-            change; check the current versions and get professional advice for
-            your product. Government requirements apply to government services,
-            not to private products by default.
+            Shortcut summarises and simplifies. Laws and official guidance change; check the current versions and get professional advice for your product.
+            Government requirements apply to government services, not to private products by default.
           </p>
         </div>
       </PageHeader>
@@ -61,16 +52,11 @@ export default function ConventionsPage() {
           <Section id="labels" title="How to read the labels">
             <dl className="space-y-3">
               {authorities.map((a) => (
-                <div
-                  key={a}
-                  className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-4"
-                >
+                <div key={a} className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-4">
                   <dt>
                     <AuthorityTag a={a} />
                   </dt>
-                  <dd className="text-[0.9375rem] text-ink-2">
-                    {authorityInfo[a]}
-                  </dd>
+                  <dd className="text-[0.9375rem] text-ink-2">{authorityInfo[a]}</dd>
                 </div>
               ))}
             </dl>
@@ -81,16 +67,11 @@ export default function ConventionsPage() {
               <p className="max-w-read text-ink-2">{c.summary}</p>
               <ul className="mt-3 divide-y divide-line border-y border-line">
                 {c.points.map((p) => (
-                  <li
-                    key={p.text}
-                    className="flex flex-col gap-1.5 py-3 sm:flex-row sm:items-start sm:gap-4"
-                  >
+                  <li key={p.text} className="flex flex-col gap-1.5 py-3 sm:flex-row sm:items-start sm:gap-4">
                     <span className="sm:w-44 sm:pt-0.5">
                       <AuthorityTag a={p.authority} />
                     </span>
-                    <span className="min-w-0 flex-1 text-[0.9375rem]">
-                      {p.text}
-                    </span>
+                    <span className="min-w-0 flex-1 text-[0.9375rem]">{p.text}</span>
                   </li>
                 ))}
               </ul>
@@ -99,10 +80,7 @@ export default function ConventionsPage() {
                   <h3 className="mt-4 text-sm font-semibold">Examples</h3>
                   <ul className="mt-1 flex flex-wrap gap-2">
                     {c.examples.map((e) => (
-                      <li
-                        key={e}
-                        className="rounded-sm bg-wash px-2.5 py-1 font-mono text-sm"
-                      >
+                      <li key={e} className="rounded-sm bg-wash px-2.5 py-1 font-mono text-sm">
                         {e}
                       </li>
                     ))}
@@ -116,19 +94,13 @@ export default function ConventionsPage() {
               )}
               {c.references && (
                 <div className="mt-4">
-                  <SourceMeta
-                    citations={c.references}
-                    heading="Official source"
-                  />
+                  <SourceMeta citations={c.references} heading="Official source" />
                 </div>
               )}
             </Section>
           ))}
 
-          <section
-            aria-labelledby="related"
-            className="border-t border-line pt-6"
-          >
+          <section aria-labelledby="related" className="border-t border-line pt-6">
             <h2 id="related" className="text-xl font-semibold">
               Related in Shortcut
             </h2>
@@ -142,10 +114,7 @@ export default function ConventionsPage() {
                 { href: "/tools/ux-writing", label: "UX Writing Helper" },
               ].map((r) => (
                 <li key={r.href}>
-                  <Link
-                    href={r.href}
-                    className="inline-flex min-h-10 items-center font-medium text-accent underline underline-offset-4"
-                  >
+                  <Link href={r.href} className="inline-flex min-h-10 items-center font-medium text-accent underline underline-offset-4">
                     {r.label}
                   </Link>
                 </li>

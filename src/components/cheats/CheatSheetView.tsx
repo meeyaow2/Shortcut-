@@ -16,13 +16,7 @@ import { ComponentQABlock, CraftBlock } from "../craft/Craft";
 import { ContextNotice } from "../layout/ContextSwitch";
 import { FreshnessStatus, SourceBadge } from "../source/Source";
 import { isSpecificTo } from "../viewport/Scope";
-import {
-  ComponentComparisons,
-  FoldableGuide,
-  FoldableNote,
-  RelatedLinks,
-  TestMatrix,
-} from "../viewport/Viewport";
+import { ComponentComparisons, FoldableGuide, FoldableNote, RelatedLinks, TestMatrix } from "../viewport/Viewport";
 import { ViewportBar } from "../viewport/ViewportBar";
 import { InThirty } from "../ui/Scan";
 import { RuleBlock } from "./RuleBlock";
@@ -46,13 +40,7 @@ const extras: Record<string, { id: string; title: string }[]> = {
 };
 
 /** `lead` is an interactive figure shown before the reference material, rendered on the server. */
-export function CheatSheetView({
-  sheet,
-  lead,
-}: {
-  sheet: CheatSheet;
-  lead?: ReactNode;
-}) {
+export function CheatSheetView({ sheet, lead }: { sheet: CheatSheet; lead?: ReactNode }) {
   const area = areaFor(`/cheat-sheets/${sheet.slug}`) ?? "ui";
   const today = useToday();
   const router = useRouter();
@@ -72,14 +60,9 @@ export function CheatSheetView({
     .map((section) => ({
       ...section,
       entries: section.entries && first(section.entries),
-      rules: first(
-        section.rules.filter((rule) => context !== "global" || !rule.context),
-      ),
+      rules: first(section.rules.filter((rule) => context !== "global" || !rule.context)),
     }))
-    .filter(
-      (section) =>
-        section.rules.length > 0 || (section.entries?.length ?? 0) > 0,
-    );
+    .filter((section) => section.rules.length > 0 || (section.entries?.length ?? 0) > 0);
 
   // The foldable material used to live on the responsive sheet. Old links to it still land in the right place.
   useEffect(() => {
@@ -91,10 +74,7 @@ export function CheatSheetView({
     };
     const target = moved[window.location.hash];
     // Through the router, so the base path the site is served under is added.
-    if (target)
-      router.replace(
-        `/cheat-sheets/foldables/${window.location.search}${target}`,
-      );
+    if (target) router.replace(`/cheat-sheets/foldables/${window.location.search}${target}`);
   }, [sheet.slug, router]);
 
   // Recording the visit is what lets the library flag later changes.
@@ -104,32 +84,19 @@ export function CheatSheetView({
 
   return (
     <div className="page">
-      <header
-        className={`tone-panel tone-${areas[area].tone} mt-4 px-5 pb-6 pt-4 md:mt-6 md:px-8 md:pb-8 md:pr-64`}
-      >
+      <header className={`tone-panel tone-${areas[area].tone} mt-4 px-5 pb-6 pt-4 md:mt-6 md:px-8 md:pb-8 md:pr-64`}>
         <div aria-hidden className="tone-art hidden md:block">
           <div className="tone-art-card">
-            <span className="font-display text-3xl font-bold leading-none tracking-tight">
-              {ruleCount}
-            </span>
-            <span className="mt-1 text-xs font-semibold text-ink-3">
-              rules on this sheet
-            </span>
+            <span className="font-display text-3xl font-bold leading-none tracking-tight">{ruleCount}</span>
+            <span className="mt-1 text-xs font-semibold text-ink-3">rules on this sheet</span>
           </div>
         </div>
-        <PageTrail
-          trail={[{ href: "/cheat-sheets", label: "Cheat Sheets" }]}
-          current={`${sheet.title} cheat sheet`}
-        />
+        <PageTrail trail={[{ href: "/cheat-sheets", label: "Cheat Sheets" }]} current={`${sheet.title} cheat sheet`} />
         <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="area-tag">{areas[area].label}</p>
-            <h1 className="mt-1.5 text-3xl font-bold tracking-[-0.025em] md:text-[2.5rem] md:leading-[1.1]">
-              {sheet.title} cheat sheet
-            </h1>
-            <p className="mt-2 max-w-read text-lg text-ink-2">
-              {sheet.description}
-            </p>
+            <h1 className="mt-1.5 text-3xl font-bold tracking-[-0.025em] md:text-[2.5rem] md:leading-[1.1]">{sheet.title} cheat sheet</h1>
+            <p className="mt-2 max-w-read text-lg text-ink-2">{sheet.description}</p>
           </div>
         </div>
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-2">
@@ -146,10 +113,7 @@ export function CheatSheetView({
         {aiLink && (
           <p className="mt-4 text-sm">
             <span className="font-semibold text-ink-3">AI workflow </span>
-            <Link
-              href={aiLink.href}
-              className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
-            >
+            <Link href={aiLink.href} className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
               {aiLink.label}
             </Link>
           </p>
@@ -161,18 +125,12 @@ export function CheatSheetView({
       </div>
 
       <div className="grid gap-10 pt-8 lg:grid-cols-[13rem_1fr]">
-        <nav
-          aria-label="On this sheet"
-          className="hidden lg:sticky lg:top-24 lg:block lg:self-start"
-        >
+        <nav aria-label="On this sheet" className="hidden lg:sticky lg:top-24 lg:block lg:self-start">
           <p className="text-sm font-semibold">On this sheet</p>
           <ul className="mt-2 space-y-0.5 border-l border-line">
             {[...sections, ...more].map((section) => (
               <li key={section.id}>
-                <a
-                  href={`#${section.id}`}
-                  className="-ml-px block border-l border-transparent py-1 pl-3 text-ink-2 hover:border-ink hover:text-ink"
-                >
+                <a href={`#${section.id}`} className="-ml-px block border-l border-transparent py-1 pl-3 text-ink-2 hover:border-ink hover:text-ink">
                   {section.title}
                 </a>
               </li>
@@ -190,37 +148,19 @@ export function CheatSheetView({
           </div>
           <div className="-mb-6 space-y-3 empty:hidden">
             {viewport !== "all" && !sheet.viewportSensitivity && (
-              <p
-                role="status"
-                className="rounded-sm bg-wash px-3 py-2 text-sm text-ink-2"
-              >
-                <span className="font-semibold text-ink">
-                  Mostly universal.{" "}
-                </span>
-                The guidance on this sheet is the same at every viewport, so
-                nothing here changes with your selection.
+              <p role="status" className="rounded-sm bg-wash px-3 py-2 text-sm text-ink-2">
+                <span className="font-semibold text-ink">Mostly universal. </span>
+                The guidance on this sheet is the same at every viewport, so nothing here changes with your selection.
               </p>
             )}
             <FoldableNote />
           </div>
           {lead}
-          {sheet.inThirty && (
-            <InThirty
-              items={sheet.inThirty}
-              more="Shortcut's summary of this sheet. The detail, the reasoning and the sources are below."
-            />
-          )}
+          {sheet.inThirty && <InThirty items={sheet.inThirty} more="Shortcut's summary of this sheet. The detail, the reasoning and the sources are below." />}
           {sheet.component && <ComponentQABlock qa={sheet.component} />}
           {sections.map((section) => (
-            <section
-              key={section.id}
-              id={section.id}
-              aria-labelledby={`${section.id}-title`}
-            >
-              <h2
-                id={`${section.id}-title`}
-                className="border-b-2 border-ink pb-2 text-2xl font-semibold"
-              >
+            <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
+              <h2 id={`${section.id}-title`} className="border-b-2 border-ink pb-2 text-2xl font-semibold">
                 {section.title}
               </h2>
               <div className="pt-4">

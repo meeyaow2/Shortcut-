@@ -35,10 +35,7 @@ export default function MethodsPage() {
       </PageHeader>
 
       <section aria-labelledby="choose" className="pt-8">
-        <h2
-          id="choose"
-          className="border-b-2 border-ink pb-2 text-2xl font-semibold"
-        >
+        <h2 id="choose" className="border-b-2 border-ink pb-2 text-2xl font-semibold">
           Choose by what you need to learn
         </h2>
         <ScrollRegion label="Choose by what you need to learn">
@@ -63,10 +60,7 @@ export default function MethodsPage() {
                         const m = getMethod(id);
                         return m ? (
                           <li key={id}>
-                            <Link
-                              href={`/practice/methods/${id}`}
-                              className="font-medium text-accent underline underline-offset-4"
-                            >
+                            <Link href={`/practice/methods/${id}`} className="font-medium text-accent underline underline-offset-4">
                               {m.title}
                             </Link>
                           </li>
@@ -80,9 +74,8 @@ export default function MethodsPage() {
           </table>
         </ScrollRegion>
         <p className="mt-3 max-w-read text-ink-2">
-          Choose the lightest method that answers your riskiest question.
-          Combining a method that shows what people do with one that explains
-          why usually gives more reliable answers than either alone.
+          Choose the lightest method that answers your riskiest question. Combining a method that shows what people do with one that explains why usually gives
+          more reliable answers than either alone.
         </p>
       </section>
 
@@ -91,12 +84,7 @@ export default function MethodsPage() {
       </div>
 
       {methodKinds.map((k) => (
-        <section
-          key={k.kind}
-          id={slug(k.kind)}
-          aria-labelledby={`${slug(k.kind)}-h`}
-          className="anchor-target mt-10 scroll-mt-24"
-        >
+        <section key={k.kind} id={slug(k.kind)} aria-labelledby={`${slug(k.kind)}-h`} className="anchor-target mt-10 scroll-mt-24">
           <h2 id={`${slug(k.kind)}-h`} className="text-2xl font-semibold">
             {k.kind}
           </h2>
@@ -106,21 +94,12 @@ export default function MethodsPage() {
               .filter((m) => m.kind === k.kind)
               .map((m) => (
                 <li key={m.id}>
-                  <Link
-                    href={`/practice/methods/${m.id}`}
-                    className="group grid gap-x-6 gap-y-0.5 py-3 sm:grid-cols-[minmax(0,1fr)_9rem]"
-                  >
+                  <Link href={`/practice/methods/${m.id}`} className="group grid gap-x-6 gap-y-0.5 py-3 sm:grid-cols-[minmax(0,1fr)_9rem]">
                     <span className="min-w-0">
-                      <span className="font-medium group-hover:text-accent group-hover:underline group-hover:underline-offset-4">
-                        {m.title}
-                      </span>
-                      <span className="block text-[0.9375rem] text-ink-2">
-                        {m.learn}
-                      </span>
+                      <span className="font-medium group-hover:text-accent group-hover:underline group-hover:underline-offset-4">{m.title}</span>
+                      <span className="block text-[0.9375rem] text-ink-2">{m.learn}</span>
                     </span>
-                    <span className="text-sm text-ink-3 sm:pt-0.5 sm:text-right">
-                      {levelLabels[m.level]}
-                    </span>
+                    <span className="text-sm text-ink-3 sm:pt-0.5 sm:text-right">{levelLabels[m.level]}</span>
                   </Link>
                 </li>
               ))}
