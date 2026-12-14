@@ -20,6 +20,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { searchDetailed } from "../../src/lib/search.ts";
+import { knownGap } from "../../src/data/search-gaps.ts";
 import { PARTIAL_DROPDOWN, PARTIAL_PAGE, bestMatchCount, displayOrder, type SearchHit } from "../../src/lib/search-shared.ts";
 import { development } from "./dev-queries.ts";
 import { benchmark, holdout, type BenchmarkQuery, type Destination } from "./queries.ts";
@@ -101,7 +102,7 @@ function table(rows: Row[]): string {
 function summary(name: string, rows: Row[]) {
   console.log(`${name.padEnd(10)} ${passed(rows)}/${rows.length} with relevant guidance in the top ${TOP} (dropdown: ${rows.filter((r) => r.dropdownPass).length}/${rows.length})`);
   for (const r of rows.filter((r) => r.outcome !== "pass"))
-    console.log(`  FAIL  ${r.query.query.padEnd(34)} ${r.kind?.padEnd(11)} ${r.outcome}${r.firstRelevant ? ` (first relevant at ${r.firstRelevant})` : ""}`);
+    console.log(`  FAIL  ${r.query.query.padEnd(34)} ${r.kind?.padEnd(11)} ${r.outcome}${r.firstRelevant ? ` (first relevant at ${r.firstRelevant})` : ""}${knownGap(r.query.query) ? "; says it is not covered yet" : ""}`);
   for (const r of rows.filter((r) => r.broad)) console.log(`  BROAD ${r.query.query.padEnd(34)} ${r.total} results on the page`);
   for (const r of rows.filter((r) => r.outcome === "pass" && r.viaRelated)) console.log(`  RELATED ${r.query.query.padEnd(32)} passes through related guidance (a partial match), not a strict match`);
 }

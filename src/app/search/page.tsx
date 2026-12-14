@@ -3,7 +3,8 @@
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Suspense } from "react";
-import { RelatedResults, SearchResults } from "@/components/search/SearchResults";
+import { GapNotice, RelatedResults, SearchResults, unknownWordsMessage } from "@/components/search/SearchResults";
+import { knownGap } from "@/data/search-gaps";
 import { ButtonLink } from "@/components/ui/Button";
 import { EmptyState, PageHeader } from "@/components/ui/primitives";
 import { NothingFound } from "@/components/visual/Diagrams";
@@ -17,8 +18,10 @@ import { addSearch, searchesStore } from "@/lib/personal";
 function Results() {
   const query = (useSearchParams().get("q") ?? "").trim();
   const context = useContentContext();
-  const { results, highlight, corrected, total, partial } = searchDetailed(query, 50, context);
+  const { results, highlight, corrected, total, partial, unknown } = searchDetailed(query, 50, context);
   const related = partial.slice(0, PARTIAL_PAGE);
+  const gap = query ? knownGap(query) : undefined;
+  const unknownMessage = unknownWordsMessage(unknown);
 
   useEffect(() => {
     if (query) searchesStore.set((list) => addSearch(list, query));
@@ -40,6 +43,7 @@ function Results() {
         <ContextNotice>Results from other regions are hidden.</ContextNotice>
       </div>
       <div className="-mx-3 max-w-3xl pt-6">
+        {gap && <GapNotice gap={gap} />}
         {corrected.length > 0 && total > 0 && (
           <p className="mx-3 mb-4 text-ink-2">
             Nothing matched {corrected.map((c) => `“${c.from}”`).join(", ")} exactly, so these are matches for{" "}
@@ -53,6 +57,7 @@ function Results() {
           </>
         ) : related.length > 0 ? (
           <>
+            {unknownMessage && <p className="mx-3 mb-4 text-ink-2">{unknownMessage}</p>}
             <RelatedResults hits={related} noExact terms={highlight} query={query} />
             <p className="mx-3 mt-6 text-ink-2">
               Not what you need?{" "}
@@ -68,10 +73,14 @@ function Results() {
               <EmptyState
                 visual={<NothingFound />}
                 title="Nothing matches that search"
+                headingLevel={2}
                 action={<ButtonLink href={`/ask?q=${encodeURIComponent(query)}`}>Ask UX instead</ButtonLink>}
               >
-                Search looks for every word you type. Try fewer words, a pattern name such as “table”, or a source
-                such as “WCAG”.
+                {unknownMessage && <p className="mb-2">{unknownMessage}</p>}
+                <p>
+                  Search looks for every word you type. Try fewer words, a pattern name such as “table”, or a source
+                  such as “WCAG”.
+                </p>
               </EmptyState>
             </div>
           )

@@ -136,6 +136,12 @@ Each step is its own small PR, measured on its own. It is merged only if both qu
 - **Known gaps.** A small, reviewed list of gaps is kept in a data file: date picker and onboarding to start with. For these, Shortcut says plainly that it does not cover the topic yet. It then offers related guidance, without implying that it answers the question. No content is invented to fill a gap.
 - **Heading order.** Fix the heading-order issue in the zero-results state, which axe reports.
 - **Content decision.** Whether to write date-picker or onboarding guidance is a separate roadmap decision.
+- **As built (Step 6 PR, pending review).**
+  - **Known gaps** live in `src/data/search-gaps.ts`: date pickers, onboarding and first-run, and designing a dark theme (added after the Step 4 review). For these, the page shows a note: "Shortcut does not cover … yet". The note says what the results below do and do not offer, and links one nearest page. The dropdown and its status announcement say the same.
+  - **Results are not hidden.** They still appear, but no longer read as an answer. The benchmark still counts these queries as failures and notes that search says the topic is not covered.
+  - **Unknown words.** Words that appear nowhere on Shortcut, even allowing for typos, are named ("Nothing on Shortcut mentions “zzqxv”"). This also answers the Step 3 limitation for queries such as "asdf table".
+  - **Closest pages.** Related guidance (Step 3) and typo correction already offer these; no separate list was added.
+  - **Heading order.** The zero-results title is now an h2; axe reports no violations.
 
 ### Step 7. Broad results
 

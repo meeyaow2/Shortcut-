@@ -54,6 +54,9 @@ These need evidence first. **Decision:** no change in this phase.
 | Decide the depth of Enterprise UX, Design in Practice and Singapore content | A6 and interviews |
 | Simplify the Figma and AI vendor summaries, which age quickly | Upkeep data (A7) and research |
 | Add date picker or onboarding guidance | Whether research shows people need it |
+| Add guidance on designing a dark theme (colour, contrast, elevation) | Whether research shows people need it. Found as a gap in search Step 4; Figma pages cover light and dark modes only as variables |
+
+**Known search gaps.** Search tells readers plainly when they ask about one of these topics: date pickers, onboarding and first-run, and designing a dark theme. The list is in `src/data/search-gaps.ts`. Remove an entry when its guidance is published.
 
 ### Not planned
 

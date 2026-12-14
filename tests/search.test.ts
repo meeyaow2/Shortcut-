@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { inVocabulary, searchDetailed } from "@/lib/search";
 import { CANONICAL, corrections, editDistance, queryTerms, stem, SYNONYM_GROUPS } from "@/lib/text-search";
 import { matchGuide } from "@/data/ask-guides";
+import { knownGap } from "@/data/search-gaps";
 
 const hrefsFor = (q: string) => Object.values(searchDetailed(q, 10).results).flat().map((h) => h.href);
 
@@ -96,4 +97,25 @@ test("vocabulary: phrases, hyphens, abbreviations and question words", () => {
 test("every mapping lands on words the index actually contains", () => {
   for (const target of new Set(Object.values(CANONICAL))) assert.ok(inVocabulary(target), `canonical target "${target}" is not in the index`);
   for (const group of SYNONYM_GROUPS) assert.ok(group.some((w) => inVocabulary(stem(w))), `no word of [${group.join(", ")}] is in the index`);
+});
+
+test("known gaps are named plainly and unknown words are reported", () => {
+  assert.equal(knownGap("date picker")?.topic, "date pickers");
+  assert.equal(knownGap("Onboarding flow")?.topic, "onboarding and first-run experiences");
+  assert.equal(knownGap("dark mode")?.topic, "designing a dark theme");
+  assert.equal(knownGap("form labels"), undefined);
+  assert.equal(knownGap("dashboard"), undefined);
+  assert.deepEqual(searchDetailed("zzqxv words", 50).unknown, ["zzqxv"]);
+  assert.deepEqual(searchDetailed("contarst", 50).unknown, []); // a typo is corrected, not unknown
+});
+
+test("every known gap's nearest page exists", async () => {
+  const { existsSync } = await import("node:fs");
+  const { knownGaps } = await import("@/data/search-gaps");
+  for (const gap of knownGaps) {
+    if (!gap.nearest) continue;
+    const path = gap.nearest.href.split("#")[0].replace(/^\//, "");
+    const exists = existsSync(`src/app/${path}/page.tsx`) || existsSync(`src/app/${path.split("/")[0]}/[slug]/page.tsx`);
+    assert.ok(exists, `${gap.nearest.href} has no page`);
+  }
 });
