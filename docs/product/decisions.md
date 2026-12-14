@@ -7,6 +7,35 @@ One entry per decision, newest first.
 
 ---
 
+### 2026-12-14. Search Step 7: broad results, and what Save saves on the search page
+
+- **Problem.**
+  - *Too many results:* "design handoff" returned 116 matches as one long list.
+  - *Weak matches:* some came from synonyms matching word starts ("spec" in "specific").
+  - *Save:* on the search page, Save stored "/search/" with no query. Every search shared one saved entry, which opened an empty search. Confirmed on the live site.
+- **Baseline.** Benchmark 21 of 25, holdout 14 of 15. Broad: design handoff 116, chatbot 162, breadcrumbs 66.
+- **Presentation decisions** (not relevance):
+  - *Collapsed groups:* above 50 matches, each group shows its top 2 with "Show all".
+  - *Filter by type:* a select. A row of 18 buttons pushed results off a phone screen.
+  - *Refine field:* a labelled field on the results page.
+  - *Counts:* full counts in the lede and in every group heading.
+  - *Save:* now saves the search, query included, as "Search: “…”".
+- **Relevance decision** (separate commit). Synonyms match whole words, with plural -s or -es. The reader's own words still match word starts.
+- **Considered and rejected.**
+  - *Removing Save from the search page.* It is useful once it saves the query, and removing it would drop working functionality.
+  - *Hiding groups entirely.* It would make counts misleading.
+  - *Raising the query-time budget.* The first whole-word check took p95 to 13.7 ms. It was rewritten as a single scan instead, bringing p95 back to about 6.2 ms.
+- **Measured result.** Automated checks, not user research.
+  - *Shown before expanding:* design handoff 116 matches → 75, with 31 shown; chatbot 162 → 154, with 24 shown; breadcrumbs 66 → 61, with 28 shown.
+  - *Scores and ranks:* benchmark 21 of 25, holdout 14 of 15 and dev 14 of 15, with no rank changes.
+- **Limitations.**
+  - *Collapse threshold:* "Top 2" and "above 50" come from the plan and have not been tested with people.
+  - *Shorter word forms:* synonyms no longer match them (for example "validating" for "validation").
+  - *Homepage JavaScript:* 205.7 KB, close to the 206 KB budget.
+  - *Testing:* Chromium only.
+- **Validation needed.** Usability task 7: whether people use "Show all" and the filter, and whether they understand what Save stores.
+- **Made by.** Proposed by Claude Code for the author's review.
+
 ### 2026-12-14. Search Step 6: unsuccessful searches and known gaps
 
 - **Problem.**

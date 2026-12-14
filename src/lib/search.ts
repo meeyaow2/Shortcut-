@@ -30,7 +30,7 @@ import type { ContextFilter } from "@/types";
 import { emptyResults, hitGroups, type SearchHit, type SearchResults } from "./search-shared.ts";
 
 export * from "./search-shared.ts";
-import { corrections, expandTerm, hasWordStart, joinedCompounds, queryTerms, snippet, stem, termSources, words } from "./text-search.ts";
+import { corrections, expandTerm, hasWord, hasWordStart, joinedCompounds, queryTerms, snippet, stem, termSources, words } from "./text-search.ts";
 
 interface Doc extends SearchHit {
   titleText: string;
@@ -570,7 +570,9 @@ export function searchDetailed(query: string, limitPerGroup = 6, context: Contex
     for (let i = 0; i < expanded.length; i++) {
       let best = 0;
       for (const alt of expanded[i].alternatives) {
-        const value = hasWordStart(d.titleText, alt.word) ? 3 * alt.weight : hasWordStart(d.bodyText, alt.word) ? alt.weight : 0;
+        // The reader's own words match word starts ("label" finds "labels"); synonyms must match whole words.
+        const found = alt.kind === "synonym" ? hasWord : hasWordStart;
+        const value = found(d.titleText, alt.word) ? 3 * alt.weight : found(d.bodyText, alt.word) ? alt.weight : 0;
         if (value > best) best = value;
       }
       if (best === 0) {

@@ -238,6 +238,23 @@ export function hasWordStart(haystack: string, term: string): boolean {
   return haystack.includes(` ${term}`);
 }
 
+/**
+ * True when the haystack holds the term as a whole word, or with a plural
+ * -s or -es. Synonyms use this rather than a prefix match, so "spec" (for
+ * handoff) does not match "specific".
+ */
+export function hasWord(haystack: string, term: string): boolean {
+  const needle = ` ${term}`;
+  for (let i = haystack.indexOf(needle); i !== -1; i = haystack.indexOf(needle, i + needle.length)) {
+    const end = i + needle.length;
+    const a = haystack.charCodeAt(end); // NaN at the end of the text
+    if (Number.isNaN(a) || a === 32) return true;
+    if (a === 115) { const b = haystack.charCodeAt(end + 1); if (Number.isNaN(b) || b === 32) return true; } // -s
+    if (a === 101 && haystack.charCodeAt(end + 1) === 115) { const c = haystack.charCodeAt(end + 2); if (Number.isNaN(c) || c === 32) return true; } // -es
+  }
+  return false;
+}
+
 export interface Segment {
   text: string;
   match: boolean;
