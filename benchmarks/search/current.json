@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-14",
   "benchmark": [
     {
       "query": "button padding",
@@ -48,8 +48,8 @@
     },
     {
       "query": "label placement",
-      "outcome": "no results",
-      "firstRelevant": null
+      "outcome": "pass",
+      "firstRelevant": 3
     },
     {
       "query": "stakeholder disagrees",
@@ -175,8 +175,8 @@
     },
     {
       "query": "design token naming",
-      "outcome": "unrelated top results",
-      "firstRelevant": null
+      "outcome": "pass",
+      "firstRelevant": 2
     },
     {
       "query": "icon only button",
@@ -200,8 +200,8 @@
     },
     {
       "query": "competitor analysis",
-      "outcome": "no results",
-      "firstRelevant": null
+      "outcome": "pass",
+      "firstRelevant": 1
     }
   ]
 }

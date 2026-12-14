@@ -116,6 +116,16 @@ export function queryTerms(query: string): string[] {
   return [...new Set(chosen.map(stem))];
 }
 
+/** The word the reader typed for each term of queryTerms(), in the same order, for messages such as "does not mention …". */
+export function termSources(query: string): string[] {
+  const all = words(query).split(" ").filter(Boolean);
+  const kept = all.filter((term) => !STOP_WORDS.has(term));
+  const chosen = kept.length > 0 ? kept : all.filter((term) => term === "design");
+  const seen = new Map<string, string>();
+  for (const word of chosen) if (!seen.has(stem(word))) seen.set(stem(word), word);
+  return [...seen.values()];
+}
+
 /** A query term and the words that count as a match for it, each with a weight. */
 export interface ExpandedTerm {
   term: string;

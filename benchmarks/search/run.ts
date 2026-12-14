@@ -20,7 +20,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { searchDetailed } from "../../src/lib/search.ts";
-import { bestMatchCount, displayOrder, type SearchHit } from "../../src/lib/search-shared.ts";
+import { PARTIAL_DROPDOWN, PARTIAL_PAGE, bestMatchCount, displayOrder, type SearchHit } from "../../src/lib/search-shared.ts";
 import { development } from "./dev-queries.ts";
 import { benchmark, holdout, type BenchmarkQuery, type Destination } from "./queries.ts";
 
@@ -29,6 +29,7 @@ const PAGE_LIMIT = 50;
 /** What the search box dropdown asks for (SearchBox, header variant). */
 const DROPDOWN_LIMIT = 5;
 const TOP = 3;
+/** Related guidance shown below strict results: on the page, and in the dropdown. Matches PARTIAL_PAGE and PARTIAL_DROPDOWN in search-shared.ts. */
 /** More results than this for a short query is flagged as broad, for review. A presentation measure, not relevance. */
 const BROAD_AFTER = 50;
 const DIR = "benchmarks/search";
@@ -48,6 +49,8 @@ interface Row {
   broad: boolean;
   /** Whether a relevant result is in the first three of the dropdown. */
   dropdownPass: boolean;
+  /** The first relevant result is related guidance (a partial match), not a strict match. */
+  viaRelated: boolean;
 }
 
 interface Snapshot {
@@ -68,15 +71,16 @@ function firstRelevant(hits: SearchHit[], query: BenchmarkQuery): number | null 
 
 export function run(queries: BenchmarkQuery[]): Row[] {
   return queries.map((query) => {
-    const { results, total } = searchDetailed(query.query, PAGE_LIMIT, "all");
-    const hits = displayOrder(results, "all", bestMatchCount(total, "page"));
+    const { results, total, partial } = searchDetailed(query.query, PAGE_LIMIT, "all");
+    const strict = displayOrder(results, "all", bestMatchCount(total, "page"));
+    const hits = [...strict, ...partial.slice(0, PARTIAL_PAGE)];
     const first = firstRelevant(hits, query);
-    const outcome: Outcome = total === 0 ? "no results" : first !== null && first <= TOP ? "pass" : first === null ? "unrelated top results" : "relevant result ranked too low";
+    const outcome: Outcome = hits.length === 0 ? "no results" : first !== null && first <= TOP ? "pass" : first === null ? "unrelated top results" : "relevant result ranked too low";
     const kind: FailureKind | null = outcome === "pass" ? null : query.contentGap ? "content gap" : first === null ? "vocabulary" : "ranking";
     const drop = searchDetailed(query.query, DROPDOWN_LIMIT, "all");
-    const dropdown = displayOrder(drop.results, "all", bestMatchCount(drop.total, "dropdown"));
+    const dropdown = [...displayOrder(drop.results, "all", bestMatchCount(drop.total, "dropdown")), ...drop.partial.slice(0, PARTIAL_DROPDOWN)];
     const dropFirst = firstRelevant(dropdown, query);
-    return { query, total, top: hits.slice(0, TOP), firstRelevant: first, outcome, kind, broad: total > BROAD_AFTER, dropdownPass: dropFirst !== null && dropFirst <= TOP };
+    return { query, total, top: hits.slice(0, TOP), firstRelevant: first, outcome, kind, broad: total > BROAD_AFTER, dropdownPass: dropFirst !== null && dropFirst <= TOP, viaRelated: first !== null && first > strict.length };
   });
 }
 
@@ -89,7 +93,7 @@ function table(rows: Row[]): string {
   const body = rows.map((r, i) => {
     const top = r.top.map((h) => `${cell(h.title)} (\`${cell(h.href)}\`)`).join("<br>") || "none";
     const outcome = r.outcome === "pass" ? "Pass" : `**Fail: ${r.outcome}**`;
-    return `| ${i + 1} | ${cell(r.query.query)} | ${outcome}${r.broad ? " (broad)" : ""} | ${r.kind ?? ""} | ${r.firstRelevant ?? "not shown"} | ${r.total} | ${top} |`;
+    return `| ${i + 1} | ${cell(r.query.query)} | ${outcome}${r.broad ? " (broad)" : ""}${r.viaRelated ? " (via related guidance)" : ""} | ${r.kind ?? ""} | ${r.firstRelevant ?? "not shown"} | ${r.total} | ${top} |`;
   });
   return [head, ...body].join("\n");
 }
@@ -99,6 +103,7 @@ function summary(name: string, rows: Row[]) {
   for (const r of rows.filter((r) => r.outcome !== "pass"))
     console.log(`  FAIL  ${r.query.query.padEnd(34)} ${r.kind?.padEnd(11)} ${r.outcome}${r.firstRelevant ? ` (first relevant at ${r.firstRelevant})` : ""}`);
   for (const r of rows.filter((r) => r.broad)) console.log(`  BROAD ${r.query.query.padEnd(34)} ${r.total} results on the page`);
+  for (const r of rows.filter((r) => r.outcome === "pass" && r.viaRelated)) console.log(`  RELATED ${r.query.query.padEnd(32)} passes through related guidance (a partial match), not a strict match`);
 }
 
 /** Lists changes against the frozen baseline. Returns the number of regressions (pass to fail). */
@@ -131,6 +136,7 @@ summary("Benchmark:", main);
 summary("Holdout:", held);
 console.log(`Development queries (not part of the target): ${passed(dev)}/${dev.length}`);
 for (const r of dev.filter((r) => r.outcome !== "pass")) console.log(`  dev   ${r.query.query.padEnd(34)} ${r.kind?.padEnd(11)} ${r.outcome}`);
+for (const r of dev.filter((r) => r.outcome === "pass" && r.viaRelated)) console.log(`  dev   ${r.query.query.padEnd(34)} passes via related guidance`);
 
 const baselineFile = `${DIR}/baseline.json`;
 if (process.argv.includes("--write-baseline")) {

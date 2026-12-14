@@ -27,10 +27,10 @@ import { caseStudies, getSystem, systems, uiConcepts } from "@/data/systems";
 import { updates } from "@/data/updates";
 import { resolveViewportValue } from "@/data/viewports";
 import type { ContextFilter } from "@/types";
-import { emptyResults, type SearchHit, type SearchResults } from "./search-shared.ts";
+import { emptyResults, hitGroups, type SearchHit, type SearchResults } from "./search-shared.ts";
 
 export * from "./search-shared.ts";
-import { corrections, expandTerm, hasWordStart, queryTerms, snippet, stem, words } from "./text-search.ts";
+import { corrections, expandTerm, hasWordStart, queryTerms, snippet, stem, termSources, words } from "./text-search.ts";
 
 interface Doc extends SearchHit {
   titleText: string;
@@ -513,17 +513,34 @@ export interface SearchOutcome {
   /** Query words that matched nothing and were read as a likely typo. */
   corrected: { from: string; to: string }[];
   total: number;
+  /**
+   * Related guidance: items that match every query word but one. Only filled
+   * when the strict search finds fewer than PARTIAL_BELOW results and the
+   * query has at least two meaningful words. Best first; each names the word
+   * it does not match. Never mixed into `results` or Best matches.
+   */
+  partial: SearchHit[];
 }
+
+/** Below this many strict results, related guidance (partial matches) is offered. */
+export const PARTIAL_BELOW = 3;
+/** At most this many partial matches are returned. */
+const PARTIAL_MAX = 10;
 
 /**
  * Every meaningful query word must match the start of a word in the item,
  * directly, through a synonym or, failing both, as a likely typo. Title
  * matches rank above body matches, and direct matches above synonyms.
+ *
+ * When that finds fewer than PARTIAL_BELOW results, items matching all words
+ * but one are returned separately in `partial`, labelled with the missing
+ * word, so they can be shown as related guidance and never as an answer.
  */
 export function searchDetailed(query: string, limitPerGroup = 6, context: ContextFilter = "all"): SearchOutcome {
   const results = emptyResults();
   const terms = queryTerms(query);
-  if (terms.length === 0) return { results, highlight: [], corrected: [], total: 0 };
+  if (terms.length === 0) return { results, highlight: [], corrected: [], total: 0, partial: [] };
+  const sources = termSources(query);
 
   const corrected: SearchOutcome["corrected"] = [];
   const expanded = terms.map((term) => {
@@ -537,31 +554,34 @@ export function searchDetailed(query: string, limitPerGroup = 6, context: Contex
   });
 
   const scored: { doc: Doc; score: number }[] = [];
+  const nearMisses: { doc: Doc; score: number; missing: number }[] = [];
   for (const d of index) {
     if (context !== "all" && d.context !== context) continue;
     if (d.requires && !terms.includes(stem(d.requires))) continue;
     let score = 0;
-    for (const e of expanded) {
+    let missing = -1;
+    let misses = 0;
+    for (let i = 0; i < expanded.length; i++) {
       let best = 0;
-      for (const alt of e.alternatives) {
+      for (const alt of expanded[i].alternatives) {
         const value = hasWordStart(d.titleText, alt.word) ? 3 * alt.weight : hasWordStart(d.bodyText, alt.word) ? alt.weight : 0;
         if (value > best) best = value;
       }
       if (best === 0) {
-        score = 0;
-        break;
+        misses++;
+        missing = i;
+        if (misses > 1) break;
       }
       score += best;
     }
-    if (score > 0) scored.push({ doc: d, score });
+    if (misses === 0) scored.push({ doc: d, score });
+    else if (misses === 1 && expanded.length >= 2) nearMisses.push({ doc: d, score, missing });
   }
 
   scored.sort((a, b) => b.score - a.score);
   const highlightWords = [...new Set(expanded.flatMap((e) => e.alternatives.map((a) => a.word)))];
   const named = VIEWPORT_WORDS.find((word) => terms.includes(word));
-  let total = 0;
-  for (const { doc: d, score } of scored) {
-    if (results[d.type].length >= limitPerGroup) continue;
+  const toHit = (d: Doc, score: number): SearchHit => {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { titleText, bodyText, rawBody, requires, viewportTitles, ...hit } = d;
     const detailMatches = highlightWords.some((w) => hasWordStart(words(d.detail), w));
@@ -569,10 +589,25 @@ export function searchDetailed(query: string, limitPerGroup = 6, context: Contex
     // Bodies end with plain keyword lists for matching; those make poor snippets, so only prose is shown.
     const extra = candidate && /[A-Z]/.test(candidate) && /[.,;:]/.test(candidate) ? candidate : undefined;
     // "mobile card padding" should show the mobile value, not the general one.
-    results[d.type].push({ ...hit, title: named && viewportTitles?.[named] ? viewportTitles[named] : hit.title, snippet: extra, score });
+    return { ...hit, title: named && viewportTitles?.[named] ? viewportTitles[named] : hit.title, snippet: extra, score };
+  };
+  let total = 0;
+  for (const { doc: d, score } of scored) {
+    if (results[d.type].length >= limitPerGroup) continue;
+    results[d.type].push(toHit(d, score));
     total++;
   }
-  return { results, highlight: highlightWords, corrected, total };
+
+  let partial: SearchHit[] = [];
+  if (total < PARTIAL_BELOW && nearMisses.length > 0) {
+    // Ties keep the usual group priority (patterns, tools and cheat sheets before prompts, answers and news).
+    const priority = (d: Doc) => hitGroups.findIndex((g) => g.type === d.type);
+    partial = nearMisses
+      .sort((a, b) => b.score - a.score || priority(a.doc) - priority(b.doc))
+      .slice(0, PARTIAL_MAX)
+      .map(({ doc, score, missing }) => ({ ...toHit(doc, score), missing: [sources[missing] ?? terms[missing]] }));
+  }
+  return { results, highlight: highlightWords, corrected, total, partial };
 }
 
 export function search(query: string, limitPerGroup = 6, context: ContextFilter = "all"): SearchResults {

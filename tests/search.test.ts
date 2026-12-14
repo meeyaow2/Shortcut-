@@ -53,3 +53,29 @@ test("Ask UX guides match real questions and ignore vague ones", () => {
   assert.equal(matchGuide("when should I use it"), null);
   assert.equal(matchGuide("tell me about AI"), null);
 });
+
+test("partial matches appear only when exact results are scarce", () => {
+  // Plenty of exact matches: no related guidance.
+  assert.equal(searchDetailed("form validation", 50).partial.length, 0);
+  // One-word queries never produce partial matches.
+  assert.equal(searchDetailed("zzqxv").partial.length, 0);
+  // Fewer than three exact matches: related items are labelled with the word they lack.
+  const out = searchDetailed("label placement", 50);
+  assert.ok(out.total < 3);
+  assert.ok(out.partial.length > 0 && out.partial.length <= 10);
+  for (const hit of out.partial) assert.deepEqual(hit.missing, ["placement"]);
+});
+
+test("partial matches report the word as typed and never repeat exact results", () => {
+  const out = searchDetailed("deleting something safely", 50);
+  const exact = new Set(Object.values(out.results).flat().map((h) => h.href));
+  for (const hit of out.partial) {
+    assert.equal(hit.missing?.length, 1);
+    assert.ok(["deleting", "something", "safely"].includes(hit.missing![0]));
+    assert.ok(!exact.has(hit.href));
+  }
+});
+
+test("exact results carry no missing words", () => {
+  for (const hit of Object.values(searchDetailed("label placement", 50).results).flat()) assert.equal(hit.missing, undefined);
+});

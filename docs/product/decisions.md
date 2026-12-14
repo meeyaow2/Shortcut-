@@ -7,6 +7,24 @@ One entry per decision, newest first.
 
 ---
 
+### 2026-12-14. Search Step 3: partial matches as related guidance
+
+- **Problem.** Search requires every meaningful word, so one unmatched word ("placement", "analysis", "safely") hides useful guidance and leaves "Nothing matches".
+- **Baseline.** Benchmark 19 of 25, holdout 11 of 15, development queries 9 of 15 (after Step 2).
+- **Decision.** When strict search finds fewer than 3 results for a query of 2 or more words, show items that match all words but one in a separate "Related guidance" group. Each says which word it does not match. "No exact matches. Showing related guidance." appears only when there are no exact matches.
+- **Considered and rejected.**
+  - *Merging partial matches into the main list by score.* It would present weak results as answers and could displace exact ones.
+  - *Partial matches for every query.* Broad queries would gain more noise.
+  - *Single-word queries.* With one word, "all but one" is nothing, so these keep their current behaviour.
+  - *Tuning the threshold or wording against the holdout.* Not done; the threshold of 3 comes from the approved plan.
+- **Measured result.** Benchmark 19 to 20 of 25: "label placement" now passes at rank 3, via related guidance. Holdout 11 to 13 of 15: "design token naming" (rank 2) and "competitor analysis" (rank 1), both via related guidance. These holdout gains come from the general rule, not from tuning. Development queries 9 to 12 of 15, all 3 via related guidance. There are no regressions and no strict ranks changed. These are automated relevance checks, not user research.
+- **Limitations.**
+  - *Gibberish.* A query with one unknown word (for example "asdf table") now shows related guidance for the other word, labelled "Does not match “asdf”", instead of "Nothing matches".
+  - *Two-word queries.* For these, related guidance is effectively a one-word search; the labelling makes that clear, but some items are loose (for example icon-label guidance for "label placement").
+  - *Testing so far.* Chromium only, at 1280 and 375 px. No screen readers or real devices.
+- **Validation needed.** Whether readers notice the "Does not match" label and treat related items as leads rather than answers (research plan, search tasks).
+- **Made by.** Proposed by Claude Code for the author's review.
+
 ### 2026-12-11. Search Steps 1 and 2: measurement and Best matches
 
 - **Problem.** Search failed 8 of 25 benchmark queries. The benchmark also read results at a different limit from the page, so it could drift from what readers see.
