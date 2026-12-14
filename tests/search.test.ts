@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { searchDetailed } from "@/lib/search";
-import { corrections, editDistance, queryTerms, stem } from "@/lib/text-search";
+import { inVocabulary, searchDetailed } from "@/lib/search";
+import { CANONICAL, corrections, editDistance, queryTerms, stem, SYNONYM_GROUPS } from "@/lib/text-search";
 import { matchGuide } from "@/data/ask-guides";
 
 const hrefsFor = (q: string) => Object.values(searchDetailed(q, 10).results).flat().map((h) => h.href);
@@ -78,4 +78,22 @@ test("partial matches report the word as typed and never repeat exact results", 
 
 test("exact results carry no missing words", () => {
   for (const hit of Object.values(searchDetailed("label placement", 50).results).flat()) assert.equal(hit.missing, undefined);
+});
+
+test("vocabulary: phrases, hyphens, abbreviations and question words", () => {
+  assert.deepEqual(queryTerms("handing off designs to developers"), ["handoff", "developer"]);
+  assert.deepEqual(queryTerms("hand-off"), ["handoff"]);
+  assert.deepEqual(queryTerms("auto-save"), ["autosave"]);
+  assert.deepEqual(queryTerms("IA"), ["information", "architecture"]);
+  assert.deepEqual(queryTerms("where should form labels go"), ["form", "label"]);
+  assert.deepEqual(queryTerms("how much space between sections"), ["spacing", "section"]);
+  // A hyphenated title is found by the joined spelling, and the other way round.
+  assert.ok(hrefsFor("autosave").includes("/patterns/autosave-explicit"));
+  assert.ok(hrefsFor("auto-save").includes("/patterns/autosave-explicit"));
+  assert.ok(hrefsFor("how much space between sections").includes("/cheat-sheets/spacing#section-spacing"));
+});
+
+test("every mapping lands on words the index actually contains", () => {
+  for (const target of new Set(Object.values(CANONICAL))) assert.ok(inVocabulary(target), `canonical target "${target}" is not in the index`);
+  for (const group of SYNONYM_GROUPS) assert.ok(group.some((w) => inVocabulary(stem(w))), `no word of [${group.join(", ")}] is in the index`);
 });

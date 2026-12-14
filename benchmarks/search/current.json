@@ -13,8 +13,8 @@
     },
     {
       "query": "how much space between sections",
-      "outcome": "unrelated top results",
-      "firstRelevant": null
+      "outcome": "pass",
+      "firstRelevant": 1
     },
     {
       "query": "error message",
@@ -190,8 +190,8 @@
     },
     {
       "query": "autosave",
-      "outcome": "unrelated top results",
-      "firstRelevant": null
+      "outcome": "pass",
+      "firstRelevant": 1
     },
     {
       "query": "dashboard layout",
