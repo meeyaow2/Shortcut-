@@ -65,15 +65,17 @@ interface PageHeaderProps {
   save?: boolean;
   /** The label saved with the page, when the title alone would be unclear. */
   saveTitle?: string;
+  /** The address saved, when it differs from the current path (for example, to keep a search query). */
+  saveHref?: string;
 }
 
-export function PageHeader({ title, lede, children, trail, save = true, saveTitle }: PageHeaderProps) {
+export function PageHeader({ title, lede, children, trail, save = true, saveTitle, saveHref }: PageHeaderProps) {
   return (
     <header className="border-b border-line pb-7 pt-6 md:pt-8">
       {(trail || save) && (
         <div className="mb-4 flex min-h-9 flex-wrap items-center justify-between gap-x-4 gap-y-2">
           {trail ? <Breadcrumbs trail={trail} current={title} /> : <span />}
-          {save && <SaveButton title={saveTitle ?? title} />}
+          {save && <SaveButton title={saveTitle ?? title} href={saveHref} />}
         </div>
       )}
       <h1 className="text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">{title}</h1>

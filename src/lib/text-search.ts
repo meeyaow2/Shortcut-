@@ -238,17 +238,51 @@ export function hasWordStart(haystack: string, term: string): boolean {
   return haystack.includes(` ${term}`);
 }
 
+/**
+ * True when the haystack holds the term as a whole word, or with a plural
+ * -s or -es. Synonyms use this rather than a prefix match, so "spec" (for
+ * handoff) does not match "specific".
+ */
+export function hasWord(haystack: string, term: string): boolean {
+  const needle = ` ${term}`;
+  for (let i = haystack.indexOf(needle); i !== -1; i = haystack.indexOf(needle, i + needle.length)) {
+    const end = i + needle.length;
+    const a = haystack.charCodeAt(end); // NaN at the end of the text
+    if (Number.isNaN(a) || a === 32) return true;
+    if (a === 115) { const b = haystack.charCodeAt(end + 1); if (Number.isNaN(b) || b === 32) return true; } // -s
+    if (a === 101 && haystack.charCodeAt(end + 1) === 115) { const c = haystack.charCodeAt(end + 2); if (Number.isNaN(c) || c === 32) return true; } // -es
+  }
+  return false;
+}
+
 export interface Segment {
   text: string;
   match: boolean;
 }
 
 /** Splits text into plain and matching runs, for <mark> highlighting. Matches at word starts only. */
+/**
+ * Highlight and snippet terms. A term ending in "$" is a whole word (with an
+ * optional plural), as synonyms are matched; any other term matches the
+ * start of a word, as the reader's own words are.
+ */
+export const WHOLE_WORD = "$";
+
+/** True when `text` (lowercased words, as from words()) contains the term, by the rule above. */
+export function containsTerm(text: string, term: string): boolean {
+  return term.endsWith(WHOLE_WORD) ? hasWord(text, term.slice(0, -1)) : hasWordStart(text, term);
+}
+
+function termPattern(term: string): string {
+  const whole = term.endsWith(WHOLE_WORD);
+  const escaped = (whole ? term.slice(0, -1) : term).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return whole ? `${escaped}(?:e?s)?(?![a-z0-9])` : `${escaped}[a-z0-9]*`;
+}
+
 export function highlight(text: string, terms: string[]): Segment[] {
-  const usable = [...new Set(terms.filter((t) => t.length >= 2))].sort((a, b) => b.length - a.length);
+  const usable = [...new Set(terms.filter((t) => t.replace(WHOLE_WORD, "").length >= 2))].sort((a, b) => b.length - a.length);
   if (usable.length === 0 || !text) return [{ text, match: false }];
-  const escaped = usable.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  const pattern = new RegExp(`(?<![a-z0-9])(${escaped.join("|")})[a-z0-9]*`, "gi");
+  const pattern = new RegExp(`(?<![a-z0-9])(?:${usable.map(termPattern).join("|")})`, "gi");
   const segments: Segment[] = [];
   let last = 0;
   for (const match of text.matchAll(pattern)) {
@@ -268,7 +302,7 @@ export function snippet(text: string, terms: string[], length = 160): string {
   const lower = clean.toLowerCase();
   let at = -1;
   for (const term of terms) {
-    const re = new RegExp(`(?<![a-z0-9])${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`);
+    const re = new RegExp(`(?<![a-z0-9])${termPattern(term)}`);
     const found = lower.search(re);
     if (found >= 0 && (at < 0 || found < at)) at = found;
   }

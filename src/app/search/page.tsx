@@ -1,6 +1,6 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Suspense } from "react";
 import { GapNotice, RelatedResults, SearchResults, unknownWordsMessage } from "@/components/search/SearchResults";
@@ -11,8 +11,8 @@ import { NothingFound } from "@/components/visual/Diagrams";
 import { ContextNotice } from "@/components/layout/ContextSwitch";
 import { useContentContext } from "@/hooks/useLibrary";
 import { bestMatchCount, searchDetailed } from "@/lib/search";
-import { PARTIAL_PAGE } from "@/lib/search-shared";
-import { useEffect } from "react";
+import { isBroad, PARTIAL_PAGE } from "@/lib/search-shared";
+import { useEffect, useId, useState } from "react";
 import { addSearch, searchesStore } from "@/lib/personal";
 
 function Results() {
@@ -21,6 +21,7 @@ function Results() {
   const { results, highlight, corrected, total, partial, unknown } = searchDetailed(query, 50, context);
   const related = partial.slice(0, PARTIAL_PAGE);
   const gap = query ? knownGap(query) : undefined;
+  const broad = isBroad(total);
   const unknownMessage = unknownWordsMessage(unknown);
 
   useEffect(() => {
@@ -31,14 +32,21 @@ function Results() {
     <>
       <PageHeader
         title={query ? `Results for “${query}”` : "Search"}
+        // Saves this search, query included, so it can be run again from Saved. Nothing to save without a query.
+        save={query.length > 0}
+        saveTitle={`Search: “${query}”`}
+        saveHref={`/search/?q=${encodeURIComponent(query)}`}
         lede={
           query && total === 0 && related.length > 0
             ? "No exact matches. Showing related guidance."
             : query
-            ? `${total} ${total === 1 ? "match" : "matches"} across guidance, cheat sheets, design systems, updates, answers and resources.`
+            ? `${total} ${total === 1 ? "match" : "matches"} across guidance, cheat sheets, design systems, updates, answers and resources.${
+                broad ? " The strongest come first; each group shows its top results." : ""
+              }`
             : "Press / anywhere to search guidance, cheat sheets, design systems, updates, answers and resources."
         }
       />
+      <RefineSearch key={query} query={query} />
       <div className="max-w-3xl pt-6">
         <ContextNotice>Results from other regions are hidden.</ContextNotice>
       </div>
@@ -52,7 +60,7 @@ function Results() {
         )}
         {total > 0 ? (
           <>
-            <SearchResults results={results} terms={highlight} query={query} bestCount={bestMatchCount(total, "page")} />
+            <SearchResults key={`${query}|${context}`} results={results} terms={highlight} query={query} bestCount={bestMatchCount(total, "page")} broad={broad} />
             <RelatedResults hits={related} noExact={false} terms={highlight} query={query} />
           </>
         ) : related.length > 0 ? (
@@ -87,6 +95,42 @@ function Results() {
         )}
       </div>
     </>
+  );
+}
+
+/** Change the search without going back to the header: the query is already filled in. */
+function RefineSearch({ query }: { query: string }) {
+  const router = useRouter();
+  const [value, setValue] = useState(query);
+  const id = useId();
+  return (
+    <form
+      role="search"
+      aria-label="Refine this search"
+      className="max-w-3xl pt-6"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const next = value.trim();
+        if (next) router.push(`/search/?q=${encodeURIComponent(next)}`);
+      }}
+    >
+      <label htmlFor={id} className="mb-2 block text-sm font-semibold text-ink">
+        {query ? "Refine your search" : "Search Shortcut"}
+      </label>
+      <div className="flex gap-2">
+        <input
+          id={id}
+          type="search"
+          value={value}
+          onChange={(event) => setValue(event.target.value)}
+          className="min-h-11 min-w-0 flex-1 rounded-sm border border-line-strong bg-paper px-3 text-ink md:min-h-10"
+          enterKeyHint="search"
+        />
+        <button type="submit" className="min-h-11 shrink-0 rounded-sm border border-ink bg-ink px-4 text-sm font-medium text-paper hover:bg-accent-strong md:min-h-10">
+          Search
+        </button>
+      </div>
+    </form>
   );
 }
 
