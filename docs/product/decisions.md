@@ -20,7 +20,7 @@ One entry per decision, newest first.
   - *Refine field:* a labelled field on the results page.
   - *Counts:* full counts in the lede and in every group heading.
   - *Save:* now saves the search, query included, as "Search: “…”".
-- **Relevance decision** (separate commit). Synonyms match whole words, with plural -s or -es. The reader's own words still match word starts.
+- **Relevance decision** (separate commit). Synonyms match whole words, with plural -s or -es. The reader's own words still match word starts. Highlights and snippets follow the same rule, so a page is never shown with "specific" marked for "spec".
 - **Considered and rejected.**
   - *Removing Save from the search page.* It is useful once it saves the query, and removing it would drop working functionality.
   - *Hiding groups entirely.* It would make counts misleading.

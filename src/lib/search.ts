@@ -30,7 +30,7 @@ import type { ContextFilter } from "@/types";
 import { emptyResults, hitGroups, type SearchHit, type SearchResults } from "./search-shared.ts";
 
 export * from "./search-shared.ts";
-import { corrections, expandTerm, hasWord, hasWordStart, joinedCompounds, queryTerms, snippet, stem, termSources, words } from "./text-search.ts";
+import { containsTerm, corrections, expandTerm, hasWord, hasWordStart, WHOLE_WORD, joinedCompounds, queryTerms, snippet, stem, termSources, words } from "./text-search.ts";
 
 interface Doc extends SearchHit {
   titleText: string;
@@ -587,13 +587,14 @@ export function searchDetailed(query: string, limitPerGroup = 6, context: Contex
   }
 
   scored.sort((a, b) => b.score - a.score);
-  const highlightWords = [...new Set(expanded.flatMap((e) => e.alternatives.map((a) => a.word)))];
+  // Synonyms are marked whole-word only, so highlights and snippets follow the same rule as matching.
+  const highlightWords = [...new Set(expanded.flatMap((e) => e.alternatives.map((a) => (a.kind === "synonym" ? a.word + WHOLE_WORD : a.word))))];
   const named = VIEWPORT_WORDS.find((word) => terms.includes(word));
   const toHit = (d: Doc, score: number): SearchHit => {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { titleText, bodyText, rawBody, requires, viewportTitles, ...hit } = d;
-    const detailMatches = highlightWords.some((w) => hasWordStart(words(d.detail), w));
-    const candidate = !detailMatches && !highlightWords.some((w) => hasWordStart(d.titleText, w)) ? snippet(rawBody, highlightWords, 150) : undefined;
+    const detailMatches = highlightWords.some((w) => containsTerm(words(d.detail), w));
+    const candidate = !detailMatches && !highlightWords.some((w) => containsTerm(d.titleText, w)) ? snippet(rawBody, highlightWords, 150) : undefined;
     // Bodies end with plain keyword lists for matching; those make poor snippets, so only prose is shown.
     const extra = candidate && /[A-Z]/.test(candidate) && /[.,;:]/.test(candidate) ? candidate : undefined;
     // "mobile card padding" should show the mobile value, not the general one.

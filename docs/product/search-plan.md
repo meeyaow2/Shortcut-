@@ -155,6 +155,7 @@ Each step is its own small PR, measured on its own. It is merged only if both qu
     - **Counts.** The lede still gives the full count, and each group heading gives its full count, so collapsing never hides how many there are.
   - **Save on the search page.** It saved "/search/" without the query, so every search shared one saved entry. On the live site, saving "toast" marked Save as pressed on "modal", and the saved entry opened an empty search. It now saves the search itself (for example "Search: “toast”" at `/search/?q=toast`), and there is no Save button when there is no query.
   - *Relevance (separate commit):* synonyms now match whole words (plus -s or -es), not word starts. "spec", a synonym of handoff, had been matching "specific", and "ai" had been matching "aims".
+  - **Highlighting.** Highlights and snippets follow the same rule: a synonym is marked only as a whole word, while the reader's own words are marked at word starts.
   - **Measured.** Results counts fell: design handoff 116 → 75 (31 shown before expanding), chatbot 162 → 154 (24 shown), breadcrumbs 66 → 61 (28 shown). Benchmark, holdout and dev scores and ranks are unchanged.
 
 ## Natural-language queries

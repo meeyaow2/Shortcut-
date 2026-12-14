@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { inVocabulary, searchDetailed } from "@/lib/search";
-import { CANONICAL, corrections, editDistance, hasWord, queryTerms, stem, SYNONYM_GROUPS } from "@/lib/text-search";
+import { CANONICAL, corrections, editDistance, hasWord, highlight, queryTerms, stem, SYNONYM_GROUPS } from "@/lib/text-search";
 import { matchGuide } from "@/data/ask-guides";
 import { knownGap } from "@/data/search-gaps";
 
@@ -128,4 +128,15 @@ test("synonyms match whole words, not word starts", () => {
   assert.ok(!hrefsFor("design handoff").includes("/patterns/pagination-infinite-loadmore"));
   // The reader's own words still match word starts.
   assert.ok(hrefsFor("label").some((h) => h.startsWith("/cheat-sheets/forms")));
+});
+
+test("highlighting follows the matching rules", () => {
+  const marked = (text: string, terms: string[]) => highlight(text, terms).filter((s) => s.match).map((s) => s.text);
+  // Synonyms (marked whole-word) highlight whole words and plurals only.
+  assert.deepEqual(marked("A specific spec and two specs", ["spec$"]), ["spec", "specs"]);
+  // The reader's own words highlight word starts.
+  assert.deepEqual(marked("Labels and labelled fields", ["label"]), ["Labels", "labelled"]);
+  // Search results never highlight a synonym inside a longer word.
+  const out = searchDetailed("design handoff", 50);
+  assert.ok(out.highlight.includes("spec$"));
 });
