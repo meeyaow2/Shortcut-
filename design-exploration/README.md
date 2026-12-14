@@ -13,4 +13,8 @@ Each concept has the same three pages: `index.html` (homepage), `sheet.html` (Fo
 
 All fonts are from Google Fonts (SIL Open Font License). The illustrations and icons are original inline SVG. There are no dependencies.
 
-To preview locally, run `python3 -m http.server` in this folder and open `/fieldbook/` or `/studio/`.
+To preview locally, run `python3 -m http.server` in this folder and open `/fieldbook/`, `/studio/` or `/hybrid/`.
+
+## Hybrid (refined direction)
+
+`hybrid/` combines Fieldbook's editorial warmth with Studio's interactive diagrams, and follows the references more closely. It uses a warm near-white canvas, violet-tinted ink and stone surfaces. Ultramarine marks interaction, terracotta marks notes and things to avoid, and blush appears once per page. Yellow is only a small dot. Type pairs a light Newsreader serif with Instrument Sans and Geist Mono labels. The pages use pill navigation, chapter rows, a sticky reading index, and step-through figure cards. Interactions explain something: a field assembling part by part, a height ruler, a placeholder comparison, state scrubbing and a single invoice window that becomes a modal, drawer or page.
