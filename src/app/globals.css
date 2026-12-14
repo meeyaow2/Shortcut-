@@ -2,29 +2,39 @@
 
 /* Design tokens. Components use these names only, never raw hex values. */
 @theme {
-  /* Neutrals carry most of the interface. */
-  --color-paper: #ffffff;
-  --color-wash: #f4f5f7;
-  --color-line: #e3e5ea;
-  --color-line-strong: #c5c9d3;
-  --color-ink: #14171f;
-  --color-ink-2: #454c5a;
-  --color-ink-3: #636a79;
+  /* Neutrals carry most of the interface: warm paper, a near-black ink with a
+     violet cast, and three ink strengths that all pass AA on paper and wash. */
+  --color-paper: #fbfaf7;
+  --color-wash: #f2f0eb;
+  --color-wash-2: #e9e6df;
+  --color-line: #e3e0d9;
+  --color-line-strong: #cfcbc2;
+  --color-ink: #1b1a20;
+  --color-ink-2: #56535e;
+  --color-ink-3: #6b6874;
 
   /* Colour is reserved for interaction, status and source identity. */
-  --color-accent: #2b44e6;
-  --color-accent-strong: #1e32b8;
-  --color-accent-wash: #eef1ff;
-  --color-mark: #ffe566;
-  --color-ok: #177245;
-  --color-ok-wash: #e5f4ec;
-  --color-warn: #8a5200;
-  --color-warn-wash: #fdf1dc;
-  --color-danger: #b42318;
-  --color-danger-wash: #fdecea;
+  --color-accent: #2f3fc4;
+  --color-accent-strong: #25319c;
+  --color-accent-wash: #e9ebfb;
+  /* Highlighter for search matches, selection and takeaways: a warm blush, not yellow. */
+  --color-mark: #f3d9c8;
+  /* The single yellow in the identity: the wordmark's end point. Never a surface. */
+  --color-dot: #f5c518;
+  --color-blush: #f5e6dd;
+  --color-terra: #a2482a;
+  --color-teal: #2b6b63;
+  --color-teal-wash: #dcefe9;
+  --color-ok: #24665e;
+  --color-ok-wash: #dcefe9;
+  --color-warn: #855000;
+  --color-warn-wash: #f8ecd6;
+  --color-danger: #a33b22;
+  --color-danger-wash: #f8e4dc;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), ui-serif, Georgia, serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Three radii: controls and tags, cards, overlays. */
   --radius-sm: 4px;
@@ -32,7 +42,7 @@
   --radius-lg: 12px;
 
   /* Layout widths: full page and comfortable reading measure. */
-  --container-page: 70rem;
+  --container-page: 76rem;
   --container-read: 42rem;
 
   /* The width at which the full navigation fits beside the logo and search.
@@ -55,6 +65,38 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  /* Dark appearance: the same token names, so components never branch. */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-paper: #141317;
+      --color-wash: #1e1d22;
+      --color-wash-2: #28262c;
+      --color-line: #2e2c33;
+      --color-line-strong: #45424b;
+      --color-ink: #efedf2;
+      --color-ink-2: #bdbac5;
+      --color-ink-3: #9c99a6;
+      --color-accent: #a3adff;
+      --color-accent-strong: #c3c9ff;
+      --color-accent-wash: #23264a;
+      --color-mark: #4a3328;
+      --color-blush: #2a2120;
+      --color-terra: #f0a487;
+      --color-teal: #86c9bd;
+      --color-teal-wash: #1f3a35;
+      --color-ok: #86c9bd;
+      --color-ok-wash: #1f3a35;
+      --color-warn: #e3b46c;
+      --color-warn-wash: #352a19;
+      --color-danger: #f2a48a;
+      --color-danger-wash: #3a221c;
+    }
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -73,8 +115,8 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.015em;
-    line-height: 1.15;
+    letter-spacing: -0.01em;
+    line-height: 1.12;
     text-wrap: balance;
   }
 
@@ -207,8 +249,8 @@
 
   /* The item a search result pointed at gets a highlighter stripe. */
   .anchor-target:target {
-    box-shadow: inset 4px 0 0 var(--color-mark);
-    background: linear-gradient(to right, #fffbe0, transparent 60%);
+    box-shadow: inset 3px 0 0 var(--color-accent);
+    background: linear-gradient(to right, var(--color-accent-wash), transparent 60%);
   }
 
   .skeleton {
@@ -286,5 +328,254 @@
 }
 
 dialog::backdrop {
-  background: rgb(20 23 31 / 0.35);
+  background: rgb(20 19 23 / 0.4);
 }
+
+/* Editorial headings. Unlayered so it settles the weight even where a
+   component asks for semibold: the serif carries hierarchy through size and
+   italics, not weight. A heading that should stay in the interface face opts
+   out with font-sans. */
+:is(h1, h2, h3):not(.font-sans) {
+  font-weight: 400;
+}
+
+:is(h1, h2):not(.font-sans) em {
+  font-style: italic;
+  font-weight: 300;
+}
+
+/* Section headings drawn with a thick ink rule become a hairline. */
+:is(h2, h3).border-b-2.border-ink {
+  border-bottom-width: 1px;
+}
+
+/* Illustration textures: the hatch used for shadows and the dotted lab grid. */
+.hatch {
+  background-image: repeating-linear-gradient(-45deg, currentColor 0 1px, transparent 1px 5px);
+}
+
+.lab-grid {
+  background-color: var(--color-wash);
+  background-image: radial-gradient(var(--color-line-strong) 1px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+
+/* Small capitals label in the mono face, used for kickers and annotations. */
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+
+/* The wordmark. The cut redraws itself on hover; reduced motion removes it. */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--color-ink);
+}
+
+.wordmark em {
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.wordmark svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  overflow: visible;
+}
+
+.wordmark-lg {
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  gap: 0.875rem;
+}
+
+.wordmark-lg svg {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.wm-long {
+  fill: none;
+  stroke: var(--color-ink-3);
+  stroke-width: 1.3;
+  stroke-dasharray: 0.5 3.4;
+  stroke-linecap: round;
+}
+
+.wm-cut {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 24;
+}
+
+.wordmark:hover .wm-cut {
+  animation: wm-cut 0.6s var(--ease-standard);
+}
+
+.wm-start {
+  fill: var(--color-ink);
+}
+
+.wm-dot {
+  fill: var(--color-dot);
+  stroke: var(--color-ink);
+  stroke-width: 1.2;
+}
+
+@keyframes wm-cut {
+  from {
+    stroke-dashoffset: 24;
+  }
+}
+
+.rabbit {
+  color: var(--color-ink);
+  overflow: visible;
+}
+
+/* A band drawn in the dark appearance whatever the reader's setting. */
+.theme-dark {
+  --color-paper: #141317;
+  --color-wash: #1e1d22;
+  --color-wash-2: #28262c;
+  --color-line: #2e2c33;
+  --color-line-strong: #45424b;
+  --color-ink: #efedf2;
+  --color-ink-2: #bdbac5;
+  --color-ink-3: #9c99a6;
+  --color-accent: #a3adff;
+  --color-accent-strong: #c3c9ff;
+  --color-accent-wash: #23264a;
+  --color-mark: #4a3328;
+  --color-blush: #2a2120;
+  --color-terra: #f0a487;
+  --color-teal: #86c9bd;
+  --color-teal-wash: #1f3a35;
+  --color-ok: #86c9bd;
+  --color-ok-wash: #1f3a35;
+  --color-warn: #e3b46c;
+  --color-warn-wash: #352a19;
+  --color-danger: #f2a48a;
+  --color-danger-wash: #3a221c;
+  
+  color-scheme: dark;
+  background: var(--color-wash);
+  color: var(--color-ink);
+}
+
+/* Choice lessons: radio options switch which view shows, with CSS alone.
+   Option N shows view N and outlines the drawing part marked data-part="N". */
+.choice-opt {
+  position: relative;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  color: var(--color-ink-3);
+}
+
+.choice-opt:hover,
+.choice-opt:has(input:checked) {
+  color: var(--color-ink);
+}
+
+.choice-opt:has(input:checked) {
+  box-shadow: inset 0 -1.5px 0 var(--color-ink);
+}
+
+.choice-opt:has(input:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.choice-views > * {
+  display: none;
+}
+
+.choice:has(.choice-opts > :nth-child(1) input:checked) .choice-views > :nth-child(1),
+.choice:has(.choice-opts > :nth-child(2) input:checked) .choice-views > :nth-child(2),
+.choice:has(.choice-opts > :nth-child(3) input:checked) .choice-views > :nth-child(3),
+.choice:has(.choice-opts > :nth-child(4) input:checked) .choice-views > :nth-child(4),
+.choice:has(.choice-opts > :nth-child(5) input:checked) .choice-views > :nth-child(5),
+.choice:has(.choice-opts > :nth-child(6) input:checked) .choice-views > :nth-child(6) {
+  display: block;
+}
+
+.choice-mock [data-part] {
+  border-radius: 2px;
+  transition: box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+.choice:has(.choice-opts > :nth-child(1) input:checked) [data-part="1"],
+.choice:has(.choice-opts > :nth-child(2) input:checked) [data-part="2"],
+.choice:has(.choice-opts > :nth-child(3) input:checked) [data-part="3"],
+.choice:has(.choice-opts > :nth-child(4) input:checked) [data-part="4"],
+.choice:has(.choice-opts > :nth-child(5) input:checked) [data-part="5"],
+.choice:has(.choice-opts > :nth-child(6) input:checked) [data-part="6"] {
+  box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 3.5px var(--color-accent);
+}
+
+/* Home illustration line styles. */
+.illo .ln {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.illo .reg {
+  fill: none;
+  stroke: var(--color-line-strong);
+}
+
+.illo .lead {
+  fill: none;
+  stroke: var(--color-ink-3);
+  stroke-width: 0.8;
+}
+
+.illo .anno,
+.illo .obj text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  fill: var(--color-ink-3);
+  paint-order: stroke;
+  stroke: var(--color-paper);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+
+.illo .anno-blue {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--color-accent);
+}
+
+.illo .obj .body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: settle var(--duration-slow) var(--ease-standard) backwards;
+}
+
+.illo .obj:nth-of-type(2) .body { animation-delay: 60ms; }
+.illo .obj:nth-of-type(3) .body { animation-delay: 120ms; }
+.illo .obj:nth-of-type(4) .body { animation-delay: 180ms; }
+.illo .obj:nth-of-type(5) .body { animation-delay: 240ms; }
+.illo .obj:nth-of-type(6) .body { animation-delay: 300ms; }

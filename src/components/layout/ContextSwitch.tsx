@@ -12,15 +12,17 @@ const options: ContextFilter[] = ["all", "global", "sg"];
  * Cheat Sheets and Search, and sets the default for Ask UX. The choice is
  * remembered in this browser.
  */
-export function ContextSwitch() {
+export function ContextSwitch({ compact = false }: { compact?: boolean }) {
   const context = useContentContext();
   return (
-    <fieldset className="flex items-center gap-2">
+    <fieldset className="flex items-center gap-3">
       <legend className="sr-only">Show guidance for</legend>
-      <span aria-hidden className="text-sm text-ink-3">
-        Context
-      </span>
-      <div className="flex rounded-sm border border-line-strong p-0.5">
+      {!compact && (
+        <span aria-hidden className="kicker">
+          Context
+        </span>
+      )}
+      <div className="flex items-center gap-3">
         {options.map((option) => {
           const selected = option === context;
           return (
@@ -29,8 +31,8 @@ export function ContextSwitch() {
               type="button"
               aria-pressed={selected}
               onClick={() => library.setContext(option)}
-              className={`min-h-10 rounded-[3px] px-3 text-sm md:min-h-7 md:px-2.5 transition-colors ${
-                selected ? "bg-ink font-medium text-paper" : "text-ink-2 hover:text-ink"
+              className={`min-h-10 text-sm transition-colors md:min-h-8 ${
+                selected ? "font-medium text-ink shadow-[inset_0_-1.5px_0_var(--color-ink)]" : "text-ink-3 hover:text-ink"
               }`}
             >
               {contextLabels[option]}

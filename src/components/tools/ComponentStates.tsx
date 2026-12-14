@@ -23,7 +23,7 @@ function StatePreview({ component, state }: { component: string; state: string }
     return <span className={`${base} ${cls}`}>{state === "loading" ? <><Loader2 className="size-4 motion-safe:animate-spin" />Saving</> : state === "success" ? <><Check className="size-4" />Saved</> : "Save"}</span>;
   }
   if (component === "input") {
-    const border = { focus: `border-ink ${focus}`, hover: "border-ink", error: "border-2 border-danger", disabled: "border-line bg-wash text-ink-3", readonly: "border-line bg-wash", autofill: "border-line-strong bg-[#e8f0fe]" }[state] ?? "border-line-strong";
+    const border = { focus: `border-ink ${focus}`, hover: "border-ink", error: "border-2 border-danger", disabled: "border-line bg-wash text-ink-3", readonly: "border-line bg-wash", autofill: "border-line-strong bg-accent-wash" }[state] ?? "border-line-strong";
     const value = state === "empty" ? "" : state === "filled" ? "Harbour Logistics Pte. Ltd." : "priya@example.com";
     return (
       <span className="block w-56">

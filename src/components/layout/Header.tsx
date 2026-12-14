@@ -3,7 +3,7 @@
 import { Bookmark, ChevronDown, Menu, Search, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { preloadSearch } from "@/hooks/useSearch";
 import { useHydrated } from "@/hooks/useStore";
 import { SearchBox } from "../search/SearchBox";
@@ -15,7 +15,7 @@ function isTyping(target: EventTarget | null): boolean {
   return target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
 }
 
-export function Header() {
+export function Header({ logo }: { logo: ReactNode }) {
   const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
   const menu = useRef<HTMLDialogElement>(null);
@@ -56,40 +56,38 @@ export function Header() {
         >
           Skip to content
         </a>
-        <div className="page flex h-14 items-center gap-4 nav:gap-6">
-          <Link href="/" className="flex min-h-11 items-center gap-2 font-display text-lg font-semibold tracking-tight">
-            <span
-              aria-hidden
-              className="inline-flex size-7 items-center justify-center rounded-sm border border-b-[3px] border-ink bg-mark text-sm"
-            >
-              S
-            </span>
-            Shortcut
-          </Link>
-
-          {/* The full navigation shows from the width at which it fits beside the logo and search. */}
-          <nav aria-label="Main" className="hidden flex-1 nav:block">
-            <ul className="flex items-center gap-1">
-              {nav.map((item) =>
-                item.groups ? (
-                  <NavMenu key={item.label} item={item} active={active} current={section === item.label} />
-                ) : (
-                  <li key={item.href}>
-                    <Link href={item.href} aria-current={active === item.href ? "page" : undefined} className={linkClass(section === item.label)}>
-                      {item.label}
-                    </Link>
-                  </li>
-                ),
-              )}
+        <div className="page flex h-16 items-center gap-3 nav:grid nav:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] nav:gap-6">
+          {/* The full navigation shows from the width at which it fits beside the wordmark and search. */}
+          <nav aria-label="Main" className="hidden nav:block">
+            <ul className="flex items-center gap-5">
+              {nav
+                .filter((item) => item.href !== "/")
+                .map((item) =>
+                  item.groups ? (
+                    <NavMenu key={item.label} item={item} active={active} current={section === item.label} />
+                  ) : (
+                    <li key={item.href}>
+                      <Link href={item.href} aria-current={active === item.href ? "page" : undefined} className={linkClass(section === item.label)}>
+                        {item.label}
+                      </Link>
+                    </li>
+                  ),
+                )}
             </ul>
           </nav>
 
+          {logo}
+
+          <div className="ml-auto flex items-center gap-1 nav:ml-0 nav:justify-end nav:gap-4">
+          <div className="hidden border-r border-line-strong pr-4 xl:block">
+            <ContextSwitch compact />
+          </div>
           <Link
             href="/saved"
             aria-current={active === "/saved" ? "page" : undefined}
-            className="ml-auto inline-flex size-11 items-center justify-center gap-1.5 rounded-sm text-ink-2 hover:bg-wash hover:text-ink aria-[current]:text-ink nav:ml-0 nav:h-9 nav:w-auto nav:px-2.5 nav:text-sm"
+            className="inline-flex size-11 items-center justify-center gap-1.5 rounded-sm text-ink-2 hover:text-ink aria-[current]:text-ink nav:h-9 nav:w-auto nav:px-0 nav:text-[0.9375rem]"
           >
-            <Bookmark aria-hidden className="size-5 nav:size-4" />
+            <Bookmark aria-hidden className="size-5 nav:hidden" />
             <span className="sr-only nav:not-sr-only">Saved</span>
           </Link>
 
@@ -99,7 +97,7 @@ export function Header() {
             onPointerEnter={() => void preloadSearch()}
             onFocus={() => void preloadSearch()}
             aria-haspopup="dialog"
-            className="inline-flex h-11 items-center gap-2 rounded-sm border border-line-strong px-3 text-sm text-ink-2 hover:border-ink hover:text-ink nav:h-9 nav:px-2.5"
+            className="inline-flex h-11 items-center gap-2 rounded-md border border-line-strong px-3 text-sm text-ink-2 hover:border-ink hover:text-ink nav:h-9 nav:px-3"
           >
             <Search aria-hidden className="size-4" />
             <span>Search</span>
@@ -118,6 +116,7 @@ export function Header() {
             <Menu aria-hidden className="size-6" />
             <span className="sr-only">Open menu</span>
           </button>
+          </div>
         </div>
 
         <MobileMenu ref={menu} active={active} section={section} />
@@ -127,14 +126,14 @@ export function Header() {
           aria-label="Search Shortcut"
           onClick={(event) => event.target === dialog.current && dialog.current?.close()}
           onClose={() => opener.current?.focus()}
-          className="m-auto mt-[10vh] w-[min(44rem,calc(100vw-2rem))] overflow-hidden rounded-lg border border-line-strong bg-paper p-0 text-ink shadow-[0_24px_60px_-24px_rgb(20_23_31/0.5)]"
+          className="m-auto mt-[10vh] w-[min(44rem,calc(100vw-2rem))] overflow-hidden rounded-lg border border-line-strong bg-paper p-0 text-ink shadow-[0_1px_2px_rgb(0_0_0/0.06),0_8px_20px_-8px_rgb(0_0_0/0.18),0_28px_60px_-24px_rgb(0_0_0/0.35)]"
         >
           <SearchBox key={session} variant="palette" autoFocus onDone={() => dialog.current?.close()} hint={<Keycap>esc</Keycap>} />
         </dialog>
       </header>
 
       {/* Scrolls away with the page; the choice it sets is remembered. */}
-      <div role="region" aria-label="Guidance region" className="border-b border-line">
+      <div role="region" aria-label="Guidance region" className="border-b border-line xl:hidden">
         <div className="page flex h-14 items-center justify-start md:h-11 nav:justify-end">
           <ContextSwitch />
         </div>
@@ -144,10 +143,8 @@ export function Header() {
 }
 
 function linkClass(current: boolean): string {
-  const state = current
-    ? "font-semibold text-ink after:absolute after:inset-x-2.5 after:bottom-0 after:h-0.5 after:bg-ink"
-    : "text-ink-2 hover:text-ink";
-  return `relative flex h-14 items-center gap-1.5 whitespace-nowrap px-2.5 text-[0.9375rem] transition-colors ${state}`;
+  const state = current ? "text-ink shadow-[inset_0_-1.5px_0_var(--color-ink)]" : "text-ink-2 hover:text-ink";
+  return `relative flex h-9 items-center gap-1 whitespace-nowrap text-[0.9375rem] font-medium transition-colors ${state}`;
 }
 
 /** A nav item that opens a menu of grouped pages. Closes on Escape, an outside click, or choosing a page. */
@@ -192,13 +189,13 @@ function NavMenu({ item, active, current }: { item: NavSection; active: string |
       </button>
       {open && (
         <div
-          className={`pop-in absolute left-0 top-full z-30 -mt-1 max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-lg border border-line-strong bg-paper p-2 shadow-[0_8px_24px_-12px_rgb(20_23_31/0.3)] ${
+          className={`pop-in absolute -left-3 top-full z-30 mt-3 max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-lg border border-line-strong bg-paper p-2 shadow-[0_1px_2px_rgb(0_0_0/0.05),0_12px_28px_-12px_rgb(0_0_0/0.25)] ${
             wide ? "w-[46rem] columns-3 gap-2" : "w-80"
           }`}
         >
           {groups.map((group) => (
             <div key={group.label} className="break-inside-avoid pb-2">
-              <p className="px-2.5 pb-0.5 pt-1.5 text-sm font-semibold text-ink-3">{group.label}</p>
+              <p className="kicker px-2.5 pb-1 pt-2">{group.label}</p>
               <ul>
                 {group.links.map((link) => (
                   <li key={link.href}>
@@ -248,7 +245,7 @@ function MobileMenu({ ref, active, section }: MobileMenuProps) {
       className="my-0 ml-auto mr-0 h-dvh max-h-none w-[min(22rem,100vw)] max-w-none overflow-y-auto border-l border-line-strong bg-paper p-0 text-ink nav:hidden"
     >
       <div className="flex h-14 items-center justify-between border-b border-line pl-5 pr-3">
-        <p className="font-display text-lg font-semibold tracking-tight">Menu</p>
+        <p className="font-display text-xl">Menu</p>
         <button type="button" onClick={close} autoFocus className="inline-flex size-11 items-center justify-center rounded-sm hover:bg-wash">
           <X aria-hidden className="size-6" />
           <span className="sr-only">Close menu</span>
