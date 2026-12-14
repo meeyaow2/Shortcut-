@@ -7,6 +7,36 @@ One entry per decision, newest first.
 
 ---
 
+### 2026-12-14. Search Steps 4 and 5: vocabulary
+
+- **Problem.** Some queries fail because the reader's words differ from the page's: "space" for spacing, "handing off" for handoff, hyphenated spellings, "IA", and question words such as "where" and "go" that match unrelated pages.
+- **Baseline.** After Step 3: benchmark 20 of 25, holdout 13 of 15, development 12 of 15.
+- **Decisions.**
+  - *Phrase joining:* hand off becomes handoff.
+  - *Hyphenated compounds:* joined both ways, as a general rule.
+  - *Abbreviation:* IA expands to information architecture.
+  - *Word form:* space maps to spacing, one way only.
+  - *Question words:* four more stop words, with stop words also checked after stemming.
+  - *Traceability:* a unit test checks that every mapping lands on words the index contains.
+  - *Step 5:* cheat-sheet entries were already indexed with their own titles and anchors, so no change was made.
+- **Considered and rejected.**
+  - *Summary-line weight.* No gain, and a rank loss on "line height".
+  - *Disagree/conflict synonym.* It made "stakeholder disagrees" worse (4th to 5th).
+  - *Always putting the top-scoring result in Best matches.* No gain, and a dropdown regression.
+  - *Mapping "dark" to colour guidance.* Misleading; no page covers dark themes.
+- **Measured result.** Automated checks, not user research.
+  - *Benchmark:* 20 to 21 of 25. "how much space between sections" now ranks 1st, a strict match.
+  - *Holdout:* 13 to 14 of 15. "autosave" now ranks 1st. That comes from the general hyphen rule. The approved plan named auto-save as an example of that rule, so this holdout gain is less independent than the others.
+  - *Development:* 12 to 14 of 15.
+  - *Ranks:* no regressions, and no first-relevant rank got worse against main.
+- **Why 23 of 25 is not reached.** Two failures are content gaps (date picker, onboarding). Dark mode is effectively a third: no page covers it, so it cannot pass without a misleading match. That leaves "stakeholder disagrees". The relevant page ranks 4th because every candidate matches both words only in its body, so the group order decides. Each fix tried made it worse or caused a regression. Without new content, the honest ceiling is 22 of 25; the measured result is 21.
+- **Limitations.**
+  - *Fixed rules.* The phrase and abbreviation lists are short, hand-written rules.
+  - *Stop words.* "where" and "go" are now ignored, so a query that genuinely needs them loses them.
+  - *Testing.* Chromium only.
+- **Validation needed.** The vocabulary people actually use, from usability sessions and (if approved later) search logs.
+- **Made by.** Proposed by Claude Code for the author's review.
+
 ### 2026-12-14. Search Step 3: partial matches as related guidance
 
 - **Problem.** Search requires every meaningful word, so one unmatched word ("placement", "analysis", "safely") hides useful guidance and leaves "Nothing matches".

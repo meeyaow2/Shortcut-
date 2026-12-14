@@ -30,7 +30,7 @@ import type { ContextFilter } from "@/types";
 import { emptyResults, hitGroups, type SearchHit, type SearchResults } from "./search-shared.ts";
 
 export * from "./search-shared.ts";
-import { corrections, expandTerm, hasWordStart, queryTerms, snippet, stem, termSources, words } from "./text-search.ts";
+import { corrections, expandTerm, hasWordStart, joinedCompounds, queryTerms, snippet, stem, termSources, words } from "./text-search.ts";
 
 interface Doc extends SearchHit {
   titleText: string;
@@ -44,7 +44,8 @@ interface Doc extends SearchHit {
 }
 
 function doc(hit: SearchHit, body: string, requires?: string, viewportTitles?: Record<string, string>): Doc {
-  return { ...hit, titleText: words(hit.title), bodyText: words(`${hit.detail} ${body}`), rawBody: body, requires, viewportTitles };
+  const text = (value: string) => `${words(value)} ${joinedCompounds(value)}`.trimEnd();
+  return { ...hit, titleText: text(hit.title), bodyText: text(`${hit.detail} ${body}`), rawBody: body, requires, viewportTitles };
 }
 
 const VIEWPORT_WORDS = ["mobile", "tablet", "laptop", "desktop"] as const;
@@ -502,7 +503,8 @@ function vocabulary(): string[] {
   return vocabularyCache;
 }
 
-function inVocabulary(prefix: string): boolean {
+/** True when some indexed word starts with this prefix. Exported for tests. */
+export function inVocabulary(prefix: string): boolean {
   return vocabulary().some((w) => w.startsWith(prefix));
 }
 

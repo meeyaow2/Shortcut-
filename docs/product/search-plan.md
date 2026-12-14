@@ -108,11 +108,25 @@ Each step is its own small PR, measured on its own. It is merged only if both qu
 - **Excluded.** Stem pairs found only through the holdout diagnosis, such as competitor and competitive, are not added. Adding them would tune against the holdout.
 - **Expected effect.** dark mode, if content supports it.
 
+- **As built (Step 4 PR, pending review).**
+  - **Phrases.** "hand off", "handing off" and "hand-off" search for "handoff".
+  - **Hyphens.** Hyphenated compounds are joined both ways: the index also holds "autosave" for "Auto-save", and a query for "auto-save" searches for "autosave".
+  - **Abbreviations.** "IA" becomes "information architecture". CTA (button) and a11y (accessibility) were already mapped and are unchanged.
+  - **Word form.** "space" maps to "spacing", because "spacing" does not start with "space". It is a one-way mapping, so "padding" queries are unaffected.
+  - **Question words.** "where", "go", "goes" and "put" are stop words, and a word is also dropped when its stem is a stop word ("designs").
+  - **Test.** Every mapping target, and at least one word of every synonym group, must be in the index.
+  - **Dark mode.** Not mapped. No page covers designing a dark theme: the colour cheat sheet does not mention it, and the Figma pages only mention light and dark modes as variables. Mapping "dark" to colour would be a misleading match, so dark mode is treated as a content gap.
+  - **Considered and rejected.**
+    - *A summary-line weight (1.5×).* No benchmark gain, and "line height" fell from 1st to 2nd.
+    - *A disagree/conflict synonym.* "stakeholder disagrees" fell from 4th to 5th.
+    - *Always including the top-scoring result in Best matches.* No gain, and the dropdown lost a pass.
+
 ### Step 5. Index cheat-sheet entry titles
 
 - **What.** Give entries such as "Section spacing" and "Columns" title weight and their own anchors, so a query can land on the entry and not only the sheet.
 - **Cost.** This enlarges the index. The Step 1 budget decides whether it is acceptable.
 - **Expected effect.** how much space between sections and grid columns (supporting Step 2).
+- **Found already in place.** The index already holds cheat-sheet entries with their own titles and anchors (for example "Section spacing: 40–64 px" at `/cheat-sheets/spacing#section-spacing`). No change was needed. "how much space between sections" failed on vocabulary ("space"), not on missing entries, and Step 4 fixes it.
 
 ### Step 6. Unsuccessful searches
 

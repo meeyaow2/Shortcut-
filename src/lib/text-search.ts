@@ -15,13 +15,13 @@ export const STOP_WORDS = new Set([
   "does", "this", "that", "it", "be", "can", "am", "use", "much", "need", "before", "me", "we", "our", "when", "over",
   "up", "best", "example", "examples", "handle", "handles", "tall", "wide", "normal", "device", "devices", "there",
   "moving", "from", "change", "across", "which", "between", "or", "vs", "versus", "i'm", "im", "about", "you", "your",
-  "design", "designing",
+  "design", "designing", "where", "go", "goes", "put",
 ]);
 
 // "design" is only a stop word when other words are present: see queryTerms().
 
 /** One word mapped to the single spelling the sources use. */
-const CANONICAL: Record<string, string> = {
+export const CANONICAL: Record<string, string> = {
   required: "mandatory",
   multilingual: "language",
   website: "web",
@@ -52,7 +52,9 @@ const CANONICAL: Record<string, string> = {
   engineers: "developer",
   engineer: "developer",
   handover: "handoff",
-  "hand-off": "handoff",
+  // "space between sections" is a question about spacing; "spacing" does not start with "space".
+  space: "spacing",
+  spaces: "spacing",
 };
 
 /**
@@ -108,19 +110,50 @@ export function stem(term: string): string {
   return mapped.length > 4 && mapped.endsWith("s") && !mapped.endsWith("ss") ? mapped.slice(0, -1) : mapped;
 }
 
-/** The meaningful words of a query, stemmed. Stop words go unless they are all there is. */
-export function queryTerms(query: string): string[] {
-  const all = words(query).split(" ").filter(Boolean);
-  const kept = all.filter((term) => !STOP_WORDS.has(term));
-  const chosen = kept.length > 0 ? kept : all.filter((term) => term === "design");
-  return [...new Set(chosen.map(stem))];
+/**
+ * Multi-word phrases that the sources write as one word. Applied to queries
+ * only, after hyphens become spaces, so "hand-off", "hand off" and
+ * "handing off" all search for "handoff".
+ */
+const PHRASES: [RegExp, string][] = [
+  [/ hand(?:s|ing|ed)? (?:it |them |designs? )?off\b/g, " handoff"],
+  // Abbreviations whose full form the sources use. CTA and a11y are mapped in CANONICAL and SYNONYM_GROUPS.
+  [/ ia\b/g, " information architecture"],
+];
+
+/**
+ * Hyphenated compounds written as one word: "Auto-save" also indexes as
+ * "autosave", and a query for "auto-save" searches for "autosave", so either
+ * spelling finds both.
+ */
+export function joinedCompounds(text: string): string {
+  return (text.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)+/g) ?? []).map((c) => c.replace(/-/g, "")).join(" ");
 }
 
-/** The word the reader typed for each term of queryTerms(), in the same order, for messages such as "does not mention …". */
+/** The query's words, with hyphenated compounds and known phrases joined, before stop words are removed. */
+function queryWords(query: string): string[] {
+  let text = words(query.replace(/([a-z0-9])-(?=[a-z0-9])/gi, "$1"));
+  for (const [pattern, replacement] of PHRASES) text = text.replace(pattern, replacement);
+  return text.split(" ").filter(Boolean);
+}
+
+const isStop = (word: string) => STOP_WORDS.has(word) || STOP_WORDS.has(stem(word));
+
+/** The words of a query that carry meaning: stop words go unless they are all there is. */
+function meaningfulWords(query: string): string[] {
+  const all = queryWords(query);
+  const kept = all.filter((term) => !isStop(term));
+  return kept.length > 0 ? kept : all.filter((term) => stem(term) === "design");
+}
+
+/** The meaningful words of a query, stemmed. */
+export function queryTerms(query: string): string[] {
+  return [...new Set(meaningfulWords(query).map(stem))];
+}
+
+/** The word the reader typed for each term of queryTerms(), in the same order, for messages such as "does not match …". */
 export function termSources(query: string): string[] {
-  const all = words(query).split(" ").filter(Boolean);
-  const kept = all.filter((term) => !STOP_WORDS.has(term));
-  const chosen = kept.length > 0 ? kept : all.filter((term) => term === "design");
+  const chosen = meaningfulWords(query);
   const seen = new Map<string, string>();
   for (const word of chosen) if (!seen.has(stem(word))) seen.set(stem(word), word);
   return [...seen.values()];
