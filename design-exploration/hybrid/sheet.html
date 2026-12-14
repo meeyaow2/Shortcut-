@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hybrid forms sheet</title>
-<meta name="claude:search" content="Concept preview of Shortcut's Forms cheat sheet as an interactive essay. A sticky chapter index, light serif headings, and wide figures: a step-through anatomy of a form field, a ruler for input height, a label versus placeholder comparison, a state scrubber and a source matrix on marking optional fields.">
+<meta name="claude:search" content="Concept preview of Shortcut's Forms cheat sheet as an illustrated essay: a slim chapter index, a light serif title beside a line drawing of a form with a rabbit, a step-through anatomy figure straight after the introduction, rules with their sources in the margin, and figures for input height, placeholders, field states and a four-source comparison.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="hybrid.css">
 <style>
-.concept-nav{font:400 12.5px var(--mono);color:var(--ink-2);padding:8px var(--gut);display:flex;gap:6px 16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.concept-nav a{color:var(--ink-2)}.concept-nav a[aria-current]{color:var(--ink)}
-.lede{font-size:19px;color:var(--ink-2);margin-top:16px}
-.save{display:inline-flex;align-items:center;gap:7px}
-.save svg{width:12px;height:14px}
-.save[aria-pressed=true]{background:var(--ink);color:var(--canvas)}
+.lede{font-size:19px;color:var(--ink-2);margin-top:14px}
+.save[aria-pressed=true]{box-shadow:inset 0 -1px 0 var(--ink)}
+.save svg{width:11px;height:13px}
 .save[aria-pressed=true] path{fill:currentColor}
-.vp{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.vp .seg{flex-wrap:wrap;border-radius:14px}
-.vpnote{font-size:13.5px;color:var(--ink-3);margin-top:8px}
+.essay h1{margin-top:14px;font-size:clamp(52px,6vw,72px)}
+.ill{grid-row:1/span 3;align-self:end;margin:0}
+.ill svg{width:100%;max-width:250px;height:auto;overflow:visible;display:block}
+.ill figcaption{font:400 11.5px var(--mono);color:var(--ink-3);margin-top:6px}
+@media(max-width:1080px){.ill{grid-row:auto;max-width:220px;margin-top:20px}}
+.figwrap{margin:28px 0 8px}
 .art [data-step]{opacity:0;transform:translateY(8px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .art [data-step].in{opacity:1;transform:none}
 .art [data-step] .lbl{fill:var(--ink-3);font:400 12px var(--mono);transition:fill .3s}
@@ -29,37 +29,40 @@
 .art [data-step].now .lead{stroke:var(--blue)}
 .art [data-step].now .hl{stroke:var(--blue)}
 .art svg{width:100%;max-width:480px;height:auto;overflow:visible}
-.rule-src{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
-.safe{font:400 12.5px var(--mono);color:var(--teal);margin-top:40px}
-.safe+h3{margin-top:6px}
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;border-bottom:1px dashed var(--ink-3);cursor:help}
+.tip[hidden]{display:none}
+.tip{display:block;margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink-2)}
 /* ruler */
-.ruler{padding:26px;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px 28px;align-items:center}
+.ruler{padding:22px 26px 24px;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px 28px;align-items:center}
+.ruler .vprow{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.ruler .vprow>span{font:400 12px var(--mono);color:var(--ink-3)}
 .ruler .f{max-width:400px;border:1.5px solid var(--ink);border-radius:6px;background:var(--canvas);display:flex;align-items:center;padding:0 14px;transition:height .12s}
-.stage{min-height:110px;display:flex;align-items:center}
+.stage{min-height:96px;display:flex;align-items:center}
 .px{font:300 52px/1 var(--serif);letter-spacing:-.03em;text-align:right}
 .px small{font:400 13px var(--mono);color:var(--ink-3);margin-left:4px}
 .scale{position:relative;height:30px;grid-column:1/-1}
 .scale .zone{position:absolute;top:9px;height:12px;background:var(--teal-wash);border-inline:1.5px solid var(--teal);border-radius:2px}
 .scale input{position:absolute;inset:0;width:100%;margin:0;accent-color:var(--ink);background:transparent}
 .scale-l{grid-column:1/-1;display:flex;justify-content:space-between;font:400 11.5px var(--mono);color:var(--ink-3);margin-top:-12px}
-.verdict{grid-column:1/-1;font-size:15px;border-top:1px solid var(--line);padding-top:14px;min-height:2.8em}
+.verdict{grid-column:1/-1;font-size:15px;border-top:1px solid var(--line);padding-top:12px;min-height:2.8em}
 .verdict b{font-weight:600}
 @media(max-width:620px){.ruler{grid-template-columns:minmax(0,1fr);padding:18px}.px{text-align:left}}
-/* label morph */
-.morph{padding:22px 26px 24px}
-.morph .seg{margin-bottom:18px}
-.morph .form{display:grid;gap:16px;max-width:440px}
+/* label morph + states, side by side */
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.pair{grid-template-columns:minmax(0,1fr)}}
+.morph{padding:18px 22px 20px}
+.morph .seg{margin-bottom:12px}
+.morph .form{display:grid;gap:14px}
 .morph label,.morph small{display:block;overflow:hidden;max-height:3em;transition:max-height .45s var(--ease),opacity .3s,margin .45s var(--ease)}
 .morph label{font-weight:600;font-size:15px}
 .morph small{color:var(--ink-2);font-size:13.5px;margin-bottom:5px}
-.morph .box{height:46px;border:1.5px solid var(--ink);border-radius:6px;display:flex;align-items:center;padding:0 12px;background:var(--canvas)}
+.morph .box{height:44px;border:1.5px solid var(--ink);border-radius:6px;display:flex;align-items:center;padding:0 12px;background:var(--canvas)}
 .morph[data-v=before] label,.morph[data-v=before] small{max-height:0;opacity:0;margin:0}
-.morph .say{margin-top:16px;font-size:15px;min-height:1.6em}
+.morph .say{margin-top:14px;font-size:14.5px;min-height:3em}
 .morph[data-v=before] .say{color:var(--terra)}
-/* scrubber */
-.scrub{padding:24px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 36px;align-items:center}
+.scrub{padding:18px 22px 20px;display:flex;flex-direction:column;gap:14px}
 .sfield label{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
-.sfield .box{height:46px;border:1.5px solid var(--ink);border-radius:6px;background:var(--canvas);display:flex;align-items:center;padding:0 12px;position:relative;transition:all .2s}
+.sfield .box{height:44px;border:1.5px solid var(--ink);border-radius:6px;background:var(--canvas);display:flex;align-items:center;padding:0 12px;position:relative;transition:all .2s}
 .sfield .msg{font-size:13.5px;min-height:1.5em;margin-top:6px;font-weight:500}
 .sfield[data-s=empty] .box{color:transparent}
 .sfield[data-s=focus] .box{outline:2px solid var(--blue);outline-offset:3px}
@@ -71,33 +74,31 @@
 .sfield[data-s=success] .box{border-color:var(--teal)}
 .sfield[data-s=success] .msg{color:var(--teal)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.sname{font:300 34px/1 var(--serif);letter-spacing:-.02em}
-.ticks{display:flex;justify-content:space-between;font:400 11px var(--mono);color:var(--ink-3);margin-top:4px}
-@media(max-width:620px){.scrub{grid-template-columns:minmax(0,1fr);padding:18px}}
+.sname{display:flex;justify-content:space-between;align-items:baseline}
+.sname b{font:300 28px/1 var(--serif);letter-spacing:-.02em}
+.sname span{font:400 12px var(--mono);color:var(--ink-3)}
+.scrub input{width:100%;accent-color:var(--ink)}
 /* note */
-.note{margin:34px 0 0;padding:4px 0 4px 20px;border-left:2px solid var(--terra)}
-.note p{font:300 italic 26px/1.3 var(--serif);color:var(--ink);margin:0;letter-spacing:-.01em}
+.note{margin:36px 0 0;padding:0}
+.note p{font:300 italic 30px/1.25 var(--serif);margin:0;letter-spacing:-.015em;max-width:16em}
 .note span{display:block;font:400 12px var(--mono);color:var(--terra);margin-top:8px}
 /* matrix */
 .scroll{overflow-x:auto}
 .mx{border-collapse:collapse;width:100%;min-width:600px;font-size:14.5px}
-.mx th,.mx td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.mx th,.mx td{padding:13px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 .mx thead th{font:500 13px var(--sans);color:var(--ink-3);border-bottom:1px solid var(--line-2)}
 .mx thead th b{display:block;font:400 20px var(--serif);color:var(--ink);letter-spacing:-.01em}
-.mx tbody th{font-weight:500;width:24%}
-.mark{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:700;margin-bottom:6px}
-.y{background:var(--teal-wash);color:var(--teal)}.n{background:light-dark(#f8e5de,#3a221b);color:var(--terra)}.o{background:var(--surface);color:var(--ink-3)}
-.takeaway{background:var(--blush);border-radius:14px;padding:22px 24px;margin-top:18px}
+.mx tbody th{font-weight:500;width:22%}
+.mark{display:inline-block;font:500 13px var(--mono);margin-right:4px}
+.y{color:var(--teal)}.n{color:var(--terra)}.o{color:var(--ink-3)}
+.takeaway{background:var(--blush);border-radius:12px;padding:20px 22px;margin-top:16px}
 .takeaway h4{font:400 21px var(--serif);margin-bottom:6px}
 .takeaway p{color:var(--ink);font-size:16px}
-/* glossary toggletip */
-.term{font:inherit;color:inherit;background:none;border:0;padding:0;border-bottom:1px dashed var(--ink-3);cursor:help}
-.tip{display:block;margin:10px 0 0;padding:12px 14px;background:var(--surface);border-radius:10px;font-size:14.5px;color:var(--ink)}
 /* checklist */
 .qa{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
 .qa li{border-bottom:1px solid var(--line)}
-.qa label{display:flex;gap:14px;align-items:center;padding:13px 2px;cursor:pointer}
-.qa input{appearance:none;width:20px;height:20px;border:1.5px solid var(--ink);border-radius:6px;margin:0;flex:none;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.qa label{display:flex;gap:14px;align-items:center;padding:12px 2px;cursor:pointer}
+.qa input{appearance:none;width:20px;height:20px;border:1.5px solid var(--ink);border-radius:5px;margin:0;flex:none;display:grid;place-items:center;cursor:pointer;transition:background .2s}
 .qa input:checked{background:var(--ink)}
 .qa input:checked::after{content:"";width:9px;height:5px;border-left:2px solid var(--canvas);border-bottom:2px solid var(--canvas);transform:rotate(-45deg) translate(1px,-1px)}
 .qa input:checked+span{color:var(--ink-3)}
@@ -106,37 +107,47 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="concept-nav" aria-label="Concept preview pages"><span>Concept preview · Hybrid</span><a href="index.html">Homepage</a><a href="sheet.html" aria-current="page">Forms cheat sheet</a><a href="compare.html">Modal vs drawer vs page</a></nav>
+<nav class="concept-nav" aria-label="Concept preview pages"><span>Concept preview · Hybrid</span><a href="index.html">Home</a><a href="sheet.html" aria-current="page">Knowledge · Forms</a><a href="compare.html">Comparison · Modal vs drawer</a><a href="tool.html">Tool · Contrast</a><a href="workspace.html">Workspace · Solo Kit</a><span>Search: Ctrl K</span></nav>
 <header class="top">
-  <nav class="pills" aria-label="Main"><a class="pill h" href="/solo-designer/">Workspace</a><a class="pill h" href="/library/" aria-current="page">Library</a><a class="pill h" href="/updates/">Updates</a><a class="pill h" href="/ask/">Ask UX</a></nav>
-  <a class="wordmark h" href="index.html" aria-label="Shortcut home">Shortcut<i aria-hidden="true"></i></a>
-  <div class="right">
+  <nav class="nav" aria-label="Main"><a class="h" href="workspace.html">Workspace</a><a class="h" href="/library/" aria-current="page">Library</a><a class="h" href="/updates/">Updates</a><a class="h" href="/ask/">Ask UX</a></nav>
+  <a class="wordmark h" href="index.html" aria-label="Shortcut home"><svg viewBox="0 0 26 26" aria-hidden="true"><path class="wm-long" d="M4 22 V 4 H 21"/><path class="wm-cut" d="M4 22 L 19.4 6.6"/><circle class="wm-start" cx="4" cy="22" r="2"/><circle class="wm-dot" cx="22" cy="4" r="3.2"/></svg><span>Short<em>cut</em></span></a>
+  <div class="util">
     <div class="seg" role="group" aria-label="Context"><button type="button" class="h" data-ctx="all" aria-pressed="true">All</button><button type="button" class="h" data-ctx="global" aria-pressed="false">Global</button><button type="button" class="h" data-ctx="sg" aria-pressed="false">Singapore</button></div>
-    <a class="pill h" href="/saved/">Saved</a>
-    <button class="btn-dark h" type="button" data-search>Search <kbd>Ctrl K</kbd></button>
+    <a class="h" href="/saved/">Saved</a>
+    <button class="btn-line h" type="button" data-search>Search <kbd>Ctrl K</kbd></button>
   </div>
 </header>
 
-<main id="main" class="band" style="padding-top:clamp(24px,3vw,48px)">
+<main id="main" class="band" style="padding-top:clamp(24px,3vw,44px)">
   <div class="reader">
     <nav class="index" aria-label="On this sheet">
       <a class="back h" href="/cheat-sheets/">← Cheat sheets</a>
       <a class="h" href="#anatomy">Anatomy</a><a class="h" href="#layout">Size and layout</a><a class="h" href="#fields">Fields</a><a class="h" href="#validation">Validation</a><a class="h" href="#submitting">Submitting</a><a class="h" href="#qa">Component QA</a>
     </nav>
-    <article>
-      <div class="col">
-        <div class="meta"><span>14 rules</span><span class="sep"></span><span>Updated 7 Oct 2026</span><span class="sep"></span><span>Links checked 11 Dec 2026</span><span class="sep"></span><button class="pill save h" type="button" id="save" aria-pressed="false"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1 H 11 V 13 L 6 9.5 L 1 13 Z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Save</span></button></div>
-        <h1 style="margin-top:20px">Forms</h1>
-        <p class="lede">Control height, labels, validation, field states and not asking for the same thing twice. Compared across <button class="term h" type="button" aria-expanded="false" aria-controls="tipWcag">WCAG</button>, the Singapore Government's standards, SGDS and GOV.UK.</p>
-        <span class="tip" id="tipWcag" hidden>WCAG is the Web Content Accessibility Guidelines from the W3C. Version 2.2 is the current recommendation; the other three sources build on it.</span>
-        <div class="vp"><div class="seg" role="group" aria-label="Viewport" id="vp"><button type="button" class="h" data-vp="all" aria-pressed="true">All</button><button type="button" class="h" data-vp="mobile" aria-pressed="false">Mobile</button><button type="button" class="h" data-vp="tablet" aria-pressed="false">Tablet</button><button type="button" class="h" data-vp="laptop" aria-pressed="false">Laptop</button><button type="button" class="h" data-vp="desktop" aria-pressed="false">Desktop</button><button type="button" class="h" data-vp="large" aria-pressed="false">Large</button><button type="button" class="h" data-vp="foldable" aria-pressed="false">Foldable</button></div></div>
-        <p class="vpnote">A viewport changes what is emphasised; nothing is hidden. Breakpoints should respond to the content, not to device models.</p>
-      </div>
+    <article class="essay">
+      <div class="meta"><span>Cheat sheet · 14 rules</span><span class="sep"></span><span>Updated 7 Oct 2026</span><span class="sep"></span><span>Links checked 11 Dec 2026</span><span class="sep"></span><button class="tbtn save h" type="button" id="save" aria-pressed="false"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1 H 11 V 13 L 6 9.5 L 1 13 Z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Save</span></button></div>
+      <h1>Forms</h1>
+      <div><p class="lede">Control height, labels, validation, field states and not asking for the same thing twice. Compared across <button class="term h" type="button" aria-expanded="false" aria-controls="tipWcag">WCAG</button>, the Singapore Government's standards, SGDS and GOV.UK.</p>
+        <span class="tip" id="tipWcag" hidden>WCAG is the Web Content Accessibility Guidelines from the W3C. Version 2.2 is the current recommendation; the other three sources build on it.</span></div>
+      <figure class="side ill" style="grid-column:2;margin-top:0" aria-hidden="true">
+        <svg viewBox="0 0 240 250">
+          <ellipse cx="112" cy="242" rx="104" ry="5" fill="url(#hatch)"/>
+          <rect x="150" y="34" width="10" height="200" fill="url(#hatch)"/>
+          <rect x="18" y="28" width="138" height="208" rx="8" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.4"/>
+          <rect x="30" y="44" width="114" height="180" rx="2" fill="light-dark(#fff,#1b1a1f)" stroke="var(--ink)" stroke-width="1"/>
+          <rect x="58" y="16" width="58" height="22" rx="5" fill="var(--canvas)" stroke="var(--ink)" stroke-width="1.4"/><circle cx="87" cy="23" r="3" fill="none" stroke="var(--ink)"/>
+          <g stroke="var(--ink)" stroke-linecap="round" fill="none"><path d="M40 62 H 78" stroke-width="2.4"/><rect x="40" y="68" width="94" height="18" rx="3" stroke-width="1.1"/>
+          <path d="M40 102 H 70" stroke-width="2.4"/><path d="M74 102 H 96" stroke="var(--ink-3)" stroke-width="1.2"/><rect x="40" y="108" width="94" height="18" rx="3" stroke-width="1.1"/><rect x="36.5" y="104.5" width="101" height="25" rx="5" stroke="var(--blue)" stroke-width="1.2"/>
+          <path d="M40 142 H 86" stroke-width="2.4"/><rect x="40" y="148" width="94" height="18" rx="3" stroke="var(--terra)" stroke-width="1.1"/><path d="M41 150 V 164" stroke="var(--terra)" stroke-width="3"/><path d="M40 174 H 112" stroke="var(--terra)" stroke-width="1.4"/></g>
+          <rect x="40" y="192" width="52" height="18" rx="4" fill="var(--ink)"/><path d="M50 201 H 82" stroke="var(--canvas)" stroke-width="1.6" stroke-linecap="round"/>
+          <g transform="translate(234 158) scale(-.82 .82)"><use href="#rabbit" x="-8" y="-32" width="100" height="118"/></g>
+        </svg>
+        <figcaption>Fig. 0 · A form, with its ugly state drawn in.</figcaption>
+      </figure>
 
       <section id="anatomy" aria-labelledby="h-an">
-        <div class="col prose"><h2 id="h-an">Anatomy</h2><p>A field is five parts. Most form problems come from leaving one of them out, so build it up one part at a time.</p></div>
-        <div class="wide">
-          <p class="fig-label">Fig. 1 · Anatomy of a form field</p>
+        <div class="figwrap span">
+          <p class="fig-label" id="h-an">Fig. 1 · Anatomy of a form field. Step through it before you read the rules.</p>
           <div class="fig stepper" id="anat">
             <div class="txt"><span class="k"></span><h4></h4><p></p><div class="ctl"><span></span><div><button class="round h" type="button" aria-label="Previous part">←</button> <button class="round h" type="button" aria-label="Next part">→</button></div></div></div>
             <div class="art" aria-hidden="true">
@@ -153,16 +164,13 @@
       </section>
 
       <section id="layout" aria-labelledby="h-l">
-        <div class="col prose">
-          <h2 id="h-l">Size and layout</h2>
-          <p class="safe">Safe starting point · <span id="safe">40–48 px</span></p>
-          <h3>Input height</h3>
-          <p>Text fields, selects and buttons in the same form should share one height. It depends on touch or pointer, density and how many fields share the screen. A starting point, not a correct value.</p>
-          <p class="rule-src"><span class="chip">Common practice</span><span class="chip">Shortcut editorial</span><span class="chip">32–36 compact · 40–48 standard</span></p>
-        </div>
-        <div class="wide">
-          <p class="fig-label">Fig. 2 · Try a height</p>
+        <h2 id="h-l">Size and layout</h2>
+        <div class="rule"><h3>Input height</h3><p>Text fields, selects and buttons in the same form should share one height. It depends on touch or pointer, density and how many fields share the screen. <b style="color:var(--ink);font-weight:500">Safe starting point: <span id="safe">40–48 px</span>.</b></p></div>
+        <aside class="side"><span class="src">Common practice</span><span class="src">Shortcut editorial</span><p>32–36 compact · 40–48 standard</p></aside>
+        <div class="figwrap span">
+          <p class="fig-label">Fig. 2 · Try a height on a device</p>
           <div class="fig ruler">
+            <div class="vprow"><span>Viewport</span><div class="seg" role="group" aria-label="Viewport" id="vp"><button type="button" class="h" data-vp="all" aria-pressed="true">All</button><button type="button" class="h" data-vp="mobile" aria-pressed="false">Mobile</button><button type="button" class="h" data-vp="tablet" aria-pressed="false">Tablet</button><button type="button" class="h" data-vp="laptop" aria-pressed="false">Laptop</button><button type="button" class="h" data-vp="desktop" aria-pressed="false">Desktop</button><button type="button" class="h" data-vp="large" aria-pressed="false">Large</button><button type="button" class="h" data-vp="foldable" aria-pressed="false">Foldable</button></div></div>
             <div class="stage"><div class="f" id="f" style="height:44px">Postal code</div></div>
             <p class="px" aria-hidden="true"><span id="pxv">44</span><small>px</small></p>
             <div class="scale"><span class="zone" id="zone"></span><input id="hr" type="range" min="28" max="64" value="44" aria-label="Input height in pixels" aria-describedby="verdict"></div>
@@ -170,86 +178,71 @@
             <p class="verdict" id="verdict" aria-live="polite"></p>
           </div>
         </div>
-        <div class="col prose">
-          <p class="safe">Safe starting point · label above the field</p>
-          <h3>Labels, help and spacing</h3>
-          <p>Labels above fields, help text under the label or field, errors at the field. One column unless fields are short and clearly paired.</p>
-          <p class="rule-src"><span class="chip">4–8 px label to field</span><span class="chip">16–24 px between fields</span><span class="chip">32 px+ between groups</span></p>
+        <div class="rule"><h3>Labels, help and spacing</h3><p>Labels above fields, help text under the label or field, errors at the field. One column unless fields are short and clearly paired. A viewport changes what is emphasised, not the rule: breakpoints should respond to the content, not to device models.</p></div>
+        <aside class="side"><p>4–8 px label to field<br>16–24 px between fields<br>32 px+ between groups</p></aside>
+        <div class="figwrap span pair">
+          <div><p class="fig-label">Fig. 3 · What a placeholder loses</p>
+            <div class="fig morph" id="morph" data-v="before">
+              <div class="seg" role="group" aria-label="Compare"><button type="button" class="h" data-v="before" aria-pressed="true">Placeholder as label</button><button type="button" class="h" data-v="after" aria-pressed="false">Label above</button></div>
+              <div class="form" aria-hidden="true"><div><label>Full name</label><div class="box">Tan Mei Ling</div></div><div><label>Postal code</label><small>6 digits, for example 238801</small><div class="box">2388</div></div></div>
+              <p class="say" id="say" aria-live="polite"></p>
+            </div></div>
+          <div><p class="fig-label">Fig. 4 · Eight states of one field</p>
+            <div class="fig scrub">
+              <div class="sname"><b id="sName">Empty</b><span id="sNum">1 / 8</span></div>
+              <input id="sR" type="range" min="0" max="7" value="0" aria-label="Field state">
+              <div class="sfield" id="sf" data-s="empty"><label>Postal code</label><div class="box">238801</div><p class="msg" id="sfMsg"></p></div>
+            </div></div>
         </div>
-        <div class="wide">
-          <p class="fig-label">Fig. 3 · What a placeholder loses</p>
-          <div class="fig morph" id="morph" data-v="before">
-            <div class="seg" role="group" aria-label="Compare"><button type="button" class="h" data-v="before" aria-pressed="true">Placeholder as label</button><button type="button" class="h" data-v="after" aria-pressed="false">Label above</button></div>
-            <div class="form" aria-hidden="true"><div><label>Full name</label><div class="box">Tan Mei Ling</div></div><div><label>Postal code</label><small>6 digits, for example 238801</small><div class="box">2388</div></div></div>
-            <p class="say" id="say" aria-live="polite"></p>
-          </div>
-        </div>
-        <div class="col prose">
-          <h3>Design every field state</h3>
-          <p>A field is not one design. Draw empty, filled, focused, error, disabled, read-only, loading and success before calling it done.</p>
-        </div>
-        <div class="wide">
-          <p class="fig-label">Fig. 4 · Eight states of one field</p>
-          <div class="fig scrub">
-            <div class="sfield" id="sf" data-s="empty"><label>Postal code</label><div class="box">238801</div><p class="msg" id="sfMsg"></p></div>
-            <div><p class="sname" id="sName">Empty</p><input id="sR" type="range" min="0" max="7" value="0" aria-label="Field state" style="width:100%;margin-top:14px;accent-color:var(--ink)"><div class="ticks" aria-hidden="true"><span>empty</span><span>focus</span><span>disabled</span><span>loading</span><span>success</span></div></div>
-          </div>
-        </div>
-        <div class="col"><figure class="note"><p>“Design the ugly states too.”</p><span>Senior designer note</span></figure></div>
+        <figure class="note"><p>“Design the ugly states too.”</p><span>Senior designer note</span></figure>
       </section>
 
       <section id="fields" aria-labelledby="h-f">
-        <div class="col prose">
-          <h2 id="h-f">Fields</h2>
-          <h3>Labels or instructions</h3>
-          <p>Provide labels or instructions whenever content requires user input.</p>
-          <p class="rule-src"><a class="chip h" href="https://www.w3.org/TR/WCAG22/#labels-or-instructions">WCAG 2.2 · SC 3.3.2</a><span class="chip">Formal standard</span></p>
-          <h3>Mandatory and optional fields</h3>
-          <p>Every source wants the status of a field to be clear. They differ on how to show it, and on how much weight their advice carries.</p>
-        </div>
-        <div class="wide">
+        <h2 id="h-f">Fields</h2>
+        <div class="rule"><h3>Labels or instructions</h3><p>Provide labels or instructions whenever content requires user input.</p></div>
+        <aside class="side"><a class="src h" href="https://www.w3.org/TR/WCAG22/#labels-or-instructions">WCAG 2.2 · SC 3.3.2</a><p>Formal standard</p></aside>
+        <div class="rule"><h3>Mandatory and optional fields</h3><p>Every source wants the status of a field to be clear. They differ on how to show it, and on how much weight their advice carries.</p></div>
+        <aside class="side"><p>Four sources, compared below. Use the Global / Singapore switch in the header to dim the ones that don't apply.</p></aside>
+        <div class="figwrap span">
           <p class="fig-label">Fig. 5 · Four sources, one question</p>
           <div class="fig"><div class="scroll"><table class="mx">
             <thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col" data-region="global"><b>GOV.UK</b>Design system</th><th scope="col" data-region="global"><b>WCAG</b>Formal standard</th><th scope="col" data-region="sg"><b>SG Gov</b>Requirement, BD-7</th><th scope="col" data-region="sg"><b>SGDS</b>Design system</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Asterisks on mandatory fields</th><td data-region="global"><span class="mark n" aria-hidden="true">✕</span><br>Never mark mandatory fields with asterisks</td><td data-region="global"><span class="mark o" aria-hidden="true">–</span><br>Does not prescribe how</td><td data-region="sg"><span class="mark y" aria-hidden="true">✓</span><br>Recommends asterisks for mandatory fields</td><td data-region="sg"><span class="mark o" aria-hidden="true">–</span><br>Component has a required state</td></tr>
-              <tr><th scope="row">“Optional” in words</th><td data-region="global"><span class="mark y" aria-hidden="true">✓</span><br>Add (optional) to optional labels</td><td data-region="global"><span class="mark o" aria-hidden="true">–</span><br>Labels or instructions are provided</td><td data-region="sg"><span class="mark y" aria-hidden="true">✓</span><br>When most fields are mandatory</td><td data-region="sg"><span class="mark o" aria-hidden="true">–</span><br>Mark required when the form cannot be completed without it</td></tr>
+              <tr><th scope="row">Asterisks on mandatory fields</th><td data-region="global"><span class="mark n" aria-hidden="true">✕</span>Never mark mandatory fields with asterisks</td><td data-region="global"><span class="mark o" aria-hidden="true">–</span>Does not prescribe how</td><td data-region="sg"><span class="mark y" aria-hidden="true">✓</span>Recommends asterisks for mandatory fields</td><td data-region="sg"><span class="mark o" aria-hidden="true">–</span>Component has a required state</td></tr>
+              <tr><th scope="row">“Optional” in words</th><td data-region="global"><span class="mark y" aria-hidden="true">✓</span>Add (optional) to optional labels</td><td data-region="global"><span class="mark o" aria-hidden="true">–</span>Labels or instructions are provided</td><td data-region="sg"><span class="mark y" aria-hidden="true">✓</span>When most fields are mandatory</td><td data-region="sg"><span class="mark o" aria-hidden="true">–</span>Mark required when the form cannot be completed without it</td></tr>
             </tbody>
           </table></div></div>
           <div class="takeaway"><h4>Shortcut takeaway</h4><p>The sources disagree on asterisks: Singapore's control recommends them, GOV.UK rules them out. All agree people must be able to tell which fields can be skipped. Marking optional fields in words satisfies all four when most fields are required. On a Singapore government service, BD-7 is the one that binds.</p></div>
         </div>
-        <div class="col prose">
-          <h3>Input purpose is machine-readable</h3>
-          <p>Fields that collect information about the user must expose their purpose programmatically, so browsers can autofill them.</p>
-          <p class="rule-src"><a class="chip h" href="https://www.w3.org/TR/WCAG22/#identify-input-purpose">WCAG 2.2 · SC 1.3.5</a></p>
-          <h3>Do not ask twice</h3>
-          <p>Information the user has already entered in the same process is either auto-populated or available to select, unless re-entering it is essential or needed for security.</p>
-          <p class="rule-src"><a class="chip h" href="https://www.w3.org/TR/WCAG22/#redundant-entry">WCAG 2.2 · SC 3.3.7</a></p>
-        </div>
+        <div class="rule"><h3>Input purpose is machine-readable</h3><p>Fields that collect information about the user must expose their purpose programmatically, so browsers can autofill them.</p></div>
+        <aside class="side"><a class="src h" href="https://www.w3.org/TR/WCAG22/#identify-input-purpose">WCAG 2.2 · SC 1.3.5</a></aside>
+        <div class="rule"><h3>Do not ask twice</h3><p>Information the user has already entered in the same process is either auto-populated or available to select, unless re-entering it is essential or needed for security.</p></div>
+        <aside class="side"><a class="src h" href="https://www.w3.org/TR/WCAG22/#redundant-entry">WCAG 2.2 · SC 3.3.7</a></aside>
       </section>
 
       <section id="validation" aria-labelledby="h-v">
-        <div class="col prose">
-          <h2 id="h-v">Validation</h2>
-          <h3>Say which field is wrong, in text</h3><p>When an input error is detected automatically, identify the item in error and describe the error to the user in text.</p><p class="rule-src"><a class="chip h" href="https://www.w3.org/TR/WCAG22/#error-identification">WCAG 2.2 · SC 3.3.1</a></p>
-          <h3>Suggest the fix</h3><p>If an input error is detected and a correction is known, provide the suggestion to the user.</p><p class="rule-src"><a class="chip h" href="https://www.w3.org/TR/WCAG22/#error-suggestion">WCAG 2.2 · SC 3.3.3</a></p>
-          <div data-region="global"><h3>Show the message next to the field</h3><p>GOV.UK puts the error message after the question and hint text, in red, with a red border connecting it to the question. Do not clear any fields: keep both passing and failing answers.</p><p class="rule-src"><a class="chip h" href="https://design-system.service.gov.uk/components/error-message/">GOV.UK · Error message</a></p></div>
-          <div data-region="global"><h3>Summarise errors at the top</h3><p>GOV.UK always shows an error summary when there is a validation error, even if there is only one. It sits above the h1, links each error to its field, receives keyboard focus, and the page title is prefixed with “Error: ”.</p><p class="rule-src"><a class="chip h" href="https://design-system.service.gov.uk/components/error-summary/">GOV.UK · Error summary</a></p></div>
-        </div>
+        <h2 id="h-v">Validation</h2>
+        <div class="rule"><h3>Say which field is wrong, in text</h3><p>When an input error is detected automatically, identify the item in error and describe the error to the user in text.</p></div>
+        <aside class="side"><a class="src h" href="https://www.w3.org/TR/WCAG22/#error-identification">WCAG 2.2 · SC 3.3.1</a></aside>
+        <div class="rule"><h3>Suggest the fix</h3><p>If an input error is detected and a correction is known, provide the suggestion to the user.</p></div>
+        <aside class="side"><a class="src h" href="https://www.w3.org/TR/WCAG22/#error-suggestion">WCAG 2.2 · SC 3.3.3</a></aside>
+        <div class="rule" data-region="global"><h3>Show the message next to the field</h3><p>GOV.UK puts the error message after the question and hint text, in red, with a red border connecting it to the question. Do not clear any fields: keep both passing and failing answers.</p></div>
+        <aside class="side" data-region="global"><a class="src h" href="https://design-system.service.gov.uk/components/error-message/">GOV.UK · Error message</a></aside>
+        <div class="rule" data-region="global"><h3>Summarise errors at the top</h3><p>GOV.UK always shows an error summary when there is a validation error, even if there is only one. It sits above the h1, links each error to its field, receives keyboard focus, and the page title is prefixed with “Error: ”.</p></div>
+        <aside class="side" data-region="global"><a class="src h" href="https://design-system.service.gov.uk/components/error-summary/">GOV.UK · Error summary</a></aside>
       </section>
 
       <section id="submitting" aria-labelledby="h-s">
-        <div class="col prose">
-          <h2 id="h-s">Submitting</h2>
-          <h3>High-stakes submissions can be undone, checked or confirmed</h3><p>For legal commitments, financial transactions and changes to user data, at least one must be true. The submission is reversible, the data is checked and can be corrected, or the user can review and confirm before finalising.</p><p class="rule-src"><a class="chip h" href="https://www.w3.org/TR/WCAG22/#error-prevention-legal-financial-data">WCAG 2.2 · SC 3.3.4</a></p>
-          <h3>Accessible authentication</h3><p>No step of signing in may require a cognitive function test, such as remembering a password or solving a puzzle, unless there is another method or a mechanism to help, such as allowing password managers and paste.</p><p class="rule-src"><a class="chip h" href="https://www.w3.org/TR/WCAG22/#accessible-authentication-minimum">WCAG 2.2 · SC 3.3.8</a></p>
-        </div>
+        <h2 id="h-s">Submitting</h2>
+        <div class="rule"><h3>High-stakes submissions can be undone, checked or confirmed</h3><p>For legal commitments, financial transactions and changes to user data, at least one must be true. The submission is reversible, the data is checked and can be corrected, or the user can review and confirm before finalising.</p></div>
+        <aside class="side"><a class="src h" href="https://www.w3.org/TR/WCAG22/#error-prevention-legal-financial-data">WCAG 2.2 · SC 3.3.4</a></aside>
+        <div class="rule"><h3>Accessible authentication</h3><p>No step of signing in may require a cognitive function test, such as remembering a password or solving a puzzle, unless there is another method or a mechanism to help, such as allowing password managers and paste.</p></div>
+        <aside class="side"><a class="src h" href="https://www.w3.org/TR/WCAG22/#accessible-authentication-minimum">WCAG 2.2 · SC 3.3.8</a></aside>
       </section>
 
       <section id="qa" aria-labelledby="h-q">
-        <div class="col prose">
-          <h2 id="h-q">Component QA</h2>
-          <p>Before handoff. Your ticks stay in this browser.</p>
+        <h2 id="h-q">Component QA</h2>
+        <div class="rule" style="margin-top:12px"><p style="margin-top:0">Before handoff. Your ticks stay in this browser.</p>
           <ul class="qa" id="qaList">
             <li><label><input type="checkbox" data-k="0"><span>Every field has a visible label</span></label></li>
             <li><label><input type="checkbox" data-k="1"><span>Required or optional is shown the same way throughout</span></label></li>
@@ -258,21 +251,21 @@
             <li><label><input type="checkbox" data-k="4"><span>The whole form works by keyboard</span></label></li>
             <li><label><input type="checkbox" data-k="5"><span>Fields and buttons share one height</span></label></li>
           </ul>
-          <p class="count" id="count" aria-live="polite"></p>
-          <p style="margin-top:18px">Edge cases worth drawing: very long label, long translated error, pasted value with spaces, autofill styling, a form abandoned halfway.</p>
-        </div>
+          <p class="count" id="count" aria-live="polite"></p></div>
+        <aside class="side" style="margin-top:12px"><p>Edge cases worth drawing: very long label, long translated error, pasted value with spaces, autofill styling, a form abandoned halfway.</p></aside>
       </section>
     </article>
   </div>
 </main>
 <footer class="foot"><div class="wrap">
-  <div><p class="big">Shortcut<span style="color:var(--dot)">.</span></p><p class="muted" style="margin-top:10px;max-width:22em">Practical UI/UX guidance. No account, no tracking.</p></div>
-  <div><h4>Workspace</h4><ul><li><a href="/solo-designer/">Solo Designer Kit</a></li><li><a href="/review/">Design Review</a></li><li><a href="/tools/">Tools</a></li></ul></div>
-  <div><h4>Library</h4><ul><li><a href="/cheat-sheets/">Cheat Sheets</a></li><li><a href="/patterns/">Patterns</a></li><li><a href="/singapore/">Singapore</a></li></ul></div>
-  <div><h4>About</h4><ul><li><a href="/about/">About Shortcut</a></li><li><a href="/updates/">Updates</a></li></ul></div>
-  <p class="small"><span>Concept preview. Content is the live Forms sheet, abridged.</span><span>Links and search open the live site.</span></p>
+  <div><a class="wordmark h" href="index.html" aria-label="Shortcut home"><svg viewBox="0 0 26 26" aria-hidden="true"><path class="wm-long" d="M4 22 V 4 H 21"/><path class="wm-cut" d="M4 22 L 19.4 6.6"/><circle class="wm-start" cx="4" cy="22" r="2"/><circle class="wm-dot" cx="22" cy="4" r="3.2"/></svg><span>Short<em>cut</em></span></a><p class="muted" style="margin-top:14px;max-width:22em">Practical UI/UX guidance. No account, no tracking.</p></div>
+  <div><h4>Workspace</h4><ul><li><a href="workspace.html">Solo Designer Kit</a></li><li><a href="/review/">Design Review</a></li><li><a href="/tools/">Tools</a></li><li><a href="/templates/">Templates</a></li></ul></div>
+  <div><h4>Library</h4><ul><li><a href="/cheat-sheets/">Cheat Sheets</a></li><li><a href="/patterns/">Patterns</a></li><li><a href="/systems/">Design systems</a></li><li><a href="/singapore/">Singapore</a></li></ul></div>
+  <div><h4>About</h4><ul><li><a href="/about/">About Shortcut</a></li><li><a href="/updates/">Updates</a></li><li><a href="/ask/">Ask UX</a></li></ul></div>
+  <p class="small"><span>Concept preview. Content is the live Forms sheet, abridged.</span><span>Links and full search open the live site.</span></p>
 </div></footer>
 <script src="hybrid.js"></script>
+
 <script>
 {
   const { stepper, store } = window.__hy;
@@ -283,11 +276,8 @@
     { kicker: "Part 4 · marker", title: "Say which fields can be skipped", text: "Show required or optional the same way throughout. Words work across GOV.UK and Singapore guidance." },
     { kicker: "Part 5 · error", title: "The error, at the field, in words", text: "Say what is wrong and how to fix it, next to the field. Keep what people typed." },
   ]);
-
-  // glossary toggletip
   document.querySelectorAll(".term").forEach((t) => t.addEventListener("click", () => { const tip = document.getElementById(t.getAttribute("aria-controls")); const open = t.getAttribute("aria-expanded") !== "true"; t.setAttribute("aria-expanded", String(open)); tip.hidden = !open; }));
 
-  // viewport + ruler
   const ranges = { all: [40, 48], mobile: [44, 48], tablet: [44, 48], laptop: [40, 48], desktop: [40, 48], large: [40, 48], foldable: [44, 48] };
   let vp = "all";
   const hr = document.getElementById("hr"), f = document.getElementById("f"), pxv = document.getElementById("pxv"), zone = document.getElementById("zone"), ver = document.getElementById("verdict");
@@ -296,25 +286,22 @@
     const h = +hr.value, [lo, hi] = ranges[vp], where = vp === "all" ? "" : ` on ${vp}`;
     f.style.height = h + "px"; pxv.textContent = h;
     zone.style.left = pos(lo) + "%"; zone.style.width = (pos(hi) - pos(lo)) + "%";
-    document.getElementById("safe").textContent = `${lo}–${hi} px`;
+    document.getElementById("safe").textContent = `${lo}–${hi} px${where}`;
     ver.innerHTML = h < 32 ? `<b>${h} px is very tight.</b> Hard to tap, and hard to read when zoomed.` : h < lo ? `<b>${h} px is compact.</b> Can suit dense desktop tools used with a mouse; too small for touch${where}.` : h <= hi ? `<b>${h} px is inside the safe range${where}.</b> Match your buttons to it.` : `<b>${h} px is larger than usual.</b> Fine for touch-first audiences; check how many fields still fit on screen.`;
   };
   hr.addEventListener("input", upd);
   document.querySelectorAll("#vp button").forEach((b) => b.addEventListener("click", () => { vp = b.dataset.vp; document.querySelectorAll("#vp button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); upd(); }));
   upd();
 
-  // placeholder vs label
   const morph = document.getElementById("morph"), say = document.getElementById("say");
   const setV = (v) => { morph.dataset.v = v; morph.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v))); say.textContent = v === "before" ? "Filled in, and now nothing says what either field is." : "Still labelled once filled, and the hint says which format to use."; };
   morph.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => setV(b.dataset.v))); setV("before");
 
-  // states
   const S = [["empty", "Empty", ""], ["filled", "Filled", ""], ["focus", "Focus", ""], ["error", "Error", "Enter 6 digits, for example 238801"], ["disabled", "Disabled", ""], ["read-only", "Read-only", ""], ["loading", "Loading", "Checking…"], ["success", "Success", "Looks right"]];
   const sf = document.getElementById("sf"), sR = document.getElementById("sR");
-  const showS = () => { const [k, n, m] = S[+sR.value]; sf.dataset.s = k; document.getElementById("sName").textContent = n; document.getElementById("sfMsg").textContent = m; sf.querySelector(".box").textContent = k === "error" ? "2388" : "238801"; sR.setAttribute("aria-valuetext", n); };
+  const showS = () => { const i = +sR.value, [k, n, m] = S[i]; sf.dataset.s = k; document.getElementById("sName").textContent = n; document.getElementById("sNum").textContent = `${i + 1} / 8`; document.getElementById("sfMsg").textContent = m; sf.querySelector(".box").textContent = k === "error" ? "2388" : "238801"; sR.setAttribute("aria-valuetext", n); };
   sR.addEventListener("input", showS); showS();
 
-  // save + QA (this browser only)
   const save = document.getElementById("save");
   const setSave = (on) => { save.setAttribute("aria-pressed", String(on)); save.querySelector("span").textContent = on ? "Saved" : "Save"; };
   setSave(store.get("hy-saved-forms") === "1");

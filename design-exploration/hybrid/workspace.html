@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hybrid solo workspace</title>
+<meta name="claude:search" content="Concept preview of Shortcut's Solo Designer Kit as an organised workspace: an editable project name, project type and overall progress across the top, a stage list with per-stage progress, and a checklist of tasks with why each matters, saved in the browser.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hybrid.css">
+<style>
+.ws{max-width:1240px;margin:0 auto}
+.ws-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 32px;align-items:end;padding-bottom:18px;border-bottom:1px solid var(--line-2)}
+.ws-bar .crumb{font:400 12.5px var(--mono);color:var(--ink-3);margin-bottom:6px}
+.ws-bar .crumb a{color:var(--ink-2)}
+.pname{font:500 26px/1.2 var(--sans);letter-spacing:-.02em;border:1px solid transparent;border-radius:6px;background:none;color:var(--ink);padding:2px 6px;margin-left:-7px;width:100%;max-width:520px}
+.pname:hover{border-color:var(--line-2)}
+.pname:focus{border-color:var(--blue);outline:none}
+.ws-meta{display:flex;gap:18px;align-items:end;flex-wrap:wrap}
+.ws-meta label{display:block;font:400 12px var(--mono);color:var(--ink-3);margin-bottom:4px}
+.ws-meta select{font:500 14px var(--sans);height:36px;border:1px solid var(--line-2);border-radius:6px;background:var(--canvas);color:var(--ink);padding:0 8px}
+.prog{min-width:200px}
+.prog b{font:500 14px var(--sans)}
+.prog .track{height:4px;background:var(--surface-2);border-radius:2px;margin-top:6px;overflow:hidden}
+.prog .track i{display:block;height:100%;background:var(--ink);transition:width .4s var(--ease)}
+.hint2{font-size:13.5px;color:var(--ink-3);grid-column:1/-1}
+@media(max-width:760px){.ws-bar{grid-template-columns:minmax(0,1fr)}}
+.ws-body{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 40px;margin-top:22px}
+.stages{list-style:none;margin:0;padding:0;position:sticky;top:16px;align-self:start}
+.stages button{width:100%;display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:2px 10px;align-items:center;text-align:left;background:none;border:0;border-radius:6px;padding:9px 8px;font:500 14.5px var(--sans);color:var(--ink-2);cursor:pointer}
+.stages button:hover{background:var(--surface)}
+.stages button[aria-current=step]{background:var(--surface);color:var(--ink)}
+.stages i{font:400 11px var(--mono);font-style:normal;color:var(--ink-3)}
+.stages small{font:400 12px var(--mono);color:var(--ink-3)}
+.stages .bar{grid-column:2/-1;height:2px;background:var(--line);border-radius:1px;overflow:hidden}
+.stages .bar span{display:block;height:100%;background:var(--ink-2)}
+.stages .done i::before{content:"✓";color:var(--teal)}
+.stages .done i span{display:none}
+@media(max-width:820px){.ws-body{grid-template-columns:minmax(0,1fr)}.stages{position:static;display:flex;overflow-x:auto;gap:4px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:16px}.stages li{flex:none}.stages button{grid-template-columns:auto auto;padding:8px 10px}.stages .bar{display:none}}
+.st-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+.st-head h2{font:500 20px var(--sans);letter-spacing:-.015em}
+.st-head span{font:400 12.5px var(--mono);color:var(--ink-3)}
+.st-purpose{color:var(--ink-2);margin-top:4px}
+.tasks{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+.tasks>li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tasks input{appearance:none;width:18px;height:18px;border:1.5px solid var(--ink);border-radius:4px;margin:3px 0 0;cursor:pointer;display:grid;place-items:center}
+.tasks input:checked{background:var(--ink)}
+.tasks input:checked::after{content:"";width:8px;height:4px;border-left:2px solid var(--canvas);border-bottom:2px solid var(--canvas);transform:rotate(-45deg) translate(1px,-1px)}
+.tasks label{font-size:15.5px;cursor:pointer}
+.tasks li.is-done label{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--line-2)}
+.tasks .opt{font:400 11px var(--mono);color:var(--ink-3);border:1px solid var(--line-2);border-radius:3px;padding:0 4px;margin-left:6px;vertical-align:2px}
+.tasks details{grid-column:2;margin-top:4px}
+.tasks summary{font-size:13.5px;color:var(--ink-3);cursor:pointer;width:max-content}
+.tasks summary:hover{color:var(--ink)}
+.tasks details p{font-size:14.5px;color:var(--ink-2);margin-top:6px;max-width:44em}
+.tasks details a{font-size:14px;display:inline-block;margin-top:6px}
+.next{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
+.empty{padding:24px 0;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="concept-nav" aria-label="Concept preview pages"><span>Concept preview · Hybrid</span><a href="index.html">Home</a><a href="sheet.html">Knowledge · Forms</a><a href="compare.html">Comparison · Modal vs drawer</a><a href="tool.html">Tool · Contrast</a><a href="workspace.html" aria-current="page">Workspace · Solo Kit</a><span>Search: Ctrl K</span></nav>
+<header class="top">
+  <nav class="nav" aria-label="Main"><a class="h" href="workspace.html" aria-current="page">Workspace</a><a class="h" href="/library/">Library</a><a class="h" href="/updates/">Updates</a><a class="h" href="/ask/">Ask UX</a></nav>
+  <a class="wordmark h" href="index.html" aria-label="Shortcut home"><svg viewBox="0 0 26 26" aria-hidden="true"><path class="wm-long" d="M4 22 V 4 H 21"/><path class="wm-cut" d="M4 22 L 19.4 6.6"/><circle class="wm-start" cx="4" cy="22" r="2"/><circle class="wm-dot" cx="22" cy="4" r="3.2"/></svg><span>Short<em>cut</em></span></a>
+  <div class="util">
+    <div class="seg" role="group" aria-label="Context"><button type="button" class="h" data-ctx="all" aria-pressed="true">All</button><button type="button" class="h" data-ctx="global" aria-pressed="false">Global</button><button type="button" class="h" data-ctx="sg" aria-pressed="false">Singapore</button></div>
+    <a class="h" href="/saved/">Saved</a>
+    <button class="btn-line h" type="button" data-search>Search <kbd>Ctrl K</kbd></button>
+  </div>
+</header>
+
+<main id="main" class="band" style="padding-top:clamp(20px,3vw,36px)">
+  <div class="ws">
+    <div class="ws-bar">
+      <div><p class="crumb"><a href="/solo-designer/">Solo Designer Kit</a> / project</p><label class="sr" for="pname">Project name</label><input class="pname" id="pname" value="Clinic booking redesign" autocomplete="off"></div>
+      <div class="ws-meta">
+        <div><label for="ptype">Project type</label><select id="ptype"></select></div>
+        <div class="prog" aria-live="polite"><label>Progress</label><b id="pTxt"></b><div class="track"><i id="pBar"></i></div></div>
+      </div>
+      <p class="hint2" id="pHint"></p>
+    </div>
+    <div class="ws-body">
+      <ol class="stages" id="stages" aria-label="Stages"></ol>
+      <section aria-labelledby="stTitle">
+        <div class="st-head"><h2 id="stTitle" tabindex="-1"></h2><span id="stCount"></span></div>
+        <p class="st-purpose" id="stPurpose"></p>
+        <ul class="tasks" id="tasks"></ul>
+        <div class="next"><button class="tbtn h" type="button" id="prevSt"></button><button class="tbtn h" type="button" id="nextSt"></button></div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div><a class="wordmark h" href="index.html" aria-label="Shortcut home"><svg viewBox="0 0 26 26" aria-hidden="true"><path class="wm-long" d="M4 22 V 4 H 21"/><path class="wm-cut" d="M4 22 L 19.4 6.6"/><circle class="wm-start" cx="4" cy="22" r="2"/><circle class="wm-dot" cx="22" cy="4" r="3.2"/></svg><span>Short<em>cut</em></span></a><p class="muted" style="margin-top:14px;max-width:22em">Practical UI/UX guidance. No account, no tracking.</p></div>
+  <div><h4>Workspace</h4><ul><li><a href="workspace.html">Solo Designer Kit</a></li><li><a href="/review/">Design Review</a></li><li><a href="/tools/">Tools</a></li><li><a href="/templates/">Templates</a></li></ul></div>
+  <div><h4>Library</h4><ul><li><a href="/cheat-sheets/">Cheat Sheets</a></li><li><a href="/patterns/">Patterns</a></li><li><a href="/systems/">Design systems</a></li><li><a href="/singapore/">Singapore</a></li></ul></div>
+  <div><h4>About</h4><ul><li><a href="/about/">About Shortcut</a></li><li><a href="/updates/">Updates</a></li><li><a href="/ask/">Ask UX</a></li></ul></div>
+  <p class="small"><span>Concept preview. One project, saved in this browser. The live kit has more.</span><span>Links and full search open the live site.</span></p>
+</div></footer>
+<script src="hybrid.js"></script>
+
+<script id="kit" type="application/json">{"stages":[{"id":"discovery","title":"Discovery","purpose":"Understand the problem, the people and the constraints before choosing a solution."},{"id":"research","title":"Research","purpose":"Fill the gaps that would change what you design."},{"id":"design","title":"Design","purpose":"Explore, decide and detail, including the states nobody asks for."},{"id":"validation","title":"Validation","purpose":"Find the problems before your users do."},{"id":"handoff","title":"Handoff","purpose":"Give engineering everything they would otherwise have to guess."},{"id":"post-launch","title":"Post-launch","purpose":"Check what shipped, and learn from how it is used."}],"projectTypes":[{"id":"new-product","label":"New product","hint":"Nothing exists yet. Every stage applies."},{"id":"feature","label":"Feature enhancement","hint":"Adding to a live product. Lighter discovery, careful consistency."},{"id":"redesign","label":"Product redesign","hint":"Replacing something people already use. Learn what works before changing it."},{"id":"poc","label":"Proof of concept","hint":"Testing whether an idea is worth building. Fast, with explicit shortcuts."},{"id":"design-system","label":"Design system","hint":"Building components and tokens other people will use."},{"id":"website","label":"Website or landing page","hint":"Content-led pages. Messaging, structure and performance matter most."},{"id":"audit","label":"Design audit","hint":"Reviewing something that exists and recommending changes."},{"id":"custom","label":"Custom project","hint":"Every task shown. Mark what does not apply."}],"tasks":[{"id":"problem","s":"discovery","t":"Write the problem in one or two sentences, without a solution in it","w":"A problem statement that names a solution (\"we need a dashboard\") closes off better options before you have looked.","l":{"href":"/in-practice/vague-requirements","label":"Receiving vague requirements"}},{"id":"users","s":"discovery","t":"Name the target users and the situation they are in","w":"\"Everyone\" is not a user. Knowing who, where and under what pressure decides layout, language and density.","l":{"href":"/practice/discovery","label":"Discovery guide"}},{"id":"stakeholders","s":"discovery","t":"Clarify what stakeholders need, and who decides","w":"Late feedback from someone you never asked is the most common cause of rework. Know who approves before you start.","l":{"href":"/templates#stakeholder-interview","label":"Stakeholder interview template"}},{"id":"business","s":"discovery","t":"Write down the business objective this supports","w":"Design choices are easier to defend, and to trade off, when they are tied to a goal someone else already cares about.","k":["design-system"]},{"id":"constraints","s":"discovery","t":"List technical, time and policy constraints","w":"A constraint found during handoff costs a redesign. Found now, it is a design input.","l":{"href":"/in-practice/technical-constraints","label":"Understanding technical constraints"}},{"id":"success","s":"discovery","t":"Define how you will know it worked","w":"Without a success condition, \"done\" means \"approved\", and nobody learns whether it helped.","l":{"href":"/in-practice/success-metrics","label":"Defining success metrics"},"op":["poc"]},{"id":"assumptions","s":"discovery","t":"Log your assumptions and mark the riskiest","w":"Everyone designs on assumptions. Writing them down turns them into things you can check instead of things you defend.","l":{"href":"/templates#assumptions-log","label":"Assumptions log"}},{"id":"current-state","s":"discovery","t":"Review what exists today and how it is used","w":"Redesigns that ignore what works today break habits people rely on.","o":["redesign","feature","audit"]},{"id":"audit-scope","s":"discovery","t":"Agree the audit's scope, criteria and audience","w":"An audit without agreed criteria reads as opinion. Agree what \"good\" means before you judge.","o":["audit"]},{"id":"component-inventory","s":"discovery","t":"Inventory existing components, styles and their usage","w":"A system built without an inventory reinvents what teams already have, and nobody adopts it.","o":["design-system"]},{"id":"gaps","s":"research","t":"List what you do not know that could change the design","w":"Research is for decisions. If no answer would change what you do, skip the study.","l":{"href":"/practice/methods","label":"Research methods"}},{"id":"method","s":"research","t":"Choose the lightest method that answers the riskiest question","w":"Five short interviews this week beat a perfect study that never happens.","l":{"href":"/practice/methods","label":"Choosing a method"},"op":["poc","website"]},{"id":"comparative","s":"research","t":"Look at how others solve the same problem, and why","w":"Comparative research shows conventions users already know. Copying without knowing why imports someone else's constraints.","l":{"href":"/practice/methods/competitive-analysis","label":"Competitive analysis"}},{"id":"questions","s":"research","t":"Prepare interview or test questions that do not lead","w":"Leading questions produce the answer you hoped for, which is worse than no answer.","l":{"href":"/templates#interview-guide","label":"Interview guide template"},"op":["poc","website","design-system"]},{"id":"synthesis","s":"research","t":"Synthesise findings, keeping observations apart from interpretation","w":"\"4 of 6 looked in the toolbar\" can be checked. \"Users find it confusing\" cannot.","l":{"href":"/practice/synthesis","label":"Synthesis guide"},"op":["poc","website"]},{"id":"opportunities","s":"research","t":"Turn findings into opportunities and decide which to pursue","w":"Findings without a decision attached are a report nobody reads twice.","l":{"href":"/practice/prioritisation","label":"Prioritisation"}},{"id":"system-needs","s":"research","t":"Talk to the designers and developers who will use the system","w":"A design system is a product whose users are your colleagues. Their workflow decides its shape.","o":["design-system"]},{"id":"ia","s":"design","t":"Sketch the information architecture","w":"Structure problems cannot be fixed with visual polish. Sort out what goes where first.","l":{"href":"/practice/methods/card-sorting","label":"Card sorting"},"k":["design-system"],"op":["feature","poc"]},{"id":"flows","s":"design","t":"Map the main user flows, including where people come from and go next","w":"Screens designed one at a time break at the joins between them.","l":{"href":"/templates#user-flow-checklist","label":"User flow checklist"},"k":["design-system"]},{"id":"alternatives","s":"design","t":"Explore at least two real alternatives before choosing","w":"With one option, review becomes approval. Two options make the trade-off visible.","l":{"href":"/patterns","label":"Pattern Decision Library"}},{"id":"wireframes","s":"design","t":"Wireframe the structure before styling it","w":"Feedback on low-fidelity work is about the right things: structure, content and flow.","op":["feature","design-system"]},{"id":"hi-fi","s":"design","t":"Develop high-fidelity designs with existing components first","w":"Every new component is something to build, test and maintain. Reuse before inventing.","l":{"href":"/cheat-sheets","label":"Cheat sheets"}},{"id":"responsive","s":"design","t":"Design the narrowest and widest supported layouts","w":"The desktop layout squeezed onto a phone is not a mobile design.","l":{"href":"/tools/responsive-preview","label":"Responsive Layout Preview"}},{"id":"states","s":"design","t":"Design loading, empty, error, success and edge-case states","w":"Engineers will build something for every state. If you do not design it, they will guess.","l":{"href":"/tools/component-states","label":"Component State Generator"}},{"id":"content","s":"design","t":"Write real content, including the longest realistic text","w":"Lorem ipsum hides truncation, wrapping and tone problems until after launch.","l":{"href":"/tools/ux-writing","label":"UX Writing Helper"}},{"id":"tokens","s":"design","t":"Define tokens for colour, type, spacing, radius and elevation","w":"Tokens are the contract between design and code. Without them, every value drifts.","l":{"href":"/tools/design-tokens","label":"Design Token Generator"},"o":["design-system","new-product"]},{"id":"docs","s":"design","t":"Document each component: when to use, when not to, and its states","w":"A component without usage guidance gets used everywhere, including where it should not be.","o":["design-system"]},{"id":"decisions","s":"design","t":"Record key decisions and the options you rejected","w":"Six months from now, someone will propose the option you rejected. The record saves the argument.","l":{"href":"/templates#decision-record","label":"Design decision record"}},{"id":"heuristic","s":"validation","t":"Run a heuristic evaluation of the main flows","w":"A structured pass catches problems a casual look misses, and gives you words for them.","l":{"href":"/tools/heuristic-evaluation","label":"Heuristic Evaluator"}},{"id":"a11y","s":"validation","t":"Review accessibility: contrast, focus order, labels, targets, errors","w":"Accessibility problems found in design take minutes to fix. Found after launch, they can take a sprint.","l":{"href":"/review","label":"Accessibility review"}},{"id":"journeys","s":"validation","t":"Walk the key journeys end to end, as a user would","w":"Each screen can be fine while the journey between them is broken.","l":{"href":"/review","label":"Design Review"}},{"id":"usability","s":"validation","t":"Test with representative users where feasible","w":"Stakeholder approval and internal review are not evidence that people can use it.","l":{"href":"/practice/usability-test","label":"Usability testing"},"op":["poc","audit","website"]},{"id":"findings","s":"validation","t":"Document findings with evidence and severity","w":"Findings without severity get fixed in the order they were written down, not the order they matter.","l":{"href":"/templates#feedback-tracker","label":"Feedback tracker"}},{"id":"revisions","s":"validation","t":"Prioritise revisions and decide what ships as is","w":"Not everything can be fixed before launch. Choosing on purpose beats running out of time.","l":{"href":"/practice/prioritisation","label":"Prioritisation"}},{"id":"audit-report","s":"validation","t":"Write up the audit with evidence, impact and recommendations","w":"An audit is judged by what changes because of it. Rank recommendations by impact and effort.","o":["audit"]},{"id":"specs","s":"handoff","t":"Prepare specifications next to the approved designs","w":"Engineers build from what they can find. Put the rules beside the frames, not in a chat thread.","l":{"href":"/tools/handoff-generator","label":"Handoff Generator"},"k":["audit"]},{"id":"state-docs","s":"handoff","t":"Document every component state","w":"The default state is the one everyone designs. The others are where bugs live.","l":{"href":"/tools/component-states","label":"Component states"},"k":["audit"]},{"id":"interactions","s":"handoff","t":"Describe interactions: what happens on click, hover, focus, submit and failure","w":"A static frame cannot show behaviour. Write it down or it will be invented.","k":["audit"]},{"id":"responsive-rules","s":"handoff","t":"Give responsive rules: what reflows, stacks, hides or scrolls","w":"Breakpoint screenshots do not say what happens between them.","k":["audit"],"op":["design-system"]},{"id":"feasibility","s":"handoff","t":"Review feasibility with developers before the build starts","w":"Ten minutes walking through the design avoids weeks of building the wrong thing.","l":{"href":"/in-practice/implementation-trade-offs","label":"Negotiating implementation trade-offs"}},{"id":"open-questions","s":"handoff","t":"List unresolved requirements and who will answer them","w":"An open question with no owner becomes a decision made by whoever writes the code.","k":["audit"]},{"id":"file-hygiene","s":"handoff","t":"Tidy the file: naming, pages, detached instances, final versions","w":"Engineers should not have to ask which of four frames is the real one.","l":{"href":"/figma#handover","label":"Figma handover checklist"},"k":["audit"]},{"id":"build-review","s":"post-launch","t":"Review the implemented product at your smallest and largest widths","w":"Without a QA team, this pass is yours. What you do not check, users will find.","l":{"href":"/in-practice/design-qa","label":"Design QA"},"k":["audit"]},{"id":"qa-log","s":"post-launch","t":"Log implementation discrepancies, ranked by user impact","w":"A ranked log gets fixed. A list of everything gets argued about.","l":{"href":"/templates#design-qa-report","label":"Design QA report"},"k":["audit"]},{"id":"feedback-metrics","s":"post-launch","t":"Look at feedback and metrics against your success definition","w":"This is where you learn whether the design worked, not just whether it shipped.","l":{"href":"/templates#post-launch-review","label":"Post-launch review"},"op":["poc"]},{"id":"improvements","s":"post-launch","t":"Record improvement opportunities for the next iteration","w":"Launch is the first time real users meet the design. Their behaviour is the best brief for version two."},{"id":"adoption","s":"post-launch","t":"Track adoption and collect requests from teams using the system","w":"A design system nobody uses has failed, however well designed.","o":["design-system"]}]}</script>
+<script>
+{
+  const { store, url } = window.__hy;
+  const K = JSON.parse(document.getElementById("kit").textContent);
+  const $ = (id) => document.getElementById(id);
+  let st = {}; try { st = JSON.parse(store.get("hy-solo") || "{}"); } catch {}
+  st = { name: st.name || "Clinic booking redesign", type: st.type || "redesign", done: st.done || {}, stage: st.stage || 0 };
+  const save = () => store.set("hy-solo", JSON.stringify(st));
+  const visible = (t) => st.type === "custom" || ((!t.o || t.o.includes(st.type)) && !(t.k && t.k.includes(st.type)));
+  const optional = (t) => st.type !== "custom" && !!(t.op && t.op.includes(st.type));
+  const counts = (sid) => { const ts = K.tasks.filter((t) => (!sid || t.s === sid) && visible(t)); const counted = ts.filter((t) => !optional(t) || st.done[t.id]); return [counted.filter((t) => st.done[t.id]).length, counted.length]; };
+  $("ptype").innerHTML = K.projectTypes.map((p) => `<option value="${p.id}">${p.label}</option>`).join("");
+  $("pname").value = st.name; $("ptype").value = st.type;
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const render = (focusTitle) => {
+    const [d, n] = counts(); $("pTxt").textContent = `${d} of ${n} done`; $("pBar").style.width = n ? (d / n) * 100 + "%" : "0";
+    $("pHint").textContent = K.projectTypes.find((p) => p.id === st.type).hint;
+    $("stages").innerHTML = K.stages.map((s, i) => { const [a, b] = counts(s.id); return `<li><button type="button" class="h ${b && a === b ? "done" : ""}" data-i="${i}" ${i === st.stage ? 'aria-current="step"' : ""}><i><span>0${i + 1}</span></i>${s.title}<small>${a}/${b}</small><span class="bar" aria-hidden="true"><span style="width:${b ? (a / b) * 100 : 0}%"></span></span></button></li>`; }).join("");
+    const s = K.stages[st.stage], ts = K.tasks.filter((t) => t.s === s.id && visible(t)), [a, b] = counts(s.id);
+    $("stTitle").textContent = s.title; $("stPurpose").textContent = s.purpose; $("stCount").textContent = `${a} of ${b} done`;
+    $("tasks").innerHTML = ts.length ? ts.map((t) => `<li class="${st.done[t.id] ? "is-done" : ""}"><input type="checkbox" id="c-${t.id}" data-id="${t.id}" ${st.done[t.id] ? "checked" : ""}><label for="c-${t.id}">${esc(t.t)}${optional(t) ? '<span class="opt">optional</span>' : ""}</label><details><summary>Why it matters</summary><p>${esc(t.w)}</p>${t.l ? `<a class="inline" href="${url(t.l.href.replace(/^\/(?!$)/, "/").replace(/([^/#])(#|$)/, "$1/$2"))}">${esc(t.l.label)} →</a>` : ""}</details></li>`).join("") : `<li class="empty">Nothing in this stage for this project type.</li>`;
+    const p = K.stages[st.stage - 1], nx = K.stages[st.stage + 1];
+    $("prevSt").hidden = !p; $("nextSt").hidden = !nx;
+    if (p) $("prevSt").textContent = `← ${p.title}`; if (nx) $("nextSt").textContent = `${nx.title} →`;
+    if (focusTitle) $("stTitle").focus();
+  };
+  $("stages").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { st.stage = +b.dataset.i; save(); render(true); } });
+  $("prevSt").addEventListener("click", () => { st.stage--; save(); render(true); });
+  $("nextSt").addEventListener("click", () => { st.stage++; save(); render(true); });
+  $("tasks").addEventListener("change", (e) => { const c = e.target; if (c.dataset.id) { if (c.checked) st.done[c.dataset.id] = true; else delete st.done[c.dataset.id]; save(); const id = c.id; render(); $(id).focus(); } });
+  $("ptype").addEventListener("change", (e) => { st.type = e.target.value; save(); render(); });
+  $("pname").addEventListener("change", (e) => { st.name = e.target.value.trim() || "Untitled project"; e.target.value = st.name; save(); });
+  render();
+}
+</script>
+</body>
+</html>

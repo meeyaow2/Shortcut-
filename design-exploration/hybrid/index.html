@@ -4,52 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shortcut hybrid concept</title>
-<meta name="claude:search" content="Design concept preview for Shortcut, a practical UI/UX reference, combining an editorial publication with interactive learning. Light serif headlines, pill navigation around a centred wordmark, continuous-line drawings of six chapter objects, a step-through diagram of a form field, live tool specimens on a dotted workbench and a winding project route.">
+<meta name="claude:search" content="Design concept for Shortcut, a practical UI/UX reference: an editorial homepage with a line-drawn rabbit who skips the rabbit hole, six chapter objects, a dark band of interactive lessons, newspaper-column contents, a winding project route and a precise list of tools.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="hybrid.css">
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1240px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto}
 .hero h1{max-width:9.5em}
-.hero h1 em{font-weight:300}
-.hero .sub{font-size:18px;color:var(--ink-2);max-width:31em;margin:22px 0 30px}
-.shelf{position:relative;aspect-ratio:560/470}
-.shelf svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero .sub{font-size:18px;color:var(--ink-2);max-width:31em;margin:22px 0 28px}
+.shelf{position:relative}
+.shelf svg{width:100%;height:auto;overflow:visible;display:block}
 .obj{cursor:pointer;outline:none}
 .obj .body{transition:transform .5s var(--ease);transform-box:fill-box;transform-origin:50% 100%}
-.obj:hover .body,.obj:focus-visible .body{transform:translateY(-7px) rotate(-3deg)}
+.obj:hover .body,.obj:focus-visible .body{transform:translateY(-6px) rotate(-3deg)}
 .obj text{font:400 12px var(--mono);fill:var(--ink-3);transition:fill .2s;paint-order:stroke;stroke:var(--canvas);stroke-width:6px;stroke-linejoin:round}
 .obj:hover text,.obj:focus-visible text{fill:var(--ink)}
 .obj:focus-visible .ring{opacity:1}
 .ring{opacity:0;fill:none;stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3}
-.shelf .cap{position:absolute;left:0;bottom:-4px;font:400 12px var(--mono);color:var(--ink-3)}
-@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.shelf{max-width:560px;width:100%;margin:8px auto 0}}
+.shelf .cap{font:400 12px var(--mono);color:var(--ink-3);margin-top:4px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.shelf{max-width:580px;width:100%;margin:0 auto}}
 
-/* chapters */
-.chapters{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 64px;max-width:1240px;margin:0 auto}
-.chapters .intro{position:sticky;top:28px;align-self:start}
-.chapters .intro p{color:var(--ink-2);margin-top:14px;max-width:24em}
-.group{font:500 13.5px var(--sans);color:var(--ink-3);padding:0 0 10px 4px;margin-top:30px}
-.group:first-child{margin-top:0}
-.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.rows>li{border-bottom:1px solid var(--line)}
-.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:18px 4px;text-decoration:none;border-radius:10px;transition:background .25s}
-.row:hover{background:var(--surface)}
-.row svg.ic{width:44px;height:44px;grid-row:span 2}
-.row b{font:400 22px/1.2 var(--serif);letter-spacing:-.015em}
-.row span{font-size:15px;color:var(--ink-2);grid-column:2}
-.row .chev{grid-row:1/span 2;grid-column:3;color:var(--ink-3);transition:transform .3s var(--ease)}
-.row:hover .chev{transform:translateX(3px);color:var(--ink)}
-.starts{display:flex;flex-wrap:wrap;gap:4px 18px;padding:0 4px 16px 70px;font-size:14.5px}
-.starts a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2)}
-.starts a:hover{color:var(--ink);border-color:var(--ink)}
-@media(max-width:860px){.chapters{grid-template-columns:minmax(0,1fr)}.chapters .intro{position:static}.starts{padding-left:4px}}
+/* contents: newspaper columns, not a list of cards */
+.contents{max-width:1240px;margin:0 auto}
+.contents-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 64px;align-items:end;margin-bottom:32px}
+.contents-head p{color:var(--ink-2);max-width:30em}
+.chs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.ch{padding:22px 26px 26px;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.ch:nth-child(3n+1){border-left:0;padding-left:0}.ch:nth-child(3n){padding-right:0}
+.ch:nth-child(n+4){border-top:1px solid var(--line)}
+.ch .k{display:flex;justify-content:space-between;font:400 12px var(--mono);color:var(--ink-3)}
+.ch svg{width:52px;height:52px;margin:18px 0 10px;overflow:visible}
+.ch h3 a{text-decoration:none;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
+.ch h3 a:hover{color:var(--blue)}
+.ch p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+.ch ul{list-style:none;margin:16px 0 0;padding:0;font-size:14.5px}
+.ch li{padding:3px 0}
+.ch li a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-2)}
+.ch li a:hover{border-color:var(--ink)}
+@media(max-width:900px){.chs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ch{border-left:0!important;padding:20px 0!important;border-top:1px solid var(--line)}.ch:nth-child(even){padding-left:20px!important;border-left:1px solid var(--line)!important}.contents-head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.chs{grid-template-columns:minmax(0,1fr)}.ch:nth-child(even){padding-left:0!important;border-left:0!important}}
 
-/* anatomy figure */
-.learn{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 64px;max-width:1240px;margin:0 auto;align-items:start}
-.learn .intro p{color:var(--ink-2);margin-top:14px;max-width:24em}
+/* signature: lessons you use */
+.lessons{background:var(--ink);color:var(--canvas)}
+.lessons h2 em{font-weight:300}
+.lessons .eyebrow{font:400 12.5px var(--mono);color:color-mix(in srgb,var(--canvas) 60%,var(--ink));margin-bottom:12px}
+.ls-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px 56px;margin-top:36px;align-items:start}
+.ls-tabs{display:flex;flex-direction:column;border-top:1px solid color-mix(in srgb,var(--canvas) 22%,var(--ink))}
+.ls-tabs button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 8px;text-align:left;background:none;border:0;border-bottom:1px solid color-mix(in srgb,var(--canvas) 22%,var(--ink));padding:16px 0;color:color-mix(in srgb,var(--canvas) 55%,var(--ink));cursor:pointer;font:inherit}
+.ls-tabs button span{font:400 12px var(--mono);padding-top:5px}
+.ls-tabs button b{font:400 21px/1.25 var(--serif);letter-spacing:-.01em}
+.ls-tabs button small{grid-column:2;font:400 12px var(--mono)}
+.ls-tabs button:hover{color:var(--canvas)}
+.ls-tabs button[aria-selected=true]{color:var(--canvas)}
+.ls-tabs button[aria-selected=true] span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--dot);margin-right:6px;transform:translateY(-1px)}
+.ls-tabs .h:focus-visible::after{inset:0 -8px}
+.lessons .fig{color:var(--ink)}
+.lessons .more{color:var(--canvas);border-color:color-mix(in srgb,var(--canvas) 35%,var(--ink));margin-top:18px}
+@media(max-width:860px){.ls-grid{grid-template-columns:minmax(0,1fr)}}
 .art svg{width:100%;max-width:480px;height:auto;overflow:visible}
 .art [data-step]{opacity:0;transform:translateY(8px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .art [data-step].in{opacity:1;transform:none}
@@ -58,50 +71,50 @@
 .art [data-step].now .lbl{fill:var(--blue)}
 .art [data-step].now .lead{stroke:var(--blue)}
 .art [data-step].now .hl{stroke:var(--blue)}
-@media(max-width:860px){.learn{grid-template-columns:minmax(0,1fr)}}
+.ctlrow{margin-top:auto;padding-top:16px}
+.ctlrow label{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-2)}
+.ctlrow label b{font:500 13px var(--mono);color:var(--ink)}
+.ctlrow input{width:100%;accent-color:var(--ink);margin-top:8px}
+.verdict{font-size:14.5px;margin-top:10px;min-height:4.5em;color:var(--ink)}
+.verdict b{font-weight:600}
+.spec{width:100%;max-width:420px;padding:22px;border-radius:8px;background:#fbfaf7;transition:color .2s}
+.spec p{font:400 17px/1.5 var(--sans);margin:0}
+.spec p.big{font:300 28px/1.15 var(--serif);letter-spacing:-.02em;margin-bottom:10px}
+.ratio{display:flex;align-items:baseline;gap:14px;margin-top:14px}
+.ratio b{font:300 40px/1 var(--serif);letter-spacing:-.03em}
+.ratio span{font:400 12px var(--mono);color:var(--ink-3)}
+.marks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin-top:10px;font:400 12px var(--mono)}
+.marks span::before{content:"✕ ";color:var(--terra)}
+.marks span.ok::before{content:"✓ ";color:var(--teal)}
 
-/* workbench */
-.bench{background:var(--surface);background-image:radial-gradient(var(--line-2) 1px,transparent 1px);background-size:20px 20px;border-block:1px solid var(--line)}
-.bench-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
-.bench-head p{color:var(--ink-2);margin-top:10px;max-width:30em}
-.wins{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
-.win{grid-column:span 4}
-.win:nth-child(1){grid-column:span 5}.win:nth-child(2){grid-column:span 4;margin-top:40px}.win:nth-child(3){grid-column:span 3;margin-top:12px}
-.win .tab{display:inline-block;font:400 12px var(--mono);color:var(--ink-2);border:1px solid var(--line-2);background:var(--canvas);border-radius:4px 4px 0 0;border-bottom:0;padding:4px 10px;margin-left:12px}
-.win .fig{border-radius:8px}
-.win .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
-.win .bar a{font-weight:500;text-decoration:none}
-.win .bar a:hover{color:var(--blue)}
-.win .pane{padding:18px}
-.sw{height:150px;border-radius:6px;display:flex;align-items:flex-end;justify-content:space-between;padding:14px;font:300 64px/0.9 var(--serif);letter-spacing:-.03em;transition:background .35s,color .35s}
-.sw .mono{font-size:12px}
-.ratio{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}
-.ratio b{font:400 30px var(--serif);letter-spacing:-.02em}
-.pass{font:500 12px var(--mono);padding:2px 7px;border-radius:4px}
-.pass.ok{background:light-dark(#e3f1ec,#183029);color:var(--teal)}.pass.no{background:light-dark(#f8e5de,#3a221b);color:var(--terra)}
-.ghost{font:500 14px var(--sans);background:var(--surface);border:0;border-radius:999px;padding:7px 14px;min-height:36px;cursor:pointer;color:var(--ink);margin-top:12px}
-.ghost:hover{background:var(--surface-2)}
-.ramp{display:flex;align-items:baseline;gap:12px;overflow:hidden;white-space:nowrap;min-height:120px}
-.ramp div{text-align:center}
-.ramp span{font:300 1em/1 var(--serif);display:block;letter-spacing:-.02em;transition:font-size .35s var(--ease)}
-.ramp small{font:400 11px var(--mono);color:var(--ink-3)}
-.pane select{font:400 14px var(--sans);padding:7px 10px;border-radius:8px;border:1px solid var(--line-2);background:var(--canvas);color:var(--ink);min-height:36px;margin-top:10px;width:100%}
-.tt{display:flex;gap:26px;align-items:center;justify-content:center;min-height:150px}
-.tt div{display:grid;justify-items:center;gap:8px}
-.tt i{display:grid;place-items:center;border:1.5px dashed var(--terra);border-radius:8px;transition:all .35s var(--ease)}
-.tt i::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--ink)}
-.tt small{font:400 11.5px var(--mono);color:var(--ink-2)}
-@media(max-width:900px){.win{grid-column:1/-1!important;margin-top:0!important}}
+/* quote break */
+.quote{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:28px}
+.quote p{font:300 italic clamp(32px,4.6vw,60px)/1.08 var(--serif);letter-spacing:-.035em;max-width:16em}
+.quote cite{display:block;font:400 12.5px var(--mono);font-style:normal;color:var(--ink-3);margin-top:16px}
+.quote svg{width:150px;height:auto;overflow:visible}
+@media(max-width:620px){.quote{grid-template-columns:minmax(0,1fr) 90px}.quote svg{width:90px}}
+
+/* tools: precise, tabular */
+.tools-wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 64px}
+.tools-wrap .intro p{color:var(--ink-2);margin:12px 0 18px;max-width:24em}
+.tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.tl li{border-bottom:1px solid var(--line)}
+.tl a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 10px;padding:12px 0;text-decoration:none}
+.tl a i{font:400 11.5px var(--mono);font-style:normal;color:var(--ink-3);padding-top:4px}
+.tl a b{font:500 15.5px var(--sans)}
+.tl a small{grid-column:2;font-size:13.5px;color:var(--ink-2);line-height:1.45}
+.tl a:hover b{color:var(--blue)}
+@media(max-width:860px){.tools-wrap{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:minmax(0,1fr)}}
 
 /* solo */
-.solo{background:var(--blush)}
+.solo{background:var(--blush);--paper:var(--blush)}
 .solo .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 64px;align-items:center}
 .solo p.d{color:var(--ink-2);margin:14px 0 20px;max-width:26em}
 .route svg{width:100%;height:auto;overflow:visible}
 .stop{cursor:pointer}
-.stop circle{fill:var(--canvas);stroke:var(--ink);stroke-width:1.4;transition:fill .25s}
+.stop circle{fill:var(--blush);stroke:var(--ink);stroke-width:1.4;transition:fill .25s}
 .stop text{font:400 12.5px var(--mono);fill:var(--ink-2);paint-order:stroke;stroke:var(--blush);stroke-width:6px;stroke-linejoin:round}
-.stop[aria-pressed=true] circle{fill:var(--dot);stroke:var(--ink)}
+.stop[aria-pressed=true] circle{fill:var(--ink)}
 .stop[aria-pressed=true] text{fill:var(--ink)}
 .stop:hover circle{fill:var(--surface-2)}
 .stop:focus-visible{outline:none}.stop:focus-visible circle{stroke:var(--blue);stroke-width:2.4}
@@ -124,25 +137,22 @@
 .news-list a{display:block;text-decoration:none;font-size:16px;font-weight:500;margin-top:2px}
 .news-list a:hover{color:var(--blue)}
 @media(max-width:860px){.lists{grid-template-columns:minmax(0,1fr)}}
-.concept-nav{font:400 12.5px var(--mono);color:var(--ink-2);padding:8px var(--gut);display:flex;gap:6px 16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.concept-nav a{color:var(--ink-2)}
-.concept-nav a[aria-current]{color:var(--ink)}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="concept-nav" aria-label="Concept preview pages"><span>Concept preview · Hybrid</span><a href="index.html" aria-current="page">Homepage</a><a href="sheet.html">Forms cheat sheet</a><a href="compare.html">Modal vs drawer vs page</a></nav>
-<p class="news"><span class="dot" aria-hidden="true"></span><span>11 Nov 2026 · <a href="/updates/#a2ui-1-0">Google releases A2UI 1.0, a stable protocol for agent-generated interfaces →</a></span></p>
+<nav class="concept-nav" aria-label="Concept preview pages"><span>Concept preview · Hybrid</span><a href="index.html" aria-current="page">Home</a><a href="sheet.html">Knowledge · Forms</a><a href="compare.html">Comparison · Modal vs drawer</a><a href="tool.html">Tool · Contrast</a><a href="workspace.html">Workspace · Solo Kit</a><span>Search: Ctrl K</span></nav>
 <header class="top">
-  <nav class="pills" aria-label="Main"><a class="pill h" href="/solo-designer/">Workspace</a><a class="pill h" href="/library/">Library</a><a class="pill h" href="/updates/">Updates</a><a class="pill h" href="/ask/">Ask UX</a></nav>
-  <a class="wordmark h" href="index.html" aria-label="Shortcut home">Shortcut<i aria-hidden="true"></i></a>
-  <div class="right">
+  <nav class="nav" aria-label="Main"><a class="h" href="workspace.html">Workspace</a><a class="h" href="/library/">Library</a><a class="h" href="/updates/">Updates</a><a class="h" href="/ask/">Ask UX</a></nav>
+  <a class="wordmark h" href="index.html" aria-label="Shortcut home"><svg viewBox="0 0 26 26" aria-hidden="true"><path class="wm-long" d="M4 22 V 4 H 21"/><path class="wm-cut" d="M4 22 L 19.4 6.6"/><circle class="wm-start" cx="4" cy="22" r="2"/><circle class="wm-dot" cx="22" cy="4" r="3.2"/></svg><span>Short<em>cut</em></span></a>
+  <div class="util">
     <div class="seg" role="group" aria-label="Context"><button type="button" class="h" data-ctx="all" aria-pressed="true">All</button><button type="button" class="h" data-ctx="global" aria-pressed="false">Global</button><button type="button" class="h" data-ctx="sg" aria-pressed="false">Singapore</button></div>
-    <a class="pill h" href="/saved/">Saved</a>
-    <button class="btn-dark h" type="button" data-search>Search <kbd>Ctrl K</kbd></button>
+    <a class="h" href="/saved/">Saved</a>
+    <button class="btn-line h" type="button" data-search>Search <kbd>Ctrl K</kbd></button>
   </div>
 </header>
 
+<p class="news"><span class="dot" aria-hidden="true"></span><span>11 Nov 2026 · <a href="/updates/#a2ui-1-0">Google releases A2UI 1.0, a stable protocol for agent-generated interfaces →</a></span></p>
 <main id="main">
   <section class="band" aria-labelledby="h1" style="padding-top:clamp(24px,4vw,56px)">
     <div class="hero">
@@ -153,99 +163,125 @@
           <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.5 12.5 L 16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           <label class="sr" for="q">Search Shortcut</label>
           <input id="q" type="search" placeholder="Describe the problem, e.g. popup or error message" autocomplete="off">
-          <button type="submit" class="h" aria-label="Search"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 13 V 3 M 3.5 7.5 L 8 3 L 12.5 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="submit" class="h" aria-label="Search"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8 H 13 M 8.5 3.5 L 13 8 L 8.5 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </form>
-        <div class="tags" aria-label="Often looked up">
-          <a class="tag t-sheet h" href="/search/?q=Spacing"><b></b>Spacing</a><a class="tag t-sheet h" href="/search/?q=Accessibility"><b></b>Accessibility</a><a class="tag t-tool h" href="/search/?q=WCAG%20contrast"><b></b>WCAG contrast</a><a class="tag t-sheet h" href="/search/?q=Forms"><b></b>Forms</a><a class="tag t-pattern h" href="/search/?q=Tables"><b></b>Tables</a><a class="tag t-pattern h" href="/search/?q=Popup"><b></b>Popup</a><a class="tag t-tool h" href="/search/?q=Developer%20handoff"><b></b>Developer handoff</a>
-        </div>
-        <p class="legend" aria-hidden="true"><span class="l-sheet">cheat sheet</span><span class="l-pattern">pattern</span><span class="l-tool">tool</span></p>
+        <p class="tags"><span>Often looked up</span><a class="tag h" href="/search/?q=Spacing">Spacing</a><a class="tag h" href="/search/?q=Accessibility">Accessibility</a><a class="tag h" href="tool.html">WCAG contrast</a><a class="tag h" href="sheet.html">Forms</a><a class="tag h" href="/search/?q=Tables">Tables</a><a class="tag h" href="compare.html">Popup</a></p>
       </div>
 
       <div class="shelf">
-        <svg viewBox="0 0 560 470" role="group" aria-label="The six chapters, drawn as objects">
-          <path class="ln draw" data-order="0" d="M10 450 C 60 420, 40 360, 92 330 S 170 300, 150 240 S 170 140, 250 120 S 360 160, 380 110 S 470 40, 520 90 S 540 220, 470 260 S 420 360, 500 420" stroke="var(--line-2)"/>
+        <svg viewBox="0 0 560 490" role="group" aria-label="The six chapters, drawn as objects">
+          <path class="reg" d="M2 8 H 14 M 8 2 V 14 M 546 8 H 558 M 552 2 V 14"/>
+          <!-- the rabbit hole, and the long way into it -->
+          <path d="M150 300 C 120 250, 40 260, 34 320 C 28 380, 110 380, 100 420 C 94 440, 70 446, 62 452" fill="none" stroke="var(--ink-3)" stroke-width="1.2" stroke-dasharray="1 5" stroke-linecap="round"/>
+          <ellipse cx="62" cy="458" rx="46" ry="11" fill="url(#hatch)" stroke="var(--ink)" stroke-width="1.3"/>
+          <ellipse cx="62" cy="459" rx="30" ry="6" fill="var(--ink)"/>
+          <text class="anno" x="62" y="486" text-anchor="middle">the rabbit hole</text>
+          <!-- the rabbit, who takes the shortcut instead -->
+          <use href="#rabbit" x="112" y="350" width="98" height="116"/>
+          <path class="ln draw" data-order="0" d="M212 400 C 260 380, 250 330, 196 318 C 150 308, 128 340, 92 334 S 170 290, 150 240 S 170 140, 250 120 S 360 160, 380 110 S 470 40, 520 90 S 540 220, 470 260 S 420 360, 500 420" stroke="var(--ink-2)" stroke-width="1.3"/>
+                    <path class="lead" d="M244 372 L 268 384"/><text class="anno" x="272" y="390">the shortcut</text>
           <!-- 1 compass: start a project -->
-          <a class="obj h" href="/tasks/start-a-project/" aria-label="Start a project"><g class="body"><circle cx="92" cy="300" r="30" class="ln" fill="var(--canvas)"/><circle cx="92" cy="300" r="23" class="ln" stroke-width="1"/><path d="M92 282 L 99 300 L 92 318 L 85 300 Z" fill="var(--terra)" stroke="var(--ink)" stroke-width="1.2"/><circle cx="92" cy="300" r="2.5" fill="var(--canvas)" stroke="var(--ink)"/><path class="ln" d="M92 270 V 264 M 88 263 H 96"/></g><circle class="ring" cx="92" cy="300" r="42"/><text x="52" y="304" text-anchor="end">start</text></a>
+          <a class="obj h" href="/tasks/start-a-project/" aria-label="Start a project"><ellipse cx="92" cy="338" rx="24" ry="3.5" fill="url(#hatch)"/><g class="body"><circle cx="92" cy="300" r="30" class="ln" fill="var(--canvas)"/><circle cx="92" cy="300" r="23" class="ln" stroke-width="1"/><path d="M92 277 V 281 M 92 319 V 323 M 69 300 H 73 M 111 300 H 115" class="ln" stroke-width="1"/><path d="M92 282 L 99 300 L 92 318 L 85 300 Z" fill="var(--terra)" stroke="var(--ink)" stroke-width="1.2"/><path d="M92 300 L 99 300 L 92 318 Z" fill="url(#hatch)"/><circle cx="92" cy="300" r="2.5" fill="var(--canvas)" stroke="var(--ink)"/><path class="ln" d="M92 270 V 264 M 88 263 H 96"/></g><circle class="ring" cx="92" cy="300" r="42"/><text x="50" y="304" text-anchor="end">start</text></a>
           <!-- 2 window: design an interface -->
-          <a class="obj h" href="/tasks/design-an-interface/" aria-label="Design an interface"><g class="body"><path class="ln" d="M126 186 L 214 182 L 216 248 L 128 252 Z" fill="var(--canvas)"/><path class="ln" d="M127 198 L 214 194"/><circle cx="134" cy="191" r="1.6" fill="var(--ink)"/><circle cx="140" cy="191" r="1.6" fill="var(--ink)"/><path d="M136 208 L 172 206 L 173 236 L 137 238 Z" fill="var(--blue-wash)" stroke="var(--ink)" stroke-width="1.2"/><path class="ln" d="M180 208 L 206 207 M 180 216 L 200 215 M 180 224 L 204 223" stroke-width="1.1"/></g><circle class="ring" cx="171" cy="217" r="56"/><text x="128" y="172">design</text></a>
+          <a class="obj h" href="/tasks/design-an-interface/" aria-label="Design an interface"><ellipse cx="172" cy="258" rx="42" ry="3.5" fill="url(#hatch)"/><g class="body"><path class="ln" d="M126 186 L 214 182 L 216 248 L 128 252 Z" fill="var(--canvas)"/><path d="M127 186 L 214 182 L 214 194 L 127 198 Z" fill="url(#hatch)"/><path class="ln" d="M127 198 L 214 194"/><path d="M136 208 L 172 206 L 173 236 L 137 238 Z" fill="var(--blue-wash)" stroke="var(--ink)" stroke-width="1.2"/><path class="ln" d="M180 208 L 206 207 M 180 216 L 200 215 M 180 224 L 204 223" stroke-width="1.1"/><path d="M150 230 L 158 218 L 165 230" fill="none" stroke="var(--ink)" stroke-width="1"/><circle cx="146" cy="215" r="3" fill="none" stroke="var(--ink)"/></g><circle class="ring" cx="171" cy="217" r="56"/><text x="126" y="172">design</text></a>
           <!-- 3 magnifier: review my design -->
-          <a class="obj h" href="/tasks/review-my-design/" aria-label="Review my design"><g class="body"><circle cx="270" cy="98" r="27" fill="var(--blush)" stroke="var(--ink)" stroke-width="1.5"/><path class="ln" d="M258 98 L 267 107 L 284 88" stroke-width="1.8"/><path class="ln" d="M289 117 L 312 140" stroke-width="5"/></g><circle class="ring" cx="282" cy="112" r="46"/><text x="282" y="172" text-anchor="middle">review</text></a>
+          <a class="obj h" href="/tasks/review-my-design/" aria-label="Review my design"><ellipse cx="292" cy="150" rx="26" ry="3" fill="url(#hatch)"/><g class="body"><circle cx="270" cy="98" r="27" fill="var(--blush)" stroke="var(--ink)" stroke-width="1.5"/><path d="M252 88 C 256 80, 262 76, 268 75" fill="none" stroke="var(--canvas)" stroke-width="2.5" stroke-linecap="round"/><path class="ln" d="M258 98 L 267 107 L 284 88" stroke-width="1.8"/><path class="ln" d="M290 118 L 312 140" stroke-width="5.5"/></g><circle class="ring" cx="282" cy="112" r="46"/><text x="282" y="174" text-anchor="middle">review</text></a>
           <!-- 4 bubbles: conduct research -->
-          <a class="obj h" href="/tasks/conduct-research/" aria-label="Conduct research"><g class="body"><path class="ln" d="M370 66 C 370 50, 386 44, 402 44 L 428 44 C 444 44, 456 52, 456 66 C 456 80, 444 88, 428 88 L 400 88 L 388 98 L 390 86 C 378 84, 370 78, 370 66 Z" fill="var(--canvas)"/><path d="M412 92 C 412 82, 422 76, 434 76 L 452 76 C 466 76, 474 84, 474 94 C 474 104, 466 112, 452 112 L 458 122 L 442 112 L 434 112 C 422 112, 412 104, 412 92 Z" fill="var(--teal-wash)" stroke="var(--ink)" stroke-width="1.5"/><path class="ln" d="M388 62 L 432 62 M 388 71 L 420 71" stroke-width="1.1"/></g><circle class="ring" cx="422" cy="84" r="58"/><text x="422" y="152" text-anchor="middle">research</text></a>
+          <a class="obj h" href="/tasks/conduct-research/" aria-label="Conduct research"><g class="body"><path class="ln" d="M370 66 C 370 50, 386 44, 402 44 L 428 44 C 444 44, 456 52, 456 66 C 456 80, 444 88, 428 88 L 400 88 L 388 98 L 390 86 C 378 84, 370 78, 370 66 Z" fill="var(--canvas)"/><path d="M412 92 C 412 82, 422 76, 434 76 L 452 76 C 466 76, 474 84, 474 94 C 474 104, 466 112, 452 112 L 458 122 L 442 112 L 434 112 C 422 112, 412 104, 412 92 Z" fill="var(--teal-wash)" stroke="var(--ink)" stroke-width="1.5"/><path class="ln" d="M388 62 L 432 62 M 388 71 L 420 71" stroke-width="1.1"/><circle cx="432" cy="94" r="1.6" fill="var(--ink)"/><circle cx="443" cy="94" r="1.6" fill="var(--ink)"/><circle cx="454" cy="94" r="1.6" fill="var(--ink)"/></g><circle class="ring" cx="422" cy="84" r="58"/><text x="422" y="150" text-anchor="middle">research</text></a>
           <!-- 5 set square: prepare for handoff -->
-          <a class="obj h" href="/tasks/prepare-for-handoff/" aria-label="Prepare for handoff"><g class="body"><path class="ln" d="M470 194 L 470 290 L 534 290 Z" fill="var(--canvas)"/><path class="ln" d="M482 230 L 482 278 L 512 278 Z" stroke-width="1.1"/><path d="M462 194 L 462 290" stroke="var(--blue)" stroke-width="1.2"/><path d="M458 194 L 466 194 M 458 290 L 466 290" stroke="var(--blue)" stroke-width="1.2"/><path class="ln" d="M476 290 L 476 284 M 486 290 L 486 286 M 496 290 L 496 284 M 506 290 L 506 286 M 516 290 L 516 284" stroke-width="1"/></g><circle class="ring" cx="496" cy="246" r="62"/><text x="496" y="318" text-anchor="middle">handoff</text></a>
+          <a class="obj h" href="/tasks/prepare-for-handoff/" aria-label="Prepare for handoff"><ellipse cx="504" cy="294" rx="38" ry="3.5" fill="url(#hatch)"/><g class="body"><path class="ln" d="M470 194 L 470 290 L 534 290 Z" fill="var(--canvas)"/><path d="M482 230 L 482 278 L 512 278 Z" fill="url(#hatch)" stroke="var(--ink)" stroke-width="1.1"/><path d="M460 194 L 460 290 M 456 194 L 464 194 M 456 290 L 464 290" stroke="var(--blue)" stroke-width="1.2"/><text x="452" y="246" font-family="Geist Mono,monospace" font-size="10" fill="var(--blue)" text-anchor="end">96</text><path class="ln" d="M476 290 L 476 284 M 486 290 L 486 286 M 496 290 L 496 284 M 506 290 L 506 286 M 516 290 L 516 284" stroke-width="1"/></g><circle class="ring" cx="496" cy="246" r="62"/><text x="496" y="318" text-anchor="middle">handoff</text></a>
           <!-- 6 venn: stakeholders -->
-          <a class="obj h" href="/tasks/work-with-stakeholders/" aria-label="Work with stakeholders"><g class="body"><circle cx="438" cy="392" r="28" class="ln" fill="var(--canvas)" fill-opacity=".6"/><circle cx="472" cy="392" r="28" class="ln" fill="none"/><path d="M455 370 C 466 378, 466 406, 455 414 C 444 406, 444 378, 455 370 Z" fill="var(--dot)" stroke="var(--ink)" stroke-width="1.2"/></g><circle class="ring" cx="455" cy="392" r="50"/><text x="455" y="448" text-anchor="middle">stakeholders</text></a>
+          <a class="obj h" href="/tasks/work-with-stakeholders/" aria-label="Work with stakeholders"><ellipse cx="455" cy="426" rx="46" ry="3.5" fill="url(#hatch)"/><g class="body"><circle cx="438" cy="392" r="28" fill="url(#hatch)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="472" cy="392" r="28" fill="var(--canvas)" stroke="var(--ink)" stroke-width="1.5"/><path d="M455 370 C 466 378, 466 406, 455 414 C 444 406, 444 378, 455 370 Z" fill="var(--dot)" stroke="var(--ink)" stroke-width="1.2"/></g><circle class="ring" cx="455" cy="392" r="50"/><text x="455" y="452" text-anchor="middle">stakeholders</text></a>
         </svg>
-        <p class="cap" aria-hidden="true">Fig. 0 · six ways in</p>
+        <p class="cap" aria-hidden="true">Fig. 0 · Six ways in. One rabbit hole, avoided.</p>
       </div>
     </div>
   </section>
 
-  <section class="band" aria-labelledby="ch" style="padding-top:clamp(24px,3vw,48px)">
-    <div class="chapters">
-      <div class="intro"><h2 id="ch">Start from what you’re doing today</h2><p>Shortcut is organised around the work, not the theory. Pick the job in front of you; each one opens with the three pages people find most useful.</p></div>
-      <div>
-        <p class="group">Before you design</p>
-        <ul class="rows">
-          <li><a class="row h" href="/tasks/start-a-project/"><svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="15" class="ln"/><path d="M22 12 L 26 22 L 22 32 L 18 22 Z" fill="var(--terra)" stroke="var(--ink)" stroke-width="1.1"/></svg><b>Start a project</b><span>Discovery, requirements, planning and the first research. Most problems found late were knowable early.</span><span class="chev" aria-hidden="true">→</span></a>
-            <p class="starts"><a href="/in-practice/vague-requirements/">Receiving vague requirements</a><a href="/practice/discovery/">Discovery guide</a><a href="/templates/">Templates</a></p></li>
-          <li><a class="row h" href="/tasks/conduct-research/"><svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><path class="ln" d="M6 18 C 6 11, 12 8, 18 8 L 26 8 C 32 8, 36 12, 36 18 C 36 24, 32 28, 26 28 L 16 28 L 10 33 L 11 27 C 8 26, 6 22, 6 18 Z"/><path d="M20 26 C 20 22, 24 20, 28 20 L 34 20 C 38 20, 40 23, 40 27 C 40 31, 38 34, 34 34 L 36 38 L 30 34 L 28 34 C 24 34, 20 31, 20 26 Z" fill="var(--teal-wash)" stroke="var(--ink)" stroke-width="1.3"/></svg><b>Conduct research</b><span>Research methods, interviews, usability testing and synthesis, with lightweight versions for one person.</span><span class="chev" aria-hidden="true">→</span></a>
-            <p class="starts"><a href="/practice/methods/">Research Methods</a><a href="/practice/user-interview/">User interviews</a><a href="/practice/usability-test/">Usability testing</a></p></li>
-        </ul>
-        <p class="group">While you design</p>
-        <ul class="rows">
-          <li><a class="row h" href="/tasks/design-an-interface/"><svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><path class="ln" d="M5 9 L 39 8 L 39 36 L 5 37 Z"/><path class="ln" d="M5 14 L 39 13"/><path d="M10 19 L 24 19 L 24 31 L 10 31 Z" fill="var(--blue-wash)" stroke="var(--ink)" stroke-width="1.1"/></svg><b>Design an interface</b><span>UI patterns, components, layout and the guidelines behind them.</span><span class="chev" aria-hidden="true">→</span></a>
-            <p class="starts"><a href="compare.html">Pattern Decision Library</a><a href="sheet.html">Cheat Sheets</a><a href="/explorer/">Compare Design Systems</a></p></li>
-          <li><a class="row h" href="/tasks/review-my-design/"><svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><circle cx="19" cy="19" r="12" fill="var(--blush)" stroke="var(--ink)" stroke-width="1.4"/><path class="ln" d="M14 19 L 18 23 L 25 15"/><path class="ln" d="M28 28 L 38 38" stroke-width="3"/></svg><b>Review my design</b><span>Accessibility checks, heuristic evaluation and design QA, for when nobody else reviews your work.</span><span class="chev" aria-hidden="true">→</span></a>
-            <p class="starts"><a href="/in-practice/reviewing-your-own-work/">Reviewing your own designs</a><a href="/review/">Design Review workspace</a><a href="/tools/heuristic-evaluation/">Heuristic Evaluator</a></p></li>
-        </ul>
-        <p class="group">Around the work</p>
-        <ul class="rows">
-          <li><a class="row h" href="/tasks/prepare-for-handoff/"><svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><path class="ln" d="M12 6 L 12 38 L 38 38 Z"/><path d="M6 6 L 6 38" stroke="var(--blue)" stroke-width="1.2"/></svg><b>Prepare for handoff</b><span>Specifications, component states, responsive rules and design QA after the build.</span><span class="chev" aria-hidden="true">→</span></a>
-            <p class="starts"><a href="/tools/handoff-generator/">Developer Handoff Generator</a><a href="/tools/component-states/">Component State Generator</a><a href="/figma/">Figma Guide</a></p></li>
-          <li><a class="row h" href="/tasks/work-with-stakeholders/"><svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><circle cx="17" cy="22" r="11" class="ln"/><circle cx="27" cy="22" r="11" class="ln"/><path d="M22 12.5 C 26 16, 26 28, 22 31.5 C 18 28, 18 16, 22 12.5 Z" fill="var(--dot)" stroke="var(--ink)" stroke-width="1"/></svg><b>Work with stakeholders</b><span>Design decisions, feedback, trade-offs and communication.</span><span class="chev" aria-hidden="true">→</span></a>
-            <p class="starts"><a href="/in-practice/presenting-decisions/">Presenting design decisions</a><a href="/in-practice/conflicting-feedback/">Handling conflicting feedback</a><a href="/in-practice/">Design in Practice</a></p></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="learn" style="padding-top:0">
-    <div class="learn">
-      <div class="intro"><h2 id="learn">Learn it by taking it apart</h2><p>Every cheat sheet starts with the anatomy of the thing. Step through a form field one part at a time, then read the rules behind each part.</p><p style="margin-top:22px"><a class="more h" href="sheet.html">Read the Forms cheat sheet <span>→</span></a></p></div>
-      <div>
-        <p class="fig-label">Fig. 1 · Anatomy of a form field</p>
-        <div class="fig stepper" id="anat">
-          <div class="txt"><span class="k"></span><h4></h4><p></p><div class="ctl"><span></span><div><button class="round h" type="button" aria-label="Previous part">←</button> <button class="round h" type="button" aria-label="Next part">→</button></div></div></div>
-          <div class="art" aria-hidden="true">
-            <svg viewBox="0 0 420 230">
-              <g data-step="0"><rect class="hl" x="40" y="96" width="240" height="44" rx="6" fill="var(--canvas)" stroke="var(--ink)" stroke-width="1.5"/><text x="54" y="123" font-family="Instrument Sans,sans-serif" font-size="15" fill="var(--ink)">238801</text><path class="lead" d="M284 118 H 318" stroke-width="1"/><text class="lbl" x="324" y="122">control</text><path d="M30 96 V 140 M 26 96 H 34 M 26 140 H 34" stroke="var(--blue)" stroke-width="1"/><text x="2" y="122" font-family="Geist Mono,monospace" font-size="11" fill="var(--blue)">44</text></g>
-              <g data-step="1"><text class="hl-t" x="40" y="62" font-family="Instrument Sans,sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Postal code</text><path class="lead" d="M134 58 H 318" stroke-width="1"/><text class="lbl" x="324" y="62">label</text></g>
-              <g data-step="2"><text x="40" y="84" font-family="Instrument Sans,sans-serif" font-size="13" fill="var(--ink-2)">6 digits, for example 238801</text><path class="lead" d="M222 80 H 318" stroke-width="1"/><text class="lbl" x="324" y="84">hint</text></g>
-              <g data-step="3"><text x="132" y="62" font-family="Instrument Sans,sans-serif" font-size="13" fill="var(--ink-2)">(optional)</text><path class="lead" d="M192 46 C 240 30, 290 34, 318 38" stroke-width="1" fill="none"/><text class="lbl" x="324" y="42">marker</text></g>
-              <g data-step="4"><path d="M40 98 V 138" stroke="var(--terra)" stroke-width="3"/><text x="40" y="166" font-family="Instrument Sans,sans-serif" font-size="13.5" font-weight="500" fill="var(--terra)">Enter 6 digits, for example 238801</text><path class="lead" d="M276 162 H 318" stroke-width="1"/><text class="lbl" x="324" y="166">error</text></g>
-            </svg>
+  <section class="band lessons" aria-labelledby="ls">
+    <div class="wrap">
+      <p class="eyebrow">Every page starts with something to try</p>
+      <h2 id="ls">Learn it by <em>using</em> it.</h2>
+      <div class="ls-grid">
+        <div role="tablist" aria-label="Lessons" aria-orientation="vertical" class="ls-tabs">
+          <button type="button" class="h" role="tab" id="t1" aria-controls="p1" aria-selected="true"><span>01</span><b>Take a form field apart</b><small>from the Forms cheat sheet</small></button>
+          <button type="button" class="h" role="tab" id="t2" aria-controls="p2" aria-selected="false"><span>02</span><b>Is it big enough to tap?</b><small>from Accessibility</small></button>
+          <button type="button" class="h" role="tab" id="t3" aria-controls="p3" aria-selected="false"><span>03</span><b>Can people read it?</b><small>from the Contrast Checker</small></button>
+        </div>
+        <div>
+          <div role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
+            <div class="fig stepper" id="anat">
+              <div class="txt"><span class="k"></span><h4></h4><p></p><div class="ctl"><span></span><div><button class="round h" type="button" aria-label="Previous part">←</button> <button class="round h" type="button" aria-label="Next part">→</button></div></div></div>
+              <div class="art" aria-hidden="true">
+                <svg viewBox="0 0 420 230">
+                  <g data-step="0"><rect class="hl" x="40" y="96" width="240" height="44" rx="6" fill="var(--canvas)" stroke="var(--ink)" stroke-width="1.5"/><text x="54" y="123" font-family="Instrument Sans,sans-serif" font-size="15" fill="var(--ink)">238801</text><path class="lead" d="M284 118 H 318" stroke-width="1"/><text class="lbl" x="324" y="122">control</text><path d="M30 96 V 140 M 26 96 H 34 M 26 140 H 34" stroke="var(--blue)" stroke-width="1"/><text x="2" y="122" font-family="Geist Mono,monospace" font-size="11" fill="var(--blue)">44</text></g>
+                  <g data-step="1"><text x="40" y="62" font-family="Instrument Sans,sans-serif" font-size="15" font-weight="600" fill="var(--ink)">Postal code</text><path class="lead" d="M134 58 H 318" stroke-width="1"/><text class="lbl" x="324" y="62">label</text></g>
+                  <g data-step="2"><text x="40" y="84" font-family="Instrument Sans,sans-serif" font-size="13" fill="var(--ink-2)">6 digits, for example 238801</text><path class="lead" d="M222 80 H 318" stroke-width="1"/><text class="lbl" x="324" y="84">hint</text></g>
+                  <g data-step="3"><text x="132" y="62" font-family="Instrument Sans,sans-serif" font-size="13" fill="var(--ink-2)">(optional)</text><path class="lead" d="M192 46 C 240 30, 290 34, 318 38" stroke-width="1" fill="none"/><text class="lbl" x="324" y="42">marker</text></g>
+                  <g data-step="4"><path d="M40 98 V 138" stroke="var(--terra)" stroke-width="3"/><text x="40" y="166" font-family="Instrument Sans,sans-serif" font-size="13.5" font-weight="500" fill="var(--terra)">Enter 6 digits, for example 238801</text><path class="lead" d="M276 162 H 318" stroke-width="1"/><text class="lbl" x="324" y="166">error</text></g>
+                </svg>
+              </div>
+            </div>
+            <a class="more h" href="sheet.html">Read the Forms cheat sheet <span>→</span></a>
+          </div>
+          <div role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>
+            <div class="fig stepper">
+              <div class="txt"><span class="k">Target size</span><h4>Your finger hides what it presses</h4><p>Drag the size. Small targets disappear under a fingertip and get missed.</p>
+                <div class="ctlrow"><label for="tap">Target size <b><span id="tapV">24</span> px</b></label><input id="tap" type="range" min="16" max="56" value="24" aria-describedby="tapOut"><p class="verdict" id="tapOut" aria-live="polite"></p></div></div>
+              <div class="art" aria-hidden="true">
+                <svg viewBox="0 0 300 240" style="max-width:300px">
+                  <rect x="128" y="98" width="44" height="44" rx="6" fill="none" stroke="var(--line-2)" stroke-dasharray="3 3"/><text class="anno" x="176" y="94">44 · AAA</text>
+                  <rect x="138" y="108" width="24" height="24" rx="4" fill="none" stroke="var(--line-2)" stroke-dasharray="2 3"/><text class="anno" x="96" y="152">24 · AA</text>
+                  <rect id="tgt" x="138" y="108" width="24" height="24" rx="5" fill="var(--blue-wash)" stroke="var(--blue)" stroke-width="1.4"/>
+                  <g transform="translate(156 128) rotate(-24)"><path d="M-17 4 C -17 -12, 17 -12, 17 4 L 19 160 L -19 160 Z" fill="var(--paper,#fff)" fill-opacity=".9" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/><path d="M-9 8 C -9 -1, 9 -1, 9 8 L 8 22 C 3 25, -3 25, -8 22 Z" fill="none" stroke="var(--ink)" stroke-width="1"/><path d="M-11 66 C -4 69, 4 69, 11 66 M -9 73 C -3 75, 3 75, 9 73" fill="none" stroke="var(--ink)" stroke-width=".9"/><path d="M17 30 L 18.5 150 L 10 150 L 9 30 Z" fill="url(#hatch)"/></g>
+                </svg>
+              </div>
+            </div>
+            <a class="more h" href="/tools/touch-targets/">Open the Touch Target Checker <span>→</span></a>
+          </div>
+          <div role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>
+            <div class="fig stepper">
+              <div class="txt"><span class="k">Text contrast</span><h4>Grey text fades faster than you think</h4><p>Make the text lighter until it fails. The ratio is calculated as WCAG defines it.</p>
+                <div class="ctlrow"><label for="lt">Text lightness <b id="ltV"></b></label><input id="lt" type="range" min="0" max="85" value="38" aria-describedby="ctOut"></div></div>
+              <div class="art">
+                <div style="width:100%;max-width:420px">
+                  <div class="spec" id="spec"><p class="big">Design the ugly states too.</p><p>Loading, empty, error and success: engineers will build something for every state.</p></div>
+                  <div class="ratio"><b id="ctR"></b><span id="ctPair"></span></div>
+                  <div class="marks" id="ctOut" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+            <a class="more h" href="tool.html">Open the Contrast Checker <span>→</span></a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band bench" aria-labelledby="bench">
-    <div class="wrap">
-      <div class="bench-head"><div><h2 id="bench">On the workbench</h2><p>Small tools for the checks you make every day. These are working samples; the full versions save and export.</p></div><a class="more h" href="/tools/">All ten tools <span>→</span></a></div>
-      <div class="wins">
-        <div class="win"><span class="tab">contrast-checker</span><div class="fig"><div class="bar"><a class="h" href="/tools/contrast-checker/">Colour Contrast Checker</a><span class="mono muted" id="pair"></span></div><div class="pane"><div class="sw" id="sw"><span>Aa</span><span class="mono">body text</span></div><div class="ratio"><b id="ratio"></b><span class="pass" id="verdict"></span></div><button class="ghost h" type="button" id="nextPair">Try another pair</button></div></div></div>
-        <div class="win"><span class="tab">type-scale</span><div class="fig"><div class="bar"><a class="h" href="/tools/type-scale/">Typography Scale</a><span class="mono muted">base 16</span></div><div class="pane"><div class="ramp" id="ramp"></div><label class="sr" for="scale">Scale ratio</label><select id="scale"><option value="1.125">1.125 · major second</option><option value="1.2">1.2 · minor third</option><option value="1.25" selected>1.25 · major third</option><option value="1.333">1.333 · perfect fourth</option></select></div></div></div>
-        <div class="win"><span class="tab">touch-targets</span><div class="fig"><div class="bar"><a class="h" href="/cheat-sheets/accessibility/">Target size</a></div><div class="pane"><div class="tt"><div><i style="width:24px;height:24px"></i><small>24 px</small></div><div><i style="width:44px;height:44px"></i><small>44 px</small></div></div><p class="mono muted" style="text-align:center">WCAG 2.2 SC 2.5.8 sets 24 × 24 as the minimum</p></div></div></div>
+  <section class="band" aria-labelledby="ch">
+    <div class="contents">
+      <div class="contents-head"><h2 id="ch">Start from what you’re doing today</h2><p>Shortcut is organised around the work, not the theory. Pick the job in front of you; each one opens with the three pages people find most useful.</p></div>
+      <div class="chs">
+        <div class="ch"><p class="k"><span>01</span><span>Before you design</span></p><svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="26" cy="47" rx="18" ry="2.5" fill="url(#hatch)"/><circle cx="26" cy="24" r="18" class="ln" fill="var(--canvas)"/><path d="M26 12 L 31 24 L 26 36 L 21 24 Z" fill="var(--terra)" stroke="var(--ink)" stroke-width="1.1"/><path d="M26 24 L 31 24 L 26 36 Z" fill="url(#hatch)"/></svg><h3><a class="h" href="/tasks/start-a-project/">Start a project</a></h3><p>Discovery, requirements, planning and the first research.</p><ul><li><a href="/in-practice/vague-requirements/">Receiving vague requirements</a></li><li><a href="/practice/discovery/">Discovery guide</a></li><li><a href="/templates/">Templates</a></li></ul></div>
+        <div class="ch"><p class="k"><span>02</span><span>Before you design</span></p><svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="28" cy="48" rx="20" ry="2.5" fill="url(#hatch)"/><path class="ln" d="M4 18 C 4 10, 11 7, 18 7 L 27 7 C 34 7, 38 11, 38 18 C 38 25, 34 29, 27 29 L 16 29 L 9 35 L 10 28 C 6 27, 4 23, 4 18 Z" fill="var(--canvas)"/><path d="M22 28 C 22 23, 26 21, 31 21 L 39 21 C 44 21, 47 24, 47 29 C 47 34, 44 37, 39 37 L 41 42 L 34 37 L 31 37 C 26 37, 22 34, 22 28 Z" fill="var(--teal-wash)" stroke="var(--ink)" stroke-width="1.3"/></svg><h3><a class="h" href="/tasks/conduct-research/">Conduct research</a></h3><p>Methods, interviews, usability testing and synthesis, in lightweight versions for one person.</p><ul><li><a href="/practice/methods/">Research Methods</a></li><li><a href="/practice/user-interview/">User interviews</a></li><li><a href="/practice/usability-test/">Usability testing</a></li></ul></div>
+        <div class="ch"><p class="k"><span>03</span><span>While you design</span></p><svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="26" cy="47" rx="22" ry="2.5" fill="url(#hatch)"/><path class="ln" d="M5 8 L 47 7 L 47 41 L 5 42 Z" fill="var(--canvas)"/><path d="M5 8 L 47 7 L 47 13 L 5 14 Z" fill="url(#hatch)"/><path class="ln" d="M5 14 L 47 13"/><path d="M11 19 L 27 19 L 27 35 L 11 35 Z" fill="var(--blue-wash)" stroke="var(--ink)" stroke-width="1.1"/></svg><h3><a class="h" href="/tasks/design-an-interface/">Design an interface</a></h3><p>UI patterns, components, layout and the guidelines behind them.</p><ul><li><a href="compare.html">Pattern Decision Library</a></li><li><a href="sheet.html">Cheat Sheets</a></li><li><a href="/explorer/">Compare Design Systems</a></li></ul></div>
+        <div class="ch"><p class="k"><span>04</span><span>While you design</span></p><svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="28" cy="48" rx="20" ry="2.5" fill="url(#hatch)"/><circle cx="22" cy="21" r="14" fill="var(--blush)" stroke="var(--ink)" stroke-width="1.4"/><path class="ln" d="M16 21 L 21 26 L 29 16"/><path class="ln" d="M32 31 L 44 43" stroke-width="4"/></svg><h3><a class="h" href="/tasks/review-my-design/">Review my design</a></h3><p>Accessibility checks, heuristic evaluation and design QA, for when nobody else reviews your work.</p><ul><li><a href="/in-practice/reviewing-your-own-work/">Reviewing your own designs</a></li><li><a href="/review/">Design Review workspace</a></li><li><a href="/tools/heuristic-evaluation/">Heuristic Evaluator</a></li></ul></div>
+        <div class="ch"><p class="k"><span>05</span><span>Around the work</span></p><svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="30" cy="47" rx="18" ry="2.5" fill="url(#hatch)"/><path class="ln" d="M14 6 L 14 44 L 46 44 Z" fill="var(--canvas)"/><path d="M20 24 L 20 39 L 33 39 Z" fill="url(#hatch)" stroke="var(--ink)" stroke-width="1"/><path d="M7 6 L 7 44 M 4 6 H 10 M 4 44 H 10" stroke="var(--blue)" stroke-width="1.2"/></svg><h3><a class="h" href="/tasks/prepare-for-handoff/">Prepare for handoff</a></h3><p>Specifications, component states, responsive rules and design QA after the build.</p><ul><li><a href="/tools/handoff-generator/">Developer Handoff Generator</a></li><li><a href="/tools/component-states/">Component State Generator</a></li><li><a href="/figma/">Figma Guide</a></li></ul></div>
+        <div class="ch"><p class="k"><span>06</span><span>Around the work</span></p><svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="26" cy="47" rx="22" ry="2.5" fill="url(#hatch)"/><circle cx="19" cy="24" r="14" fill="url(#hatch)" stroke="var(--ink)" stroke-width="1.4"/><circle cx="33" cy="24" r="14" fill="var(--canvas)" fill-opacity=".001" stroke="var(--ink)" stroke-width="1.4"/><path d="M26 12 C 31 16, 31 32, 26 36 C 21 32, 21 16, 26 12 Z" fill="var(--dot)" stroke="var(--ink)" stroke-width="1"/></svg><h3><a class="h" href="/tasks/work-with-stakeholders/">Work with stakeholders</a></h3><p>Design decisions, feedback, trade-offs and communication.</p><ul><li><a href="/in-practice/presenting-decisions/">Presenting design decisions</a></li><li><a href="/in-practice/conflicting-feedback/">Handling conflicting feedback</a></li><li><a href="/in-practice/">Design in Practice</a></li></ul></div>
       </div>
     </div>
   </section>
 
+  <section class="band" aria-label="From the guides" style="padding-top:0">
+    <figure class="quote">
+      <div><p>“Most problems found late were knowable early.”</p><cite>From Start a project</cite></div>
+      <svg viewBox="-8 -32 100 118" aria-hidden="true"><use href="#rabbit"/></svg>
+    </figure>
+  </section>
+
   <section class="band solo" aria-labelledby="solo">
     <div class="wrap">
-      <div><h2 id="solo">Working alone?</h2><p class="d">The Solo Designer Kit follows a project from discovery to post-launch and tells you what to do next, and what you might have overlooked. It is saved in your browser. No account.</p><a class="more h" href="/solo-designer/">Open the kit <span>→</span></a></div>
+      <div><h2 id="solo">Working alone?</h2><p class="d">The Solo Designer Kit follows a project from discovery to post-launch and tells you what to do next, and what you might have overlooked. It is saved in your browser. No account.</p><a class="more h" href="workspace.html">Open the kit <span>→</span></a></div>
       <div class="route">
         <svg viewBox="0 0 700 200" role="group" aria-label="Project stages">
           <path class="ln draw" data-order="1" d="M30 140 C 90 60, 150 60, 190 100 S 280 170, 330 110 S 420 40, 470 90 S 570 160, 670 70" stroke="var(--ink-2)" stroke-width="1.3"/>
@@ -256,7 +292,25 @@
     </div>
   </section>
 
-  <section class="band" aria-label="References and updates">
+  <section class="band" aria-labelledby="tools">
+    <div class="tools-wrap">
+      <div class="intro"><h2 id="tools">Tools</h2><p>Ten small tools for the checks you make every day. They save in your browser and export.</p><a class="more h" href="/tools/">All tools <span>→</span></a></div>
+      <ol class="tl">
+        <li><a class="h" href="tool.html"><i>01</i><b>Colour Contrast Checker</b><small>Contrast ratio between two colours, checked against WCAG 2.2 for text and non-text.</small></a></li>
+        <li><a class="h" href="/tools/touch-targets/"><i>02</i><b>Touch Target Checker</b><small>Checks a target's size for web, iOS and iPadOS, or Android, each in its own unit.</small></a></li>
+        <li><a class="h" href="/tools/type-scale/"><i>03</i><b>Typography Scale Generator</b><small>A modular type scale from a base size and ratio, with line heights and tokens.</small></a></li>
+        <li><a class="h" href="/tools/spacing-scale/"><i>04</i><b>Spacing Scale Generator</b><small>A spacing scale from a base unit, with token names and exports.</small></a></li>
+        <li><a class="h" href="/tools/component-states/"><i>05</i><b>Component State Generator</b><small>The states a component needs, with a live preview and an exportable checklist.</small></a></li>
+        <li><a class="h" href="/tools/responsive-preview/"><i>06</i><b>Responsive Layout Preview</b><small>Example layouts at common viewport widths, with a reflow checklist.</small></a></li>
+        <li><a class="h" href="/tools/ux-writing/"><i>07</i><b>UX Writing Helper</b><small>Fill-in templates for error messages, empty states and confirmations.</small></a></li>
+        <li><a class="h" href="/tools/design-tokens/"><i>08</i><b>Design Token Generator</b><small>Colour, type, spacing, radius, shadow and border tokens as CSS or JSON.</small></a></li>
+        <li><a class="h" href="/tools/heuristic-evaluation/"><i>09</i><b>Heuristic Evaluator</b><small>Nielsen's ten heuristics, a findings log with severity and a report.</small></a></li>
+        <li><a class="h" href="/tools/handoff-generator/"><i>10</i><b>Developer Handoff Generator</b><small>A structured handoff document you fill in, then copy or download.</small></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" aria-label="References and updates" style="padding-top:0">
     <div class="lists">
       <div><h2>Most read</h2><ul class="ref">
         <li><a class="h" href="compare.html"><b>Modal vs drawer vs full page</b><span>How much the task interrupts, and how much room it needs.</span><span class="mono">pattern</span></a></li>
@@ -275,13 +329,14 @@
   </section>
 </main>
 <footer class="foot"><div class="wrap">
-  <div><p class="big">Shortcut<span style="color:var(--dot)">.</span></p><p class="muted" style="margin-top:10px;max-width:22em">Practical UI/UX guidance. No account, no tracking.</p></div>
-  <div><h4>Workspace</h4><ul><li><a href="/solo-designer/">Solo Designer Kit</a></li><li><a href="/review/">Design Review</a></li><li><a href="/tools/">Tools</a></li><li><a href="/templates/">Templates</a></li></ul></div>
+  <div><a class="wordmark h" href="index.html" aria-label="Shortcut home"><svg viewBox="0 0 26 26" aria-hidden="true"><path class="wm-long" d="M4 22 V 4 H 21"/><path class="wm-cut" d="M4 22 L 19.4 6.6"/><circle class="wm-start" cx="4" cy="22" r="2"/><circle class="wm-dot" cx="22" cy="4" r="3.2"/></svg><span>Short<em>cut</em></span></a><p class="muted" style="margin-top:14px;max-width:22em">Practical UI/UX guidance. No account, no tracking.</p></div>
+  <div><h4>Workspace</h4><ul><li><a href="workspace.html">Solo Designer Kit</a></li><li><a href="/review/">Design Review</a></li><li><a href="/tools/">Tools</a></li><li><a href="/templates/">Templates</a></li></ul></div>
   <div><h4>Library</h4><ul><li><a href="/cheat-sheets/">Cheat Sheets</a></li><li><a href="/patterns/">Patterns</a></li><li><a href="/systems/">Design systems</a></li><li><a href="/singapore/">Singapore</a></li></ul></div>
   <div><h4>About</h4><ul><li><a href="/about/">About Shortcut</a></li><li><a href="/updates/">Updates</a></li><li><a href="/ask/">Ask UX</a></li></ul></div>
-  <p class="small"><span>Concept preview. Links and search open the live site.</span><span>Content checked against its sources; see each page.</span></p>
+  <p class="small"><span>Concept preview.</span><span>Links and full search open the live site.</span></p>
 </div></footer>
 <script src="hybrid.js"></script>
+
 <script>
 {
   const { stepper } = window.__hy;
@@ -293,23 +348,26 @@
     { kicker: "Part 5 · error", title: "The error, at the field, in words", text: "Say what is wrong and how to fix it, next to the field. Keep what people typed." },
   ]);
 
-  // contrast
-  const pairs = [["#1b1a20", "#fbfaf7", "body text"], ["#ffffff", "#2f3fc4", "button"], ["#8a8792", "#fbfaf7", "hint text"], ["#a2482a", "#f5e6dd", "note"]];
+  // tap target
+  const tap = document.getElementById("tap"), tgt = document.getElementById("tgt");
+  const tapShow = () => { const s = +tap.value; document.getElementById("tapV").textContent = s; tgt.setAttribute("x", 150 - s / 2); tgt.setAttribute("y", 120 - s / 2); tgt.setAttribute("width", s); tgt.setAttribute("height", s);
+    document.getElementById("tapOut").innerHTML = s < 24 ? `<b>Below the WCAG 2.2 minimum.</b> SC 2.5.8 (AA) asks for at least 24 × 24 px, unless the target is spaced well apart.` : s < 44 ? `<b>Meets the AA minimum.</b> SC 2.5.5 (AAA) asks for 44 × 44 px; primary actions on touch screens benefit from it.` : `<b>Meets AAA.</b> At least 44 × 44 px under SC 2.5.5. Comfortable for most fingers.`; };
+  tap.addEventListener("input", tapShow); tapShow();
+
+  // contrast (WCAG relative luminance)
   const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
-  let pi = 0;
-  const show = () => { const [fg, bg, use] = pairs[pi], r = ratio(fg, bg), sw = document.getElementById("sw"); sw.style.color = fg; sw.style.background = bg; sw.querySelector(".mono").textContent = use; document.getElementById("pair").textContent = `${fg} / ${bg}`; document.getElementById("ratio").textContent = r.toFixed(2) + " : 1"; const v = document.getElementById("verdict"); const ok = r >= 4.5; v.textContent = r >= 7 ? "AAA" : ok ? "AA" : r >= 3 ? "large text only" : "fails"; v.className = "pass " + (ok ? "ok" : "no"); };
-  document.getElementById("nextPair").addEventListener("click", () => { pi = (pi + 1) % pairs.length; show(); }); show();
-
-  // type scale
-  const sel = document.getElementById("scale"), ramp = document.getElementById("ramp");
-  const draw = () => { const k = +sel.value; ramp.innerHTML = [0, 1, 2, 3, 4].map((i) => { const px = Math.round(16 * k ** i); return `<div><span style="font-size:${px}px">Ag</span><small>${px}</small></div>`; }).join(""); };
-  sel.addEventListener("change", draw); draw();
+  const lt = document.getElementById("lt"), spec = document.getElementById("spec");
+  const ctShow = () => { const v = Math.round(+lt.value * 2.55), hex = "#" + v.toString(16).padStart(2, "0").repeat(3), r = ratio(hex, "#fbfaf7");
+    spec.style.color = hex; document.getElementById("ltV").textContent = lt.value + "%"; document.getElementById("ctR").textContent = r.toFixed(2) + " : 1"; document.getElementById("ctPair").textContent = `${hex} on #fbfaf7`;
+    const m = [["Body text · AA 4.5", r >= 4.5], ["Body text · AAA 7", r >= 7], ["Large text · AA 3", r >= 3], ["Large text · AAA 4.5", r >= 4.5]];
+    document.getElementById("ctOut").innerHTML = m.map(([t, ok]) => `<span class="${ok ? "ok" : ""}">${t}<span class="sr">${ok ? " passes" : " fails"}</span></span>`).join(""); };
+  lt.addEventListener("input", ctShow); ctShow();
 
   // solo route (stage purposes from the kit)
   const stages = [["Discovery", "Understand the problem, the people and the constraints before choosing a solution.", 30, 140], ["Research", "Fill the gaps that would change what you design.", 190, 100], ["Design", "Explore, decide and detail, including the states nobody asks for.", 330, 110], ["Validation", "Find the problems before your users do.", 470, 90], ["Handoff", "Give engineering everything they would otherwise have to guess.", 575, 122], ["Post-launch", "Check what shipped, and learn from how it is used.", 670, 70]];
   const g = document.getElementById("stops"), out = document.getElementById("purpose");
-  g.innerHTML = stages.map(([n, , x, y], i) => `<g class="stop h" tabindex="0" role="button" aria-pressed="${i === 0}" data-i="${i}"><circle cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y + (i % 2 ? -18 : 30)}" text-anchor="middle">${n}</text></g>`).join("");
+  g.innerHTML = stages.map(([n, , x, y], i) => `<g class="stop h" tabindex="0" role="button" aria-pressed="${i === 0}" data-i="${i}"><circle cx="${x}" cy="${y}" r="8"/><text x="${x}" y="${y + (i % 2 ? -18 : 30)}" text-anchor="middle">${n}</text></g>`).join("");
   const pick = (i) => { g.querySelectorAll(".stop").forEach((s) => s.setAttribute("aria-pressed", String(+s.dataset.i === i))); out.textContent = stages[i][1]; };
   g.addEventListener("click", (e) => { const s = e.target.closest(".stop"); if (s) pick(+s.dataset.i); });
   g.addEventListener("keydown", (e) => { const s = e.target.closest(".stop"); if (s && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(+s.dataset.i); } });

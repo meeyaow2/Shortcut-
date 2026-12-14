@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hybrid contrast tool</title>
+<meta name="claude:search" content="Concept preview of Shortcut's Colour Contrast Checker as a precise working tool: colour inputs with hex fields, a live specimen, a large monospace ratio, a results table against WCAG 2.2 success criteria, the nearest passing text colour and a short explanation of the calculation.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hybrid.css">
+<style>
+.tool{max-width:1180px;margin:0 auto}
+.crumb{font:400 12.5px var(--mono);color:var(--ink-3);display:flex;gap:8px;flex-wrap:wrap}
+.crumb a{color:var(--ink-2)}
+.tool h1{font:500 clamp(28px,3vw,36px)/1.15 var(--sans);letter-spacing:-.025em;margin-top:12px}
+.tool .sum{color:var(--ink-2);margin-top:8px;max-width:44em}
+.bench{display:grid;grid-template-columns:300px minmax(0,1fr);margin-top:26px;border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:light-dark(#fff,#1b1a1f)}
+.inputs{padding:20px;border-right:1px solid var(--line-2);display:flex;flex-direction:column;gap:18px}
+.fld label{display:block;font:500 13.5px var(--sans);margin-bottom:6px}
+.fld .row{display:flex;gap:8px;align-items:stretch}
+.fld input[type=color]{width:44px;height:40px;padding:2px;border:1px solid var(--line-2);border-radius:6px;background:none;cursor:pointer;flex:none}
+.fld input[type=text]{flex:1;font:400 15px var(--mono);border:1px solid var(--line-2);border-radius:6px;padding:0 10px;height:40px;background:var(--canvas);color:var(--ink);text-transform:uppercase}
+.fld input[type=text][aria-invalid=true]{border-color:var(--terra)}
+.fld .err{font-size:13px;color:var(--terra);margin-top:5px;min-height:1.3em}
+.inputs .acts{display:flex;gap:16px;flex-wrap:wrap;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.out{display:grid;grid-template-rows:auto auto 1fr}
+.prev{padding:28px;min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:10px;transition:background .2s,color .2s;border-bottom:1px solid var(--line-2)}
+.prev .l{font:400 30px/1.15 var(--sans);letter-spacing:-.02em}
+.prev .s{font:400 16px/1.5 var(--sans);max-width:36em}
+.prev .ui{display:flex;gap:10px;align-items:center;margin-top:6px}
+.prev .ui span{width:20px;height:20px;border:2px solid currentColor;border-radius:4px}
+.prev .ui small{font:400 12px var(--mono)}
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 28px;align-items:end;padding:18px 22px;border-bottom:1px solid var(--line)}
+.res .big{font:400 56px/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res .big small{font-size:22px;color:var(--ink-3)}
+.res p{font-size:14.5px;color:var(--ink-2)}
+table.cr{width:100%;border-collapse:collapse;font-size:14.5px}
+table.cr th,table.cr td{padding:10px 22px;text-align:left;border-bottom:1px solid var(--line)}
+table.cr thead th{font:400 11.5px var(--mono);color:var(--ink-3)}
+table.cr td.n{font:400 13px var(--mono);color:var(--ink-2)}
+.pf{font:500 12.5px var(--mono)}
+.pf.ok{color:var(--teal)}.pf.no{color:var(--terra)}
+.fix{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 22px;font-size:14.5px}
+.fix i{width:18px;height:18px;border-radius:4px;border:1px solid var(--line-2);display:inline-block;vertical-align:-3px}
+@media(max-width:820px){.bench{grid-template-columns:minmax(0,1fr)}.inputs{border-right:0;border-bottom:1px solid var(--line-2)}}
+.below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;margin-top:40px}
+.below h2{font:500 18px var(--sans);letter-spacing:-.01em}
+.below p,.below li{font-size:15px;color:var(--ink-2)}
+.below ul{padding-left:18px;margin:10px 0 0}
+details{border-top:1px solid var(--line);padding:12px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:500}
+details p{margin-top:8px}
+code{font:400 13px var(--mono);background:var(--surface);padding:1px 5px;border-radius:4px}
+@media(max-width:820px){.below{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="concept-nav" aria-label="Concept preview pages"><span>Concept preview · Hybrid</span><a href="index.html">Home</a><a href="sheet.html">Knowledge · Forms</a><a href="compare.html">Comparison · Modal vs drawer</a><a href="tool.html" aria-current="page">Tool · Contrast</a><a href="workspace.html">Workspace · Solo Kit</a><span>Search: Ctrl K</span></nav>
+<header class="top">
+  <nav class="nav" aria-label="Main"><a class="h" href="workspace.html">Workspace</a><a class="h" href="/library/">Library</a><a class="h" href="/updates/">Updates</a><a class="h" href="/ask/">Ask UX</a></nav>
+  <a class="wordmark h" href="index.html" aria-label="Shortcut home"><svg viewBox="0 0 26 26" aria-hidden="true"><path class="wm-long" d="M4 22 V 4 H 21"/><path class="wm-cut" d="M4 22 L 19.4 6.6"/><circle class="wm-start" cx="4" cy="22" r="2"/><circle class="wm-dot" cx="22" cy="4" r="3.2"/></svg><span>Short<em>cut</em></span></a>
+  <div class="util">
+    <div class="seg" role="group" aria-label="Context"><button type="button" class="h" data-ctx="all" aria-pressed="true">All</button><button type="button" class="h" data-ctx="global" aria-pressed="false">Global</button><button type="button" class="h" data-ctx="sg" aria-pressed="false">Singapore</button></div>
+    <a class="h" href="/saved/">Saved</a>
+    <button class="btn-line h" type="button" data-search>Search <kbd>Ctrl K</kbd></button>
+  </div>
+</header>
+
+<main id="main" class="band" style="padding-top:clamp(20px,3vw,40px)">
+  <div class="tool">
+    <p class="crumb"><a href="/tools/">Tools</a><span>/</span><span>01</span></p>
+    <h1>Colour Contrast Checker</h1>
+    <p class="sum">Contrast ratio between two colours, checked against WCAG 2.2 for text and non-text, with the nearest passing colour. Nothing leaves your browser; the colours are kept in the page address so you can share a check.</p>
+    <div class="bench">
+      <div class="inputs">
+        <div class="fld"><label for="fgT">Text or foreground</label><div class="row"><input type="color" id="fgC" aria-label="Pick text colour" value="#8a8792"><input type="text" id="fgT" value="#8A8792" spellcheck="false" aria-describedby="fgE"></div><p class="err" id="fgE" aria-live="polite"></p></div>
+        <div class="fld"><label for="bgT">Background</label><div class="row"><input type="color" id="bgC" aria-label="Pick background colour" value="#fbfaf7"><input type="text" id="bgT" value="#FBFAF7" spellcheck="false" aria-describedby="bgE"></div><p class="err" id="bgE" aria-live="polite"></p></div>
+        <div class="acts"><button class="tbtn h" type="button" id="swap">Swap colours</button><button class="tbtn h" type="button" id="copy">Copy result</button></div>
+        <p class="err" id="copyMsg" aria-live="polite" style="color:var(--ink-2);margin-top:-10px"></p>
+      </div>
+      <div class="out">
+        <div class="prev" id="prev" aria-hidden="true"><p class="l">Large text, 24 px</p><p class="s">Body text at 16 px. Loading, empty, error and success: engineers will build something for every state.</p><div class="ui"><span></span><small>Icon or input border</small></div></div>
+        <div class="res" aria-live="polite"><p class="big" id="ratio"></p><p id="summary"></p></div>
+        <div>
+          <table class="cr"><caption class="sr">Results against WCAG 2.2</caption>
+            <thead><tr><th scope="col">Use</th><th scope="col">Criterion</th><th scope="col">Needs</th><th scope="col">Result</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p class="fix" id="fix"></p>
+        </div>
+      </div>
+    </div>
+    <div class="below">
+      <div><h2>When to use which line</h2><ul><li><b>Body text</b>: anything under 24 px, or under about 18.7 px if bold.</li><li><b>Large text</b>: 24 px and up, or about 18.7 px bold and up.</li><li><b>Non-text</b>: icons that carry meaning, input borders, focus indicators and chart parts people need to tell apart.</li></ul></div>
+      <div>
+        <details><summary>How the ratio is calculated</summary><p>Each colour's relative luminance is computed from its sRGB channels, as WCAG defines it. The ratio is <code>(L1 + 0.05) / (L2 + 0.05)</code>, with the lighter colour as L1. It runs from 1:1 to 21:1.</p></details>
+        <details><summary>What “nearest passing colour” means</summary><p>The text colour is darkened or lightened, keeping its hue, until it reaches 4.5:1 against the background. It is a starting point; check it in your design.</p></details>
+        <details><summary>Sources</summary><p><a class="src h" href="https://www.w3.org/TR/WCAG22/#contrast-minimum">WCAG 2.2 · SC 1.4.3</a> <a class="src h" href="https://www.w3.org/TR/WCAG22/#contrast-enhanced">SC 1.4.6</a> <a class="src h" href="https://www.w3.org/TR/WCAG22/#non-text-contrast">SC 1.4.11</a></p></details>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div><a class="wordmark h" href="index.html" aria-label="Shortcut home"><svg viewBox="0 0 26 26" aria-hidden="true"><path class="wm-long" d="M4 22 V 4 H 21"/><path class="wm-cut" d="M4 22 L 19.4 6.6"/><circle class="wm-start" cx="4" cy="22" r="2"/><circle class="wm-dot" cx="22" cy="4" r="3.2"/></svg><span>Short<em>cut</em></span></a><p class="muted" style="margin-top:14px;max-width:22em">Practical UI/UX guidance. No account, no tracking.</p></div>
+  <div><h4>Workspace</h4><ul><li><a href="workspace.html">Solo Designer Kit</a></li><li><a href="/review/">Design Review</a></li><li><a href="/tools/">Tools</a></li><li><a href="/templates/">Templates</a></li></ul></div>
+  <div><h4>Library</h4><ul><li><a href="/cheat-sheets/">Cheat Sheets</a></li><li><a href="/patterns/">Patterns</a></li><li><a href="/systems/">Design systems</a></li><li><a href="/singapore/">Singapore</a></li></ul></div>
+  <div><h4>About</h4><ul><li><a href="/about/">About Shortcut</a></li><li><a href="/updates/">Updates</a></li><li><a href="/ask/">Ask UX</a></li></ul></div>
+  <p class="small"><span>Concept preview. The live tool has more options.</span><span>Links and full search open the live site.</span></p>
+</div></footer>
+<script src="hybrid.js"></script>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const hexOk = (v) => /^#?[0-9a-f]{6}$/i.test(v.trim());
+  const norm = (v) => "#" + v.trim().replace("#", "").toLowerCase();
+  const ch = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const lum = (h) => { const c = ch(h).map((v) => v / 255).map((v) => (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+  const toHex = (c) => "#" + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+  const nearest = (fg, bg, target = 4.5) => {
+    if (ratio(fg, bg) >= target) return null;
+    const c = ch(fg), toward = lum(bg) > .18 ? 0 : 255;
+    for (let t = 0.02; t <= 1.0001; t += 0.02) { const h = toHex(c.map((v) => v + (toward - v) * t)); if (ratio(h, bg) >= target) return h; }
+    return null;
+  };
+  let fg = "#8a8792", bg = "#fbfaf7";
+  try { const p = new URLSearchParams(location.hash.slice(1)); if (hexOk(p.get("fg") || "")) fg = norm(p.get("fg")); if (hexOk(p.get("bg") || "")) bg = norm(p.get("bg")); } catch {}
+  const crit = [["Body text", "1.4.3 AA", 4.5], ["Body text", "1.4.6 AAA", 7], ["Large text", "1.4.3 AA", 3], ["Large text", "1.4.6 AAA", 4.5], ["Non-text", "1.4.11 AA", 3]];
+  const render = () => {
+    const r = ratio(fg, bg), rs = Math.floor(r * 100) / 100;
+    $("fgC").value = fg; $("bgC").value = bg; $("fgT").value = fg.toUpperCase(); $("bgT").value = bg.toUpperCase();
+    $("prev").style.color = fg; $("prev").style.background = bg;
+    $("ratio").innerHTML = `${rs.toFixed(2)}<small> : 1</small>`;
+    const passes = crit.filter((c) => r >= c[2]).length;
+    $("summary").textContent = passes === crit.length ? "Passes every line below." : passes === 0 ? "Fails every line below." : `Passes ${passes} of ${crit.length} lines below.`;
+    $("rows").innerHTML = crit.map(([u, c, n]) => `<tr><td>${u}</td><td class="n">SC ${c}</td><td class="n">${n} : 1</td><td><span class="pf ${r >= n ? "ok" : "no"}">${r >= n ? "✓ Pass" : "✕ Fail"}</span></td></tr>`).join("");
+    const nf = nearest(fg, bg);
+    $("fix").innerHTML = r >= 4.5 ? `Body text passes AA. Nothing to fix.` : nf ? `Nearest text colour that passes AA for body text: <i style="background:${nf}"></i> <span class="mono">${nf.toUpperCase()}</span> (${ratio(nf, bg).toFixed(2)} : 1) <button class="tbtn h" type="button" id="use">Use this colour</button>` : `No shade of this hue reaches 4.5 : 1 on this background. Try changing the background.`;
+    const u = $("use"); if (u) u.addEventListener("click", () => { fg = nf; render(); $("fgT").focus(); });
+    try { history.replaceState(null, "", `#fg=${fg.slice(1)}&bg=${bg.slice(1)}`); } catch {}
+  };
+  const bind = (cId, tId, eId, set) => {
+    $(cId).addEventListener("input", (e) => { set(e.target.value.toLowerCase()); $(eId).textContent = ""; $(tId).removeAttribute("aria-invalid"); render(); });
+    $(tId).addEventListener("change", (e) => { const v = e.target.value; if (hexOk(v)) { set(norm(v)); $(eId).textContent = ""; e.target.removeAttribute("aria-invalid"); render(); } else { e.target.setAttribute("aria-invalid", "true"); $(eId).textContent = "Enter six hex digits, for example #1B1A20."; } });
+  };
+  bind("fgC", "fgT", "fgE", (v) => (fg = v)); bind("bgC", "bgT", "bgE", (v) => (bg = v));
+  $("swap").addEventListener("click", () => { [fg, bg] = [bg, fg]; render(); });
+  $("copy").addEventListener("click", async () => {
+    const r = ratio(fg, bg), txt = `${fg.toUpperCase()} on ${bg.toUpperCase()}: ${(Math.floor(r * 100) / 100).toFixed(2)}:1. ` + crit.map(([u, c, n]) => `${u} SC ${c} ${r >= n ? "pass" : "fail"}`).join("; ");
+    try { await navigator.clipboard.writeText(txt); $("copyMsg").textContent = "Copied."; } catch { $("copyMsg").textContent = "Copying isn't allowed here. Select the ratio and copy it instead."; }
+  });
+  render();
+}
+</script>
+</body>
+</html>
