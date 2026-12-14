@@ -15,7 +15,7 @@ function HitMeta({ hit, showType }: { hit: SearchHit; showType?: boolean }) {
   // In Best matches, results are out of their groups, so each names its group.
   const type = showType ? hitGroups.find((g) => g.type === hit.type)?.label : null;
   // Related guidance says plainly which of the reader's words it lacks.
-  const lacks = hit.missing?.length ? `Does not match ${hit.missing.map((w) => `“${w}”`).join(" or ")}` : null;
+  const lacks = hit.missing?.length ? `Missing: ${hit.missing.join(", ")}` : null;
   const parts = [lacks, type, hit.context === "sg" ? contextLabels.sg : null, hit.source, hit.contentType].filter(Boolean);
   if (parts.length === 0) return null;
   return <span className="mt-0.5 block text-xs text-ink-3">{parts.join(" · ")}</span>;
@@ -31,7 +31,7 @@ interface HitProps {
 
 function Hit({ hit, terms, query, onNavigate, showType }: HitProps) {
   const className =
-    "group flex items-baseline gap-3 rounded-sm px-3 py-2 outline-offset-[-2px] hover:bg-wash focus-visible:bg-wash";
+    "group flex items-baseline gap-3 rounded-sm px-3 py-1.5 outline-offset-[-2px] hover:bg-wash focus-visible:bg-wash md:py-2";
   const remember = () => {
     // A search that led somewhere is worth offering again.
     if (query) searchesStore.set((list) => addSearch(list, query));
@@ -40,10 +40,10 @@ function Hit({ hit, terms, query, onNavigate, showType }: HitProps) {
   const content = (
     <>
       <span className="min-w-0 flex-1">
-        <span className="block font-medium text-ink group-hover:text-accent">
+        <span className="block font-medium text-accent underline-offset-4 group-hover:underline">
           <Highlight text={hit.title} terms={terms} />
         </span>
-        <span className="line-clamp-2 block text-sm text-ink-2">
+        <span className="line-clamp-1 text-sm text-ink-2 md:line-clamp-2">
           <Highlight text={hit.snippet ?? hit.detail} terms={terms} />
         </span>
         <HitMeta hit={hit} showType={showType} />
@@ -172,7 +172,7 @@ export function SearchResults({ results, terms, query, onNavigate, bestCount = 0
   const onlyLabel = filtering ? hitGroups.find((g) => g.type === only)!.label : "";
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 md:space-y-6">
       {broad && present.length > 2 && (
         // A select, not a row of buttons: broad results can span 15 or more types, which as buttons pushed results off a phone screen.
         <div className="flex flex-wrap items-center gap-2 px-3">
@@ -250,14 +250,12 @@ interface RelatedResultsProps {
 export function RelatedResults({ hits, noExact, terms, query, onNavigate }: RelatedResultsProps) {
   if (hits.length === 0) return null;
   return (
-    <section aria-label="Related guidance" className={noExact ? "" : "mt-6 border-t border-line pt-4"}>
+    <section aria-label="Related guidance" className={noExact ? "" : "mt-4 border-t border-line pt-3 md:mt-6 md:pt-4"}>
       <h2 className="px-3 pb-1 font-sans text-sm font-semibold tracking-normal text-ink">
         Related guidance <span className="font-normal">({hits.length})</span>
       </h2>
       <p className="px-3 pb-2 text-sm text-ink-2">
-        {noExact
-          ? "These match some of your words, not all, so they may not answer your question."
-          : "Partial matches: each matches some of your words, not all."}
+        Matches some of your words, not all.
       </p>
       <ul>
         {hits.map((hit) => (

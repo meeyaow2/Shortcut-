@@ -56,6 +56,8 @@ These need evidence first. **Decision:** no change in this phase.
 | Add date picker or onboarding guidance | Whether research shows people need it |
 | Add guidance on designing a dark theme (colour, contrast, elevation) | Whether research shows people need it. Found as a gap in search Step 4; Figma pages cover light and dark modes only as variables |
 
+**Confirmed future content (approved 14 Dec 2026):** dark mode (designing a dark theme), date pickers, and onboarding. These are scheduled additions; until published, search says they are not covered.
+
 **Known search gaps.** Search tells readers plainly when they ask about one of these topics: date pickers, onboarding and first-run, and designing a dark theme. The list is in `src/data/search-gaps.ts`. Remove an entry when its guidance is published.
 
 ### Not planned
