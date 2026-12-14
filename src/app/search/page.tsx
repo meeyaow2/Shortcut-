@@ -37,20 +37,21 @@ function Results() {
         saveTitle={`Search: “${query}”`}
         saveHref={`/search/?q=${encodeURIComponent(query)}`}
         lede={
-          query && total === 0 && related.length > 0
-            ? "No exact matches. Showing related guidance."
-            : query
-            ? `${total} ${total === 1 ? "match" : "matches"} across guidance, cheat sheets, design systems, updates, answers and resources.${
-                broad ? " The strongest come first; each group shows its top results." : ""
-              }`
-            : "Press / anywhere to search guidance, cheat sheets, design systems, updates, answers and resources."
+          query
+            ? total > 0
+              ? `${total} ${total === 1 ? "result" : "results"}`
+              : related.length > 0
+                ? "No exact matches."
+                : "No results."
+            : "Search guidance, cheat sheets, design systems, updates, answers and resources. Press / anywhere to start."
         }
-      />
-      <RefineSearch key={query} query={query} />
-      <div className="max-w-3xl pt-6">
+      >
+        <RefineSearch key={query} query={query} />
+      </PageHeader>
+      <div className="max-w-3xl pt-4 empty:hidden">
         <ContextNotice>Results from other regions are hidden.</ContextNotice>
       </div>
-      <div className="-mx-3 max-w-3xl pt-6">
+      <div className="-mx-3 max-w-3xl pt-4 md:pt-6">
         {gap && <GapNotice gap={gap} />}
         {corrected.length > 0 && total > 0 && (
           <p className="mx-3 mb-4 text-ink-2">
@@ -67,7 +68,7 @@ function Results() {
           <>
             {unknownMessage && <p className="mx-3 mb-4 text-ink-2">{unknownMessage}</p>}
             <RelatedResults hits={related} noExact terms={highlight} query={query} />
-            <p className="mx-3 mt-6 text-ink-2">
+            <p className="mx-3 mt-4 text-ink-2">
               Not what you need?{" "}
               <Link href={`/ask?q=${encodeURIComponent(query)}`} className="font-medium text-accent underline underline-offset-4">
                 Ask UX instead
@@ -107,14 +108,14 @@ function RefineSearch({ query }: { query: string }) {
     <form
       role="search"
       aria-label="Refine this search"
-      className="max-w-3xl pt-6"
+      className="max-w-3xl pt-4"
       onSubmit={(event) => {
         event.preventDefault();
         const next = value.trim();
         if (next) router.push(`/search/?q=${encodeURIComponent(next)}`);
       }}
     >
-      <label htmlFor={id} className="mb-2 block text-sm font-semibold text-ink">
+      <label htmlFor={id} className="sr-only">
         {query ? "Refine your search" : "Search Shortcut"}
       </label>
       <div className="flex gap-2">

@@ -2,26 +2,51 @@
 
 /* Design tokens. Components use these names only, never raw hex values. */
 @theme {
-  /* Neutrals carry most of the interface. */
-  --color-paper: #ffffff;
-  --color-wash: #f4f5f7;
-  --color-line: #e3e5ea;
-  --color-line-strong: #c5c9d3;
-  --color-ink: #14171f;
-  --color-ink-2: #454c5a;
-  --color-ink-3: #636a79;
+  /* Neutrals carry the interface: a faintly warm paper and a violet-black ink. */
+  --color-paper: #fdfcfa;
+  --color-wash: #f4f2ee;
+  --color-line: #e5e2dc;
+  --color-line-strong: #c9c5bd;
+  --color-ink: #16141f;
+  --color-ink-2: #4a4757;
+  --color-ink-3: #625f6e;
 
-  /* Colour is reserved for interaction, status and source identity. */
+  /* Cobalt stays the colour of interaction. */
   --color-accent: #2b44e6;
   --color-accent-strong: #1e32b8;
-  --color-accent-wash: #eef1ff;
-  --color-mark: #ffe566;
+  --color-accent-wash: #eceffe;
+  --color-mark: #ffd6c2;
   --color-ok: #177245;
   --color-ok-wash: #e5f4ec;
   --color-warn: #8a5200;
   --color-warn-wash: #fdf1dc;
   --color-danger: #b42318;
   --color-danger-wash: #fdecea;
+
+  /* The playground palette. Each hue has a solid (shapes, chips), a tint
+     (surfaces) and a deep shade (text on the tint). Sun is used once or twice
+     a page at most. Night is the one dark surface on the light site. */
+  --color-coral: #ff7a59;
+  --color-coral-tint: #ffe6dc;
+  --color-coral-deep: #8f2c14;
+  --color-mint: #35c48f;
+  --color-mint-tint: #d9f4e8;
+  --color-mint-deep: #0d5a3e;
+  --color-violet: #6a4ff0;
+  --color-violet-tint: #ebe6ff;
+  --color-violet-deep: #3a2799;
+  --color-sky: #3b57f5;
+  --color-sky-tint: #e1e7ff;
+  --color-sky-deep: #1e32b8;
+  --color-pink: #ff6fae;
+  --color-pink-tint: #ffe1ee;
+  --color-pink-deep: #8c1d4e;
+  --color-sun: #ffc83d;
+  --color-sun-tint: #fff1c9;
+  --color-sun-deep: #6e4700;
+  --color-night: #1d1a3d;
+  /* Text on the bright solids, the same in both appearances. */
+  --color-on-bright: #16141f;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, system-ui, sans-serif;
@@ -30,6 +55,7 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
+  --radius-xl: 20px;
 
   /* Layout widths: full page and comfortable reading measure. */
   --container-page: 70rem;
@@ -55,6 +81,45 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  /* Dark appearance: the same token names, so components never branch. */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-paper: #131219;
+      --color-wash: #1c1a24;
+      --color-line: #2d2a37;
+      --color-line-strong: #454153;
+      --color-ink: #f1effa;
+      --color-ink-2: #c2bfd0;
+      --color-ink-3: #a19db2;
+      --color-accent: #9fadff;
+      --color-accent-strong: #c2caff;
+      --color-accent-wash: #20244a;
+      --color-mark: #5a3326;
+      --color-ok: #7fd3ad;
+      --color-ok-wash: #16372a;
+      --color-warn: #f0bb6b;
+      --color-warn-wash: #3a2c14;
+      --color-danger: #ff9f8a;
+      --color-danger-wash: #3d1d17;
+      --color-coral-tint: #3a211b;
+      --color-coral-deep: #ffb7a3;
+      --color-mint-tint: #15352a;
+      --color-mint-deep: #90e3c0;
+      --color-violet-tint: #262048;
+      --color-violet-deep: #cdc2ff;
+      --color-sky-tint: #1c2452;
+      --color-sky-deep: #b8c3ff;
+      --color-pink-tint: #3b1a2b;
+      --color-pink-deep: #ffb0d2;
+      --color-sun-tint: #3a2f12;
+      --color-sun-deep: #ffd98a;
+    }
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -207,8 +272,8 @@
 
   /* The item a search result pointed at gets a highlighter stripe. */
   .anchor-target:target {
-    box-shadow: inset 4px 0 0 var(--color-mark);
-    background: linear-gradient(to right, #fffbe0, transparent 60%);
+    box-shadow: inset 4px 0 0 var(--color-accent);
+    background: linear-gradient(to right, var(--color-accent-wash), transparent 60%);
   }
 
   .skeleton {
@@ -287,4 +352,352 @@
 
 dialog::backdrop {
   background: rgb(20 23 31 / 0.35);
+}
+
+/* ---------------------------------------------------------------------------
+   Playground layer: tones, the home fan, lessons and small interactions.
+   --------------------------------------------------------------------------- */
+
+/* A tone names one hue of the palette for a block and everything in it. */
+.tone-coral { --tone: var(--color-coral); --tone-tint: var(--color-coral-tint); --tone-deep: var(--color-coral-deep); --tone-on: var(--color-on-bright); }
+.tone-mint { --tone: var(--color-mint); --tone-tint: var(--color-mint-tint); --tone-deep: var(--color-mint-deep); --tone-on: var(--color-on-bright); }
+.tone-violet { --tone: var(--color-violet); --tone-tint: var(--color-violet-tint); --tone-deep: var(--color-violet-deep); --tone-on: #ffffff; }
+.tone-sky { --tone: var(--color-sky); --tone-tint: var(--color-sky-tint); --tone-deep: var(--color-sky-deep); --tone-on: #ffffff; }
+.tone-pink { --tone: var(--color-pink); --tone-tint: var(--color-pink-tint); --tone-deep: var(--color-pink-deep); --tone-on: var(--color-on-bright); }
+.tone-sun { --tone: var(--color-sun); --tone-tint: var(--color-sun-tint); --tone-deep: var(--color-sun-deep); --tone-on: var(--color-on-bright); }
+
+.tone-chip {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding-inline: 0.5rem;
+  border-radius: 999px;
+  background: var(--tone);
+  color: var(--tone-on);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A page header drawn on its section's tint, with a small composition at the
+   right: a disc of the tone and a tilted card carrying one fact. */
+.tone-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--tone-tint);
+}
+
+.tone-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: 15rem;
+  pointer-events: none;
+}
+
+.tone-art::before {
+  content: "";
+  position: absolute;
+  right: -3.5rem;
+  top: -3rem;
+  width: 12rem;
+  height: 12rem;
+  border-radius: 50%;
+  background: var(--tone);
+  transition: scale var(--duration-slow) var(--ease-standard);
+}
+
+.tone-art-card {
+  position: absolute;
+  right: 2.5rem;
+  top: 2.75rem;
+  display: grid;
+  min-width: 6.5rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: 14px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  rotate: -6deg;
+  box-shadow: 0 12px 28px -14px rgb(22 20 31 / 0.45);
+  transition: rotate var(--duration-slow) var(--ease-standard), translate var(--duration-slow) var(--ease-standard);
+}
+
+.tone-panel:hover .tone-art::before {
+  scale: 1.06;
+}
+
+.tone-panel:hover .tone-art-card {
+  rotate: -2deg;
+  translate: 0 -3px;
+}
+
+/* The home fan: six specimen cards. On phones they sit in a loose grid; from
+   40rem they fan out on an arc that opens a little further when the pointer
+   arrives, and the card under the pointer lifts. Card content sits at the
+   left, the part the next card never covers. */
+.fan {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding-block: 0.5rem;
+}
+
+.fan-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 7rem;
+  padding: 0.75rem;
+  border-radius: 16px;
+  background: var(--tone);
+  color: var(--tone-on);
+  rotate: calc((var(--i) - 2.5) * 1.6deg);
+  box-shadow: 0 1px 0 rgb(22 20 31 / 0.06), 0 14px 26px -16px rgb(22 20 31 / 0.5);
+  transition:
+    rotate var(--duration-slow) var(--ease-standard),
+    translate var(--duration-normal) var(--ease-standard),
+    box-shadow var(--duration-normal) var(--ease-standard);
+  animation: fan-in 640ms var(--ease-standard) backwards;
+  animation-delay: calc(var(--i) * 55ms + 120ms);
+}
+
+.fan-tile:hover,
+.fan-tile:focus-visible {
+  z-index: 10;
+  translate: 0 -0.625rem;
+  box-shadow: 0 1px 0 rgb(22 20 31 / 0.06), 0 22px 34px -16px rgb(22 20 31 / 0.55);
+}
+
+.fan-tile:focus-visible {
+  outline-offset: 3px;
+}
+
+@media (min-width: 40rem) {
+  .fan {
+    --fan-step: 8.5deg;
+    --tile-w: 7.5rem;
+    --tile-h: 10rem;
+    display: block;
+    position: relative;
+    height: calc(var(--tile-h) + 4.5rem);
+    padding: 0;
+  }
+
+  .fan-tile {
+    position: absolute;
+    left: 50%;
+    bottom: 2.75rem;
+    width: var(--tile-w);
+    height: var(--tile-h);
+    margin-left: calc(var(--tile-w) / -2);
+    padding: 0.875rem;
+    border-radius: 20px;
+    transform-origin: 50% 420%;
+    rotate: calc((var(--i) - 2.5) * var(--fan-step));
+  }
+
+  .fan:hover,
+  .fan:focus-within {
+    --fan-step: 9deg;
+  }
+}
+
+@keyframes fan-in {
+  from {
+    opacity: 0;
+    rotate: 0deg;
+    translate: 0 1.5rem;
+  }
+}
+
+/* The lessons band: the site's one night surface. */
+.theme-night {
+  --color-paper: #27234f;
+  --color-wash: #1d1a3d;
+  --color-line: #3b366e;
+  --color-line-strong: #5a5394;
+  --color-ink: #f4f2ff;
+  --color-ink-2: #d0cbf2;
+  --color-ink-3: #aea8dc;
+  --color-accent: #b1bbff;
+  --color-accent-wash: #2f2b68;
+  --color-danger: #ffae9a;
+  color-scheme: dark;
+  background: var(--color-night);
+  color: var(--color-ink);
+}
+
+/* Choice lessons: radio options switch which view shows, with CSS alone.
+   Option N shows view N, outlines the part marked data-part="N", and sets
+   --v to the block's --vN, so a drawing can move smoothly between values. */
+.choice-opt {
+  position: relative;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  color: var(--color-ink-2);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    scale var(--duration-fast) var(--ease-standard);
+}
+
+@media (min-width: 48rem) {
+  .choice-opt {
+    min-height: 2.25rem;
+  }
+}
+
+.choice-opt:hover {
+  border-color: var(--color-ink-3);
+  color: var(--color-ink);
+}
+
+.choice-opt:active {
+  scale: 0.96;
+}
+
+.choice-opt:has(input:checked) {
+  border-color: var(--tone, var(--color-ink));
+  background: var(--tone, var(--color-ink));
+  color: var(--tone-on, var(--color-paper));
+  font-weight: 600;
+}
+
+.choice-opt:has(input:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.choice-views > * {
+  display: none;
+}
+
+.choice:has(.choice-opts > :nth-child(1) input:checked) { --v: var(--v1); }
+.choice:has(.choice-opts > :nth-child(2) input:checked) { --v: var(--v2); }
+.choice:has(.choice-opts > :nth-child(3) input:checked) { --v: var(--v3); }
+.choice:has(.choice-opts > :nth-child(4) input:checked) { --v: var(--v4); }
+.choice:has(.choice-opts > :nth-child(5) input:checked) { --v: var(--v5); }
+.choice:has(.choice-opts > :nth-child(6) input:checked) { --v: var(--v6); }
+
+.choice:has(.choice-opts > :nth-child(1) input:checked) .choice-views > :nth-child(1),
+.choice:has(.choice-opts > :nth-child(2) input:checked) .choice-views > :nth-child(2),
+.choice:has(.choice-opts > :nth-child(3) input:checked) .choice-views > :nth-child(3),
+.choice:has(.choice-opts > :nth-child(4) input:checked) .choice-views > :nth-child(4),
+.choice:has(.choice-opts > :nth-child(5) input:checked) .choice-views > :nth-child(5),
+.choice:has(.choice-opts > :nth-child(6) input:checked) .choice-views > :nth-child(6) {
+  display: block;
+  animation: pop-in var(--duration-normal) var(--ease-standard);
+}
+
+.tap-target {
+  width: var(--v);
+  height: var(--v);
+  transition: width var(--duration-slow) var(--ease-standard), height var(--duration-slow) var(--ease-standard);
+}
+
+.contrast-sample {
+  color: var(--v);
+  transition: color var(--duration-slow) var(--ease-standard);
+}
+
+.choice-pair {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .choice-wide .choice-pair,
+  .choice-wide .choice-stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+  }
+}
+
+.choice-stage {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.choice-mock [data-part] {
+  border-radius: 3px;
+  transition: box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+.choice:has(.choice-opts > :nth-child(1) input:checked) [data-part="1"],
+.choice:has(.choice-opts > :nth-child(2) input:checked) [data-part="2"],
+.choice:has(.choice-opts > :nth-child(3) input:checked) [data-part="3"],
+.choice:has(.choice-opts > :nth-child(4) input:checked) [data-part="4"],
+.choice:has(.choice-opts > :nth-child(5) input:checked) [data-part="5"],
+.choice:has(.choice-opts > :nth-child(6) input:checked) [data-part="6"] {
+  box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 4px var(--tone, var(--color-accent));
+}
+
+/* The dotted grid behind live drawings. */
+.lab-grid {
+  background-color: var(--color-wash);
+  background-image: radial-gradient(var(--color-line-strong) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+/* Source badges carry each source's own colour; the dark appearance mixes it
+   into the page so the badge keeps its identity without glowing. */
+.source-badge {
+  color: var(--src);
+  background-color: var(--src-tint);
+}
+
+@media (prefers-color-scheme: dark) {
+  .source-badge {
+    color: color-mix(in oklab, var(--src) 35%, white);
+    background-color: color-mix(in oklab, var(--src) 30%, var(--color-paper));
+  }
+}
+
+/* Quick answers: a marker sweeps under the figure on hover and focus. */
+.answer-mark {
+  background-image: linear-gradient(var(--tone, var(--color-mark)), var(--tone, var(--color-mark)));
+  background-repeat: no-repeat;
+  background-position: 0 85%;
+  background-size: 0% 0.3em;
+  transition: background-size var(--duration-slow) var(--ease-standard);
+}
+
+.answer:hover .answer-mark,
+.answer:focus-visible .answer-mark {
+  background-size: 100% 0.3em;
+}
+
+/* An arrow that leans toward where the link goes. */
+.nudge {
+  transition: translate var(--duration-normal) var(--ease-standard);
+}
+
+.group:hover .nudge,
+.group:focus-visible .nudge {
+  translate: 3px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fan-tile:hover,
+  .fan-tile:focus-visible,
+  .tone-panel:hover .tone-art-card {
+    translate: none;
+  }
+
+  .fan:hover,
+  .fan:focus-within {
+    --fan-step: 8.5deg;
+  }
 }
