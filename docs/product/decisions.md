@@ -10,7 +10,7 @@ One entry per decision, newest first.
 ### 2026-12-14. Visual redesign from the approved hybrid direction (pending review)
 
 - **Decision.** Apply the hybrid creative direction (concept commit 40c8bb1 on `design/creative-direction`) to the live site through tokens, shared components and page templates. Content, routes, search and locally saved data are unchanged.
-- **Identity.** Wordmark (the long way round, the shortcut across it, one yellow dot) and an original rabbit illustration, used on the home page only. Yellow is limited to the wordmark dot and one point in the home illustration; the highlighter colour is now a warm blush.
+- **Identity.** Wordmark (the long way round, the shortcut across it, one yellow dot) and a typography-led home hero: the tagline set large, beside an answer ledger of four questions answered with a figure and its source, each value read from the cheat-sheet data and linking to it. No illustration; an earlier connected-icon and rabbit illustration was rejected in review and removed. Yellow is limited to the wordmark dot; the highlighter colour is a warm blush, which sweeps under a ledger figure on hover and focus.
 - **Type.** Newsreader (headings), Instrument Sans (interface), Geist Mono (labels). All SIL Open Font License, self-hosted by `next/font`.
 - **Appearance.** A dark appearance follows the system setting, through the same token names. Every text token passes WCAG AA on paper and wash in both appearances.
 - **Page voices.** Knowledge pages are editorial (serif). Comparisons open with the live example. Tools, the workspace and search use the interface face.

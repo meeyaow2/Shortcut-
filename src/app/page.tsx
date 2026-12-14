@@ -1,7 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { Rabbit } from "@/components/brand/Rabbit";
-import { chapterArt, heroArt } from "@/components/home/art";
+import { Answers } from "@/components/home/Answers";
 import { Lessons } from "@/components/home/Lessons";
 import { YourShortcuts } from "@/components/personal/YourShortcuts";
 import { SearchBox } from "@/components/search/SearchBox";
@@ -69,44 +68,37 @@ export default function HomePage() {
   return (
     <>
       <div className="page">
-        {/* One shared hatch pattern for the drawings on this page. */}
-        <svg aria-hidden width="0" height="0" className="absolute">
-          <defs>
-            <pattern id="sc-hatch" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <path d="M0 0 V4.5" stroke="var(--color-ink)" strokeWidth=".9" opacity=".5" />
-            </pattern>
-          </defs>
-        </svg>
-
-        <section aria-labelledby="hero" className="grid items-center gap-8 pb-12 pt-8 md:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 lg:pb-16">
-          <div>
-            <p className="kicker">Your practical design companion</p>
-            <h1 id="hero" className="mt-3 text-[2.75rem] leading-[1.02] tracking-[-0.025em] sm:text-6xl lg:text-[4.25rem]">
-              Everything UI/UX, without the <em>rabbit hole.</em>
-            </h1>
-            <p className="mt-5 max-w-[34rem] text-lg text-ink-2">
-              Practical guidance, design checks and tools for everyday UX decisions. Built with junior and solo designers in mind, useful at every level.
-            </p>
-            <div className="mt-7 max-w-[36rem]">
-              <SearchBox variant="hero" placeholder="Search design guidance..." />
+        {/* Typography carries the hero. The figure beside it is the product working: questions answered in one line, with their source. */}
+        <section aria-labelledby="hero" className="pb-14 pt-10 md:pt-16 lg:pb-20">
+          <h1 id="hero" className="text-[3rem] leading-[0.98] tracking-[-0.035em] sm:text-[4.5rem] lg:text-[6.25rem]">
+            <span className="block">Everything UI/UX,</span>
+            <span className="block">
+              without the <em>rabbit hole.</em>
+            </span>
+          </h1>
+          <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+            <div>
+              <p className="max-w-[30rem] text-lg text-ink-2">
+                Practical guidance, design checks and tools for everyday UX decisions. Built with junior and solo designers in mind, useful at every level.
+              </p>
+              <div className="mt-7">
+                <SearchBox variant="hero" placeholder="Search design guidance..." />
+              </div>
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-0">
+                <span className="kicker">Often looked up</span>
+                {suggestedSearches.map((q) => (
+                  <Link
+                    key={q}
+                    href={`/search?q=${encodeURIComponent(q)}`}
+                    className="inline-flex min-h-11 items-center text-[0.9375rem] text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink md:min-h-8"
+                  >
+                    {q}
+                  </Link>
+                ))}
+              </div>
             </div>
-            <div className="mt-3 flex max-w-[36rem] flex-wrap items-center gap-x-4 gap-y-0">
-              <span className="kicker">Often looked up</span>
-              {suggestedSearches.map((q) => (
-                <Link
-                  key={q}
-                  href={`/search?q=${encodeURIComponent(q)}`}
-                  className="inline-flex min-h-11 items-center text-[0.9375rem] text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink md:min-h-8"
-                >
-                  {q}
-                </Link>
-              ))}
-            </div>
+            <Answers />
           </div>
-          <figure className="illo mx-auto w-full max-w-[36rem]">
-            <svg viewBox="0 0 560 490" aria-hidden className="block h-auto w-full overflow-visible" dangerouslySetInnerHTML={{ __html: heroArt }} />
-            <figcaption className="kicker mt-1 normal-case tracking-normal">Fig. 0 · Six ways in. One rabbit hole, avoided.</figcaption>
-          </figure>
         </section>
       </div>
 
@@ -132,8 +124,7 @@ export default function HomePage() {
                   <span className="text-ink">{String(i + 1).padStart(2, "0")}</span>
                   <span>{taskPhase[hub.id]}</span>
                 </p>
-                <div className="illo mt-3 flex items-end gap-3">
-                  <svg viewBox="0 0 52 52" aria-hidden className="size-12 shrink-0 overflow-visible" dangerouslySetInnerHTML={{ __html: chapterArt[hub.id] }} />
+                <div className="mt-3">
                   <h3 className="text-2xl">
                     <Link href={`/tasks/${hub.slug}`} className="hover:text-accent hover:underline hover:underline-offset-4">
                       {hub.title}
@@ -164,8 +155,7 @@ export default function HomePage() {
               “Most problems found late were <em className="font-light">knowable early.</em>”
             </p>
           </blockquote>
-          <div className="flex items-end gap-4 md:flex-col md:items-end">
-            <Rabbit id="quote-rabbit" flip className="h-24 w-20" />
+          <div>
             <figcaption className="kicker">
               From{" "}
               <Link href={`/tasks/${start.slug}`} className="underline underline-offset-4 hover:text-ink">

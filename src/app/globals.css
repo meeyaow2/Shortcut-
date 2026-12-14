@@ -359,11 +359,7 @@ dialog::backdrop {
   border-bottom-width: 1px;
 }
 
-/* Illustration textures: the hatch used for shadows and the dotted lab grid. */
-.hatch {
-  background-image: repeating-linear-gradient(-45deg, currentColor 0 1px, transparent 1px 5px);
-}
-
+/* The dotted lab grid behind live examples. */
 .lab-grid {
   background-color: var(--color-wash);
   background-image: radial-gradient(var(--color-line-strong) 1px, transparent 1.2px);
@@ -445,10 +441,6 @@ dialog::backdrop {
   }
 }
 
-.rabbit {
-  color: var(--color-ink);
-  overflow: visible;
-}
 
 /* A band drawn in the dark appearance whatever the reader's setting. */
 .theme-dark {
@@ -565,54 +557,6 @@ dialog::backdrop {
   box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 3.5px var(--color-accent);
 }
 
-/* Home illustration line styles. */
-.illo .ln {
-  fill: none;
-  stroke: var(--color-ink);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.illo .reg {
-  fill: none;
-  stroke: var(--color-line-strong);
-}
-
-.illo .lead {
-  fill: none;
-  stroke: var(--color-ink-3);
-  stroke-width: 0.8;
-}
-
-.illo .anno,
-.illo .obj text {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  fill: var(--color-ink-3);
-  paint-order: stroke;
-  stroke: var(--color-paper);
-  stroke-width: 6px;
-  stroke-linejoin: round;
-}
-
-.illo .anno-blue {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  fill: var(--color-accent);
-}
-
-.illo .obj .body {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: settle var(--duration-slow) var(--ease-standard) backwards;
-}
-
-.illo .obj:nth-of-type(2) .body { animation-delay: 60ms; }
-.illo .obj:nth-of-type(3) .body { animation-delay: 120ms; }
-.illo .obj:nth-of-type(4) .body { animation-delay: 180ms; }
-.illo .obj:nth-of-type(5) .body { animation-delay: 240ms; }
-.illo .obj:nth-of-type(6) .body { animation-delay: 300ms; }
 
 /* Tools, the workspace and search speak in the interface face: headings inside
    them are sans and firm, so the page reads as an instrument, not an essay. */
@@ -634,4 +578,23 @@ dialog::backdrop {
     color: color-mix(in oklab, var(--src) 35%, white);
     background-color: color-mix(in oklab, var(--src) 30%, var(--color-paper));
   }
+}
+
+/* Home answer ledger: a marker sweeps under the figure on hover and focus. */
+.answer-mark {
+  background-image: linear-gradient(var(--color-mark), var(--color-mark));
+  background-repeat: no-repeat;
+  background-position: 0 80%;
+  background-size: 0% 0.32em;
+  transition: background-size var(--duration-slow) var(--ease-standard);
+}
+
+.answer:hover .answer-mark,
+.answer:focus-visible .answer-mark {
+  background-size: 100% 0.32em;
+}
+
+.answer-figure {
+  font-variant-numeric: lining-nums;
+  font-optical-sizing: auto;
 }
