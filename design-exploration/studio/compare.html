@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio pattern comparison</title>
+<meta name="claude:search" content="Concept preview of Shortcut's modal versus drawer versus full page comparison in an experimental studio style. Three giant words switch a single wireframe stage that morphs between the three patterns and works with the keyboard, with meters for interruption and room, a situation picker and an options matrix.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="studio.css">
+<style>
+.crumbs{font-size:14px;display:flex;gap:8px;color:var(--ink-2);margin-bottom:12px}
+.crumbs a{color:var(--ink-2)}
+.q{font:500 clamp(18px,1.6vw,21px)/1.4 var(--sans);max-width:34em}
+.picker{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .18em;margin:12px 0 0;border:0;padding:0}
+.picker legend{font-size:15px;font-weight:600;margin-bottom:6px}
+.picker label{cursor:pointer;font:900 clamp(52px,10vw,150px)/.9 var(--disp);letter-spacing:-.04em;font-stretch:70%;color:var(--hair);transition:font-stretch .5s var(--ease),color .3s;position:relative}
+.picker label:hover{font-stretch:95%}
+.picker label:has(input:checked){color:var(--ink);font-stretch:110%}
+.picker label:hover:not(:has(input:checked)){color:var(--ink-2)}
+.surf:focus{outline:none}
+.picker label:has(input:checked)::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.16em;background:var(--yellow);z-index:-1}
+.picker label:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:4px}
+.picker input{position:absolute;opacity:0;pointer-events:none}
+.picker .vs{font:500 18px var(--mono);color:var(--ink-2);align-self:center}
+.short{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;border-top:3px solid var(--line);padding-top:18px}
+.short b{font:800 22px var(--disp);font-stretch:110%;display:block;margin-bottom:6px}
+@media(max-width:760px){.short{grid-template-columns:minmax(0,1fr)}}
+
+.lab{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 40px;align-items:start}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;border:3px solid var(--line);background:var(--bg);height:430px;overflow:hidden}
+.bar{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:3px solid var(--line);font:500 13px var(--mono)}
+.bar i{width:11px;height:11px;border:2px solid var(--line);display:inline-block}
+.bar .url{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .url b{background:var(--yellow);color:var(--on-yellow);padding:0 3px}
+.app{padding:20px}
+.app h3{font-size:30px;font-stretch:90%;margin-bottom:12px}
+.inv{list-style:none;margin:0;padding:0;border-top:2px solid var(--line)}
+.inv li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--hair);font-size:15.5px;font-weight:500}
+.inv .amt{font:500 14px var(--mono);white-space:nowrap}
+.inv .tag{font:600 12px var(--mono);border:2px solid var(--hair);padding:2px 6px}
+.inv li.sel{background:var(--yellow);color:var(--on-yellow)}
+.vbtn,.pbtn{font:700 14px var(--sans);border:2.5px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 14px;min-height:38px;cursor:pointer}
+.vbtn:hover,.pbtn:hover{background:var(--ink);color:var(--bg)}
+.scrim{position:absolute;inset:47px 0 0;background:color-mix(in srgb,var(--blue-fill) 55%,transparent);opacity:0;pointer-events:none;transition:opacity .3s}
+.stage[data-mode=modal][data-open] .scrim{opacity:1;pointer-events:auto}
+/* one surface that morphs between the three patterns */
+.surf{position:absolute;background:var(--bg);border:3px solid var(--line);padding:20px;z-index:2;visibility:hidden;opacity:0;
+  left:50%;top:50%;width:300px;height:220px;transform:translate(-50%,-50%) scale(.96);
+  transition:left .5s var(--ease),top .5s var(--ease),width .5s var(--ease),height .5s var(--ease),transform .5s var(--ease),opacity .25s,visibility 0s .5s}
+.stage[data-open] .surf{visibility:visible;opacity:1;transition:left .5s var(--ease),top .5s var(--ease),width .5s var(--ease),height .5s var(--ease),transform .5s var(--ease),opacity .25s,visibility 0s}
+.stage[data-mode=modal] .surf{left:50%;top:55%;width:min(320px,86%);height:auto;transform:translate(-50%,-50%)}
+.stage[data-mode=drawer] .surf{left:calc(100% - min(290px,80%));top:47px;width:min(290px,80%);height:calc(100% - 47px);transform:none;border-width:0 0 0 3px}
+.stage[data-mode=page] .surf{left:0;top:47px;width:100%;height:calc(100% - 47px);transform:none;border-width:0}
+.stage[data-mode=drawer] .surf{transform:translateX(30px)}
+.stage[data-mode=drawer][data-open] .surf{transform:none}
+.surf h4{font:900 26px var(--disp);font-stretch:95%;margin:0 0 2px}
+.surf dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:14px 0 18px;font-size:15px}
+.surf dt{color:var(--ink-2)}.surf dd{margin:0;font-family:var(--mono);font-size:14px}
+.surf .x{position:absolute;right:10px;top:10px;width:38px;height:38px;border:2.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.surf .back{display:none;font:700 15px var(--sans);background:none;border:0;color:var(--blue);padding:4px 0;margin-bottom:8px;cursor:pointer}
+.stage[data-mode=page] .surf .back{display:inline-block}
+.stage[data-mode=page] .surf .x{display:none}
+.stage[data-mode=drawer] .app{padding-right:calc(min(290px,80%) + 20px);transition:padding .5s var(--ease)}
+.stage[data-mode=drawer]:not([data-open]) .app{padding-right:20px}
+@media(max-width:560px){.stage[data-mode=drawer] .app{padding-right:20px}}
+.hint{font-size:13.5px;color:var(--ink-2);margin-top:10px}
+
+.meters{border:3px solid var(--line)}
+.meter{padding:14px 16px;border-bottom:2px solid var(--line)}
+.meter:last-child{border-bottom:0}
+.meter .t{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px}
+.meter .t span{font:500 13px var(--mono);color:var(--ink-2)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px}
+.seg i{height:14px;border:2px solid var(--line);transition:background .35s var(--ease)}
+.seg i.on{background:var(--ink)}
+.meter.hl .seg i.on{background:var(--blue-fill);border-color:var(--blue-fill)}
+.readout{font:800 clamp(22px,2.4vw,30px)/1.15 var(--disp);font-stretch:95%;padding:16px;background:var(--yellow);color:var(--on-yellow)}
+
+.sit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:3px solid var(--line)}
+.sit button{font:600 16px/1.35 var(--sans);text-align:left;background:var(--bg);color:var(--ink);border:0;border-right:3px solid var(--line);border-bottom:3px solid var(--line);padding:18px;min-height:110px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.sit button:nth-child(2n){border-right:0}
+.sit button:nth-last-child(-n+2){border-bottom:0}
+.sit button b{font:900 22px var(--disp);font-stretch:100%}
+.sit button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sit button:hover:not([aria-pressed=true]){background:var(--soft)}
+@media(max-width:640px){.sit{grid-template-columns:minmax(0,1fr)}.sit button{border-right:0!important;border-bottom:3px solid var(--line)!important}.sit button:last-child{border-bottom:0!important}}
+
+.scroll{overflow-x:auto}
+.mxo{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}
+.mxo th,.mxo td{border:2px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+.mxo thead th{font:900 clamp(22px,2.4vw,32px) var(--disp);font-stretch:90%;letter-spacing:-.02em}
+.mxo thead th.on{background:var(--yellow);color:var(--on-yellow)}
+.mxo tbody th{font:600 13px var(--mono);width:130px;background:var(--soft)}
+.mxo ul{margin:0;padding-left:18px}
+.mxo li{margin-bottom:4px}
+.mxo td.on{background:color-mix(in srgb,var(--yellow) 22%,var(--bg))}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--line)}
+.three>div{padding:20px 24px 4px 0;border-right:3px solid var(--line);padding-left:24px}
+.three>div:first-child{padding-left:0}.three>div:last-child{border-right:0}
+.three h3{font-size:26px;font-stretch:110%;margin-bottom:10px}
+.three ul{margin:0;padding-left:18px;font-size:15.5px}
+.three li{margin-bottom:8px}
+@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}.three>div{border-right:0;padding-left:0;border-bottom:2px solid var(--hair)}}
+.mist{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:3px solid var(--line)}
+.mist li{padding:16px;border-right:2px solid var(--line);font-weight:600;font-size:15.5px}
+.mist li:last-child{border-right:0}
+.mist li::before{content:"✕";display:block;color:var(--red);font:900 28px/1 var(--disp);margin-bottom:8px}
+@media(max-width:860px){.mist{grid-template-columns:repeat(2,minmax(0,1fr))}.mist li:nth-child(2){border-right:0}.mist li:nth-child(-n+2){border-bottom:2px solid var(--line)}}
+h2.sec{font-size:clamp(32px,4.4vw,60px);font-stretch:80%;font-weight:900;letter-spacing:-.04em;margin-bottom:18px}
+.srcs{font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept-nav" role="navigation" aria-label="Concept preview pages"><b>Concept B · Studio</b><a href="index.html">Homepage</a><a href="sheet.html">Forms cheat sheet</a><a href="compare.html" aria-current="page">Modal vs drawer vs page</a></div>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Shortcut home"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 22 L 21 5 M 9 5 L 21 5 L 21 17" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></svg>Shortcut</a>
+  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="/solo-designer/">Workspace</a><a href="/library/" aria-current="page">Library</a><a href="/updates/">Updates</a><a href="/ask/">Ask UX</a></nav>
+  <div class="util"><div class="ctx" role="group" aria-label="Context"><button type="button" data-ctx="all" aria-pressed="true">All</button><button type="button" data-ctx="global" aria-pressed="false">Global</button><button type="button" data-ctx="sg" aria-pressed="false">Singapore</button></div><a href="/saved/">Saved</a></div>
+</header>
+
+<main id="main">
+  <section class="band" aria-labelledby="h1" style="padding-bottom:28px">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="/patterns/">Pattern Decision Library</a></p>
+      <h1 id="h1" class="sr">Modal vs drawer vs full page</h1>
+      <p class="q">Where should this task or content open? Pick one and open the invoice below.</p>
+      <fieldset class="picker"><legend class="sr">Pattern</legend>
+        <label><input type="radio" name="m" value="modal" checked>Modal</label><span class="vs" aria-hidden="true">vs</span>
+        <label><input type="radio" name="m" value="drawer">Drawer</label><span class="vs" aria-hidden="true">vs</span>
+        <label><input type="radio" name="m" value="page">Page</label>
+      </fieldset>
+      <div class="short"><div><b>The short answer</b><p>Decide by how much the task interrupts and how much room it needs.</p></div><p>A modal blocks everything for a short, focused decision. A drawer keeps the page visible for a task that refers to it. A full page suits anything long, complex or worth linking to.</p></div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Live example" style="padding-top:0">
+    <div class="wrap lab">
+      <div>
+        <div class="stage" id="stage" data-mode="modal">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url" id="url">ledger.example/invoices</span></div>
+          <div class="app" id="list">
+            <h3>Invoices</h3>
+            <ul class="inv">
+              <li id="row"><span>INV-1042 · Harbour Logistics</span><span class="amt">S$4,280.00</span><button class="vbtn" type="button" id="view">View</button></li>
+              <li><span>INV-1043 · Northwind Clinic</span><span class="amt">S$960.00</span><span class="tag">PAID</span></li>
+              <li><span>INV-1044 · Lumen Studio</span><span class="amt">S$1,515.50</span><span class="tag">DRAFT</span></li>
+            </ul>
+          </div>
+          <div class="scrim"></div>
+          <div class="surf" id="surf" tabindex="-1" aria-labelledby="sT">
+            <button class="back" type="button" id="back">← Invoices</button>
+            <button class="x" type="button" id="x" aria-label="Close">×</button>
+            <h4 id="sT">INV-1042</h4><p style="color:var(--ink-2)">Harbour Logistics</p>
+            <dl><dt>Amount</dt><dd>S$4,280.00</dd><dt>Issued</dt><dd>2 Dec 2026</dd><dt>Due</dt><dd>16 Dec 2026</dd></dl>
+            <button class="pbtn" type="button" id="paid">Mark as paid</button>
+          </div>
+        </div>
+        <p class="hint">Fictional data. Works with the keyboard: Tab to View, Enter to open, Escape to close.</p>
+      </div>
+      <div>
+        <div class="meters" aria-live="polite">
+          <p class="readout" id="readout">The page behind is blocked until the dialog closes.</p>
+          <div class="meter hl"><p class="t">Interrupts <span id="m1t"></span></p><div class="seg" id="m1"><i></i><i></i><i></i></div></div>
+          <div class="meter"><p class="t">Room for content <span id="m2t"></span></p><div class="seg" id="m2"><i></i><i></i><i></i></div></div>
+          <div class="meter"><p class="t">Page behind stays usable <span id="m3t"></span></p><div class="seg" id="m3"><i></i><i></i><i></i></div></div>
+          <div class="meter"><p class="t">Own URL <span id="m4t"></span></p><div class="seg" id="m4"><i></i><i></i><i></i></div></div>
+        </div>
+        <p class="hint">Meters are Shortcut's editorial reading of the comparison below, not measurements.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band rule-top" aria-labelledby="quick">
+    <div class="wrap">
+      <h2 class="sec" id="quick">Which one is true for you?</h2>
+      <div class="sit" role="group" aria-label="Situations" id="sit">
+        <button type="button" data-m="modal" aria-pressed="true">It is a yes/no decision or a short message that must be answered now<b>→ Modal dialog</b></button>
+        <button type="button" data-m="drawer" aria-pressed="false">People need to refer to the page behind while they work<b>→ Drawer</b></button>
+        <button type="button" data-m="page" aria-pressed="false">The task takes more than a minute, has steps, or needs a URL<b>→ Full page</b></button>
+        <button type="button" data-m="page" aria-pressed="false">You are on a narrow mobile screen<b>→ Full page or a full-height sheet</b></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="cmp" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec" id="cmp">Side by side</h2>
+      <div class="scroll"><table class="mxo" id="mxo">
+        <thead><tr><th scope="col"><span class="sr">Criterion</span></th><th scope="col" data-c="modal">Modal</th><th scope="col" data-c="drawer">Drawer</th><th scope="col" data-c="page">Full page</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">What it is</th><td data-c="modal">A window over the page that blocks everything behind it until dismissed.</td><td data-c="drawer">A panel that slides in from an edge. It can be modal or sit beside the page.</td><td data-c="page">A new page or view with its own URL and browser history entry.</td></tr>
+          <tr><th scope="row">Use when</th><td data-c="modal"><ul><li>A short decision must happen before anything else</li><li>The content is brief</li><li>Interrupting is the point</li></ul></td><td data-c="drawer"><ul><li>Viewing an item while keeping the list visible</li><li>Filters, settings or secondary tasks</li><li>Medium-length content without its own URL</li></ul></td><td data-c="page"><ul><li>Long, multi-step or full-width tasks</li><li>People may share, bookmark or return</li><li>The content matters in its own right</li></ul></td></tr>
+          <tr><th scope="row">Avoid when</th><td data-c="modal"><ul><li>The task is long or has steps</li><li>People need the page behind</li><li>It deserves a URL</li></ul></td><td data-c="drawer"><ul><li>It is the main task</li><li>The device is too narrow</li><li>Drawers would stack</li></ul></td><td data-c="page"><ul><li>A quick edit would be disrupted</li><li>People compare with what was behind</li></ul></td></tr>
+          <tr><th scope="row">Weak spot</th><td data-c="modal">Often dismissed unread; easy to get focus handling wrong.</td><td data-c="drawer">Narrow; modal and non-modal drawers look alike but behave differently.</td><td data-c="page">Loses the visual context; heavier for small edits.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Notes" style="padding-top:0">
+    <div class="wrap">
+      <div class="three">
+        <div><h3>Accessibility</h3><ul><li>A modal moves focus into itself, keeps it inside while open, and returns it to the control that opened it.</li><li>Escape closes a modal dialog. Give it an accessible name from its heading.</li><li>A non-modal drawer must not trap focus.</li></ul></div>
+        <div><h3>Mobile</h3><ul><li>Centred modals with long content become scroll traps. Use a full-screen view or a bottom sheet.</li><li>Side drawers on phones usually take the full width; give them a clear way back.</li></ul></div>
+        <div><h3>Enterprise</h3><ul><li>Record detail in a drawer lets people work through a list without losing their place.</li><li>Tabs or more than about eight fields: give it a page.</li><li>Never open a modal from a modal.</li></ul></div>
+      </div>
+      <h2 class="sec" style="margin-top:48px">Common mistakes</h2>
+      <ul class="mist"><li>Using a modal for what is actually a long task</li><li>No visible close button, relying on clicking outside</li><li>Losing unsaved input when it is dismissed by accident</li><li>Opening a modal automatically on page load</li></ul>
+      <p class="srcs"><span>Sources:</span><a href="https://www.nngroup.com/articles/modal-nonmodal-dialog/">NN/g, Modal and nonmodal dialogs</a><a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/">ARIA APG, Dialog (modal)</a><a href="/patterns/modal-drawer-page/">All sources on the live page</a></p>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><p class="big">Shortcut</p><div><p>Concept preview. Content is the live comparison, abridged.</p><p style="margin-top:6px">Press <span class="kbd">G</span> for the grid (<span data-grid-state>off</span>).</p></div></div></footer>
+<script src="studio.js"></script>
+<script>
+{
+  const stage = document.getElementById("stage"), surf = document.getElementById("surf"), list = document.getElementById("list"), row = document.getElementById("row"), view = document.getElementById("view"), url = document.getElementById("url");
+  const data = {
+    modal: { read: "The page behind is blocked until the dialog closes.", m: [3, 1, 0, 0], t: ["completely", "a few fields", "blocked", "no"] },
+    drawer: { read: "The list stays visible and usable beside the drawer.", m: [1, 2, 3, 1], t: ["barely", "a narrow column", "yes", "usually not"] },
+    page: { read: "The invoice gets its own address; Back works as expected.", m: [2, 3, 0, 3], t: ["you leave the list", "all of it", "you left it", "yes"] },
+  };
+  let mode = "modal";
+  const meters = () => {
+    const d = data[mode];
+    document.getElementById("readout").textContent = d.read;
+    d.m.forEach((n, i) => { document.querySelectorAll(`#m${i + 1} i`).forEach((el, j) => el.classList.toggle("on", j < n)); document.getElementById(`m${i + 1}t`).textContent = d.t[i]; });
+    document.querySelectorAll("#mxo [data-c]").forEach((c) => c.classList.toggle("on", c.dataset.c === mode));
+  };
+  const close = (refocus = true) => {
+    const was = stage.dataset.open; delete stage.dataset.open;
+    list.inert = false; row.classList.remove("sel"); surf.removeAttribute("role"); surf.removeAttribute("aria-modal");
+    url.textContent = "ledger.example/invoices";
+    if (refocus && was) view.focus();
+  };
+  const open = () => {
+    stage.dataset.open = "1"; row.classList.add("sel");
+    if (mode === "modal") { list.inert = true; surf.setAttribute("role", "dialog"); surf.setAttribute("aria-modal", "true"); }
+    else surf.setAttribute("role", "region");
+    if (mode === "page") { list.inert = true; url.innerHTML = "ledger.example/invoices/<b>INV-1042</b>"; }
+    setTimeout(() => surf.focus(), 30);
+  };
+  const setMode = (m) => {
+    mode = m; close(false); stage.dataset.mode = m; meters();
+    document.querySelectorAll('input[name=m]').forEach((r) => r.checked = r.value === m);
+    document.querySelectorAll("#sit button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === m && b === (document.querySelector(`#sit button[data-m="${m}"][data-last]`) || document.querySelector(`#sit button[data-m="${m}"]`)))));
+  };
+  document.querySelectorAll('input[name=m]').forEach((r) => r.addEventListener("change", () => setMode(r.value)));
+  document.getElementById("sit").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; document.querySelectorAll("#sit button").forEach((x) => x.removeAttribute("data-last")); b.dataset.last = "1"; setMode(b.dataset.m); stage.scrollIntoView({ behavior: window.__st.reduce ? "auto" : "smooth", block: "center" }); });
+  view.addEventListener("click", open);
+  document.getElementById("x").addEventListener("click", () => close());
+  document.getElementById("back").addEventListener("click", () => close());
+  stage.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && stage.dataset.open && mode !== "page") { e.preventDefault(); close(); }
+    if (e.key === "Tab" && stage.dataset.open && mode === "modal") {
+      const f = [...surf.querySelectorAll("button")].filter((b) => b.offsetParent); const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === surf)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  setMode("modal");
+}
+</script>
+</body>
+</html>

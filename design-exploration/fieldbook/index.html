@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shortcut fieldbook concept</title>
+<meta name="claude:search" content="Design concept preview for Shortcut, a practical UI/UX reference, in an editorial designer's fieldbook style. Warm paper, serif headlines, yellow highlighter marks, blue-pencil margin notes and a hand-drawn notebook illustration. Homepage with search, chapters for six design tasks, tools and updates.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Kalam:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fieldbook.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1240px;margin:0 auto}
+.hero h1{max-width:11em}
+.hero .lede{margin:22px 0 34px}
+.kicker{font:400 18px var(--serif);font-style:italic;color:var(--ink-2);margin-bottom:14px}
+.ill{position:relative;aspect-ratio:13/10}
+.ill svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ill .pencil{transition:transform .9s var(--ease);transform-origin:420px 330px}
+.ill:hover .pencil,.ill:focus-within .pencil{transform:translate(-26px,-10px) rotate(-6deg)}
+.ill .circle{stroke-dasharray:260;stroke-dashoffset:260;transition:stroke-dashoffset .9s var(--ease) .15s}
+.ill:hover .circle,.ill:focus-within .circle{stroke-dashoffset:0}
+.ill .btnface{transition:transform .2s}
+.ill:hover .btnface{transform:translateY(1.5px)}
+.ill .tab{transition:transform .5s var(--ease);transform-origin:470px 40px}
+.ill:hover .tab{transform:rotate(4deg)}
+.ill figcaption{position:absolute;right:0;bottom:-6px;max-width:15em;text-align:right}
+.hint{position:absolute;left:calc(100% + 18px);top:40px;width:150px;transform:rotate(-3deg)}
+@media(max-width:1180px){.hint{display:none}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.ill{max-width:520px;width:100%;margin:0 auto}}
+
+/* contents */
+.contents-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.toc{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.toc>li{display:grid;grid-template-columns:72px minmax(0,1.1fr) minmax(0,1fr);gap:8px 28px;padding:26px 0 28px;border-bottom:1px solid var(--rule);align-items:baseline}
+.toc .num{font:italic 400 44px/1 var(--serif);color:var(--ink-2)}
+.toc h3 a{text-decoration:none;position:relative;z-index:0}
+.toc h3 a::before{content:"";position:absolute;inset:.55em -.15em .02em -.2em;background:var(--marker);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease);z-index:-1;border-radius:.2em .5em .25em .6em/.6em .25em .5em .2em}
+.toc li:hover h3 a::before,.toc h3 a:focus-visible::before{transform:scaleX(1) rotate(-.6deg)}
+:root[data-theme=dark] .toc li:hover h3 a{color:var(--marker-ink)}
+.toc p{color:var(--ink-2);margin-top:6px;max-width:30em}
+.toc ul{list-style:none;margin:0;padding:0;font-size:15.5px}
+.toc ul li{display:flex;align-items:baseline;gap:8px}
+.toc ul li::after{content:"";flex:1;border-bottom:1px dotted var(--rule-strong);transform:translateY(-4px);order:1}
+.toc ul a{color:var(--ink);text-decoration:none;padding:5px 0;display:inline-block}
+.toc ul a:hover{color:var(--pencil)}
+.toc ul .kind{order:2;font-size:13px;color:var(--ink-2)}
+@media(max-width:760px){.toc>li{grid-template-columns:44px minmax(0,1fr)}.toc .num{font-size:32px}.toc ul{grid-column:2}}
+
+/* solo kit route */
+.kit{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center;max-width:1240px;margin:0 auto}
+.route{position:relative}
+.route svg{width:100%;height:auto;display:block;overflow:visible}
+.route .stop{cursor:pointer}
+.route .stop circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.6;transition:fill .25s}
+.route .stop:hover circle,.route .stop:focus-visible circle,.route .stop[aria-current] circle{fill:var(--marker)}
+.route .stop text{font:500 15px var(--sans);fill:var(--ink)}
+.route .stop:focus{outline:none}
+.route .stop:focus-visible text{text-decoration:underline}
+.stopnote{min-height:3.2em;margin-top:8px}
+@media(max-width:860px){.kit{grid-template-columns:minmax(0,1fr)}}
+
+/* tools + references, two uneven columns */
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);max-width:1240px;margin:0 auto}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.tl{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.tl li{border-top:1px solid var(--rule);padding:16px 0 18px}
+.tl a{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 14px;text-decoration:none}
+.tl svg{width:34px;height:34px;grid-row:span 2;color:var(--ink);transition:transform .4s var(--ease)}
+.tl a:hover svg,.tl a:focus-visible svg{transform:rotate(-8deg) scale(1.08);color:var(--pencil)}
+.tl b{font:500 21px/1.2 var(--serif)}
+.tl a:hover b{color:var(--pencil)}
+.tl span{font-size:14.5px;color:var(--ink-2);line-height:1.45}
+@media(max-width:560px){.tl{grid-template-columns:minmax(0,1fr)}}
+.refs{list-style:none;padding:0;margin:18px 0 0;counter-reset:r}
+.refs li{border-top:1px solid var(--rule);padding:12px 0}
+.refs a{text-decoration:none;font:400 20px/1.3 var(--serif)}
+.refs a:hover{color:var(--pencil)}
+.refs span{display:block;font-size:14.5px;color:var(--ink-2)}
+.dispatch{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.dispatch li{border-top:1.5px solid var(--ink);padding-top:12px}
+.dispatch time{font:italic 400 16px var(--serif);color:var(--ink-2)}
+.dispatch a{display:block;text-decoration:none;font:400 19px/1.3 var(--serif);margin-top:6px}
+.dispatch a:hover{color:var(--pencil);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media(max-width:900px){.dispatch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.dispatch{grid-template-columns:minmax(0,1fr)}}
+.sec-title{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.sec-title a{font-size:15px}
+.concept-nav{background:var(--paper-2);padding:10px var(--gut);font-size:14px;display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center}
+.concept-nav a{color:var(--pencil)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept-nav" role="navigation" aria-label="Concept preview pages">
+  <span class="preview-flag">Concept A · Fieldbook</span>
+  <a href="index.html" aria-current="page">Homepage</a><a href="sheet.html">Forms cheat sheet</a><a href="compare.html">Modal vs drawer vs page</a>
+</div>
+<header class="mast">
+  <a class="brand" href="index.html" aria-label="Shortcut home">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 6.5 C 9 4.5, 21 4, 27 5.5 L 26 25 C 19 26.5, 10 26, 4 24.5 Z" fill="var(--marker)"/><path d="M19.5 10.5c-1-1.6-2.8-2.4-4.8-2.4-2.8 0-4.6 1.5-4.6 3.6 0 4.6 9.8 2.8 9.8 7.8 0 2.3-2.1 3.9-5.1 3.9-2.3 0-4.3-1-5.2-2.8" fill="none" stroke="var(--marker-ink)" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Shortcut</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a><a href="/solo-designer/">Workspace</a><a href="/library/">Library</a><a href="/updates/">Updates</a><a href="/ask/">Ask UX</a>
+  </nav>
+  <div class="tools">
+    <div class="ctx" role="group" aria-label="Context"><span>Reading for</span><button type="button" data-ctx="all" aria-pressed="true">All</button><button type="button" data-ctx="global" aria-pressed="false">Global</button><button type="button" data-ctx="sg" aria-pressed="false">Singapore</button></div>
+    <a href="/saved/">Saved</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="band" aria-labelledby="hero">
+    <div class="hero">
+      <div>
+        <p class="kicker">A designer’s fieldbook for everyday UX decisions</p>
+        <h1 id="hero">Everything UI/UX, without the <span class="mk" data-delay="350">rabbit hole.</span></h1>
+        <p class="lede">Look something up, check your own work, or settle a debate with a developer. Written for junior and solo designers, the ones without a senior to ask. Useful at every level.</p>
+        <form class="find" role="search">
+          <label for="q">What are you stuck on?</label>
+          <div class="row"><input id="q" name="q" type="search" placeholder="error messages, popup, spacing…" autocomplete="off"><button type="submit">Search</button></div>
+          <p class="hand hint" aria-hidden="true">type the problem, not the jargon. “popup” works fine</p>
+        </form>
+        <p class="common"><span>Often looked up:</span>
+          <a href="/search/?q=Spacing">Spacing</a><a href="/search/?q=Accessibility">Accessibility</a><a href="/search/?q=WCAG%20contrast">WCAG contrast</a><a href="/search/?q=Forms">Forms</a><a href="/search/?q=Tables">Tables</a><a href="/search/?q=Popup">Popup</a><a href="/search/?q=Developer%20handoff">Developer handoff</a>
+        </p>
+      </div>
+
+      <figure class="ill" tabindex="0" aria-label="Illustration: an open notebook with a sketched sign-in form, blue-pencil measurements and a yellow tab marking the forms page. Hover or focus to see the pencil mark the button.">
+        <svg viewBox="0 0 520 400" class="draw" aria-hidden="true" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <!-- shadow -->
+          <path d="M38 352 C 150 368, 380 370, 492 350" stroke="var(--rule-strong)" stroke-width="10" opacity=".35"/>
+          <!-- left page -->
+          <path d="M40 58 C 110 48, 190 50, 258 64 L 258 348 C 190 334, 110 334, 42 342 Z" fill="var(--paper)" />
+          <!-- right page -->
+          <path d="M258 64 C 330 50, 410 48, 480 56 L 478 340 C 410 332, 330 334, 258 348 Z" fill="var(--paper)"/>
+          <path d="M258 64 L 258 348" stroke-width="1.2"/>
+          <!-- ruled lines right page -->
+          <g stroke="var(--rule)" stroke-width="1">
+            <path d="M280 110 C 340 104, 410 103, 462 106"/><path d="M280 140 C 340 134, 410 133, 462 136"/><path d="M280 170 C 340 164, 410 163, 462 166"/><path d="M280 200 C 340 194, 410 193, 462 196"/><path d="M280 230 C 340 224, 410 223, 462 226"/><path d="M280 260 C 340 254, 410 253, 462 256"/><path d="M280 290 C 340 284, 410 283, 462 286"/>
+          </g>
+          <!-- yellow tab -->
+          <g class="tab"><path d="M448 30 L 486 34 L 482 84 L 446 80 Z" fill="var(--marker)" stroke="none"/><text x="453" y="62" font-family="Kalam, cursive" font-size="14" fill="var(--marker-ink)" stroke="none" transform="rotate(4 465 58)">forms</text></g>
+          <!-- wireframe on left page: sign in form -->
+          <path d="M72 92 C 110 90, 150 90, 176 92" stroke-width="2.4"/>
+          <path d="M72 128 C 92 127, 110 127, 126 128" stroke-width="1.4"/>
+          <path d="M70 138 L 222 136 L 223 166 L 71 167 Z" />
+          <path d="M72 196 C 92 195, 116 195, 140 196" stroke-width="1.4"/>
+          <path d="M70 206 L 222 205 L 222 236 L 71 236 Z" stroke="var(--redpen)"/>
+          <path d="M72 248 C 100 247, 140 247, 172 248" stroke="var(--redpen)" stroke-width="1.2"/>
+          <g class="btnface"><path d="M70 270 L 222 269 L 222 300 L 70 301 Z" fill="var(--ink)"/><path d="M122 285 L 170 285" stroke="var(--paper)" stroke-width="2"/></g>
+          <!-- dimension: 44 -->
+          <g stroke="var(--pencil)" stroke-width="1.3">
+            <path d="M234 138 L 234 166"/><path d="M229 138 L 239 138"/><path d="M229 166 L 239 166"/>
+          </g>
+          <text x="240" y="157" font-family="Kalam, cursive" font-size="15" fill="var(--pencil)" stroke="none">44</text>
+          <!-- annotations on right page -->
+          <text x="284" y="102" font-family="Kalam, cursive" font-size="16" fill="var(--pencil)" stroke="none">label above, not a placeholder</text>
+          <path d="M282 112 C 250 116, 226 122, 210 128" stroke="var(--pencil)" stroke-width="1.2"/>
+          <path d="M214 122 L 209 129 L 217 130" stroke="var(--pencil)" stroke-width="1.2"/>
+          <text x="284" y="222" font-family="Kalam, cursive" font-size="16" fill="var(--redpen)" stroke="none">error says what to do</text>
+          <path d="M282 228 C 260 236, 240 242, 226 246" stroke="var(--redpen)" stroke-width="1.2"/>
+          <text x="284" y="282" font-family="Kalam, cursive" font-size="16" fill="var(--pencil)" stroke="none">one primary action</text>
+          <!-- circle drawn on hover around the button -->
+          <path class="circle" d="M60 286 C 58 262, 120 258, 170 260 C 226 262, 238 276, 232 292 C 226 310, 140 312, 90 308 C 62 304, 58 296, 64 280" stroke="var(--pencil)" stroke-width="1.4"/>
+          <!-- pencil -->
+          <g class="pencil">
+            <path d="M330 352 L 470 300 L 478 318 L 338 370 Z" fill="var(--marker)" stroke="var(--ink)"/>
+            <path d="M330 352 L 312 370 L 338 370" fill="var(--paper)"/>
+            <path d="M318 364 L 312 370 L 320 369" fill="var(--ink)"/>
+            <path d="M470 300 L 486 294 L 494 312 L 478 318 Z" fill="var(--redpen)" stroke="var(--ink)"/>
+            <path d="M335 361 L 474 309" stroke-width="1" opacity=".5"/>
+          </g>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="contents" style="padding-top:8px">
+    <div class="wrap">
+      <div class="contents-head">
+        <h2 id="contents">Contents</h2>
+        <p class="meta">Six things designers come here to do. Start wherever you are.</p>
+      </div>
+      <ol class="toc">
+        <li><span class="num" aria-hidden="true">1</span>
+          <div><h3><a href="/tasks/start-a-project/">Start a project</a></h3><p>Discovery, requirements, planning and the first research. Most problems found late were knowable early.</p></div>
+          <ul><li><a href="/in-practice/vague-requirements/">Receiving vague requirements</a><span class="kind">in practice</span></li><li><a href="/practice/discovery/">Discovery guide</a><span class="kind">guide</span></li><li><a href="/templates/">Templates</a><span class="kind">templates</span></li></ul></li>
+        <li><span class="num" aria-hidden="true">2</span>
+          <div><h3><a href="/tasks/design-an-interface/">Design an interface</a></h3><p>UI patterns, components, layout and the guidelines behind them.</p></div>
+          <ul><li><a href="compare.html">Pattern Decision Library</a><span class="kind">comparisons</span></li><li><a href="sheet.html">Cheat Sheets</a><span class="kind">reference</span></li><li><a href="/explorer/">Compare Design Systems</a><span class="kind">nine systems</span></li></ul></li>
+        <li><span class="num" aria-hidden="true">3</span>
+          <div><h3><a href="/tasks/review-my-design/">Review my design</a></h3><p>Accessibility checks, heuristic evaluation and design QA, for when nobody else reviews your work.</p></div>
+          <ul><li><a href="/in-practice/reviewing-your-own-work/">Reviewing your own designs</a><span class="kind">in practice</span></li><li><a href="/review/">Design Review workspace</a><span class="kind">workspace</span></li><li><a href="/tools/heuristic-evaluation/">Heuristic Evaluator</a><span class="kind">tool</span></li></ul></li>
+        <li><span class="num" aria-hidden="true">4</span>
+          <div><h3><a href="/tasks/conduct-research/">Conduct research</a></h3><p>Research methods, interviews, usability testing and synthesis, with lightweight versions for one person.</p></div>
+          <ul><li><a href="/practice/methods/">Research Methods</a><span class="kind">guide</span></li><li><a href="/practice/user-interview/">User interviews</a><span class="kind">method</span></li><li><a href="/practice/usability-test/">Usability testing</a><span class="kind">method</span></li></ul></li>
+        <li><span class="num" aria-hidden="true">5</span>
+          <div><h3><a href="/tasks/prepare-for-handoff/">Prepare for handoff</a></h3><p>Specifications, component states, responsive rules and design QA after the build.</p></div>
+          <ul><li><a href="/tools/handoff-generator/">Developer Handoff Generator</a><span class="kind">tool</span></li><li><a href="/tools/component-states/">Component State Generator</a><span class="kind">tool</span></li><li><a href="/figma/">Figma Guide</a><span class="kind">guide</span></li></ul></li>
+        <li><span class="num" aria-hidden="true">6</span>
+          <div><h3><a href="/tasks/work-with-stakeholders/">Work with stakeholders</a></h3><p>Design decisions, feedback, trade-offs and communication.</p></div>
+          <ul><li><a href="/in-practice/presenting-decisions/">Presenting design decisions</a><span class="kind">in practice</span></li><li><a href="/in-practice/conflicting-feedback/">Handling conflicting feedback</a><span class="kind">in practice</span></li><li><a href="/in-practice/">Design in Practice</a><span class="kind">collection</span></li></ul></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="kit" style="background:var(--paper-2)">
+    <div class="kit">
+      <div>
+        <h2 id="kit">Working alone? Follow the route.</h2>
+        <p class="lede" style="margin-top:14px;font-size:19px">The Solo Designer Kit is a checklist that follows a project from discovery to post-launch, adjusted to the kind of project. It tells you what to do next, and what you might have overlooked.</p>
+        <p class="meta" style="margin-top:12px">Saved in your browser. No account.</p>
+        <p style="margin-top:20px"><a class="link" href="/solo-designer/">Open the kit <span class="arrow">→</span></a></p>
+      </div>
+      <div class="route">
+        <svg viewBox="0 0 640 220" class="draw" role="group" aria-label="Project stages in the Solo Designer Kit">
+          <path class="draw-on reveal" d="M40 150 C 110 60, 160 60, 200 110 S 290 190, 330 120 S 420 40, 470 100 S 560 170, 600 80" fill="none" stroke="var(--pencil)" stroke-width="2"  stroke-linecap="round"/>
+          <g class="stop" tabindex="0" role="button" data-i="0" aria-current="step"><circle cx="40" cy="150" r="11"/><text x="18" y="185">Discovery</text></g>
+          <g class="stop" tabindex="0" role="button" data-i="1"><circle cx="200" cy="110" r="11"/><text x="168" y="88">Research</text></g>
+          <g class="stop" tabindex="0" role="button" data-i="2"><circle cx="330" cy="120" r="11"/><text x="306" y="158">Design</text></g>
+          <g class="stop" tabindex="0" role="button" data-i="3"><circle cx="470" cy="100" r="11"/><text x="434" y="74">Validation</text></g>
+          <g class="stop" tabindex="0" role="button" data-i="4"><circle cx="560" cy="138" r="11"/><text x="530" y="176">Handoff</text></g>
+          <g class="stop" tabindex="0" role="button" data-i="5"><circle cx="600" cy="80" r="11"/><text x="560" y="56">Post-launch</text></g>
+        </svg>
+        <p class="hand stopnote" id="stopnote" aria-live="polite">Discovery. Understand the problem, the people and the constraints before choosing a solution.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Tools and references">
+    <div class="two">
+      <div>
+        <div class="sec-title"><h2 id="tools">Tools on the desk</h2><a class="link" href="/tools/">All ten tools <span class="arrow">→</span></a></div>
+        <ul class="tl">
+          <li><a href="/tools/contrast-checker/"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M17 4 C 25 4, 30 10, 30 17 C 30 25, 24 30, 17 30 C 9 30, 4 24, 4 17 C 4 10, 10 4, 17 4 Z"/><path d="M17 4 C 25 4, 30 10, 30 17 C 30 25, 24 30, 17 30 Z" fill="currentColor"/></svg><b>Colour Contrast Checker</b><span>WCAG contrast ratio for text and non-text, with the nearest passing colour.</span></a></li>
+          <li><a href="/tools/component-states/"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8 L 30 8 L 30 15 L 4 15 Z"/><path d="M6 21 L 28 21 L 28 28 L 6 28 Z" stroke-dasharray="3 3"/><path d="M22 11.5 L 26 11.5" /></svg><b>Component State Generator</b><span>The states a component needs, with examples and an exportable checklist.</span></a></li>
+          <li><a href="/tools/heuristic-evaluation/"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="14" cy="14" r="9"/><path d="M21 21 L 30 30"/><path d="M10 14 L 13 17 L 18 11"/></svg><b>Heuristic Evaluator</b><span>Nielsen's ten heuristics with questions, findings, severity and export.</span></a></li>
+          <li><a href="/tools/handoff-generator/"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4 L 22 4 L 28 10 L 28 30 L 7 30 Z"/><path d="M22 4 L 22 10 L 28 10"/><path d="M11 16 L 23 16 M 11 21 L 20 21 M 11 26 L 17 26"/></svg><b>Developer Handoff Generator</b><span>A structured handoff document you fill in, edit and export.</span></a></li>
+          <li><a href="/tools/type-scale/"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 28 L 10 8 L 17 28 M 6 21 L 14 21"/><path d="M20 28 L 24 17 L 28 28 M 21.6 24 L 26.4 24"/></svg><b>Typography Scale Generator</b><span>A modular type scale with line heights, previews and CSS or JSON tokens.</span></a></li>
+          <li><a href="/tools/ux-writing/"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7 C 12 6, 22 6, 30 7 L 30 22 L 14 22 L 8 28 L 8 22 L 4 22 Z"/><path d="M10 13 L 24 13 M 10 17 L 19 17"/></svg><b>UX Writing Helper</b><span>Editable templates for errors, empty states, confirmations and more, with why they work.</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="sec-title"><h2 id="refs">Most-thumbed pages</h2><a class="link" href="/library/">Browse everything <span class="arrow">→</span></a></div>
+        <ul class="refs">
+          <li><a href="compare.html">Modal vs drawer vs full page</a><span>How much the task interrupts, and how much room it needs.</span></li>
+          <li><a href="/cheat-sheets/spacing/">Spacing cheat sheet</a><span>Scales, rhythm and the values design systems actually use.</span></li>
+          <li><a href="sheet.html">Forms cheat sheet</a><span>Labels, validation, errors and mandatory fields, compared across sources.</span></li>
+          <li><a href="/patterns/toast-banner-inline/">Toast vs banner vs inline alert</a><span>Where feedback appears decides whether people notice it.</span></li>
+          <li data-region="sg"><a href="/singapore/conventions/">Singapore local conventions</a><span>Addresses, postal codes, phone numbers, currency, dates, languages and Singpass.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="updates" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-title"><h2 id="updates">From the news desk</h2><a class="link" href="/updates/">All updates <span class="arrow">→</span></a></div>
+      <ol class="dispatch">
+        <li><time datetime="2026-11-11">11 Nov 2026 · Google</time><a href="/updates/#a2ui-1-0">Google releases A2UI 1.0, a stable protocol for agent-generated interfaces</a></li>
+        <li><time datetime="2026-11-09">9 Nov 2026 · Figma</time><a href="/updates/#figma-agent-everyday-2026">Figma shows six everyday ways to work with its design agent</a></li>
+        <li><time datetime="2026-10-15">15 Oct 2026 · Figma</time><a href="/updates/#figma-build-by-design-2026">Figma moves code layers into open beta</a></li>
+        <li><time datetime="2026-10-07">7 Oct 2026 · OpenAI</time><a href="/updates/#openai-gpt6-intelligent-ui">GPT-6 brings Intelligent UI to ChatGPT</a></li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><span>Shortcut · practical UI/UX guidance. No account, no tracking.</span><span class="preview-flag">Concept preview. Links open the live site.</span></div></footer>
+<script src="fieldbook.js"></script>
+<script>
+{
+  const notes = [
+    "Discovery. Understand the problem, the people and the constraints before choosing a solution.",
+    "Research. Fill the gaps that would change what you design.",
+    "Design. Explore, decide and detail, including the states nobody asks for.",
+    "Validation. Find the problems before your users do.",
+    "Handoff. Give engineering everything they would otherwise have to guess.",
+    "Post-launch. Check what shipped, and learn from how it is used.",
+  ];
+  const out = document.getElementById("stopnote");
+  const stops = [...document.querySelectorAll(".route .stop")];
+  const pick = (s) => { stops.forEach((x) => x.removeAttribute("aria-current")); s.setAttribute("aria-current", "step"); out.textContent = notes[+s.dataset.i]; };
+  stops.forEach((s) => { s.addEventListener("click", () => pick(s)); s.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(s); } }); });
+}
+</script>
+</body>
+</html>

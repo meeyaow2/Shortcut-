@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shortcut studio concept</title>
+<meta name="claude:search" content="Design concept preview for Shortcut, a practical UI/UX reference, in an experimental design-studio style. Full-bleed yellow hero with a tangled rabbit-hole line cut by a straight blue shortcut, stretchy variable-width type, six design jobs as giant type, and live tool specimens for contrast, type scale, component states and touch targets.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="studio.css">
+<style>
+.hero{background:var(--yellow);color:var(--on-yellow);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-bottom:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;align-items:end}
+.hero h1{grid-column:1/9;font-size:clamp(56px,9.6vw,150px);line-height:.86;font-weight:900;letter-spacing:-.035em;padding-top:clamp(24px,4vw,56px)}
+.hero h1 .w{display:inline-block;font-stretch:72%;transition:font-stretch .5s var(--ease)}
+.hero h1 .w:hover{font-stretch:118%}
+.pic{grid-column:9/13;position:relative;aspect-ratio:1/1;align-self:stretch;min-height:260px}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.pic .tangle{transition:opacity .6s}
+.hero.typing .pic .tangle{opacity:.25}
+.pic text{font:600 12px var(--mono);fill:var(--on-yellow)}
+.hero .lede{grid-column:1/7;font-size:clamp(18px,1.5vw,21px);line-height:1.45;margin-top:28px;font-weight:500}
+.hero .find{grid-column:1/-1;margin-top:28px}
+.often{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 0;margin-top:14px;font-size:15px;font-weight:500}
+.often span{margin-right:12px}
+.often a{text-decoration:none;padding:6px 10px 6px 0}
+.often a::after{content:"/";margin-left:10px;opacity:.4}
+.often a:last-child::after{content:none}
+.often a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+@media(max-width:860px){.hero h1{grid-column:1/-1}.pic{grid-column:1/-1;aspect-ratio:3/1;min-height:120px;margin-top:4px;order:3}.hero .lede{grid-column:1/-1;order:2}.hero .find{order:4}.often{order:5}}
+
+/* jobs */
+.jobs-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.jobs-head h2{font-size:clamp(28px,3.4vw,44px);font-stretch:120%}
+.jobs{list-style:none;margin:0;padding:0;border-top:3px solid var(--line)}
+.jobs>li{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px 32px;align-items:center;padding:14px 0;border-bottom:3px solid var(--line);isolation:isolate}
+.jobs>li::before{content:"";position:absolute;inset:0 calc(-1*var(--gut));background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease);z-index:-1}
+.jobs>li:hover::before,.jobs>li:focus-within::before{transform:scaleX(1)}
+.jobs>li:hover,.jobs>li:focus-within{color:var(--on-yellow)}
+.jobs h3{font-size:clamp(40px,6.4vw,96px);font-weight:900;line-height:.92;letter-spacing:-.035em}
+.jobs h3 a{text-decoration:none;display:inline-block;font-stretch:62%;transition:font-stretch .5s var(--ease)}
+.jobs>li:hover h3 a,.jobs h3 a:focus-visible{font-stretch:92%}
+.jobs .side p{font-size:15.5px;max-width:30em}
+.jobs .side ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;font-weight:600}
+.jobs .side a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;padding:4px 0;display:inline-block}
+@media(max-width:760px){.jobs>li{grid-template-columns:minmax(0,1fr)}}
+
+/* specimens */
+.spec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.spec-head h2{font-size:clamp(28px,3.4vw,44px);font-stretch:120%}
+.specs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;border:3px solid var(--line)}
+.sp{padding:20px;display:flex;flex-direction:column;gap:14px;border-right:3px solid var(--line);border-bottom:3px solid var(--line);min-height:300px}
+.sp:nth-child(1){grid-column:span 5}.sp:nth-child(2){grid-column:span 7;border-right:0}.sp:nth-child(3){grid-column:span 7;border-bottom:0}.sp:nth-child(4){grid-column:span 5;border-right:0;border-bottom:0}
+.sp header{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.sp h3{font-size:24px;font-stretch:110%;font-weight:800;line-height:1.05}
+.sp h3 a{text-decoration:none}
+.sp h3 a:hover{text-decoration:underline}
+.sp .stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:150px}
+.sp .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.btn{font:600 14px var(--sans);border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;min-height:40px;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:900px){.sp{grid-column:1/-1!important;border-right:0!important;border-bottom:3px solid var(--line)!important}.sp:last-child{border-bottom:0!important}}
+/* contrast */
+.swatch{width:100%;height:150px;display:flex;align-items:flex-end;justify-content:space-between;padding:14px;font:900 64px/0.9 var(--disp);font-stretch:90%;transition:background .3s,color .3s}
+.swatch .mono{font-size:13px;font-weight:600}
+.ratio{font:600 15px var(--mono)}
+.ratio b{font-size:30px}
+.pass{display:inline-block;padding:1px 8px;font:600 12px var(--mono);border:2px solid currentColor;margin-left:6px}
+/* type ramp */
+.ramp{width:100%;display:flex;align-items:baseline;gap:clamp(8px,2vw,22px);overflow:hidden;white-space:nowrap}
+.ramp span{font-family:var(--disp);font-weight:800;line-height:1;transition:font-size .3s var(--ease)}
+.ramp small{display:block;font:500 11px var(--mono);color:var(--ink-2);margin-top:4px}
+input[type=range]{accent-color:var(--blue);width:min(100%,260px);height:30px}
+/* states */
+.demo-btn{font:700 18px var(--sans);padding:14px 26px;min-width:190px;border:3px solid var(--blue-fill);background:var(--blue-fill);color:#fff;transition:all .2s;position:relative}
+.demo-btn[data-s=hover]{background:#1626b0;border-color:#1626b0}
+.demo-btn[data-s=focus]{outline:3px solid var(--ink);outline-offset:4px}
+.demo-btn[data-s=pressed]{transform:translateY(2px);background:#101c86;border-color:#101c86}
+.demo-btn[data-s=disabled]{background:var(--soft);border-color:var(--hair);color:var(--ink-2)}
+.demo-btn[data-s=loading]{color:transparent}
+.demo-btn[data-s=loading]::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border:3px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* targets */
+.targets{display:flex;gap:28px;align-items:center}
+.tg{display:grid;justify-items:center;gap:8px}
+.tg .hit{display:grid;place-items:center;border:2px dashed var(--red);transition:width .3s var(--ease),height .3s var(--ease)}
+.tg .icon{width:24px;height:24px;background:var(--ink);border-radius:50%}
+.tg .mono{color:var(--ink-2)}
+
+/* solo bar */
+.solo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 48px;align-items:start}
+.solo h2{font-size:clamp(34px,4.4vw,64px);font-stretch:85%;font-weight:900}
+.stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:3px solid var(--line)}
+.stages button{font:700 14px var(--sans);background:var(--bg);color:var(--ink);border:0;border-right:3px solid var(--line);padding:16px 6px 14px;min-height:72px;cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.stages button:last-child{border-right:0}
+.stages button .mono{color:var(--ink-2);font-weight:400}
+.stages button[aria-pressed=true]{background:var(--blue-fill);color:#fff}
+.stages button[aria-pressed=true] .mono{color:#fff}
+.stages button:hover:not([aria-pressed=true]){background:var(--soft)}
+.purpose{font:800 clamp(22px,2.4vw,32px)/1.15 var(--disp);font-stretch:95%;margin-top:18px;min-height:2.4em}
+@media(max-width:860px){.solo{grid-template-columns:minmax(0,1fr)}.stages{grid-template-columns:repeat(3,minmax(0,1fr))}.stages button:nth-child(3){border-right:0}.stages button:nth-child(-n+3){border-bottom:3px solid var(--line)}}
+
+/* refs + news */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols h2{font-size:clamp(26px,2.8vw,36px);font-stretch:120%;margin-bottom:14px}
+.list{list-style:none;margin:0;padding:0;border-top:3px solid var(--line)}
+.list li{border-bottom:1px solid var(--hair);padding:12px 0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:baseline}
+.list .mono{color:var(--ink-2)}
+.list a{text-decoration:none;font-weight:600;font-size:17px}
+.list a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.list span.d{display:block;font-size:14.5px;color:var(--ink-2)}
+.dim{opacity:.35}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept-nav" role="navigation" aria-label="Concept preview pages"><b>Concept B · Studio</b><a href="index.html" aria-current="page">Homepage</a><a href="sheet.html">Forms cheat sheet</a><a href="compare.html">Modal vs drawer vs page</a></div>
+<header class="top on-yellow">
+  <a class="brand" href="index.html" aria-label="Shortcut home"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 22 L 21 5 M 9 5 L 21 5 L 21 17" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></svg>Shortcut</a>
+  <nav class="nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="/solo-designer/">Workspace</a><a href="/library/">Library</a><a href="/updates/">Updates</a><a href="/ask/">Ask UX</a></nav>
+  <div class="util"><div class="ctx" role="group" aria-label="Context"><button type="button" data-ctx="all" aria-pressed="true">All</button><button type="button" data-ctx="global" aria-pressed="false">Global</button><button type="button" data-ctx="sg" aria-pressed="false">Singapore</button></div><a href="/saved/">Saved</a></div>
+</header>
+
+<main id="main">
+  <section class="hero band" id="hero" aria-labelledby="h1" style="padding-top:0">
+    <div class="wrap">
+      <h1 id="h1"><span class="w">Everything</span> <span class="w">UI/UX,</span> <span class="w">without</span> <span class="w">the</span> <span class="w">rabbit</span> <span class="w">hole.</span></h1>
+      <div class="pic" aria-hidden="true">
+        <svg viewBox="0 0 400 400" id="tangleSvg">
+          <path class="tangle" id="tangle" fill="none" stroke="var(--on-yellow)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="40" cy="330" r="9" fill="var(--on-yellow)"/>
+          <text x="22" y="362">you, with a question</text>
+          <circle cx="356" cy="74" r="9" fill="none" stroke="var(--on-yellow)" stroke-width="3"/>
+          <text x="262" y="44">the answer</text>
+          <path id="cut" class="draw-line" d="M40 330 L 356 74" stroke="var(--blue-fill)" stroke-width="7" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <p class="lede">Practical guidance, design checks and tools for everyday UX decisions. Built for junior and solo designers, the ones without a senior to ask. Useful at every level.</p>
+      <form class="search find" role="search">
+        <label for="q">Search</label>
+        <input id="q" type="search" placeholder="Describe the problem: popup, error message, spacing…" autocomplete="off">
+        <button type="submit">Go</button>
+      </form>
+      <p class="often"><span>Often looked up:</span><a href="/search/?q=Spacing">Spacing</a><a href="/search/?q=Accessibility">Accessibility</a><a href="/search/?q=WCAG%20contrast">WCAG contrast</a><a href="/search/?q=Forms">Forms</a><a href="/search/?q=Tables">Tables</a><a href="/search/?q=Popup">Popup</a><a href="/search/?q=Developer%20handoff">Developer handoff</a></p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="jobs">
+    <div class="wrap">
+      <div class="jobs-head"><h2 id="jobs">What are you doing today?</h2><p class="mono">6 jobs · 18 starting points</p></div>
+      <ol class="jobs">
+        <li><h3><a href="/tasks/start-a-project/">Start a project</a></h3><div class="side"><p>Discovery, requirements, planning and the first research. Most problems found late were knowable early.</p><ul><li><a href="/in-practice/vague-requirements/">Vague requirements</a></li><li><a href="/practice/discovery/">Discovery guide</a></li><li><a href="/templates/">Templates</a></li></ul></div></li>
+        <li><h3><a href="/tasks/design-an-interface/">Design an interface</a></h3><div class="side"><p>UI patterns, components, layout and the guidelines behind them.</p><ul><li><a href="compare.html">Pattern Decision Library</a></li><li><a href="sheet.html">Cheat Sheets</a></li><li><a href="/explorer/">Compare Design Systems</a></li></ul></div></li>
+        <li><h3><a href="/tasks/review-my-design/">Review my design</a></h3><div class="side"><p>Accessibility checks, heuristic evaluation and design QA, for when nobody else reviews your work.</p><ul><li><a href="/in-practice/reviewing-your-own-work/">Reviewing your own work</a></li><li><a href="/review/">Design Review</a></li><li><a href="/tools/heuristic-evaluation/">Heuristic Evaluator</a></li></ul></div></li>
+        <li><h3><a href="/tasks/conduct-research/">Conduct research</a></h3><div class="side"><p>Research methods, interviews, usability testing and synthesis, with lightweight versions for one person.</p><ul><li><a href="/practice/methods/">Research Methods</a></li><li><a href="/practice/user-interview/">User interviews</a></li><li><a href="/practice/usability-test/">Usability testing</a></li></ul></div></li>
+        <li><h3><a href="/tasks/prepare-for-handoff/">Prepare for handoff</a></h3><div class="side"><p>Specifications, component states, responsive rules and design QA after the build.</p><ul><li><a href="/tools/handoff-generator/">Handoff Generator</a></li><li><a href="/tools/component-states/">Component States</a></li><li><a href="/figma/">Figma Guide</a></li></ul></div></li>
+        <li><h3><a href="/tasks/work-with-stakeholders/">Work with stakeholders</a></h3><div class="side"><p>Design decisions, feedback, trade-offs and communication.</p><ul><li><a href="/in-practice/presenting-decisions/">Presenting decisions</a></li><li><a href="/in-practice/conflicting-feedback/">Conflicting feedback</a></li><li><a href="/in-practice/">Design in Practice</a></li></ul></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="specs" style="padding-top:0">
+    <div class="wrap">
+      <div class="spec-head"><h2 id="specs">Tools you can poke</h2><a class="go" href="/tools/">All ten tools <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 L 13 3 M 6 3 L 13 3 L 13 10" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+      <div class="specs">
+        <article class="sp" aria-labelledby="sp1">
+          <header><h3 id="sp1"><a href="/tools/contrast-checker/">Contrast</a></h3><span class="ratio" id="ratio" aria-live="polite"></span></header>
+          <div class="stage"><div class="swatch" id="swatch"><span>Aa</span><span class="mono" id="pair"></span></div></div>
+          <div class="ctl"><button class="btn" type="button" id="nextPair">Try another pair</button><span style="color:var(--ink-2)">WCAG ratio, computed live</span></div>
+        </article>
+        <article class="sp" aria-labelledby="sp2">
+          <header><h3 id="sp2"><a href="/tools/type-scale/">Type scale</a></h3><span class="mono" id="ratioOut">1.250 · major third</span></header>
+          <div class="stage"><div class="ramp" id="ramp"></div></div>
+          <div class="ctl"><label for="scaleR">Ratio</label><input id="scaleR" type="range" min="0" max="4" step="1" value="2"></div>
+        </article>
+        <article class="sp" aria-labelledby="sp3">
+          <header><h3 id="sp3"><a href="/tools/component-states/">Component states</a></h3><span class="mono" id="stateOut">default</span></header>
+          <div class="stage"><button class="demo-btn" type="button" id="demoBtn" data-s="default" tabindex="-1" aria-hidden="true">Save changes</button></div>
+          <div class="ctl" role="group" aria-label="Show state" id="stateCtl"></div>
+        </article>
+        <article class="sp" aria-labelledby="sp4">
+          <header><h3 id="sp4"><a href="/cheat-sheets/accessibility/">Touch targets</a></h3><span class="mono">WCAG 2.2 · 2.5.8</span></header>
+          <div class="stage"><div class="targets"><div class="tg"><div class="hit" style="width:24px;height:24px"><div class="icon"></div></div><span class="mono">24 × 24 minimum</span></div><div class="tg"><div class="hit" id="bigHit" style="width:44px;height:44px"><div class="icon"></div></div><span class="mono">44 × 44 comfortable</span></div></div></div>
+          <p style="font-size:14.5px;color:var(--ink-2)">The dashed line is what a finger can hit. The icon stays the same size.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band rule-top" aria-labelledby="solo">
+    <div class="wrap solo">
+      <div><h2 id="solo">Solo Designer Kit</h2><p style="margin-top:14px">A checklist that follows a project from discovery to post-launch, adjusted to the kind of project. Saved in your browser. No account.</p><p style="margin-top:16px"><a class="go" href="/solo-designer/">Open the kit <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 L 13 3 M 6 3 L 13 3 L 13 10" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></p></div>
+      <div>
+        <div class="stages" role="group" aria-label="Project stages" id="stages"></div>
+        <p class="purpose" id="purpose" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band rule-top" aria-label="References and updates">
+    <div class="wrap cols">
+      <div><h2>Most used</h2><ul class="list">
+        <li><span class="mono">pattern</span><div><a href="compare.html">Modal vs drawer vs full page</a><span class="d">How much the task interrupts, and how much room it needs.</span></div></li>
+        <li><span class="mono">cheat sheet</span><div><a href="/cheat-sheets/spacing/">Spacing</a><span class="d">Scales, rhythm and the values design systems actually use.</span></div></li>
+        <li><span class="mono">cheat sheet</span><div><a href="sheet.html">Forms</a><span class="d">Labels, validation, errors and mandatory fields, compared across sources.</span></div></li>
+        <li><span class="mono">pattern</span><div><a href="/patterns/toast-banner-inline/">Toast vs banner vs inline alert</a><span class="d">Where feedback appears decides whether people notice it.</span></div></li>
+        <li data-region="sg"><span class="mono">singapore</span><div><a href="/singapore/conventions/">Local conventions</a><span class="d">Addresses, postal codes, phone numbers, currency, dates, languages and Singpass.</span></div></li>
+      </ul></div>
+      <div><h2>Updates</h2><ul class="list">
+        <li><span class="mono">11.11.26</span><div><a href="/updates/#a2ui-1-0">Google releases A2UI 1.0, a stable protocol for agent-generated interfaces</a></div></li>
+        <li><span class="mono">09.11.26</span><div><a href="/updates/#figma-agent-everyday-2026">Figma shows six everyday ways to work with its design agent</a></div></li>
+        <li><span class="mono">15.10.26</span><div><a href="/updates/#figma-build-by-design-2026">Figma moves code layers into open beta</a></div></li>
+        <li><span class="mono">07.10.26</span><div><a href="/updates/#openai-gpt6-intelligent-ui">GPT-6 brings Intelligent UI to ChatGPT</a></div></li>
+      </ul><p style="margin-top:16px"><a class="go" href="/updates/">All updates <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 L 13 3 M 6 3 L 13 3 L 13 10" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></p></div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><p class="big">Shortcut</p><div><p>Practical UI/UX guidance. No account, no tracking.</p><p style="margin-top:6px">Concept preview, links open the live site. Press <span class="kbd">G</span> or <button type="button" data-grid-toggle style="all:unset;cursor:pointer;text-decoration:underline">toggle the grid</button> (<span data-grid-state>off</span>).</p></div></div></footer>
+<script src="studio.js"></script>
+<script>
+{
+  const { reduce } = window.__st;
+  // The rabbit hole: a seeded tangle between question and answer.
+  let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  let d = "M40 330", x = 40, y = 330;
+  for (let i = 0; i < 46; i++) {
+    const t = i / 45, tx = 40 + 320 * t, ty = 330 - 260 * t;
+    const nx = tx + (rnd() - .5) * 150, ny = ty + (rnd() - .5) * 150;
+    const c1x = Math.max(20, Math.min(380, x + (rnd() - .5) * 120)), c1y = Math.max(20, Math.min(380, y + (rnd() - .5) * 120));
+    d += ` Q${c1x.toFixed(1)} ${c1y.toFixed(1)} ${Math.max(20, Math.min(380, nx)).toFixed(1)} ${Math.max(20, Math.min(380, ny)).toFixed(1)}`;
+    x = nx; y = ny;
+  }
+  d += " Q 300 120 356 74";
+  document.getElementById("tangle").setAttribute("d", d);
+  const cut = document.getElementById("cut"), len = Math.ceil(cut.getTotalLength());
+  cut.style.setProperty("--len", len);
+  const draw = () => { if (reduce) return; cut.style.transition = "none"; cut.style.setProperty("--off", len); requestAnimationFrame(() => requestAnimationFrame(() => { cut.style.transition = ""; cut.style.setProperty("--off", 0); })); };
+  draw();
+  const hero = document.getElementById("hero"), q = document.getElementById("q");
+  q.addEventListener("focus", draw);
+  q.addEventListener("input", () => hero.classList.toggle("typing", q.value.length > 0));
+  document.querySelector(".pic").addEventListener("mouseenter", draw);
+
+  // Contrast specimen
+  const pairs = [["#0f0f0e", "#ffdc1e"], ["#ffffff", "#2236e0"], ["#8a8a8a", "#ffffff"], ["#ffffff", "#e2361b"], ["#f4f2ea", "#0f0f0e"]];
+  const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const ratio = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((m, n) => n - m); return (hi + .05) / (lo + .05); };
+  let pi = 0;
+  const showPair = () => {
+    const [fg, bg] = pairs[pi], r = ratio(fg, bg), sw = document.getElementById("swatch");
+    sw.style.color = fg; sw.style.background = bg;
+    document.getElementById("pair").textContent = `${fg} on ${bg}`;
+    const verdict = r >= 7 ? "AAA" : r >= 4.5 ? "AA" : r >= 3 ? "AA large" : "fails";
+    document.getElementById("ratio").innerHTML = `<b>${r.toFixed(2)}</b>:1<span class="pass">${verdict}</span>`;
+  };
+  document.getElementById("nextPair").addEventListener("click", () => { pi = (pi + 1) % pairs.length; showPair(); });
+  showPair();
+
+  // Type scale specimen
+  const scales = [[1.125, "major second"], [1.2, "minor third"], [1.25, "major third"], [1.333, "perfect fourth"], [1.5, "perfect fifth"]];
+  const ramp = document.getElementById("ramp"), sr = document.getElementById("scaleR");
+  const showRamp = () => {
+    const [k, name] = scales[+sr.value];
+    document.getElementById("ratioOut").textContent = `${k.toFixed(3)} · ${name}`;
+    ramp.innerHTML = [0, 1, 2, 3, 4, 5].map((i) => { const px = Math.round(16 * k ** i); return `<div><span style="font-size:${Math.min(px, 96)}px">Ag</span><small>${px}px</small></div>`; }).join("");
+  };
+  sr.addEventListener("input", showRamp); showRamp();
+
+  // Component states specimen
+  const states = ["default", "hover", "focus", "pressed", "disabled", "loading"];
+  const ctl = document.getElementById("stateCtl"), demo = document.getElementById("demoBtn");
+  ctl.innerHTML = states.map((st, i) => `<button class="btn" type="button" data-s="${st}" aria-pressed="${i === 0}">${st}</button>`).join("");
+  ctl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; ctl.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); demo.dataset.s = b.dataset.s; document.getElementById("stateOut").textContent = b.dataset.s; });
+
+  // Solo kit stages (real stage purposes from the kit)
+  const stages = [["Discovery", "Understand the problem, the people and the constraints before choosing a solution."], ["Research", "Fill the gaps that would change what you design."], ["Design", "Explore, decide and detail, including the states nobody asks for."], ["Validation", "Find the problems before your users do."], ["Handoff", "Give engineering everything they would otherwise have to guess."], ["Post-launch", "Check what shipped, and learn from how it is used."]];
+  const st = document.getElementById("stages"), purpose = document.getElementById("purpose");
+  st.innerHTML = stages.map(([n], i) => `<button type="button" aria-pressed="${i === 0}" data-i="${i}"><span class="mono">${String(i + 1).padStart(2, "0")}</span>${n}</button>`).join("");
+  const pick = (i) => { st.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.i === i))); purpose.textContent = stages[i][1]; };
+  st.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) pick(+b.dataset.i); });
+  pick(0);
+}
+</script>
+</body>
+</html>

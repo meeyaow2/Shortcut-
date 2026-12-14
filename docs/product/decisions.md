@@ -7,6 +7,13 @@ One entry per decision, newest first.
 
 ---
 
+### 2026-12-14. Creative direction: explore two concepts before any redesign
+
+- **Decision.** Build two standalone visual concepts, Fieldbook and Studio, each covering the homepage, the Forms cheat sheet and the modal vs drawer vs page comparison. They live in `design-exploration/` and are not part of the app build or the deployed site. Nothing else changes until a direction is approved.
+- **Reason.** The current look reads as generic. Seeing and using two real directions is a better basis for choosing than a written proposal.
+- **Environment.** Added `www.agentiquette.dev`, `agentiquette.dev` and `images.refero.design` to the personal environment's allowlist to inspect the references (approved in the prompt).
+- **Made by.** Proposed by Claude; the direction is the author's call.
+
 ### 2026-12-14. Search Step 7: broad results, and what Save saves on the search page
 
 - **Problem.**

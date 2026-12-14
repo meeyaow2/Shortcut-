@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Standalone creative-direction prototypes, not part of the app build.
+    "design-exploration/**",
   ]),
 ]);
 

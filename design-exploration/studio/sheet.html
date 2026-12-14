@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio forms sheet</title>
+<meta name="claude:search" content="Concept preview of Shortcut's Forms cheat sheet in an experimental studio style. Blue title band with an exploded view of a form field's anatomy, a ruler for input height, a before-and-after slider comparing placeholder-only fields with labels, a state scrubber and a source matrix on asterisks and optional fields.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="studio.css">
+<style>
+.title{background:var(--blue-fill);color:#fff}
+.title .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.crumbs{font-size:14px;display:flex;gap:8px;opacity:.85;margin-bottom:10px}
+.crumbs a{color:#fff}
+.title h1{font-size:clamp(56px,15vw,230px);font-weight:900;font-stretch:135%;letter-spacing:-.05em;line-height:.8}
+.title .lede{font-size:clamp(18px,1.6vw,21px);margin-top:18px;max-width:28em;font-weight:500}
+.title .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:22px}
+.save{font:700 15px var(--sans);background:#fff;color:var(--blue-fill);border:3px solid #fff;padding:8px 16px;min-height:44px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.save[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow)}
+.title .mono{color:#fff;opacity:.9}
+/* exploded anatomy */
+.ex{position:relative;height:340px;perspective:900px;overflow:clip}
+.ex .stack{position:absolute;inset:0 0 0 16%;transform-style:preserve-3d;transform:scale(.82) rotateX(52deg) rotateZ(-28deg);transform-origin:50% 60%}
+.ly{position:absolute;left:12%;width:64%;border:2px solid #fff;background:color-mix(in srgb,#fff 10%,var(--blue-fill));transition:transform .7s var(--ease);display:flex;align-items:center;padding:0 12px;font:600 13px var(--mono);color:#fff}
+.ly.l1{top:18%;height:28px}.ly.l2{top:18%;left:52%;width:24%;height:28px;background:var(--yellow);color:var(--on-yellow);border-color:var(--yellow)}.ly.l3{top:31%;height:24px;opacity:.9}.ly.l4{top:42%;height:54px;background:#fff;color:var(--blue-fill)}.ly.l5{top:62%;height:26px;border-color:var(--red);color:#fff;background:var(--red)}
+.ex[data-x=on] .l1{transform:translateZ(120px)}.ex[data-x=on] .l2{transform:translateZ(150px)}.ex[data-x=on] .l3{transform:translateZ(80px)}.ex[data-x=on] .l4{transform:translateZ(40px)}.ex[data-x=on] .l5{transform:translateZ(-10px)}
+.ex .legend{position:absolute;right:0;bottom:0;list-style:none;margin:0;padding:0;font:600 12.5px var(--mono);text-align:right}
+.ex .legend li{padding:2px 0}
+.ex button{position:absolute;left:0;bottom:0}
+.title .btn{border-color:#fff;background:transparent;color:#fff}
+.title .btn:hover{background:#fff;color:var(--blue-fill)}
+@media(max-width:860px){.title .wrap{grid-template-columns:minmax(0,1fr)}.ex{height:280px}}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:3px solid var(--line)}
+.stats div{padding:18px var(--gut) 16px 0;border-right:3px solid var(--line);padding-left:18px}
+.stats div:first-child{padding-left:0}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:900 clamp(28px,3.4vw,48px)/1 var(--disp);font-stretch:110%;letter-spacing:-.03em}
+.stats span{font-size:14px;color:var(--ink-2)}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:3px solid var(--line)}.stats div:nth-child(3){padding-left:0}}
+
+.devices{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;margin-top:22px}
+.devices button{display:grid;justify-items:center;gap:6px;background:none;border:0;color:var(--ink);font:600 12.5px var(--sans);padding:8px 8px 6px;cursor:pointer;min-height:44px;border-bottom:4px solid transparent}
+.devices button i{display:block;border:2.5px solid currentColor;border-radius:3px}
+.devices button[aria-pressed=true]{border-color:var(--blue)}
+.devices button[aria-pressed=true] i{background:var(--yellow);border-color:var(--ink)}
+.devices button:hover i{background:var(--soft)}
+.vpnote{font-size:14px;color:var(--ink-2);margin-top:6px}
+
+.body{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px 40px;margin-top:8px}
+.toc{position:sticky;top:16px;align-self:start;list-style:none;padding:0;margin:0;font:800 19px/1.1 var(--disp);font-stretch:95%}
+.toc a{display:block;text-decoration:none;padding:8px 0;border-bottom:2px solid var(--hair);color:var(--ink-2)}
+.toc a[aria-current=true]{color:var(--ink);border-color:var(--ink)}
+.toc a:hover{color:var(--ink)}
+@media(max-width:860px){.body{grid-template-columns:minmax(0,1fr)}.toc{position:static;display:flex;flex-wrap:wrap;gap:0 16px}.toc a{border:0;padding:4px 0}}
+.part{border-top:3px solid var(--line);padding:22px 0 30px}
+.part>h2{font-size:clamp(36px,5vw,72px);font-stretch:80%;font-weight:900;letter-spacing:-.04em;margin-bottom:18px}
+.rl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 32px;padding:20px 0;border-top:1px solid var(--hair)}
+.rl:first-of-type{border-top:0}
+.rl h3{font-size:24px;font-stretch:105%;font-weight:800;line-height:1.1}
+.rl .stamp{display:inline-block;margin-top:10px;font:600 12px/1.3 var(--mono);border:2px solid var(--line);padding:3px 7px;text-decoration:none}
+.rl a.stamp:hover{background:var(--ink);color:var(--bg)}
+.rl p{font-size:16.5px}
+.rl.wide{grid-template-columns:minmax(0,1fr)}
+@media(max-width:700px){.rl{grid-template-columns:minmax(0,1fr)}}
+.dim{opacity:.35}
+
+/* ruler */
+.ruler{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:24px;align-items:center;background:var(--soft);padding:24px;margin-top:8px}
+.ruler .fieldwrap{display:flex;align-items:center;gap:16px;min-height:120px}
+.ruler .f{flex:1;max-width:380px;border:3px solid var(--ink);background:var(--bg);display:flex;align-items:center;padding:0 14px;font-weight:500;transition:height .12s}
+.ruler .px{font:600 40px/1 var(--mono);letter-spacing:-.04em}
+.ruler .px small{font-size:15px}
+.scale{position:relative;height:28px;margin-top:6px}
+.scale .zone{position:absolute;top:0;bottom:0;background:var(--yellow)}
+.scale input{position:absolute;inset:0;width:100%;margin:0;height:28px;background:transparent}
+.scale-l{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--ink-2)}
+.verdict{font-weight:600;margin-top:12px;grid-column:1/-1;min-height:1.6em}
+.verdict.warn{color:var(--red)}
+
+/* before/after morph */
+.ba{border:3px solid var(--line);margin-top:10px}
+.ba .seg2{display:flex;border-bottom:3px solid var(--line)}
+.ba .seg2 button{flex:1;font:700 15px var(--sans);background:var(--bg);color:var(--ink);border:0;padding:12px;min-height:48px;cursor:pointer}
+.ba .seg2 button+button{border-left:3px solid var(--line)}
+.ba .seg2 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ba .form{padding:22px;display:grid;gap:16px;max-width:520px}
+.ba .fld label,.ba .fld small{display:block;overflow:hidden;max-height:3em;transition:max-height .45s var(--ease),opacity .3s,margin .45s var(--ease)}
+.ba .fld label{font-weight:700;font-size:15px}
+.ba .fld small{color:var(--ink-2);font-size:13.5px;margin-bottom:4px}
+.ba .fld div{height:46px;border:2.5px solid var(--ink);display:flex;align-items:center;padding:0 12px;background:var(--bg);font-weight:500}
+.ba[data-v=before] .fld label,.ba[data-v=before] .fld small{max-height:0;opacity:0;margin:0}
+.ba .say{padding:0 22px 20px;font-weight:600;font-size:15px;min-height:2.6em}
+.ba[data-v=before] .say{color:var(--red)}
+/* state scrubber */
+.scrub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--soft);padding:24px;margin-top:8px}
+.sfield label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+.sfield .box{height:48px;border:3px solid var(--ink);background:var(--bg);display:flex;align-items:center;padding:0 12px;font-weight:500;position:relative;transition:all .2s}
+.sfield .msg{font-size:14px;font-weight:600;min-height:1.5em;margin-top:6px}
+.sfield[data-s=empty] .box{color:transparent}
+.sfield[data-s=focus] .box{outline:3px solid var(--blue);outline-offset:3px}
+.sfield[data-s=error] .box{border-color:var(--red)}
+.sfield[data-s=error] .msg{color:var(--red)}
+.sfield[data-s=disabled] .box{border-color:var(--hair);color:var(--ink-2);background:var(--soft)}
+.sfield[data-s=read-only] .box{border-style:dashed}
+.sfield[data-s=loading] .box::after{content:"";position:absolute;right:12px;width:16px;height:16px;border:3px solid var(--hair);border-top-color:var(--ink);border-radius:50%;animation:spin .9s linear infinite}
+.sfield[data-s=success] .box{border-color:#1d7a3a}
+.sfield[data-s=success] .box::after{content:"✓";position:absolute;right:12px;color:#1d7a3a;font-weight:800}
+@keyframes spin{to{transform:rotate(360deg)}}
+.slabel{font:900 clamp(30px,4vw,52px)/1 var(--disp);font-stretch:75%;letter-spacing:-.03em}
+@media(max-width:700px){.scrub,.ruler{grid-template-columns:minmax(0,1fr)}}
+
+/* matrix */
+.scroll{overflow-x:auto;margin-top:10px}
+.mx{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}
+.mx th,.mx td{border:2px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.mx thead th{font:800 18px var(--disp);font-stretch:110%;background:var(--ink);color:var(--bg)}
+.mx tbody th{font-weight:700;width:22%}
+.mk{display:block;font:900 30px/1 var(--disp);margin-bottom:4px}
+.mk.y{color:#1d7a3a}.mk.n{color:var(--red)}.mk.o{color:var(--ink-2)}
+.takeaway{background:var(--yellow);color:var(--on-yellow);padding:18px 20px;margin-top:14px;font-weight:500}
+.takeaway b{font-family:var(--disp);font-weight:900;font-stretch:120%}
+
+.qa{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:3px solid var(--line)}
+.qa li{border-bottom:2px solid var(--line)}
+.qa li:nth-child(odd){border-right:2px solid var(--line)}
+.qa li:nth-last-child(-n+2){border-bottom:0}
+.qa label{display:flex;gap:12px;align-items:center;padding:14px;cursor:pointer;font-weight:600;min-height:64px}
+.qa input{appearance:none;width:26px;height:26px;border:3px solid var(--ink);flex:none;margin:0;cursor:pointer;display:grid;place-items:center}
+.qa input:checked{background:var(--blue-fill);border-color:var(--blue-fill)}
+.qa input:checked::after{content:"";width:12px;height:7px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.qa li:has(input:checked){background:var(--soft)}
+@media(max-width:700px){.qa{grid-template-columns:minmax(0,1fr)}.qa li:nth-child(odd){border-right:0}.qa li:nth-last-child(2){border-bottom:2px solid var(--line)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept-nav" role="navigation" aria-label="Concept preview pages"><b>Concept B · Studio</b><a href="index.html">Homepage</a><a href="sheet.html" aria-current="page">Forms cheat sheet</a><a href="compare.html">Modal vs drawer vs page</a></div>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Shortcut home"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 22 L 21 5 M 9 5 L 21 5 L 21 17" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></svg>Shortcut</a>
+  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="/solo-designer/">Workspace</a><a href="/library/" aria-current="page">Library</a><a href="/updates/">Updates</a><a href="/ask/">Ask UX</a></nav>
+  <div class="util"><div class="ctx" role="group" aria-label="Context"><button type="button" data-ctx="all" aria-pressed="true">All</button><button type="button" data-ctx="global" aria-pressed="false">Global</button><button type="button" data-ctx="sg" aria-pressed="false">Singapore</button></div><a href="/saved/">Saved</a></div>
+</header>
+
+<main id="main">
+  <section class="title band" aria-labelledby="h1">
+    <div class="wrap">
+      <div>
+        <p class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="/cheat-sheets/">Cheat Sheets</a></p>
+        <h1 id="h1">Forms</h1>
+        <p class="lede">Control height, labels, validation, field states and not asking for the same thing twice.</p>
+        <div class="row"><button class="save" type="button" id="save" aria-pressed="false">Save</button><span class="mono">Sources: WCAG · SG Gov · SGDS · GOV.UK</span></div>
+      </div>
+      <div class="ex" id="ex" data-x="on">
+        <div class="stack" aria-hidden="true"><div class="ly l5">error message</div><div class="ly l4">control</div><div class="ly l3">hint text</div><div class="ly l1">label</div><div class="ly l2">optional</div></div>
+        <button class="btn" type="button" id="exBtn" aria-pressed="true">Assemble the field</button>
+        <ol class="legend" aria-label="Anatomy of a form field"><li>Label</li><li>Required or optional marker</li><li>Hint text</li><li>Control</li><li>Error message</li></ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" style="padding-block:0">
+    <div class="wrap">
+      <div class="stats"><div><b>14</b><span>rules on this sheet</span></div><div><b>7 Oct</b><span>2026, last updated</span></div><div><b>11 Dec</b><span>2026, links checked</span></div><div><b>4</b><span>sources compared</span></div></div>
+      <div class="devices" role="group" aria-label="Viewport" id="devices">
+        <button type="button" data-vp="all" aria-pressed="true"><i style="width:44px;height:28px;border-style:dashed"></i>All</button>
+        <button type="button" data-vp="mobile" aria-pressed="false"><i style="width:16px;height:28px"></i>Mobile</button>
+        <button type="button" data-vp="tablet" aria-pressed="false"><i style="width:24px;height:30px"></i>Tablet</button>
+        <button type="button" data-vp="laptop" aria-pressed="false"><i style="width:40px;height:26px"></i>Laptop</button>
+        <button type="button" data-vp="desktop" aria-pressed="false"><i style="width:48px;height:30px"></i>Desktop</button>
+        <button type="button" data-vp="large" aria-pressed="false"><i style="width:58px;height:34px"></i>Large</button>
+        <button type="button" data-vp="foldable" aria-pressed="false"><i style="width:28px;height:28px;border-right-style:dashed"></i>Foldable</button>
+      </div>
+      <p class="vpnote">A viewport changes what is emphasised; nothing is hidden. Breakpoints should respond to the content, not to device models.</p>
+    </div>
+  </div>
+
+  <div class="band" style="padding-top:28px">
+    <div class="wrap body">
+      <ol class="toc" aria-label="On this sheet"><li><a href="#layout">Size and layout</a></li><li><a href="#fields">Fields</a></li><li><a href="#validation">Validation</a></li><li><a href="#submitting">Submitting</a></li><li><a href="#qa">Component QA</a></li></ol>
+      <div>
+        <section class="part" id="layout" aria-labelledby="h-l"><h2 id="h-l">Size and layout</h2>
+          <div class="rl wide">
+            <div><h3>Input height <span class="mono" style="font-weight:400">safe starting point <span id="safe">40–48 px</span></span></h3>
+            <p style="margin-top:6px;max-width:44em">Text fields, selects and buttons in the same form should share one height. Depends on touch or pointer, density, and how many fields share the screen. A starting point, not a correct value.</p></div>
+            <div class="ruler">
+              <div>
+                <div class="fieldwrap"><div class="f" id="f" style="height:44px">Postal code</div></div>
+                <div class="scale"><span class="zone" id="zone"></span><input id="hr" type="range" min="28" max="64" step="1" value="44" aria-label="Input height in pixels" aria-describedby="verdict"></div>
+                <div class="scale-l" aria-hidden="true"><span>28</span><span>36</span><span>44</span><span>52</span><span>64</span></div>
+              </div>
+              <div class="px" aria-hidden="true"><span id="pxv">44</span><small>px</small></div>
+              <p class="verdict" id="verdict" aria-live="polite"></p>
+            </div>
+            <a class="stamp" href="/cheat-sheets/forms/#layout">Common practice · Shortcut editorial · common range 32–36 compact, 40–48 standard</a>
+          </div>
+          <div class="rl wide">
+            <div><h3>Label above the field</h3><p style="margin-top:6px;max-width:44em">Labels above fields, help text under the label or field, errors at the field. One column unless fields are short and clearly paired. Switch between the two and watch what the fields lose.</p></div>
+            <div class="ba" id="ba" data-v="before">
+              <div class="seg2" role="group" aria-label="Compare"><button type="button" data-v="before" aria-pressed="true">Placeholder as label</button><button type="button" data-v="after" aria-pressed="false">Label above</button></div>
+              <div class="form"><div class="fld"><label>Full name</label><div>Tan Mei Ling</div></div><div class="fld"><label>Postal code</label><small>6 digits, for example 238801</small><div>2388</div></div></div>
+              <p class="say" id="baSay" aria-live="polite"></p>
+            </div>
+            <a class="stamp" href="/cheat-sheets/forms/#layout">Common practice · 4–8 px label to field · 16–24 px between fields · 32 px+ between groups</a>
+          </div>
+          <div class="rl wide">
+            <div><h3>Design every field state</h3><p style="margin-top:6px">A field is not one design. Scrub through all eight before calling it done.</p></div>
+            <div class="scrub">
+              <div class="sfield" id="sf" data-s="empty"><label>Postal code</label><div class="box">238801</div><p class="msg" id="sfMsg"></p></div>
+              <div><p class="slabel" id="sLab">Empty</p><input id="sR" type="range" min="0" max="7" value="0" aria-label="Field state" style="width:100%;margin-top:12px"><p class="mono" style="color:var(--ink-2)">“Design the ugly states too.” Senior designer note</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="part" id="fields" aria-labelledby="h-f"><h2 id="h-f">Fields</h2>
+          <div class="rl"><h3>Labels or instructions</h3><div><p>Provide labels or instructions whenever content requires user input.</p><a class="stamp" href="https://www.w3.org/TR/WCAG22/#labels-or-instructions">WCAG 2.2 · SC 3.3.2 · formal standard</a></div></div>
+          <div class="rl wide"><h3>Mandatory and optional fields</h3>
+            <div class="scroll"><table class="mx">
+              <thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col" data-region="global">GOV.UK</th><th scope="col" data-region="global">WCAG</th><th scope="col" data-region="sg">SG Gov</th><th scope="col" data-region="sg">SGDS</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Asterisks on mandatory fields</th><td data-region="global"><span class="mk n" aria-hidden="true">✕</span>Never mark mandatory fields with asterisks</td><td data-region="global"><span class="mk o" aria-hidden="true">–</span>Does not prescribe how</td><td data-region="sg"><span class="mk y" aria-hidden="true">✓</span>Recommends asterisks for mandatory fields</td><td data-region="sg"><span class="mk o" aria-hidden="true">–</span>Component has a required state</td></tr>
+                <tr><th scope="row">“Optional” in words</th><td data-region="global"><span class="mk y" aria-hidden="true">✓</span>Add (optional) to optional labels</td><td data-region="global"><span class="mk o" aria-hidden="true">–</span>Labels or instructions are provided</td><td data-region="sg"><span class="mk y" aria-hidden="true">✓</span>When most fields are mandatory</td><td data-region="sg"><span class="mk o" aria-hidden="true">–</span>Mark required when the form cannot be completed without it</td></tr>
+                <tr><th scope="row">Weight</th><td data-region="global">Design-system guidance</td><td data-region="global">Formal standard</td><td data-region="sg">Government requirement (BD-7)</td><td data-region="sg">Design-system guidance</td></tr>
+              </tbody>
+            </table></div>
+            <p class="takeaway"><b>Shortcut takeaway.</b> The sources disagree on asterisks: Singapore's control recommends them, GOV.UK rules them out. All agree people must be able to tell which fields can be skipped. Marking optional fields in words satisfies all four when most fields are required. On a Singapore government service, BD-7 is the one that binds.</p>
+          </div>
+          <div class="rl"><h3>Input purpose is machine-readable</h3><div><p>Fields that collect information about the user must expose their purpose programmatically, so browsers can autofill them.</p><a class="stamp" href="https://www.w3.org/TR/WCAG22/#identify-input-purpose">WCAG 2.2 · SC 1.3.5</a></div></div>
+          <div class="rl"><h3>Do not ask twice</h3><div><p>Information the user has already entered in the same process is either auto-populated or available to select, unless re-entering it is essential or needed for security.</p><a class="stamp" href="https://www.w3.org/TR/WCAG22/#redundant-entry">WCAG 2.2 · SC 3.3.7</a></div></div>
+        </section>
+
+        <section class="part" id="validation" aria-labelledby="h-v"><h2 id="h-v">Validation</h2>
+          <div class="rl"><h3>Say which field is wrong, in text</h3><div><p>When an input error is detected automatically, identify the item in error and describe the error to the user in text.</p><a class="stamp" href="https://www.w3.org/TR/WCAG22/#error-identification">WCAG 2.2 · SC 3.3.1</a></div></div>
+          <div class="rl"><h3>Suggest the fix</h3><div><p>If an input error is detected and a correction is known, provide the suggestion to the user.</p><a class="stamp" href="https://www.w3.org/TR/WCAG22/#error-suggestion">WCAG 2.2 · SC 3.3.3</a></div></div>
+          <div class="rl" data-region="global"><h3>Show the message next to the field</h3><div><p>GOV.UK puts the error message after the question and hint text, in red, with a red border connecting it to the question. Do not clear any fields: keep both passing and failing answers.</p><a class="stamp" href="https://design-system.service.gov.uk/components/error-message/">GOV.UK · Error message</a></div></div>
+          <div class="rl" data-region="global"><h3>Summarise errors at the top</h3><div><p>GOV.UK always shows an error summary when there is a validation error, even if there is only one. It sits above the h1, links each error to its field, receives keyboard focus, and the page title is prefixed with “Error: ”.</p><a class="stamp" href="https://design-system.service.gov.uk/components/error-summary/">GOV.UK · Error summary</a></div></div>
+        </section>
+
+        <section class="part" id="submitting" aria-labelledby="h-s"><h2 id="h-s">Submitting</h2>
+          <div class="rl"><h3>High-stakes submissions can be undone, checked or confirmed</h3><div><p>For legal commitments, financial transactions and changes to user data, at least one must be true. The submission is reversible, the data is checked and can be corrected, or the user can review and confirm before finalising.</p><a class="stamp" href="https://www.w3.org/TR/WCAG22/#error-prevention-legal-financial-data">WCAG 2.2 · SC 3.3.4</a></div></div>
+          <div class="rl"><h3>Accessible authentication</h3><div><p>No step of signing in may require a cognitive function test, such as remembering a password or solving a puzzle, unless there is another method or a mechanism to help, such as allowing password managers and paste.</p><a class="stamp" href="https://www.w3.org/TR/WCAG22/#accessible-authentication-minimum">WCAG 2.2 · SC 3.3.8</a></div></div>
+        </section>
+
+        <section class="part" id="qa" aria-labelledby="h-q"><h2 id="h-q">Component QA</h2>
+          <ul class="qa" id="qaList">
+            <li><label><input type="checkbox" data-k="0">Every field has a visible label</label></li>
+            <li><label><input type="checkbox" data-k="1">Required or optional is shown the same way throughout</label></li>
+            <li><label><input type="checkbox" data-k="2">Errors appear at the field, in words</label></li>
+            <li><label><input type="checkbox" data-k="3">Nothing typed is lost on error</label></li>
+            <li><label><input type="checkbox" data-k="4">The whole form works by keyboard</label></li>
+            <li><label><input type="checkbox" data-k="5">Fields and buttons share one height</label></li>
+          </ul>
+          <p style="margin-top:12px;font-size:14.5px;color:var(--ink-2)">Ticks stay in this browser. Edge cases worth drawing: very long label, long translated error, pasted value with spaces, autofill styling, a form abandoned halfway.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><p class="big">Shortcut</p><div><p>Concept preview. Content is the live Forms sheet, abridged.</p><p style="margin-top:6px">Press <span class="kbd">G</span> for the grid (<span data-grid-state>off</span>).</p></div></div></footer>
+<script src="studio.js"></script>
+<script>
+{
+  const { store } = window.__st;
+  // exploded anatomy
+  const ex = document.getElementById("ex"), exBtn = document.getElementById("exBtn");
+  exBtn.addEventListener("click", () => { const on = ex.dataset.x !== "on"; ex.dataset.x = on ? "on" : "off"; exBtn.setAttribute("aria-pressed", String(on)); exBtn.textContent = on ? "Assemble the field" : "Explode the field"; });
+
+  // viewport + ruler
+  const ranges = { all: [40, 48], mobile: [44, 48], tablet: [44, 48], laptop: [40, 48], desktop: [40, 48], large: [40, 48], foldable: [44, 48] };
+  let vp = "all";
+  const hr = document.getElementById("hr"), f = document.getElementById("f"), pxv = document.getElementById("pxv"), zone = document.getElementById("zone"), ver = document.getElementById("verdict");
+  const pos = (v) => ((v - 28) / 36) * 100;
+  const upd = () => {
+    const h = +hr.value, [lo, hi] = ranges[vp];
+    f.style.height = h + "px"; pxv.textContent = h;
+    zone.style.left = pos(lo) + "%"; zone.style.width = (pos(hi) - pos(lo)) + "%";
+    document.getElementById("safe").textContent = `${lo}–${hi} px`;
+    const where = vp === "all" ? "" : ` on ${vp}`;
+    ver.className = "verdict" + (h < lo ? " warn" : "");
+    ver.textContent = h < 32 ? `${h} px: very tight. Hard to tap and hard to read zoomed.` : h < lo ? `${h} px: compact. Can suit dense desktop tools; too small for touch${where}.` : h <= hi ? `${h} px: inside the safe range${where}. Match your buttons to it.` : `${h} px: larger than usual. Fine for touch-first audiences; check how many fields still fit.`;
+  };
+  hr.addEventListener("input", upd);
+  document.querySelectorAll("#devices button").forEach((b) => b.addEventListener("click", () => { vp = b.dataset.vp; document.querySelectorAll("#devices button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); upd(); }));
+  upd();
+
+  // before / after
+  const ba = document.getElementById("ba"), say = document.getElementById("baSay");
+  const baSet = (v) => { ba.dataset.v = v; ba.querySelectorAll(".seg2 button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v))); say.textContent = v === "before" ? "Filled in, and now nothing says what either field is." : "Still labelled once filled, and the hint says what format to use."; };
+  ba.querySelectorAll(".seg2 button").forEach((b) => b.addEventListener("click", () => baSet(b.dataset.v))); baSet("before");
+
+  // state scrubber
+  const S = [["empty", "Empty", ""], ["filled", "Filled", ""], ["focus", "Focus", ""], ["error", "Error", "Enter 6 digits, for example 238801"], ["disabled", "Disabled", ""], ["read-only", "Read-only", ""], ["loading", "Loading", "Checking the address…"], ["success", "Success", "Address found"]];
+  const sf = document.getElementById("sf"), sR = document.getElementById("sR");
+  const showS = () => { const [k, n, m] = S[+sR.value]; sf.dataset.s = k; document.getElementById("sLab").textContent = n; document.getElementById("sfMsg").textContent = m; sf.querySelector(".box").textContent = k === "error" ? "2388" : "238801"; sR.setAttribute("aria-valuetext", n); };
+  sR.addEventListener("input", showS); showS();
+
+  // save + QA ticks (this browser only)
+  const save = document.getElementById("save");
+  const setSave = (on) => { save.setAttribute("aria-pressed", String(on)); save.textContent = on ? "Saved ✓" : "Save"; };
+  setSave(store.get("st-saved-forms") === "1");
+  save.addEventListener("click", () => { const on = save.getAttribute("aria-pressed") !== "true"; setSave(on); store.set("st-saved-forms", on ? "1" : "0"); });
+  let ticks = {}; try { ticks = JSON.parse(store.get("st-forms-qa") || "{}"); } catch {}
+  document.querySelectorAll("#qaList input").forEach((c) => { c.checked = !!ticks[c.dataset.k]; c.addEventListener("change", () => { ticks[c.dataset.k] = c.checked; store.set("st-forms-qa", JSON.stringify(ticks)); }); });
+
+  // toc
+  const links = [...document.querySelectorAll(".toc a")];
+  if ("IntersectionObserver" in window) {
+    const spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.setAttribute("aria-current", String(a.hash === "#" + e.target.id))); }), { rootMargin: "-30% 0px -60% 0px" });
+    document.querySelectorAll("section.part").forEach((s) => spy.observe(s));
+  }
+}
+</script>
+</body>
+</html>

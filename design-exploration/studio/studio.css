@@ -1,0 +1,96 @@
+/* VOICE everyday reference with a poster's confidence
+   IDEA a design studio's working wall: type specimens, spec sheets, redlines and live specimens you can poke
+   PICTURE the shortcut: a tangle of a rabbit hole cut by one straight blue line; elsewhere, the live specimen drawn large
+   COLOUR white ground, near-black ink, Shortcut yellow pushed to a full-bleed field, Shortcut blue as the blueprint line, one signal red for warnings
+   TYPE Anybody (variable width display, stretches on interaction) + Instrument Sans (text) + JetBrains Mono for measurements only
+   LAYOUT hard black rules and a visible 12-column grid; big type bands alternate with dense working panels; phones stack to one column */
+
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f0f0e);
+  --ink:light-dark(#0f0f0e,#f4f2ea);
+  --ink-2:light-dark(#56544e,#b4b1a7);
+  --soft:light-dark(#f2f1ec,#1a1a18);
+  --line:light-dark(#0f0f0e,#f4f2ea);
+  --hair:light-dark(#d9d7cf,#34332f);
+  --yellow:#ffdc1e;
+  --on-yellow:#0f0f0e;
+  --blue:light-dark(#2236e0,#8291ff);
+  --blue-fill:#2236e0;
+  --red:light-dark(#e2361b,#ff7a62);
+  --disp:"Anybody","Arial Narrow",Arial,sans-serif;
+  --sans:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --gut:max(4vw,16px);
+  --ease:cubic-bezier(.7,0,.2,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--bg);padding:8px 12px;z-index:20}
+.skip:focus{top:12px}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;letter-spacing:-.02em;line-height:.95}
+p{margin:0}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:0}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:var(--gut);padding-right:var(--gut)}
+.wrap{max-width:1320px;margin:0 auto}
+.rule-top{border-top:3px solid var(--line)}
+
+/* top */
+.concept-nav{background:var(--ink);color:var(--bg);padding:8px var(--gut);font-size:13.5px;display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center}
+.concept-nav a{color:var(--bg);opacity:.75}
+.concept-nav a[aria-current]{opacity:1;text-decoration-thickness:2px}
+.concept-nav b{font-family:var(--disp);font-weight:800;font-stretch:130%;letter-spacing:.01em}
+.top{display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap;padding:14px var(--gut);border-bottom:3px solid var(--line)}
+.top.on-yellow{background:var(--yellow);color:var(--on-yellow);border-color:var(--on-yellow)}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font:900 26px/1 var(--disp);font-stretch:125%;letter-spacing:-.03em}
+.brand svg{width:26px;height:26px;transition:transform .5s var(--ease)}
+.brand:hover svg{transform:translate(3px,-3px)}
+.nav{display:flex;gap:2px 20px;flex-wrap:wrap;margin-right:auto;font-size:15px;font-weight:500}
+.nav a{text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}
+.nav a:hover{border-color:currentColor}
+.nav a[aria-current]{border-color:currentColor}
+.util{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;font-size:15px}
+.util a{text-decoration:none;font-weight:500}
+.ctx{display:inline-flex;border:2px solid currentColor}
+.ctx button{font:500 14px var(--sans);color:inherit;background:none;border:0;padding:6px 10px;min-height:36px;cursor:pointer}
+.ctx button+button{border-left:2px solid currentColor}
+.ctx button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.on-yellow .ctx button[aria-pressed=true]{background:var(--on-yellow);color:var(--yellow)}
+
+/* links that stretch */
+.stretch{font-family:var(--disp);font-stretch:100%;transition:font-stretch .45s var(--ease),font-weight .45s var(--ease)}
+.go{font-weight:600;text-decoration:none;display:inline-flex;gap:8px;align-items:center;border-bottom:2px solid currentColor;padding-bottom:2px}
+.go svg{width:16px;height:16px;transition:transform .35s var(--ease)}
+.go:hover svg,.go:focus-visible svg{transform:translate(3px,-3px)}
+
+/* search */
+.search{display:flex;align-items:stretch;background:var(--ink);color:var(--bg);border:3px solid var(--ink)}
+.search label{display:flex;align-items:center;padding:0 16px;font:700 14px var(--sans);white-space:nowrap;background:var(--bg);color:var(--ink)}
+.search input{flex:1;font:500 clamp(20px,2.2vw,26px) var(--sans);background:none;border:0;color:inherit;padding:16px 18px;outline:none}
+.search input::placeholder{color:inherit;opacity:.55}
+.search button{font:800 16px var(--disp);font-stretch:125%;background:var(--yellow);color:var(--on-yellow);border:0;padding:0 22px;cursor:pointer;min-height:56px}
+.search button:hover{background:var(--bg);color:var(--ink)}
+.search:focus-within{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:560px){.search label{display:none}}
+
+/* grid overlay (press G) */
+.grid-ov{position:fixed;inset:0;pointer-events:none;z-index:50;display:none;padding:0 var(--gut)}
+.grid-ov.on{display:block}
+.grid-ov div{max-width:1320px;height:100%;margin:0 auto;display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.grid-ov span{background:color-mix(in srgb,var(--red) 12%,transparent);border-inline:1px solid color-mix(in srgb,var(--red) 40%,transparent)}
+@media(max-width:700px){.grid-ov div{grid-template-columns:repeat(4,1fr);gap:16px}.grid-ov span:nth-child(n+5){display:none}}
+.kbd{font-family:var(--mono);font-size:12px;border:1.5px solid currentColor;padding:1px 6px;border-radius:3px}
+
+.foot{background:var(--ink);color:var(--bg);padding:36px var(--gut) 44px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;align-items:end}
+.foot .big{font:900 clamp(40px,8vw,110px)/.85 var(--disp);font-stretch:140%;letter-spacing:-.04em}
+.foot p{font-size:14px;opacity:.8}
+.foot a{color:inherit}
+
+.draw-line{stroke-dasharray:var(--len,1000);stroke-dashoffset:var(--off,0);transition:stroke-dashoffset 1.2s var(--ease)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation:none!important}}
