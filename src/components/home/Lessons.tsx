@@ -69,22 +69,126 @@ const parts = [
   },
 ];
 
-function Lesson({ n, title, children, href, more }: { n: string; title: React.ReactNode; children: React.ReactNode; href: string; more: string }) {
+interface LessonProps {
+  n: string;
+  /** Lay the drawing beside the explanation, for a lesson shown on its own. */
+  wide?: boolean;
+  /** Hide the closing link, for the page it points to. */
+  noLink?: boolean;
+}
+
+function Lesson({
+  n,
+  title,
+  children,
+  href,
+  more,
+  wide,
+  noLink,
+}: LessonProps & { title: React.ReactNode; children: React.ReactNode; href: string; more: string }) {
   return (
-    <article className="choice flex flex-col border-t border-line-strong pt-4">
+    <article className={`choice flex flex-col border-t border-line-strong pt-4 ${wide ? "choice-wide" : ""}`}>
       <p className="kicker">Lesson {n}</p>
       <h3 className="mt-1 text-2xl">{title}</h3>
       <div className="mt-4 flex flex-1 flex-col gap-4">{children}</div>
-      <Link
-        href={href}
-        className="mt-5 inline-flex min-h-11 items-center text-sm font-medium text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
-      >
-        {more}
-      </Link>
+      {!noLink && (
+        <Link
+          href={href}
+          className="mt-5 inline-flex min-h-11 items-center text-sm font-medium text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+        >
+          {more}
+        </Link>
+      )}
     </article>
   );
 }
 
+export function TapTargetLesson({ n, wide }: LessonProps) {
+  return (
+    <Lesson n={n} wide={wide} title="How small can a tap target be?" href="/tools/touch-targets" more="Check your own targets">
+      <Options name="lesson-tap" legend="Target size" options={sizes.map((s) => `${s} px`)} initial={1} />
+      <div className="choice-views" aria-live="polite">
+        {sizes.map((size) => {
+          const [head, body] = tapVerdict(size);
+          return (
+            <div key={size} className="choice-split">
+              <div aria-hidden className="lab-grid relative flex h-36 items-center justify-center rounded-md">
+                <span className="block rounded-sm border border-ink bg-accent-wash" style={{ width: size, height: size }} />
+                {/* A fingertip's contact area, drawn over the target for scale. */}
+                <span className="absolute left-1/2 top-1/2 h-14 w-11 -translate-x-1/2 -translate-y-1/2 rounded-[50%] border border-dashed border-ink-2" />
+              </div>
+              <p className="mt-3 text-[0.9375rem] text-ink-2">
+                <strong className="font-semibold text-ink">{head}</strong> {body}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </Lesson>
+  );
+}
+
+export function ContrastLesson({ n, wide }: LessonProps) {
+  return (
+    <Lesson n={n} wide={wide} title="Is this grey readable?" href="/tools/contrast-checker" more="Check any two colours">
+      <Options name="lesson-contrast" legend="Text colour on warm paper" options={["Pale", "Light", "Mid", "Dark", "Ink"]} initial={2} />
+      <div className="choice-views" aria-live="polite">
+        {greys.map((hex) => {
+          const { ratio, verdict } = contrastVerdict(hex);
+          return (
+            <div key={hex} className="choice-split">
+              <div className="flex h-36 flex-col justify-center rounded-md px-5" style={{ background: paper, color: hex }}>
+                <p className="font-display text-2xl leading-tight">Large text, 24 px</p>
+                <p className="mt-1 text-base">Body text, the size of most hints and captions.</p>
+              </div>
+              <p className="mt-3 text-[0.9375rem] text-ink-2">
+                <strong className="font-mono font-medium text-ink">{ratio}</strong> {verdict}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </Lesson>
+  );
+}
+
+export function FieldAnatomyLesson({ n, wide, noLink }: LessonProps) {
+  return (
+    <Lesson n={n} wide={wide} noLink={noLink} title="What does a form field need?" href="/cheat-sheets/forms" more="Read the Forms cheat sheet">
+      <Options name="lesson-anatomy" legend="Part of a field" options={parts.map((p) => p.label)} initial={0} />
+      <div className="choice-pair">
+        <div aria-hidden className="choice-mock flex h-36 flex-col justify-center gap-1 rounded-md border border-line bg-paper px-5">
+          <p className="flex items-baseline gap-2 text-sm">
+            <span data-part="1" className="font-medium text-ink">
+              Work email
+            </span>
+            <span data-part="2" className="text-ink-3">
+              (optional)
+            </span>
+          </p>
+          <p data-part="3" className="text-xs text-ink-3">
+            For example, name@company.com
+          </p>
+          <span data-part="4" className="block h-10 rounded-sm border border-danger bg-paper px-2.5 text-sm leading-10 text-ink">
+            name@company
+          </span>
+          <p data-part="5" className="text-xs font-medium text-danger">
+            Enter an email address with a full domain, like .com
+          </p>
+        </div>
+        <div className="choice-views" aria-live="polite">
+          {parts.map((part) => (
+            <p key={part.label} className="text-[0.9375rem] text-ink-2">
+              <strong className="font-semibold text-ink">{part.label}.</strong> {part.text}
+            </p>
+          ))}
+        </div>
+      </div>
+    </Lesson>
+  );
+}
+
+/** The home page band: all three lessons, drawn in the dark appearance. */
 export function Lessons() {
   return (
     <section aria-labelledby="lessons-title" className="theme-dark">
@@ -99,78 +203,23 @@ export function Lessons() {
         </div>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-3 lg:gap-8">
-          <Lesson n="01" title="How small can a tap target be?" href="/tools/touch-targets" more="Check your own targets">
-            <Options name="lesson-tap" legend="Target size" options={sizes.map((s) => `${s} px`)} initial={1} />
-            <div className="choice-views" aria-live="polite">
-              {sizes.map((size) => {
-                const [head, body] = tapVerdict(size);
-                return (
-                  <div key={size}>
-                    <div aria-hidden className="lab-grid relative flex h-36 items-center justify-center rounded-md">
-                      <span className="block rounded-sm border border-ink bg-accent-wash" style={{ width: size, height: size }} />
-                      {/* A fingertip's contact area, drawn over the target for scale. */}
-                      <span className="absolute left-1/2 top-1/2 h-14 w-11 -translate-x-1/2 -translate-y-1/2 rounded-[50%] border border-dashed border-ink-2" />
-                    </div>
-                    <p className="mt-3 text-[0.9375rem] text-ink-2">
-                      <strong className="font-semibold text-ink">{head}</strong> {body}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </Lesson>
-
-          <Lesson n="02" title="Is this grey readable?" href="/tools/contrast-checker" more="Check any two colours">
-            <Options name="lesson-contrast" legend="Text colour on warm paper" options={["Pale", "Light", "Mid", "Dark", "Ink"]} initial={2} />
-            <div className="choice-views" aria-live="polite">
-              {greys.map((hex) => {
-                const { ratio, verdict } = contrastVerdict(hex);
-                return (
-                  <div key={hex}>
-                    <div className="flex h-36 flex-col justify-center rounded-md px-5" style={{ background: paper, color: hex }}>
-                      <p className="font-display text-2xl leading-tight">Large text, 24 px</p>
-                      <p className="mt-1 text-base">Body text, the size of most hints and captions.</p>
-                    </div>
-                    <p className="mt-3 text-[0.9375rem] text-ink-2">
-                      <strong className="font-mono font-medium text-ink">{ratio}</strong> {verdict}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </Lesson>
-
-          <Lesson n="03" title="What does a form field need?" href="/cheat-sheets/forms" more="Read the Forms cheat sheet">
-            <Options name="lesson-anatomy" legend="Part of a field" options={parts.map((p) => p.label)} initial={0} />
-            <div aria-hidden className="choice-mock flex h-36 flex-col justify-center gap-1 rounded-md bg-paper px-5">
-              <p className="flex items-baseline gap-2 text-sm">
-                <span data-part="1" className="font-medium text-ink">
-                  Work email
-                </span>
-                <span data-part="2" className="text-ink-3">
-                  (optional)
-                </span>
-              </p>
-              <p data-part="3" className="text-xs text-ink-3">
-                For example, name@company.com
-              </p>
-              <span data-part="4" className="block h-10 rounded-sm border border-danger bg-paper px-2.5 text-sm leading-10 text-ink">
-                name@company
-              </span>
-              <p data-part="5" className="text-xs font-medium text-danger">
-                Enter an email address with a full domain, like .com
-              </p>
-            </div>
-            <div className="choice-views" aria-live="polite">
-              {parts.map((part) => (
-                <p key={part.label} className="text-[0.9375rem] text-ink-2">
-                  <strong className="font-semibold text-ink">{part.label}.</strong> {part.text}
-                </p>
-              ))}
-            </div>
-          </Lesson>
+          <TapTargetLesson n="01" />
+          <ContrastLesson n="02" />
+          <FieldAnatomyLesson n="03" />
         </div>
       </div>
+    </section>
+  );
+}
+
+/** A knowledge page's opening figure: one or two lessons before the reference material. */
+export function LessonFigure({ children }: { children: React.ReactNode }) {
+  return (
+    <section aria-labelledby="try-it" className="rounded-lg border border-line-strong bg-paper p-5 md:p-6">
+      <h2 id="try-it" className="kicker font-sans">
+        Fig. 1 · Try it before you read it
+      </h2>
+      <div className="mt-2 grid gap-8 xl:grid-cols-2 [&>*:only-child]:col-span-full">{children}</div>
     </section>
   );
 }

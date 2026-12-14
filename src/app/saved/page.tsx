@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function SavedPage() {
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader variant="workspace"
         title="Saved"
         lede="Pages you saved, what you looked at recently, and everything Shortcut keeps in this browser."
         save={false}

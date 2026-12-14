@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { sheetAiLinks } from "@/data/ai";
 import { useContentContext } from "@/hooks/useLibrary";
 import { useViewport } from "@/hooks/useViewport";
@@ -38,7 +38,8 @@ const extras: Record<string, { id: string; title: string }[]> = {
   ],
 };
 
-export function CheatSheetView({ sheet }: { sheet: CheatSheet }) {
+/** `lead` is an interactive figure shown before the reference material, rendered on the server. */
+export function CheatSheetView({ sheet, lead }: { sheet: CheatSheet; lead?: ReactNode }) {
   const today = useToday();
   const router = useRouter();
   const { ruleCount, sourceIds, dateVerified, urls } = sheetStats(sheet);
@@ -74,11 +75,13 @@ export function CheatSheetView({ sheet }: { sheet: CheatSheet }) {
 
   return (
     <div className="page">
-      <header className="border-b border-line pb-7 pt-6 md:pt-8">
+      <header className="border-b border-line pb-8 pt-6 md:pt-8">
         <PageTrail trail={[{ href: "/cheat-sheets", label: "Cheat Sheets" }]} current={`${sheet.title} cheat sheet`} />
-        <div className="mt-5 flex flex-wrap items-start justify-between gap-4">
+        <div className="mt-6 flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">{sheet.title} cheat sheet</h1>
+            <h1 className="text-[2.5rem] leading-[1.05] tracking-[-0.02em] md:text-[3.5rem]">
+              {sheet.title} <em>cheat sheet</em>
+            </h1>
             <p className="mt-3 max-w-read text-lg text-ink-2">{sheet.description}</p>
           </div>
         </div>
@@ -95,7 +98,7 @@ export function CheatSheetView({ sheet }: { sheet: CheatSheet }) {
         </div>
         {aiLink && (
           <p className="mt-4 text-sm">
-            <span className="font-semibold text-ink-3">AI workflow </span>
+            <span className="kicker mr-2">AI workflow</span>
             <Link href={aiLink.href} className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
               {aiLink.label}
             </Link>
@@ -107,9 +110,9 @@ export function CheatSheetView({ sheet }: { sheet: CheatSheet }) {
         <ViewportBar />
       </div>
 
-      <div className="grid gap-10 pt-8 lg:grid-cols-[13rem_1fr]">
-        <nav aria-label="On this sheet" className="hidden lg:sticky lg:top-24 lg:block lg:self-start">
-          <p className="text-sm font-semibold">On this sheet</p>
+      <div className="grid gap-10 pt-8 lg:grid-cols-[11rem_minmax(0,1fr)] xl:gap-14">
+        <nav aria-label="On this sheet" className="hidden text-[0.9375rem] lg:sticky lg:top-24 lg:block lg:self-start">
+          <p className="kicker">On this sheet</p>
           <ul className="mt-2 space-y-0.5 border-l border-line">
             {[...sections, ...more].map((section) => (
               <li key={section.id}>
@@ -141,11 +144,12 @@ export function CheatSheetView({ sheet }: { sheet: CheatSheet }) {
             )}
             <FoldableNote />
           </div>
+          {lead}
           {sheet.inThirty && <InThirty items={sheet.inThirty} more="Shortcut's summary of this sheet. The detail, the reasoning and the sources are below." />}
           {sheet.component && <ComponentQABlock qa={sheet.component} />}
           {sections.map((section) => (
             <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
-              <h2 id={`${section.id}-title`} className="border-b-2 border-ink pb-2 text-2xl font-semibold">
+              <h2 id={`${section.id}-title`} className="border-b border-ink pb-2 text-3xl">
                 {section.title}
               </h2>
               <div className="pt-4">

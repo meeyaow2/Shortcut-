@@ -67,19 +67,34 @@ interface PageHeaderProps {
   saveTitle?: string;
   /** The address saved, when it differs from the current path (for example, to keep a search query). */
   saveHref?: string;
+  /**
+   * The page type sets the voice of the header. Knowledge pages are editorial
+   * (serif); tools and the workspace are precise (sans, with a kicker); search
+   * is compact so results start high.
+   */
+  variant?: "editorial" | "tool" | "workspace" | "search";
 }
 
-export function PageHeader({ title, lede, children, trail, save = true, saveTitle, saveHref }: PageHeaderProps) {
+const headerStyles = {
+  editorial: { wrap: "border-b border-line pb-8 pt-6 md:pt-10", h1: "text-[2.5rem] leading-[1.05] tracking-[-0.02em] md:text-[3.5rem]", kicker: null },
+  tool: { wrap: "border-b border-ink pb-7 pt-6 md:pt-8", h1: "font-sans text-3xl font-semibold tracking-[-0.02em] md:text-[2.5rem] md:leading-[1.1]", kicker: "Tool" },
+  workspace: { wrap: "border-b border-line pb-7 pt-6 md:pt-8", h1: "font-sans text-3xl font-semibold tracking-[-0.02em] md:text-[2.5rem] md:leading-[1.1]", kicker: "Workspace" },
+  search: { wrap: "border-b border-line pb-5 pt-5 md:pt-6", h1: "font-sans text-2xl font-semibold tracking-[-0.015em] md:text-3xl", kicker: null },
+} as const;
+
+export function PageHeader({ title, lede, children, trail, save = true, saveTitle, saveHref, variant = "editorial" }: PageHeaderProps) {
+  const style = headerStyles[variant];
   return (
-    <header className="border-b border-line pb-7 pt-6 md:pt-8">
+    <header className={style.wrap}>
       {(trail || save) && (
         <div className="mb-4 flex min-h-9 flex-wrap items-center justify-between gap-x-4 gap-y-2">
           {trail ? <Breadcrumbs trail={trail} current={title} /> : <span />}
           {save && <SaveButton title={saveTitle ?? title} href={saveHref} />}
         </div>
       )}
-      <h1 className="text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">{title}</h1>
-      <p className="mt-3 max-w-read text-lg text-ink-2">{lede}</p>
+      {style.kicker && <p className="kicker mb-2">{style.kicker}</p>}
+      <h1 className={style.h1}>{title}</h1>
+      <p className={`mt-3 max-w-read text-ink-2 ${variant === "search" ? "text-base" : "text-lg"}`}>{lede}</p>
       {children}
     </header>
   );
@@ -96,8 +111,8 @@ interface FilterGroupProps<T extends string> {
 export function FilterGroup<T extends string>({ legend, options, value, onChange }: FilterGroupProps<T>) {
   return (
     <fieldset>
-      <legend className="mb-2 text-sm font-semibold text-ink">{legend}</legend>
-      <div className="flex flex-wrap gap-1.5">
+      <legend className="kicker mb-1.5">{legend}</legend>
+      <div className="flex flex-wrap gap-x-4 gap-y-0.5">
         {options.map((option) => {
           const selected = option.value === value;
           return (
@@ -106,10 +121,8 @@ export function FilterGroup<T extends string>({ legend, options, value, onChange
               type="button"
               aria-pressed={selected}
               onClick={() => onChange(option.value)}
-              className={`min-h-11 rounded-sm border px-3 text-sm transition-colors md:min-h-8 md:px-2.5 ${
-                selected
-                  ? "border-ink bg-ink font-medium text-paper"
-                  : "border-line bg-paper text-ink-2 hover:border-line-strong hover:text-ink"
+              className={`min-h-11 text-[0.9375rem] transition-colors md:min-h-8 ${
+                selected ? "font-medium text-ink shadow-[inset_0_-1.5px_0_var(--color-ink)]" : "text-ink-3 hover:text-ink"
               }`}
             >
               {option.label}

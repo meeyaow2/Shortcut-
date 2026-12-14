@@ -58,11 +58,11 @@ function Segmented<T extends string>({ legend, options, value, onChange, wrap = 
     <fieldset className={wrap ? "" : "flex items-center gap-2"}>
       <legend className={wrap ? "mb-2 text-sm font-semibold" : "sr-only"}>{legend}</legend>
       {!wrap && (
-        <span aria-hidden className="text-sm text-ink-3">
+        <span aria-hidden className="kicker mr-2">
           {legend}
         </span>
       )}
-      <div className={wrap ? "grid grid-cols-2 gap-1.5 min-[26rem]:grid-cols-3" : "flex rounded-sm border border-line-strong p-0.5"}>
+      <div className={wrap ? "grid grid-cols-2 gap-1.5 min-[26rem]:grid-cols-3" : "flex flex-wrap gap-x-4"}>
         {options.map((option) => {
           const selected = option.id === value;
           return (
@@ -74,7 +74,7 @@ function Segmented<T extends string>({ legend, options, value, onChange, wrap = 
               className={
                 wrap
                   ? `min-h-11 rounded-sm border px-2 text-sm transition-colors ${selected ? "border-ink bg-ink font-medium text-paper" : "border-line-strong text-ink-2"}`
-                  : `min-h-9 md:min-h-7 rounded-[3px] px-2.5 text-sm transition-colors ${selected ? "bg-ink font-medium text-paper" : "text-ink-2 hover:text-ink"}`
+                  : `min-h-9 text-[0.9375rem] transition-colors ${selected ? "font-medium text-ink shadow-[inset_0_-1.5px_0_var(--color-ink)]" : "text-ink-3 hover:text-ink"}`
               }
             >
               {option.label}
@@ -147,7 +147,7 @@ export function ViewportBar() {
   const viewportLabel = viewportFilters.find((v) => v.id === viewport)!.label;
 
   return (
-    <section aria-label="Viewport" className="rounded-md border border-line p-3 sm:p-4">
+    <section aria-label="Viewport" className="border-y border-line py-3">
       {/* From tablet width: everything in one wrapping row. */}
       <div className="hidden flex-wrap items-center gap-x-6 gap-y-3 md:flex">
         <Segmented legend="Viewport" options={viewportFilters} value={viewport} onChange={library.setViewport} />

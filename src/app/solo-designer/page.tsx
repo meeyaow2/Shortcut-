@@ -31,7 +31,7 @@ const contents = [
 export default function SoloDesignerPage() {
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader variant="workspace"
         title="Solo Designer Kit"
         lede="For when you are the researcher, interaction designer, design-system owner and reviewer at once. Track a project stage by stage, see what to do next, and catch what you might have overlooked."
         trail={[{ href: "/tasks/start-a-project", label: "Start a project" }]}

@@ -514,7 +514,38 @@ dialog::backdrop {
 .choice:has(.choice-opts > :nth-child(4) input:checked) .choice-views > :nth-child(4),
 .choice:has(.choice-opts > :nth-child(5) input:checked) .choice-views > :nth-child(5),
 .choice:has(.choice-opts > :nth-child(6) input:checked) .choice-views > :nth-child(6) {
-  display: block;
+  display: var(--view-display, block);
+}
+
+.choice-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* A lesson shown on its own lays its drawing beside the explanation. Views
+   stay display: none until chosen; the chosen one takes --view-display. */
+@media (min-width: 48rem) {
+  .choice-wide {
+    --view-display: grid;
+  }
+
+  .choice-wide .choice-pair .choice-views > * {
+    --view-display: block;
+  }
+
+  .choice-wide .choice-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .choice-wide .choice-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+  }
 }
 
 .choice-mock [data-part] {

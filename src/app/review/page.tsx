@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function ReviewPage() {
   return (
     <div className="page">
-      <PageHeader
+      <PageHeader variant="workspace"
         trail={[]}
         title="Design Review"
         lede="Review your own work item by item before anyone else sees it. Mark each one as passing, needing improvement, not reviewed or not applicable, and note what you saw."
