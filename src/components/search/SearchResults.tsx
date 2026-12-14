@@ -12,7 +12,9 @@ import { Highlight } from "./Highlight";
 function HitMeta({ hit, showType }: { hit: SearchHit; showType?: boolean }) {
   // In Best matches, results are out of their groups, so each names its group.
   const type = showType ? hitGroups.find((g) => g.type === hit.type)?.label : null;
-  const parts = [type, hit.context === "sg" ? contextLabels.sg : null, hit.source, hit.contentType].filter(Boolean);
+  // Related guidance says plainly which of the reader's words it lacks.
+  const lacks = hit.missing?.length ? `Does not match ${hit.missing.map((w) => `“${w}”`).join(" or ")}` : null;
+  const parts = [lacks, type, hit.context === "sg" ? contextLabels.sg : null, hit.source, hit.contentType].filter(Boolean);
   if (parts.length === 0) return null;
   return <span className="mt-0.5 block text-xs text-ink-3">{parts.join(" · ")}</span>;
 }
@@ -154,5 +156,42 @@ export function SearchResults({ results, terms, query, onNavigate, bestCount = 0
             );
           })}
     </div>
+  );
+}
+
+interface RelatedResultsProps {
+  hits: SearchHit[];
+  /** True when nothing matched every word, so these are all there is. */
+  noExact: boolean;
+  terms?: string[];
+  query?: string;
+  onNavigate?: () => void;
+}
+
+/**
+ * Related guidance: partial matches, shown below any exact results and
+ * labelled so they are never mistaken for an answer. Each result names the
+ * word it does not mention.
+ */
+export function RelatedResults({ hits, noExact, terms, query, onNavigate }: RelatedResultsProps) {
+  if (hits.length === 0) return null;
+  return (
+    <section aria-label="Related guidance" className={noExact ? "" : "mt-6 border-t border-line pt-4"}>
+      <h2 className="px-3 pb-1 font-sans text-sm font-semibold tracking-normal text-ink">
+        Related guidance <span className="font-normal">({hits.length})</span>
+      </h2>
+      <p className="px-3 pb-2 text-sm text-ink-2">
+        {noExact
+          ? "These match some of your words, not all, so they may not answer your question."
+          : "Partial matches: each matches some of your words, not all."}
+      </p>
+      <ul>
+        {hits.map((hit) => (
+          <li key={`${hit.type}:${hit.id}`}>
+            <Hit hit={hit} terms={terms} query={query} onNavigate={onNavigate} showType />
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

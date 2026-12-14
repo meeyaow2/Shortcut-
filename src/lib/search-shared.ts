@@ -42,6 +42,8 @@ export interface SearchHit {
   snippet?: string;
   /** How well the item matched the query; higher is better. Set by search. */
   score?: number;
+  /** For related guidance (partial matches): the query words this item does not match. */
+  missing?: string[];
 }
 
 // The order groups appear in: things people act on first, news last.
@@ -119,6 +121,10 @@ export function displayBlocks(results: SearchResults, filter: ContextFilter = "a
   if (filter !== "all" || regions.length < 2) return [{ context: null, total: countHits(results), groups: toGroups(results) }];
   return regions.map((context) => ({ context, total: countHits(split[context]), groups: toGroups(split[context]) }));
 }
+
+/** How many related-guidance results (partial matches) the search page and the dropdown show. */
+export const PARTIAL_PAGE = 10;
+export const PARTIAL_DROPDOWN = 3;
 
 /**
  * Best matches: a short list above the groups, drawn from any group.

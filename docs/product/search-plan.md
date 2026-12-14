@@ -89,6 +89,10 @@ Each step is its own small PR, measured on its own. It is merged only if both qu
   - *When exact matches exist:* the partial results go in a separate, lower group headed "Related guidance".
 - **Why it is safe.** Strict matches always rank first, so queries that pass today cannot lose their top results. The benchmark confirms this.
 - **Expected effect.** label placement.
+- **As built (meeyaow2/Shortcut-#11, pending review).**
+  - **Rule.** Queries of two or more meaningful words; strict total below 3; items missing exactly one word. Up to 10 on the page and 3 in the dropdown, ordered by score, ties broken by the usual group order. Context filters apply as usual. Ask UX does not use them.
+  - **Labelling.** Each related item says which word it does not match, as typed: "Does not match “placement”". The group note says they match some words, not all. They never appear in Best matches or in the match count.
+  - **Benchmark scoring.** Related items are read after the strict list. A pass that depends on them is reported as "via related guidance", separately from strict passes.
 
 ### Step 4. Word forms, synonyms and abbreviations
 

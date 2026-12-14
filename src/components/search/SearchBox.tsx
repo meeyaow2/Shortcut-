@@ -8,10 +8,10 @@ import { useContentContext } from "@/hooks/useLibrary";
 import { useSearchModule } from "@/hooks/useSearch";
 import { useStore } from "@/hooks/useStore";
 import { addSearch, searchesStore } from "@/lib/personal";
-import { bestMatchCount } from "@/lib/search-shared";
+import { bestMatchCount, PARTIAL_DROPDOWN } from "@/lib/search-shared";
 import { suggestedSearches } from "@/data/suggestions";
 import { Keycap } from "../ui/primitives";
-import { SearchResults } from "./SearchResults";
+import { RelatedResults, SearchResults } from "./SearchResults";
 
 
 interface SearchBoxProps {
@@ -50,6 +50,7 @@ export function SearchBox({ variant, placeholder = "Search patterns, WCAG, tools
   );
   const total = outcome?.total ?? 0;
   const bestCount = bestMatchCount(total, "dropdown");
+  const related = outcome?.partial.slice(0, PARTIAL_DROPDOWN) ?? [];
   const hasQuery = trimmed.length > 0;
   const showPanel = open;
 
@@ -162,6 +163,7 @@ export function SearchBox({ variant, placeholder = "Search patterns, WCAG, tools
         </p>
       )}
       <SearchResults results={outcome.results} terms={outcome.highlight} query={trimmed} onNavigate={onDone} bestCount={bestCount} />
+      <RelatedResults hits={related} noExact={false} terms={outcome.highlight} query={trimmed} onNavigate={onDone} />
       <Link
         href={`/search?q=${encodeURIComponent(trimmed)}`}
         onClick={() => {
@@ -172,6 +174,19 @@ export function SearchBox({ variant, placeholder = "Search patterns, WCAG, tools
         className="mt-2 block rounded-sm px-3 py-2 text-sm font-medium text-accent hover:bg-wash"
       >
         See all results for “{trimmed}”
+      </Link>
+    </>
+  ) : related.length > 0 ? (
+    <>
+      <p className="px-3 pb-2 text-sm text-ink-2">No exact matches. Showing related guidance.</p>
+      <RelatedResults hits={related} noExact terms={outcome.highlight} query={trimmed} onNavigate={onDone} />
+      <Link
+        href={`/ask?q=${encodeURIComponent(trimmed)}`}
+        onClick={onDone}
+        data-result
+        className="mt-2 block rounded-sm px-3 py-2 text-sm font-medium text-accent hover:bg-wash"
+      >
+        Ask it as a question instead
       </Link>
     </>
   ) : (
@@ -255,7 +270,11 @@ export function SearchBox({ variant, placeholder = "Search patterns, WCAG, tools
       </p>
       {/* Tells screen-reader users how many results the live list holds. */}
       <p role="status" className="sr-only">
-        {hasQuery && outcome ? `${total} result${total === 1 ? "" : "s"}${bestCount > 0 ? `, best ${bestCount} first` : ""}` : ""}
+        {hasQuery && outcome
+          ? total === 0 && related.length > 0
+            ? `No exact matches. ${related.length} related result${related.length === 1 ? "" : "s"}`
+            : `${total} result${total === 1 ? "" : "s"}${bestCount > 0 ? `, best ${bestCount} first` : ""}${related.length > 0 ? `, plus ${related.length} related` : ""}`
+          : ""}
       </p>
       {panel}
     </div>
