@@ -84,40 +84,45 @@ export function CheatSheetView({ sheet, lead }: { sheet: CheatSheet; lead?: Reac
 
   return (
     <div className="page">
-      <header className={`tone-panel tone-${areas[area].tone} mt-4 px-5 pb-6 pt-4 md:mt-6 md:px-8 md:pb-8 md:pr-64`}>
-        <div aria-hidden className="tone-art hidden md:block">
-          <div className="tone-art-card">
-            <span className="font-display text-3xl font-bold leading-none tracking-tight">{ruleCount}</span>
-            <span className="mt-1 text-xs font-semibold text-ink-3">rules on this sheet</span>
-          </div>
-        </div>
-        <PageTrail trail={[{ href: "/cheat-sheets", label: "Cheat Sheets" }]} current={`${sheet.title} cheat sheet`} />
-        <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <p className="area-tag">{areas[area].label}</p>
-            <h1 className="mt-1.5 text-3xl font-bold tracking-[-0.025em] md:text-[2.5rem] md:leading-[1.1]">{sheet.title} cheat sheet</h1>
-            <p className="mt-2 max-w-read text-lg text-ink-2">{sheet.description}</p>
-          </div>
-        </div>
-        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-2">
-          <span className="flex flex-wrap gap-1.5">
-            {sourceIds.map((id) => (
-              <SourceBadge key={id} id={id} />
-            ))}
-          </span>
-          <span>
-            {ruleCount} rules, updated {formatDate(sheet.dateUpdated)}
-          </span>
-          <FreshnessStatus dateVerified={dateVerified} urls={urls} />
-        </div>
-        {aiLink && (
-          <p className="mt-4 text-sm">
-            <span className="font-semibold text-ink-3">AI workflow </span>
-            <Link href={aiLink.href} className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
-              {aiLink.label}
-            </Link>
+      <header className="mt-4 grid gap-8 border-b-2 border-ink pb-8 md:mt-6 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-12">
+        <div className="min-w-0">
+          <PageTrail trail={[{ href: "/cheat-sheets", label: "Cheat Sheets" }]} current={`${sheet.title} cheat sheet`} />
+          <p className={`mono mt-6 flex items-center gap-2 text-ink-3 tone-${areas[area].tone}`}>
+            <span aria-hidden className="size-2.5 rounded-[2px] bg-[var(--tone)]" />
+            Cheat sheet / {areas[area].label}
           </p>
-        )}
+          <h1 className="mt-5 text-[2.75rem] leading-[0.95] tracking-[-0.045em] md:text-[4rem]">
+            <span className="sel inline font-extrabold [--sel-inset:-6px]">{sheet.title}</span> <span className="font-light text-ink-2">cheat sheet</span>
+          </h1>
+          <p className="mt-5 max-w-read text-lg text-ink-2">{sheet.description}</p>
+          {aiLink && (
+            <p className="mt-4 text-sm">
+              <span className="font-semibold text-ink-3">AI workflow </span>
+              <Link href={aiLink.href} className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
+                {aiLink.label}
+              </Link>
+            </p>
+          )}
+        </div>
+        <aside aria-label="About this sheet" className="self-end rounded-[6px] border border-line-strong bg-paper">
+          <p className="mono border-b border-line px-4 py-2 text-ink-3">Inspector</p>
+          <dl className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-2.5 px-4 py-4 text-sm">
+            <dt className="mono text-ink-3">Rules</dt>
+            <dd className="font-semibold tabular-nums">{ruleCount}</dd>
+            <dt className="mono text-ink-3">Updated</dt>
+            <dd>{formatDate(sheet.dateUpdated)}</dd>
+            <dt className="mono text-ink-3">Checked</dt>
+            <dd>
+              <FreshnessStatus dateVerified={dateVerified} urls={urls} />
+            </dd>
+            <dt className="mono text-ink-3">Sources</dt>
+            <dd className="flex flex-wrap gap-1.5">
+              {sourceIds.map((id) => (
+                <SourceBadge key={id} id={id} />
+              ))}
+            </dd>
+          </dl>
+        </aside>
       </header>
 
       <div className="pt-8">
@@ -128,9 +133,12 @@ export function CheatSheetView({ sheet, lead }: { sheet: CheatSheet; lead?: Reac
         <nav aria-label="On this sheet" className="hidden lg:sticky lg:top-24 lg:block lg:self-start">
           <p className="text-sm font-semibold">On this sheet</p>
           <ul className="mt-2 space-y-0.5 border-l border-line">
-            {[...sections, ...more].map((section) => (
+            {[...sections, ...more].map((section, i) => (
               <li key={section.id}>
-                <a href={`#${section.id}`} className="-ml-px block border-l border-transparent py-1 pl-3 text-ink-2 hover:border-ink hover:text-ink">
+                <a href={`#${section.id}`} className="-ml-px flex gap-2.5 border-l border-transparent py-1 pl-3 text-ink-2 hover:border-ink hover:text-ink">
+                  <span aria-hidden className="mono pt-1 text-ink-3">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   {section.title}
                 </a>
               </li>
@@ -158,9 +166,12 @@ export function CheatSheetView({ sheet, lead }: { sheet: CheatSheet; lead?: Reac
           {lead}
           {sheet.inThirty && <InThirty items={sheet.inThirty} more="Shortcut's summary of this sheet. The detail, the reasoning and the sources are below." />}
           {sheet.component && <ComponentQABlock qa={sheet.component} />}
-          {sections.map((section) => (
+          {sections.map((section, i) => (
             <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
-              <h2 id={`${section.id}-title`} className="border-b-2 border-ink pb-2 text-2xl font-semibold">
+              <h2 id={`${section.id}-title`} className="flex items-baseline gap-3 border-b-2 border-ink pb-2 text-[1.75rem] font-bold tracking-[-0.02em]">
+                <span aria-hidden className="mono text-ink-3">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 {section.title}
               </h2>
               <div className="pt-4">

@@ -2,16 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CheatSheetView } from "@/components/cheats/CheatSheetView";
-import {
-  ContrastLesson,
-  FieldAnatomyLesson,
-  LessonFigure,
-  ResponsiveLesson,
-  SpacingLesson,
-  StatesLesson,
-  TapTargetLesson,
-  TypeScaleLesson,
-} from "@/components/home/Lessons";
+import { SpacingPlayground } from "@/components/cheats/SpacingPlayground";
+import { ContrastLesson, FieldAnatomyLesson, LessonFigure, ResponsiveLesson, StatesLesson, TapTargetLesson, TypeScaleLesson } from "@/components/home/Lessons";
 import { cheatSheets, getCheatSheet } from "@/data/cheat-sheets";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -43,11 +35,7 @@ const leads: Record<string, React.ReactNode> = {
       <TapTargetLesson n="A" tone="coral" wide />
     </LessonFigure>
   ),
-  spacing: (
-    <LessonFigure>
-      <SpacingLesson n="A" tone="coral" wide noLink />
-    </LessonFigure>
-  ),
+  spacing: <SpacingPlayground />,
   typography: (
     <LessonFigure>
       <TypeScaleLesson n="A" tone="coral" wide />

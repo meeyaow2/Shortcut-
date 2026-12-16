@@ -20,14 +20,16 @@ const block = "h-7 w-12 shrink-0 rounded-[3px] border border-ink bg-paper";
 /** Two blocks with the gap between them drawn in, one row per step. */
 export function SpacingSpecimen() {
   return (
-    <Specimen caption="Each yellow bar is the gap at actual size. Small gaps read as one thing; large gaps read as separate things.">
+    <Specimen caption="Each redline is the gap at actual size. Small gaps read as one thing; large gaps read as separate things.">
       <ul className="space-y-2">
         {[4, 8, 12, 16, 24, 32, 48, 64].map((px) => (
           <li key={px} className="flex items-center gap-4">
             <span className="w-12 shrink-0 font-display font-semibold tabular-nums tracking-tight">{px} px</span>
             <span aria-hidden className="flex items-center">
               <span className={block} />
-              <span className="h-7 bg-mark" style={{ width: px }} />
+              <span className="flex h-7 items-center" style={{ width: px }}>
+                <span className="scale-bar w-full" />
+              </span>
               <span className={block} />
             </span>
           </li>
@@ -75,7 +77,11 @@ export function ElevationSpecimen() {
       <ul className="flex flex-wrap gap-6 rounded-sm bg-wash p-5">
         {levels.map((level) => (
           <li key={level.label} className="text-center">
-            <span aria-hidden className={`block h-16 w-24 rounded-md bg-paper ${level.border ? "border border-line-strong" : ""}`} style={{ boxShadow: level.shadow }} />
+            <span
+              aria-hidden
+              className={`block h-16 w-24 rounded-md bg-paper ${level.border ? "border border-line-strong" : ""}`}
+              style={{ boxShadow: level.shadow }}
+            />
             <span className="mt-2.5 block text-sm font-semibold">{level.label}</span>
           </li>
         ))}
@@ -87,7 +93,11 @@ export function ElevationSpecimen() {
 function Swatch({ hex, label, dark }: { hex: string; label: string; dark: boolean }) {
   return (
     <li className="w-24">
-      <span aria-hidden className="flex h-16 items-end rounded-sm border border-line-strong p-2 font-display text-lg font-semibold" style={{ background: hex, color: dark ? "#ffffff" : "#14171f" }}>
+      <span
+        aria-hidden
+        className="flex h-16 items-end rounded-sm border border-line-strong p-2 font-display text-lg font-semibold"
+        style={{ background: hex, color: dark ? "#ffffff" : "#14171f" }}
+      >
         Aa
       </span>
       <span className="mt-1.5 block text-sm font-semibold">{label}</span>

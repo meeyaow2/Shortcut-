@@ -45,6 +45,12 @@
   --color-sun-tint: #f9efd6;
   --color-sun-deep: #664400;
   --color-night: #1d1a3d;
+  /* The canvas layer: the marks a designer leaves on a design. Select is the
+     selection box, redline is measurement, the dot is the canvas grid. */
+  --color-select: #2b44e6;
+  --color-redline: #d6105a;
+  --color-on-redline: #ffffff;
+  --color-dot: rgb(22 20 31 / 0.14);
   /* Text on the bright solids, the same in both appearances. */
   --color-on-bright: #16141f;
 
@@ -117,6 +123,10 @@
       --color-pink-deep: #ffb0d2;
       --color-sun-tint: #322914;
       --color-sun-deep: #f1d08a;
+      --color-select: #9fadff;
+      --color-redline: #ff4f7e;
+      --color-on-redline: #16141f;
+      --color-dot: rgb(241 239 250 / 0.13);
     }
   }
 
@@ -610,6 +620,10 @@ dialog::backdrop {
   --color-accent: #b1bbff;
   --color-accent-wash: #2f2b68;
   --color-danger: #ffae9a;
+  --color-select: #b1bbff;
+  --color-redline: #ff4f7e;
+  --color-on-redline: #16141f;
+  --color-dot: rgb(244 242 255 / 0.12);
   color-scheme: dark;
   background: var(--color-night);
   color: var(--color-ink);
@@ -1099,4 +1113,1018 @@ dialog::backdrop {
   .lab-stage {
     padding: 1.25rem;
   }
+}
+
+/* ==========================================================================
+   The canvas layer: Shortcut's graphic identity.
+   Shortcut is drawn as a design that a senior designer has marked up. The
+   marks are the ones designers use every day, so each one also teaches:
+   - the canvas, a dot grid, is where things are being worked on;
+   - a selection box with handles marks the thing being discussed;
+   - a redline measures a gap or a size, always with its real value;
+   - a cursor tag says who, or what, is acting;
+   - mono annotations carry specs, never prose.
+   ========================================================================== */
+
+@layer components {
+  .mono {
+    font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Bricolage at its narrowest width, for figures and display lines. */
+  .display-x {
+    font-family: var(--font-display);
+    font-variation-settings: "wdth" 75;
+  }
+
+  .canvas {
+    background-color: var(--color-paper);
+    background-image: radial-gradient(circle, var(--color-dot) 1px, transparent 1.5px);
+    background-size: 16px 16px;
+    background-position: 8px 8px;
+  }
+
+  /* A selection box: a 1.5 px outline with four square handles, drawn on one
+     pseudo-element so it never changes the layout of what it marks. */
+  .sel,
+  .sel-hover {
+    position: relative;
+  }
+
+  .sel::before,
+  .sel-hover::before {
+    content: "";
+    position: absolute;
+    inset: var(--sel-inset, -10px);
+    pointer-events: none;
+    --c: var(--color-select);
+    --p: var(--color-paper);
+    background:
+      linear-gradient(var(--p), var(--p)) 1px 1px / 6px 6px no-repeat,
+      linear-gradient(var(--p), var(--p)) calc(100% - 1px) 1px / 6px 6px no-repeat,
+      linear-gradient(var(--p), var(--p)) 1px calc(100% - 1px) / 6px 6px no-repeat,
+      linear-gradient(var(--p), var(--p)) calc(100% - 1px) calc(100% - 1px) / 6px 6px no-repeat,
+      linear-gradient(var(--c), var(--c)) 0 0 / 8px 8px no-repeat,
+      linear-gradient(var(--c), var(--c)) 100% 0 / 8px 8px no-repeat,
+      linear-gradient(var(--c), var(--c)) 0 100% / 8px 8px no-repeat,
+      linear-gradient(var(--c), var(--c)) 100% 100% / 8px 8px no-repeat,
+      linear-gradient(var(--c), var(--c)) 0 3.25px / 100% 1.5px no-repeat,
+      linear-gradient(var(--c), var(--c)) 0 calc(100% - 3.25px) / 100% 1.5px no-repeat,
+      linear-gradient(var(--c), var(--c)) 3.25px 0 / 1.5px 100% no-repeat,
+      linear-gradient(var(--c), var(--c)) calc(100% - 3.25px) 0 / 1.5px 100% no-repeat;
+  }
+
+  .sel-hover::before {
+    opacity: 0;
+    scale: 1.04;
+    transition:
+      opacity var(--duration-fast) var(--ease-standard),
+      scale var(--duration-normal) var(--ease-standard);
+  }
+
+  .sel-hover:hover::before,
+  .sel-hover:focus-within::before,
+  .sel-hover:focus-visible::before {
+    opacity: 1;
+    scale: 1;
+  }
+
+  /* The spec label a selection carries, as a design tool shows it. */
+  .sel-tag {
+    position: absolute;
+    left: -10px;
+    bottom: calc(100% + 10px);
+    z-index: 2;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: var(--color-select);
+    color: var(--color-on-select);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* Redlines. A horizontal one is a line with end ticks and its value in the
+     middle; .rl-v stands it up. The value is always the real measurement. */
+  .rl {
+    --rl: var(--color-redline);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 14px;
+    border-inline: 1px solid var(--rl);
+    pointer-events: none;
+  }
+
+  .rl::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    border-top: 1px solid var(--rl);
+  }
+
+  .rl-v {
+    flex-direction: column;
+    width: 14px;
+    height: auto;
+    border-inline: 0;
+    border-block: 1px solid var(--rl);
+  }
+
+  .rl-v::before {
+    inset: 0 auto 0 50%;
+    border-top: 0;
+    border-left: 1px solid var(--rl);
+  }
+
+  .rl-label {
+    position: relative;
+    padding: 0 4px;
+    border-radius: 3px;
+    background: var(--rl, var(--color-redline));
+    color: var(--color-on-redline);
+    font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.6875rem;
+    line-height: 1.45;
+    white-space: nowrap;
+  }
+
+  /* A multiplayer cursor: an arrow and a name tag in the cursor's colour. */
+  .cursor {
+    display: inline-flex;
+    align-items: flex-start;
+    pointer-events: none;
+    color: var(--cur, var(--color-select));
+  }
+
+  .cursor > span {
+    margin: 14px 0 0 -2px;
+    padding: 2px 8px;
+    border-radius: 3px 10px 10px 10px;
+    background: currentColor;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .cursor > span > span {
+    color: var(--cur-on, var(--color-on-select));
+  }
+}
+
+:root {
+  --color-on-select: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-on-select: #16141f;
+  }
+}
+
+.theme-night {
+  --color-on-select: #16141f;
+}
+
+/* --- Spec mode -----------------------------------------------------------
+   One switch on the home page shows the specs of the page itself: sizes,
+   gaps, contrast and target sizes, measured from the CSS that draws it. It
+   is a checkbox and CSS, so it works before any script loads. */
+.spec {
+  position: absolute;
+  z-index: 3;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 4px;
+  pointer-events: none;
+  transition:
+    opacity var(--duration-normal) var(--ease-standard),
+    translate var(--duration-normal) var(--ease-standard),
+    visibility 0s var(--duration-normal);
+}
+
+:root:has(#spec-mode:checked) .spec {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition-delay: 0s, 0s, 0s;
+}
+
+:root:has(#spec-mode:checked) .spec-box {
+  outline: 1px dashed var(--color-redline);
+  outline-offset: 0;
+}
+
+.spec-switch {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.625rem;
+  cursor: pointer;
+}
+
+.spec-switch .track {
+  position: relative;
+  width: 2.25rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  background: var(--color-line-strong);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.spec-switch .track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  background: var(--color-paper);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  transition: translate var(--duration-normal) var(--ease-standard);
+}
+
+.spec-switch:has(input:checked) .track {
+  background: var(--color-redline);
+}
+
+.spec-switch:has(input:checked) .track::after {
+  translate: 1rem 0;
+}
+
+.spec-switch:has(input:focus-visible) .track {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* --- The board: specimens pinned to the hero canvas ---------------------- */
+.board {
+  display: flex;
+  gap: 1rem;
+  margin-inline: -1rem;
+  padding: 1.75rem 1rem 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.board::-webkit-scrollbar {
+  display: none;
+}
+
+.specimen {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: 11rem;
+  height: 13rem;
+  padding: 0.875rem;
+  border-radius: 6px;
+  background: var(--tone);
+  color: var(--tone-on);
+  scroll-snap-align: center;
+  rotate: var(--r, 0deg);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.35) inset,
+    0 18px 30px -18px rgb(22 20 31 / 0.55);
+  transition:
+    rotate var(--duration-slow) var(--ease-standard),
+    translate var(--duration-slow) var(--ease-standard),
+    box-shadow var(--duration-slow) var(--ease-standard);
+  --sel-inset: -9px;
+}
+
+.specimen:hover,
+.specimen:focus-visible {
+  rotate: 0deg;
+  translate: 0 -4px;
+  z-index: 5;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.35) inset,
+    0 26px 40px -18px rgb(22 20 31 / 0.6);
+}
+
+.specimen:focus-visible {
+  outline: none;
+}
+
+.specimen .sp-name {
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.specimen .sp-area {
+  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.specimen .sp-art {
+  position: relative;
+  margin-top: auto;
+}
+
+@media (min-width: 64rem) {
+  .board {
+    position: relative;
+    display: block;
+    height: 34rem;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .specimen {
+    position: absolute;
+    top: var(--y);
+    left: min(var(--x), calc(100% - var(--w, 11rem)));
+    width: var(--w, 11rem);
+    height: var(--h, 13rem);
+  }
+}
+
+/* Each specimen's drawing moves on hover in a way that explains its principle. */
+/* Research: scattered notes sort themselves into groups. */
+.notes {
+  position: relative;
+  height: 5.5rem;
+}
+
+.notes > span {
+  position: absolute;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 2px;
+  background: var(--n);
+  box-shadow: 0 2px 3px rgb(22 20 31 / 0.25);
+  left: var(--x0);
+  top: var(--y0);
+  rotate: var(--a0);
+  transition:
+    left var(--duration-slow) var(--ease-standard),
+    top var(--duration-slow) var(--ease-standard),
+    rotate var(--duration-slow) var(--ease-standard);
+}
+
+.specimen:is(:hover, :focus-visible) .notes > span {
+  left: var(--x1);
+  top: var(--y1);
+  rotate: 0deg;
+}
+
+/* UI fundamentals: an off-grid stack snaps to steps of 8. */
+.stack8 {
+  display: grid;
+  gap: 0;
+}
+
+.stack8 > i {
+  display: block;
+  height: 0.625rem;
+  border-radius: 2px;
+  background: currentColor;
+  width: var(--wd);
+  margin-top: var(--m0);
+  transition: margin-top var(--duration-slow) var(--ease-standard);
+}
+
+.stack8 > i:first-child {
+  margin-top: 0;
+}
+
+.specimen:is(:hover, :focus-visible) .stack8 > i:not(:first-child) {
+  margin-top: var(--m1);
+}
+
+.stack8 .off,
+.stack8 .on {
+  transition: opacity var(--duration-normal) var(--ease-standard);
+}
+
+.stack8 .on,
+.specimen:is(:hover, :focus-visible) .stack8 .off {
+  opacity: 0;
+}
+
+.specimen:is(:hover, :focus-visible) .stack8 .on {
+  opacity: 1;
+}
+
+/* Patterns: the drawer slides in and the list stays in view. */
+.mini-page {
+  position: relative;
+  height: 5.75rem;
+  overflow: hidden;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+}
+
+.mini-page > .rows {
+  display: grid;
+  gap: 5px;
+  padding: 8px;
+}
+
+.mini-page > .rows > i {
+  display: block;
+  height: 5px;
+  border-radius: 9px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.mini-page > .drawer {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 48%;
+  border-left: 2px solid currentColor;
+  background: var(--color-paper);
+  translate: 105% 0;
+  transition: translate var(--duration-slow) var(--ease-standard);
+}
+
+.specimen:is(:hover, :focus-visible) .mini-page > .drawer {
+  translate: 0 0;
+}
+
+/* Workspace: the next step is ticked. */
+.ticks {
+  display: grid;
+  gap: 6px;
+}
+
+.ticks > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ticks b {
+  width: 13px;
+  height: 13px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  transition: background-color var(--duration-normal) var(--ease-standard);
+}
+
+.ticks b.done {
+  background: currentColor;
+}
+
+.ticks i {
+  display: block;
+  flex: 1;
+  height: 5px;
+  border-radius: 9px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.specimen:is(:hover, :focus-visible) .ticks > span:nth-child(3) b {
+  background: currentColor;
+  transition-delay: 120ms;
+}
+
+/* Tools and type: each step of the scale grows on hover by its ratio. */
+.scale-art {
+  display: flex;
+  align-items: baseline;
+  gap: 0.15em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+}
+
+.scale-art > span {
+  font-size: var(--s0);
+  transition: font-size var(--duration-slow) var(--ease-standard);
+}
+
+.specimen:is(:hover, :focus-visible) .scale-art > span {
+  font-size: var(--s1);
+}
+
+/* Accessibility: the grey text darkens until it passes. */
+.contrast-art {
+  display: grid;
+  place-items: center;
+  height: 5.5rem;
+  border-radius: 4px;
+  background: #fdfcfa;
+}
+
+.contrast-art > .aa {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #b9b6b0;
+  transition: color var(--duration-slow) var(--ease-standard);
+}
+
+.specimen:is(:hover, :focus-visible) .contrast-art > .aa {
+  color: #16141f;
+}
+
+.contrast-art .before,
+.contrast-art .after {
+  transition: opacity var(--duration-normal) var(--ease-standard);
+}
+
+.contrast-art .after,
+.specimen:is(:hover, :focus-visible) .contrast-art .before {
+  opacity: 0;
+}
+
+.specimen:is(:hover, :focus-visible) .contrast-art .after {
+  opacity: 1;
+}
+
+/* --- The lab: one experiment at a time on a large stage ------------------ */
+.lab-rail {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.lab-tab {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--color-ink-2);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.lab-tab:hover {
+  background: rgb(255 255 255 / 0.06);
+  color: var(--color-ink);
+}
+
+.lab-tab:has(input:checked) {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.lab-tab:has(input:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.lab-tab .key {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 2px;
+  background: var(--tone);
+  transition: rotate var(--duration-normal) var(--ease-standard);
+}
+
+.lab-tab:has(input:checked) .key {
+  rotate: 45deg;
+}
+
+@media (min-width: 64rem) {
+  .lab-rail {
+    flex-direction: column;
+    overflow: visible;
+  }
+}
+
+.lab-panel {
+  display: none;
+}
+
+.lab:has(.lab-rail > :nth-child(1) input:checked) .lab-panel:nth-child(1),
+.lab:has(.lab-rail > :nth-child(2) input:checked) .lab-panel:nth-child(2),
+.lab:has(.lab-rail > :nth-child(3) input:checked) .lab-panel:nth-child(3),
+.lab:has(.lab-rail > :nth-child(4) input:checked) .lab-panel:nth-child(4),
+.lab:has(.lab-rail > :nth-child(5) input:checked) .lab-panel:nth-child(5),
+.lab:has(.lab-rail > :nth-child(6) input:checked) .lab-panel:nth-child(6) {
+  display: block;
+  animation: lab-in var(--duration-slow) var(--ease-standard);
+}
+
+@keyframes lab-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+.lab-stage .choice {
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+.lab-stage .choice .lab-grid {
+  height: 15rem;
+  background-color: var(--color-wash);
+}
+
+@media (min-width: 48rem) {
+  .lab-stage .choice .lab-grid {
+    height: 19rem;
+  }
+}
+
+.lab-stage .choice .contrast-sample {
+  height: 15rem;
+  padding-inline: 2rem;
+}
+
+.lab-stage .choice .contrast-sample > :first-child {
+  font-size: 2.5rem;
+}
+
+/* Responsive: a fourth option frees the frame so it can be dragged. */
+.rwd-frame {
+  min-width: var(--v);
+  max-width: var(--v);
+}
+
+.choice:has(.choice-opts > :nth-child(4) input:checked) .rwd-frame {
+  width: 62%;
+  min-width: 7rem;
+  max-width: 100%;
+  resize: horizontal;
+  transition: none;
+}
+
+/* --- Route map: the three phases on one line ------------------------------ */
+.route {
+  position: relative;
+}
+
+.route-line {
+  display: none;
+}
+
+.route-stop {
+  position: relative;
+  padding-left: 2.25rem;
+}
+
+.route-stop::before {
+  content: "";
+  position: absolute;
+  left: 0.6875rem;
+  top: 0.25rem;
+  bottom: -2.5rem;
+  border-left: 1.5px dashed var(--color-ink-3);
+}
+
+.route-stop:last-child::before {
+  display: none;
+}
+
+.route-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+@media (min-width: 64rem) {
+  .route-line {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: 6rem;
+    overflow: visible;
+  }
+
+  .route-stop {
+    padding-left: 0;
+    padding-top: calc(var(--dy) + 2.75rem);
+  }
+
+  .route-stop::before {
+    display: none;
+  }
+
+  .route-dot {
+    left: 50%;
+    top: calc(var(--dy) - 0.75rem);
+    translate: -50% 0;
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.875rem;
+    box-shadow: 0 0 0 5px var(--color-paper);
+  }
+}
+
+/* --- The swatch book: quick answers as colour chips ----------------------- */
+.swatch {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--color-paper);
+  box-shadow:
+    0 0 0 1px var(--color-line),
+    0 14px 28px -22px rgb(22 20 31 / 0.6);
+  transition:
+    rotate var(--duration-slow) var(--ease-standard),
+    translate var(--duration-slow) var(--ease-standard);
+}
+
+.swatch:hover,
+.swatch:focus-visible {
+  rotate: -2deg;
+  translate: 0 -6px;
+}
+
+.swatch-ink {
+  position: relative;
+  display: grid;
+  height: 9.5rem;
+  place-items: center;
+  background: var(--tone);
+  color: var(--tone-on);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specimen,
+  .specimen:hover,
+  .specimen:focus-visible,
+  .swatch:hover,
+  .swatch:focus-visible {
+    rotate: var(--r, 0deg);
+    translate: none;
+  }
+  .swatch:hover,
+  .swatch:focus-visible {
+    rotate: none;
+  }
+}
+
+/* A sun surface keeps light-appearance text tokens in both appearances, so its
+   text always passes on the yellow. */
+.on-sun {
+  --color-ink: #16141f;
+  --color-ink-2: #2e2b38;
+  --color-ink-3: #4a4757;
+  --color-paper: #fdfcfa;
+  --color-wash: #f4f2ee;
+  --color-line: rgb(22 20 31 / 0.2);
+  --color-line-strong: rgb(22 20 31 / 0.35);
+  --color-accent: #1e32b8;
+  --color-accent-strong: #16141f;
+  --color-select: #1e32b8;
+  color-scheme: light;
+}
+
+/* --- Spacing playground ---------------------------------------------------- */
+.sp-pad {
+  padding: var(--p);
+  transition: padding var(--duration-slow) var(--ease-standard);
+}
+
+.sp-gap {
+  height: var(--g);
+  transition: height var(--duration-slow) var(--ease-standard);
+}
+
+/* A range input drawn as a ruler: a rule line, tick marks and a redline handle. */
+.ruler {
+  appearance: none;
+  height: 1.75rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ruler::-webkit-slider-runnable-track {
+  height: 12px;
+  background:
+    linear-gradient(var(--color-ink), var(--color-ink)) 0 0 / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, var(--color-ink-3) 0 1px, transparent 1px calc(100% / 8)) 0 2px / 100% 7px no-repeat;
+}
+
+.ruler::-moz-range-track {
+  height: 12px;
+  background:
+    linear-gradient(var(--color-ink), var(--color-ink)) 0 0 / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, var(--color-ink-3) 0 1px, transparent 1px calc(100% / 8)) 0 2px / 100% 7px no-repeat;
+}
+
+.ruler::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 20px;
+  margin-top: -9px;
+  border: 2px solid var(--color-paper);
+  border-radius: 3px;
+  background: var(--color-redline);
+  box-shadow: 0 1px 3px rgb(22 20 31 / 0.35);
+}
+
+.ruler::-moz-range-thumb {
+  width: 14px;
+  height: 20px;
+  border: 2px solid var(--color-paper);
+  border-radius: 3px;
+  background: var(--color-redline);
+}
+
+.ruler:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* A scale step at real size: a redline with end ticks, dashed past the low end. */
+.scale-bar {
+  height: 10px;
+  border-left: 1px solid var(--color-redline);
+  background: linear-gradient(var(--color-redline), var(--color-redline)) 0 50% / 100% 2px no-repeat;
+}
+
+.scale-bar-more {
+  border-left: 0;
+  border-right: 1px solid var(--color-redline);
+  background: repeating-linear-gradient(90deg, var(--color-redline) 0 3px, transparent 3px 5px) 0 50% / 100% 2px no-repeat;
+}
+
+/* --- Overlay morph: modal, drawer and page as one scene -------------------- */
+.morph-frame {
+  overflow: hidden;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 8px;
+  background: var(--color-paper);
+  box-shadow: 0 24px 40px -30px rgb(22 20 31 / 0.6);
+}
+
+.morph-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-wash);
+}
+
+.morph-bar i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--color-line-strong);
+}
+
+.morph-url {
+  position: relative;
+  flex: 1;
+  height: 1.5rem;
+  border-radius: 4px;
+  background: var(--color-paper);
+  color: var(--color-ink-2);
+}
+
+.morph-url > span {
+  position: absolute;
+  inset: 0.2rem 0.5rem;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-standard);
+}
+
+.morph-scene {
+  position: relative;
+  height: 17rem;
+  overflow: hidden;
+  font-size: 0.875rem;
+}
+
+.morph-list {
+  display: grid;
+  gap: 0.375rem;
+  padding: 1rem;
+  transition: opacity var(--duration-slow) var(--ease-standard);
+}
+
+.morph-list p:not(:first-child) {
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+}
+
+.morph-list .is-open {
+  border-color: var(--color-select);
+  box-shadow: inset 3px 0 0 var(--color-select);
+}
+
+.morph-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(22 20 31 / 0.5);
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-standard);
+}
+
+.morph-panel {
+  --t: 16%;
+  --r: 18%;
+  --b: 16%;
+  --l: 18%;
+  --rad: 10px;
+  position: absolute;
+  top: var(--t);
+  right: var(--r);
+  bottom: var(--b);
+  left: var(--l);
+  padding: 1rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--rad);
+  background: var(--color-paper);
+  box-shadow: 0 20px 40px -20px rgb(22 20 31 / 0.5);
+  transition:
+    top 520ms var(--ease-standard),
+    right 520ms var(--ease-standard),
+    bottom 520ms var(--ease-standard),
+    left 520ms var(--ease-standard),
+    border-radius 520ms var(--ease-standard);
+}
+
+.morph-back {
+  display: none;
+  margin-bottom: 0.5rem;
+  color: var(--color-accent);
+}
+
+.morph-tag {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+}
+
+.morph-tag > span {
+  display: none;
+}
+
+.morph:has(.choice-opts > :nth-child(1) input:checked) .morph-backdrop {
+  opacity: 1;
+}
+
+.morph:has(.choice-opts > :nth-child(1) input:checked) :is(.morph-url > :nth-child(1), .morph-tag > :nth-child(1)),
+.morph:has(.choice-opts > :nth-child(2) input:checked) :is(.morph-url > :nth-child(2), .morph-tag > :nth-child(2)),
+.morph:has(.choice-opts > :nth-child(3) input:checked) :is(.morph-url > :nth-child(3), .morph-tag > :nth-child(3)) {
+  display: inline;
+  opacity: 1;
+}
+
+.morph:has(.choice-opts > :nth-child(2) input:checked) .morph-panel {
+  --t: 0%;
+  --r: 0%;
+  --b: 0%;
+  --l: 50%;
+  --rad: 0px;
+  border-width: 0 0 0 1px;
+}
+
+.morph:has(.choice-opts > :nth-child(3) input:checked) .morph-panel {
+  --t: 0%;
+  --r: 0%;
+  --b: 0%;
+  --l: 0%;
+  --rad: 0px;
+  border-width: 0;
+  box-shadow: none;
+}
+
+.morph:has(.choice-opts > :nth-child(3) input:checked) .morph-list {
+  opacity: 0;
+}
+
+.morph:has(.choice-opts > :nth-child(3) input:checked) .morph-back {
+  display: block;
 }

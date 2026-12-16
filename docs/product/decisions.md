@@ -7,6 +7,22 @@ One entry per decision, newest first.
 
 ---
 
+### 2026-12-16. Playground direction, art direction pass: the marked-up canvas (pending review)
+
+- **Decision.** Push the playground further, on the home page, the Spacing cheat sheet and the modal, drawer or page comparison first. Shortcut is drawn as a design marked up by a senior designer: selection handles, redline measurements, cursor tags, mono labels and a dot-grid canvas. These are original CSS and SVG, not illustrations.
+- **Why.** The author reviewed the refinement (meeyaow2/Shortcut-#18) and found it consistent but conventional. The marks are the vocabulary designers already use, so the site can demonstrate the principles it teaches.
+- **Home.**
+  - The deck fan is replaced by a board of six tilted specimens, one per area. Hovering or focusing one shows its principle being fixed.
+  - "Show the specs" (CSS only) annotates the hero with its real sizes and contrast ratios.
+  - The lessons become a lab with a rail of six experiments; the responsive frame can now be dragged.
+  - The task phases become a route. The quick answers are drawn to size. Tools and Workspace overlap.
+  - Home stays without client JavaScript beyond the existing budget.
+- **Spacing cheat sheet.** An inspector header, a "Space this form" playground (rulers, snapping, before and after, live verdict), and scales drawn to size.
+- **Pattern comparison.** One fictional invoice panel morphs between modal, drawer and full page. The quick decision maps each condition to its option, and the options sit in one aligned table.
+- **Type.** Bricolage Grotesque now loads its width axis for condensed figures. Still predominantly sans-serif.
+- **Budgets.** Unchanged and met (home JS 204.9 KB of 206 KB).
+- **Made by.** Proposed for the author's review; not merged or deployed.
+
 ### 2026-12-14. Playground direction, refinement: area colours, header variants, the deck and more lessons (pending review)
 
 - **Decision.** Build on the approved playground direction rather than restart it. Give each knowledge area one colour and use that colour, not a new composition, to tie pages together.

@@ -309,6 +309,11 @@ const frames = [
     width: "100%",
     text: "Three columns and the full navigation. Breakpoints follow the content, not a device list.",
   },
+  {
+    label: "Drag it",
+    width: "62%",
+    text: "Drag the frame's bottom-right corner. The layout changes where its content runs out of room, which is how to choose breakpoints.",
+  },
 ];
 
 /** Responsive behaviour: one layout in a frame that changes width. */
@@ -401,44 +406,58 @@ export function StatesLesson(props: LessonProps) {
   );
 }
 
-/** The home page band: all three lessons on the night surface. */
+const experiments: { name: string; area: string; tone: Tone; lesson: (n: string) => ReactNode }[] = [
+  { name: "Tap targets", area: "Accessibility", tone: "mint", lesson: (n) => <TapTargetLesson n={n} tone="mint" wide /> },
+  { name: "Contrast", area: "Accessibility", tone: "mint", lesson: (n) => <ContrastLesson n={n} tone="mint" wide /> },
+  { name: "Form anatomy", area: "UI fundamentals", tone: "coral", lesson: (n) => <FieldAnatomyLesson n={n} tone="coral" wide /> },
+  { name: "Spacing", area: "UI fundamentals", tone: "coral", lesson: (n) => <SpacingLesson n={n} tone="coral" wide /> },
+  { name: "Type scale", area: "Tools and AI", tone: "violet", lesson: (n) => <TypeScaleLesson n={n} tone="violet" wide /> },
+  { name: "Responsive", area: "UI fundamentals", tone: "coral", lesson: (n) => <ResponsiveLesson n={n} tone="coral" wide /> },
+];
+
+/**
+ * The home page lab, on the night surface: six experiments, one on the stage
+ * at a time, picked from a rail drawn like a design tool's layers panel. The
+ * rail and every experiment are radio buttons and CSS.
+ */
 export function Lessons() {
   return (
     <section aria-labelledby="lessons-title" className="theme-night">
-      <div className="page py-12 md:py-14">
-        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
-          <div>
-            <p className="text-sm font-semibold text-ink-3">The playground</p>
-            <h2 id="lessons-title" className="mt-1 text-3xl font-semibold md:text-[2.25rem]">
-              Learn it by using it
+      <div className="page py-14 md:py-20">
+        <div className="grid gap-x-12 gap-y-3 lg:grid-cols-[15rem_minmax(0,1fr)]">
+          <p className="mono text-ink-3">02 / The lab</p>
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+            <h2 id="lessons-title" className="max-w-xl text-[2.5rem] font-bold leading-[0.95] tracking-[-0.035em] md:text-[3.5rem]">
+              Learn it by <span className="display-x font-extrabold text-[var(--color-pink)]">breaking</span> it.
             </h2>
+            <p className="max-w-sm text-ink-2">Six rules designers look up most, as things you can change. Push each one too far and see what fails.</p>
           </div>
-          <p className="max-w-md text-ink-2">Three rules designers look up most, as things you can change. Each links to the full guidance and its source.</p>
         </div>
 
-        <div className="mt-8 grid gap-4 lg:grid-cols-3">
-          <TapTargetLesson n="01" tone="mint" />
-          <ContrastLesson n="02" tone="mint" />
-          <FieldAnatomyLesson n="03" tone="coral" />
+        <div className="lab mt-10 grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
+          <fieldset className="min-w-0">
+            <legend className="sr-only">Experiment</legend>
+            <div className="lab-rail -mx-1 px-1 pb-1">
+              {experiments.map((x, i) => (
+                <label key={x.name} className={`lab-tab tone-${x.tone}`}>
+                  <input type="radio" name="lab" defaultChecked={i === 0} className="sr-only" />
+                  <span aria-hidden className="mono w-5 text-ink-3">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span aria-hidden className="key" />
+                  <span className="font-semibold whitespace-nowrap">{x.name}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div className="lab-stage relative min-w-0 rounded-[6px] bg-paper p-5 md:p-8">
+            {experiments.map((x, i) => (
+              <div key={x.name} className="lab-panel">
+                {x.lesson(String(i + 1).padStart(2, "0"))}
+              </div>
+            ))}
+          </div>
         </div>
-
-        <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-ink-2">
-          More to try:
-          {[
-            ["/cheat-sheets/spacing", "Spacing"],
-            ["/cheat-sheets/typography", "Type scale"],
-            ["/cheat-sheets/responsive-design", "Responsive layout"],
-            ["/cheat-sheets/buttons", "Button states"],
-          ].map(([href, label]) => (
-            <Link
-              key={href}
-              href={href}
-              className="inline-flex min-h-11 items-center font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink md:min-h-0"
-            >
-              {label}
-            </Link>
-          ))}
-        </p>
       </div>
     </section>
   );
