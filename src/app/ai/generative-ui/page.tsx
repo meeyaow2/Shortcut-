@@ -23,6 +23,7 @@ export default function GenerativeUiPage() {
   return (
     <div className="page">
       <PageHeader
+        kind="Guide"
         area="tools"
         trail={[{ href: "/ai", label: "AI & Design" }]}
         title="Generative UI"

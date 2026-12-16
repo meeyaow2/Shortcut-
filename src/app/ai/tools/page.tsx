@@ -11,6 +11,7 @@ export default function AiToolsPage() {
   return (
     <div className="page">
       <PageHeader
+        kind="Directory"
         area="tools"
         trail={[{ href: "/ai", label: "AI & Design" }]}
         title="AI tools for designers"

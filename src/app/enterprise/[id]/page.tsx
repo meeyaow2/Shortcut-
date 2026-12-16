@@ -42,6 +42,7 @@ export default async function EnterpriseTopicPage({ params }: Props) {
   return (
     <div className="page">
       <PageHeader
+        kind="Scenario"
         area="research"
         trail={[
           { href: "/library", label: "Library" },

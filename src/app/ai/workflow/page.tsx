@@ -11,6 +11,7 @@ export default function AiWorkflowPage() {
   return (
     <div className="page">
       <PageHeader
+        kind="Workflow"
         area="tools"
         trail={[{ href: "/ai", label: "AI & Design" }]}
         title="AI in your workflow"

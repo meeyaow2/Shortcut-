@@ -10,6 +10,7 @@ export default function BeforeYouSendItPage() {
   return (
     <div className="page">
       <PageHeader
+        kind="Checklist"
         area="a11y"
         trail={[{ href: "/review", label: "Design Review" }]}
         title="Before You Send It"

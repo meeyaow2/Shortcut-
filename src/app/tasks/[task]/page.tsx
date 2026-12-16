@@ -26,7 +26,7 @@ export default async function TaskPage({ params }: Props) {
 
   return (
     <div className="page">
-      <PageHeader title={hub.title} lede={hub.question} trail={[{ href: "/#tasks", label: "What do you need help with?" }]}>
+      <PageHeader kind="Task" title={hub.title} lede={hub.question} trail={[{ href: "/#tasks", label: "What do you need help with?" }]}>
         <p className="mt-2 max-w-read text-ink-2">{hub.summary}</p>
       </PageHeader>
 

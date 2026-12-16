@@ -9,6 +9,8 @@ export default function AskPage() {
   return (
     <div className="page">
       <PageHeader
+        variant="desk"
+        kind="Workspace"
         title="Ask UX"
         lede="Ask a design question and Shortcut looks it up in its own library: answers written in advance with their sources, plus the pattern comparisons, tools, checklists and guides that cover it."
       >

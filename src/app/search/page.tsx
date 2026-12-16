@@ -32,6 +32,8 @@ function Results() {
   return (
     <>
       <PageHeader
+        variant="desk"
+        kind="Workspace"
         title={query ? `Results for “${query}”` : "Search"}
         // Saves this search, query included, so it can be run again from Saved. Nothing to save without a query.
         save={query.length > 0}

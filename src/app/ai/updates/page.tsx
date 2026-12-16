@@ -11,6 +11,7 @@ export default function AiUpdatesPage() {
   return (
     <div className="page">
       <PageHeader
+        kind="Feed"
         area="tools"
         trail={[{ href: "/updates", label: "Updates" }]}
         title="AI updates for designers"

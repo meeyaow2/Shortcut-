@@ -12,6 +12,7 @@ export default function LibraryPage() {
   return (
     <div className="page">
       <PageHeader
+        kind="Index"
         area="research"
         trail={[{ href: "/practice", label: "Research & Practice" }]}
         title="Open Design Library"

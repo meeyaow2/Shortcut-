@@ -30,6 +30,7 @@ export default function ConventionsPage() {
   return (
     <div className="page">
       <PageHeader
+        kind="Reference"
         area="singapore"
         trail={[
           { href: "/library", label: "Library" },

@@ -44,6 +44,7 @@ export default async function MethodPage({ params }: Props) {
   return (
     <div className="page">
       <PageHeader
+        kind="Method"
         area="research"
         trail={[
           { href: "/library", label: "Library" },
@@ -94,7 +95,7 @@ export default async function MethodPage({ params }: Props) {
             <Bullets items={m.preparation} />
           </Section>
           <Section id="process" title="Process">
-            <ol className="list-decimal space-y-1.5 pl-5 text-[0.9375rem] text-ink-2 marker:font-semibold marker:text-ink">
+            <ol className="process tone-pink">
               {m.process.map((s) => (
                 <li key={s}>{s}</li>
               ))}

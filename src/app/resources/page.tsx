@@ -9,6 +9,8 @@ export default function ResourcesPage() {
   return (
     <div className="page">
       <PageHeader
+        variant="desk"
+        kind="Workspace"
         area="workspace"
         trail={[{ href: "/library", label: "Library" }]}
         title="Resources"

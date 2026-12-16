@@ -25,7 +25,12 @@ export default function AboutPage() {
   const total = linksOk.length + linksRedirected.length + linksBroken.length + linksNotChecked.length;
   return (
     <div className="page">
-      <PageHeader title="About Shortcut" lede="Why it exists, where the content comes from, how it was made and how its sources are checked." save={false} />
+      <PageHeader
+        kind="About"
+        title="About Shortcut"
+        lede="Why it exists, where the content comes from, how it was made and how its sources are checked."
+        save={false}
+      />
 
       <div className="max-w-read space-y-10 pt-8 text-ink-2">
         <Section id="why" title="Why I created Shortcut" divider={false}>

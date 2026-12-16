@@ -5,9 +5,16 @@ import type { Area, CatalogItem } from "@/data/catalog";
 import { levelLabels, prefsStore, resourceTypeLabels, type Level, type ResourceType } from "@/lib/personal";
 import { FilterGroup } from "../ui/primitives";
 import { ResourceList } from "./ResourceList";
+import { toneFor } from "@/data/areas";
 
-const typeOptions = [{ value: "all" as const, label: "All types" }, ...Object.entries(resourceTypeLabels).map(([value, label]) => ({ value: value as ResourceType, label }))];
-const levelOptions = [{ value: "all" as const, label: "All levels" }, ...Object.entries(levelLabels).map(([value, label]) => ({ value: value as Level, label }))];
+const typeOptions = [
+  { value: "all" as const, label: "All types" },
+  ...Object.entries(resourceTypeLabels).map(([value, label]) => ({ value: value as ResourceType, label })),
+];
+const levelOptions = [
+  { value: "all" as const, label: "All levels" },
+  ...Object.entries(levelLabels).map(([value, label]) => ({ value: value as Level, label })),
+];
 
 /**
  * The whole catalogue, filtered by resource type and experience level. The
@@ -44,13 +51,28 @@ export function LibraryBrowser({ items, areas }: { items: CatalogItem[]; areas: 
         </p>
       ) : (
         <div className="mt-2 space-y-8">
+          {/* The areas as index tabs, so the whole library can be crossed in one move. */}
+          <nav aria-label="Jump to an area" className="lib-jump">
+            {areas.map((area) => {
+              const list = visible.filter((item) => item.area === area);
+              if (list.length === 0) return null;
+              return (
+                <a key={area} href={`#area-${area.toLowerCase().replace(/\W+/g, "-")}`} className={`lib-tab tone-${toneFor(list[0].href) ?? "sky"}`}>
+                  <span className="font-semibold">{area}</span>
+                  <span className="mono text-[0.6875rem]">{list.length}</span>
+                </a>
+              );
+            })}
+          </nav>
           {areas.map((area) => {
             const list = visible.filter((item) => item.area === area);
             if (list.length === 0) return null;
             return (
-              <section key={area} aria-labelledby={`area-${area}`}>
-                <h2 id={`area-${area}`} className="pb-2 pt-4 text-xl font-semibold">
+              <section key={area} aria-labelledby={`area-${area.toLowerCase().replace(/\W+/g, "-")}`} className={`tone-${toneFor(list[0].href) ?? "sky"}`}>
+                <h2 id={`area-${area.toLowerCase().replace(/\W+/g, "-")}`} className="lib-h">
+                  <span aria-hidden className="key" />
                   {area}
+                  <span className="mono ml-auto font-normal text-ink-3">{String(list.length).padStart(2, "0")}</span>
                 </h2>
                 <ResourceList items={list} />
               </section>

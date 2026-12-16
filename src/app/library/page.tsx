@@ -12,6 +12,7 @@ export default function LibraryPage() {
   return (
     <div className="page">
       <PageHeader
+        kind="Index"
         title="Knowledge Library"
         lede="Every main resource in Shortcut, in one list. Filter by what you need, or by how much you already know. Search finds the detail inside each one."
       />

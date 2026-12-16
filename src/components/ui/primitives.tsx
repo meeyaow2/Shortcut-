@@ -65,19 +65,11 @@ export function FilterGroup<T extends string>({ legend, options, value, onChange
   return (
     <fieldset>
       <legend className="mb-2 text-sm font-semibold text-ink">{legend}</legend>
-      <div className="flex flex-wrap gap-1.5">
+      <div className="seg">
         {options.map((option) => {
           const selected = option.value === value;
           return (
-            <button
-              key={option.value}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => onChange(option.value)}
-              className={`min-h-11 rounded-sm border px-3 text-sm transition-colors md:min-h-8 md:px-2.5 ${
-                selected ? "border-ink bg-ink font-medium text-paper" : "border-line bg-paper text-ink-2 hover:border-line-strong hover:text-ink"
-              }`}
-            >
+            <button key={option.value} type="button" aria-pressed={selected} onClick={() => onChange(option.value)} className="seg-opt">
               {option.label}
             </button>
           );

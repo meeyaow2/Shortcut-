@@ -130,10 +130,35 @@ export function TapTargetLesson(props: LessonProps) {
     <Lesson {...props} title="How small can a tap target be?" href="/tools/touch-targets" more="Check your own targets" style={values(sizes)}>
       <Options name={`lesson-tap-${props.n}`} legend="Target size" options={sizes.map((s) => `${s} px`)} initial={1} />
       <div className="choice-stage">
+        {/* A phone's file list, where small row actions are a common mistake. The actions take the chosen size. */}
         <div aria-hidden className="lab-grid relative flex h-36 items-center justify-center rounded-lg">
-          <span className="tap-target block rounded-md bg-[var(--tone)]" />
-          {/* A fingertip's contact area, drawn over the target for scale. */}
-          <span className="absolute left-1/2 top-1/2 h-14 w-11 -translate-x-1/2 -translate-y-1/2 rounded-[50%] border-2 border-dashed border-ink-2" />
+          <div className="tap-phone">
+            {[
+              ["Q3 budget.xlsx", "Edited 2 h ago"],
+              ["Site visit notes", "Edited yesterday"],
+            ].map(([file, meta], row) => (
+              <div key={file} className="tap-row">
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[0.8125rem] font-semibold text-ink">{file}</span>
+                  <span className="block truncate text-[0.6875rem] text-ink-3">{meta}</span>
+                </span>
+                <span className="tap-target">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M8 10V2.5M5 5.5l3-3 3 3M3 9.5v3a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3" />
+                  </svg>
+                </span>
+                <span className="tap-target">
+                  <svg viewBox="0 0 16 16" fill="currentColor">
+                    <circle cx="3.5" cy="8" r="1.3" />
+                    <circle cx="8" cy="8" r="1.3" />
+                    <circle cx="12.5" cy="8" r="1.3" />
+                  </svg>
+                  {/* A fingertip's contact area, about 44 × 56 px, drawn over the action for scale. */}
+                  {row === 0 && <span className="tap-finger" />}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
         <div className="choice-views" aria-live="polite">
           {sizes.map((size) => {
@@ -156,8 +181,15 @@ export function ContrastLesson(props: LessonProps) {
       <Options name={`lesson-contrast-${props.n}`} legend="Text colour on light paper" options={["Pale", "Light", "Mid", "Dark", "Ink"]} initial={3} />
       <div className="choice-stage">
         <div className="contrast-sample flex h-36 flex-col justify-center rounded-lg px-5" style={{ background: samplePaper }}>
-          <p className="font-display text-2xl font-semibold leading-tight">Large text, 24 px</p>
-          <p className="mt-1 text-base">Body text, the size of most hints and captions.</p>
+          {/* A real notice: a 24 px heading, a 16 px line of body text and a button, all in the chosen grey. */}
+          <p className="font-display text-2xl font-semibold leading-tight">Invoice overdue</p>
+          <p className="mt-1 text-base">Harbour Logistics, due 3 days ago. Send a reminder?</p>
+          <span
+            aria-hidden
+            className="mt-2.5 inline-flex min-h-8 items-center self-start rounded-[5px] border-[1.5px] border-current px-3 text-sm font-semibold"
+          >
+            Send reminder
+          </span>
         </div>
         <div className="choice-views" aria-live="polite">
           {greys.map((hex) => {

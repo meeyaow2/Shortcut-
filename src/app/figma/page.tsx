@@ -50,6 +50,7 @@ export default function FigmaPage() {
   return (
     <div className="page">
       <PageHeader
+        kind="Guide"
         area="ui"
         trail={[{ href: "/library", label: "Library" }]}
         title="Figma Guide"

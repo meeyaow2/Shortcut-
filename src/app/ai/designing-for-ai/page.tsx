@@ -35,6 +35,7 @@ export default function DesigningForAiPage() {
   return (
     <div className="page">
       <PageHeader
+        kind="Guide"
         area="tools"
         trail={[
           { href: "/library", label: "Library" },

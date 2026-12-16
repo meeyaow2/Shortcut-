@@ -44,11 +44,14 @@ async function Profile({ params }: Props) {
 
   return (
     <div className="page">
-      <header className="border-b border-line pb-7 pt-6 md:pt-8">
+      <header className="page-head tone-sky">
         <PageTrail trail={[{ href: "/systems", label: "Design System Library" }]} current={system.name} />
-        <p className="mt-5 text-ink-3">{system.organisation}</p>
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">{system.name}</h1>
+        <p className="head-kicker mono mt-5">
+          <span aria-hidden className="key" />
+          Design system / {system.organisation}
+        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <h1 className="text-[2rem] font-bold leading-[1.08] tracking-[-0.03em] md:text-[2.75rem]">{system.name}</h1>
           <Tag tone={isSystem ? "ok" : "outline"}>{system.type}</Tag>
         </div>
         <p className="mt-3 max-w-read text-lg text-ink-2">{system.summary}</p>
@@ -126,22 +129,22 @@ async function Profile({ params }: Props) {
         </div>
 
         {system.explore && (
-        <section aria-labelledby="explore">
-          <h2 id="explore" className="border-b-2 border-ink pb-2 text-2xl font-semibold">
-            Explore
-          </h2>
-          <dl className="divide-y divide-line">
-            {(system.explore ?? []).map((row) => (
-              <div key={row.area} className="grid gap-x-6 gap-y-1 py-3.5 md:grid-cols-[14rem_1fr_auto] md:items-baseline">
-                <dt className="font-semibold">{row.area}</dt>
-                <dd className="text-ink-2">{row.items}</dd>
-                <dd>
-                  <Tag tone={accessTone[row.access]}>{row.access === "Mixed" ? "Partly behind login" : row.access}</Tag>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+          <section aria-labelledby="explore">
+            <h2 id="explore" className="border-b-2 border-ink pb-2 text-2xl font-semibold">
+              Explore
+            </h2>
+            <dl className="divide-y divide-line">
+              {(system.explore ?? []).map((row) => (
+                <div key={row.area} className="grid gap-x-6 gap-y-1 py-3.5 md:grid-cols-[14rem_1fr_auto] md:items-baseline">
+                  <dt className="font-semibold">{row.area}</dt>
+                  <dd className="text-ink-2">{row.items}</dd>
+                  <dd>
+                    <Tag tone={accessTone[row.access]}>{row.access === "Mixed" ? "Partly behind login" : row.access}</Tag>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
         )}
 
         {system.id === "material" && <MaterialProfile />}
@@ -210,17 +213,20 @@ async function Profile({ params }: Props) {
             </h2>
             <div className={isSystem ? "grid gap-8 pt-5 lg:grid-cols-[14rem_1fr]" : "pt-5"}>
               {isSystem && (
-              <div>
-                <p className="mb-3 text-sm text-ink-2">How a design system becomes context for AI. Shortcut&rsquo;s summary of these case studies.</p>
-                <Flow steps={systemToAiFlow} emphasise={5} />
-              </div>
+                <div>
+                  <p className="mb-3 text-sm text-ink-2">How a design system becomes context for AI. Shortcut&rsquo;s summary of these case studies.</p>
+                  <Flow steps={systemToAiFlow} emphasise={5} />
+                </div>
               )}
               <div className="space-y-5">
                 {studies.map((study) => (
                   <CaseStudyCard key={study.id} study={study} lessonLabel={isSystem ? undefined : "What designers can take from it"} />
                 ))}
                 <p>
-                  <Link href={isSystem ? "/ai/generative-ui" : "/ai/workflow"} className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
+                  <Link
+                    href={isSystem ? "/ai/generative-ui" : "/ai/workflow"}
+                    className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
+                  >
                     {isSystem ? "What this means for generative UI" : "AI in your design workflow"}
                   </Link>
                 </p>

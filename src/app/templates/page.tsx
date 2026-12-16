@@ -13,6 +13,8 @@ export default function TemplatesPage() {
   return (
     <div className="page">
       <PageHeader
+        variant="desk"
+        kind="Workspace"
         area="workspace"
         trail={[]}
         title="Templates"

@@ -53,6 +53,7 @@ export default function ExplorerPage() {
   return (
     <div className="page">
       <PageHeader
+        kind="Index"
         area="patterns"
         trail={[{ href: "/library", label: "Library" }]}
         title="Design System Explorer"

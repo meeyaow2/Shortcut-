@@ -7,6 +7,23 @@ One entry per decision, newest first.
 
 ---
 
+### 2026-12-16. Extend the marked-up canvas across the site (pending review)
+
+- **Decision.** Carry the direction to every page through shared templates rather than page by page:
+  - *Section fronts*: the title selected on a dot-grid canvas, with the area's specimen pinned beside it. Singapore gets its own (local number formats).
+  - *Knowledge pages*: a mono kicker (area / kind), a tighter title, numbered sections and a numbered "On this page" list.
+  - *Workspace pages*: a compact header, so the work starts high up.
+  - *Tools*: the tool sits in a window with a mono title bar on a canvas, and the other tools are lettered keys.
+- **Content types.**
+  - Method processes are drawn as a route.
+  - Workplace situations are sticky notes.
+  - Library groups and the search results carry their area's colour, and the Library opens with area tabs.
+  - Single-choice filters are one segmented strip.
+  - Interactive cards lift onto a hard shadow in the page's area colour.
+- **Lessons.** Tap targets are shown on a phone's file list and contrast on a real notice with a button.
+- **Unchanged.** Content, addresses, search, saved data and every tool's behaviour. Budgets are unchanged and met (home 205.2 KB of 206 KB).
+- **Made by.** Proposed for the author's review; not merged or deployed.
+
 ### 2026-12-16. The lab: index tabs instead of a night panel (pending review)
 
 - **Decision.** The home lab drops its permanent dark surface in light mode. The six experiments sit behind coloured index tabs, each in its own area colour. The chosen tab's colour floods the folder from where the tab sits. Each lesson lays its drawing beside its question, controls and answer, on a smaller canvas. "breaking" is set with its letters out of line, and they fall back into line on hover. Still CSS only; dark mode follows the site's theme.

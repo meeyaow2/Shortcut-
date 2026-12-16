@@ -12,6 +12,7 @@ export default function AgentsPage() {
   return (
     <div className="page">
       <PageHeader
+        kind="Guide"
         area="tools"
         trail={[{ href: "/ai", label: "AI & Design" }]}
         title="Designing with Agents"

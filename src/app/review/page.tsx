@@ -12,6 +12,8 @@ export default function ReviewPage() {
   return (
     <div className="page">
       <PageHeader
+        variant="desk"
+        kind="Workspace"
         area="workspace"
         trail={[]}
         title="Design Review"

@@ -12,6 +12,7 @@ export default function PromptsPage() {
   return (
     <div className="page">
       <PageHeader
+        kind="Prompts"
         area="tools"
         trail={[{ href: "/ai", label: "AI & Design" }]}
         title="Prompt Library"

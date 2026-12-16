@@ -711,11 +711,61 @@ dialog::backdrop {
 }
 
 .tap-target {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
   width: var(--v);
   height: var(--v);
+  border-radius: 6px;
+  background: var(--tone);
+  color: var(--tone-on);
   transition:
     width var(--duration-slow) var(--ease-standard),
     height var(--duration-slow) var(--ease-standard);
+}
+
+.tap-target svg {
+  width: min(1rem, 70%);
+  height: min(1rem, 70%);
+}
+
+/* The file list the tap targets sit in. */
+.tap-phone {
+  display: grid;
+  gap: 0.375rem;
+  width: min(17rem, 100%);
+  padding: 0.5rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 12px;
+  background: var(--color-paper);
+  box-shadow: 0 14px 24px -20px rgb(22 20 31 / 0.5);
+}
+
+.tap-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.25rem 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+
+.tap-row + .tap-row {
+  border-top: 1px solid var(--color-line);
+  border-radius: 0;
+}
+
+.tap-finger {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2.75rem;
+  height: 3.5rem;
+  translate: -50% -50%;
+  border: 2px dashed var(--color-ink-2);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
 .contrast-sample {
@@ -870,6 +920,433 @@ dialog::backdrop {
   .page-head {
     padding-top: 2rem;
   }
+}
+
+/* Article sections count themselves, so long pages read as a numbered sequence. */
+main {
+  counter-reset: sec toc;
+}
+
+.sec-h {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.sec-h::before {
+  counter-increment: sec;
+  content: counter(sec, decimal-leading-zero);
+  flex: none;
+  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--color-ink-3);
+}
+
+/* The list beside an article counts the same way. */
+.toc-link {
+  counter-increment: toc;
+}
+
+.toc-link::before {
+  content: counter(toc, decimal-leading-zero) "  ";
+  white-space: pre;
+  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.6875rem;
+  color: var(--color-ink-3);
+}
+
+/* Cards across the site. A page takes its header's area colour, and an
+   interactive card lifts onto a hard shadow of that colour, like a sticker
+   lifted off the page, rather than floating on a blur. */
+.page:has(> header.tone-coral) {
+  --tone: var(--color-coral);
+  --tone-deep: var(--color-coral-deep);
+}
+.page:has(> header.tone-mint) {
+  --tone: var(--color-mint);
+  --tone-deep: var(--color-mint-deep);
+}
+.page:has(> header.tone-violet) {
+  --tone: var(--color-violet);
+  --tone-deep: var(--color-violet-deep);
+}
+.page:has(> header.tone-sky) {
+  --tone: var(--color-sky);
+  --tone-deep: var(--color-sky-deep);
+}
+.page:has(> header.tone-pink) {
+  --tone: var(--color-pink);
+  --tone-deep: var(--color-pink-deep);
+}
+.page:has(> header.tone-sun) {
+  --tone: var(--color-sun);
+  --tone-deep: var(--color-sun-deep);
+}
+
+main :is(a, article)[class~="rounded-md"][class~="border"] {
+  border-radius: 4px;
+}
+
+main :is(a, article)[class~="rounded-md"][class~="hover:border-ink"] {
+  transition:
+    translate var(--duration-normal) var(--ease-standard),
+    box-shadow var(--duration-normal) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+main :is(a, article)[class~="rounded-md"][class~="hover:border-ink"]:is(:hover, :focus-within) {
+  translate: -3px -3px;
+  border-color: var(--color-ink);
+  box-shadow: 4px 4px 0 var(--tone, var(--color-ink));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main :is(a, article)[class~="rounded-md"][class~="hover:border-ink"]:is(:hover, :focus-within) {
+    translate: none;
+  }
+}
+
+/* Single-choice filters as one segmented strip, like the lessons' options,
+   rather than a scatter of separate pills. */
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 7px;
+  background: var(--color-wash);
+}
+
+.seg-opt {
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  color: var(--color-ink-2);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.seg-opt:hover {
+  color: var(--color-ink);
+}
+
+.seg-opt[aria-pressed="true"] {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-weight: 600;
+  box-shadow:
+    0 0 0 1px var(--color-line-strong),
+    0 1px 2px rgb(22 20 31 / 0.08);
+}
+
+@media (min-width: 48rem) {
+  .seg-opt {
+    min-height: 2rem;
+    padding-inline: 0.625rem;
+  }
+}
+
+/* The library's area tabs: each in its area's tint, and in full colour on hover. */
+.lib-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  padding-top: 0.5rem;
+}
+
+.lib-tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 10px 10px 2px 2px;
+  background: var(--tone-tint);
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  transition:
+    background-color var(--duration-normal) var(--ease-standard),
+    color var(--duration-normal) var(--ease-standard),
+    translate var(--duration-normal) var(--ease-standard);
+}
+
+.lib-tab:hover,
+.lib-tab:focus-visible {
+  background: var(--tone);
+  color: var(--tone-on);
+  translate: 0 -2px;
+}
+
+/* Library groups: the area's key, its name and how many pages it holds. */
+.lib-h {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding-block: 1rem 0.5rem;
+  border-bottom: 2px solid var(--tone);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.lib-h .key,
+.hit-key {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 2px;
+  background: var(--tone);
+}
+
+.hit-key {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+/* A method's process, drawn as a route: numbered stops on one line. */
+.process {
+  counter-reset: step;
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--color-ink-2);
+}
+
+.process::before {
+  content: "";
+  position: absolute;
+  left: 0.9375rem;
+  top: 1rem;
+  bottom: 1rem;
+  border-left: 2px dashed color-mix(in oklab, var(--tone) 60%, transparent);
+}
+
+.process > li {
+  counter-increment: step;
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.875rem;
+  padding-block: 0.375rem;
+}
+
+.process > li::before {
+  content: counter(step, decimal-leading-zero);
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  translate: 0 0.5rem;
+  margin-top: -1rem;
+  border-radius: 50%;
+  background: var(--tone);
+  color: var(--tone-on);
+  box-shadow: 0 0 0 4px var(--color-paper);
+  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+/* A workplace situation, written on a sticky note as it would be in a meeting. */
+.sticky-note {
+  position: relative;
+  padding: 1.5rem 1.25rem 1.25rem;
+  border-radius: 2px;
+  background: #fff4a8;
+  color: #16141f;
+  rotate: -0.6deg;
+  box-shadow: 0 16px 26px -20px rgb(22 20 31 / 0.55);
+}
+
+.sticky-note::before {
+  content: "";
+  position: absolute;
+  top: -0.625rem;
+  left: 50%;
+  width: 5rem;
+  height: 1.25rem;
+  translate: -50% 0;
+  rotate: 2deg;
+  background: rgb(255 255 255 / 0.55);
+  border: 1px solid rgb(22 20 31 / 0.08);
+}
+
+.sticky-note h2 {
+  font-size: 0.75rem;
+  color: #4a4757;
+}
+
+.sticky-note p:last-child {
+  color: #4a4757;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-note {
+    rotate: none;
+  }
+}
+
+/* The mono label above a page title: the area's key, the area and the kind of page. */
+.head-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--color-ink-3);
+}
+
+.head-kicker .key {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 2px;
+  background: var(--tone, var(--color-ink-3));
+}
+
+/* A section's front page: the title selected on the canvas, with the area's
+   specimen pinned beside it. The dot grid fades out at the sides, so it reads
+   as a working area rather than a box. */
+.front {
+  position: relative;
+  isolation: isolate;
+  padding-block: 1rem 2.25rem;
+  border-bottom: 1px solid var(--color-line);
+  background: none;
+}
+
+.front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(var(--color-dot) 1px, transparent 1px);
+  background-size: 16px 16px;
+  mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+}
+
+.front .sel-tag {
+  font-size: 0.6875rem;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.specimen.front-spec {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 14rem;
+  height: 12.5rem;
+  --r: 4deg;
+}
+
+@media (min-width: 64rem) {
+  .specimen.front-spec {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: 13rem;
+  }
+}
+
+/* A tool in its window: a mono title bar over the working interface. */
+.tool-window {
+  border: 1px solid var(--color-line-strong);
+  border-radius: 8px;
+  overflow: clip;
+  background: var(--color-paper);
+}
+
+.tool-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.5rem;
+  padding: 0.375rem 0.75rem;
+  border-bottom: 1px solid var(--color-line-strong);
+  background: var(--color-wash);
+  font-size: 0.75rem;
+  color: var(--color-ink-3);
+}
+
+.tool-body {
+  padding: 1rem;
+  background-image: radial-gradient(var(--color-dot) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+@media (min-width: 48rem) {
+  .tool-body {
+    padding: 1.5rem;
+  }
+}
+
+.tool-key {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 4px;
+  background: var(--tone);
+  color: var(--tone-on);
+  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 2px 0 var(--tone-deep);
+  transition:
+    translate var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+a:hover > .tool-key {
+  translate: 0 1px;
+  box-shadow: 0 1px 0 var(--tone-deep);
+}
+
+/* Workspace pages: title and lede on one line, so the work starts high up. */
+.desk-head {
+  padding-block: 1.25rem 1.25rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* Singapore's specimen: numbers typed plainly, then set the local way. */
+.sg-art {
+  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+}
+
+.sg-art > span {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.sg-art .on {
+  opacity: 0;
+  padding: inherit;
+  transition: opacity var(--duration-slow) var(--ease-standard);
+}
+
+.sg-art .off {
+  padding: inherit;
+  color: var(--color-ink-3);
+  transition: opacity var(--duration-slow) var(--ease-standard);
+}
+
+.specimen:is(:hover, :focus-visible) .sg-art .on {
+  opacity: 1;
+}
+
+.specimen:is(:hover, :focus-visible) .sg-art .off {
+  opacity: 0;
 }
 
 /* A panel header without a fact: three tiles of the area, stacked loosely. */

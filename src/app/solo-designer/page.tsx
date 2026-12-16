@@ -32,6 +32,8 @@ export default function SoloDesignerPage() {
   return (
     <div className="page">
       <PageHeader
+        variant="desk"
+        kind="Workspace"
         area="workspace"
         title="Solo Designer Kit"
         lede="For when you are the researcher, interaction designer, design-system owner and reviewer at once. Track a project stage by stage, see what to do next, and catch what you might have overlooked."

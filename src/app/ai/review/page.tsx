@@ -58,6 +58,7 @@ export default function AiReviewPage() {
   return (
     <div className="page">
       <PageHeader
+        kind="Checklist"
         area="tools"
         trail={[{ href: "/ai", label: "AI & Design" }]}
         title="AI design review"

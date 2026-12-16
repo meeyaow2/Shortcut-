@@ -12,6 +12,8 @@ export default function SavedPage() {
   return (
     <div className="page">
       <PageHeader
+        variant="desk"
+        kind="Workspace"
         area="workspace"
         title="Saved"
         lede="Pages you saved, what you looked at recently, and everything Shortcut keeps in this browser."

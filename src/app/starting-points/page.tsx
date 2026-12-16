@@ -21,6 +21,7 @@ export default function StartingPointsPage() {
   return (
     <div className="page">
       <PageHeader
+        kind="Starting points"
         area="ui"
         trail={[{ href: "/library", label: "Library" }]}
         title="Safe Starting Points"

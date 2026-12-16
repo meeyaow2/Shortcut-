@@ -35,10 +35,14 @@ async function Topic({ params }: Props) {
 
   return (
     <div className="page">
-      <header className="border-b border-line pb-7 pt-6 md:pt-8">
+      <header className="page-head tone-sky">
         <PageTrail trail={[{ href: "/explorer", label: "Compare Design Systems" }]} current={topic.title} />
-        <div className="mt-5 flex flex-wrap items-center gap-3">
-          <h1 className="text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">{topic.title}</h1>
+        <p className="head-kicker mono mt-5">
+          <span aria-hidden className="key" />
+          UX patterns and systems / Comparison
+        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <h1 className="text-[2rem] font-bold leading-[1.08] tracking-[-0.03em] md:text-[2.75rem]">{topic.title}</h1>
           <Tag tone="outline">{topic.kind}</Tag>
         </div>
         <p className="mt-3 max-w-read text-lg text-ink-2">{topic.summary}</p>

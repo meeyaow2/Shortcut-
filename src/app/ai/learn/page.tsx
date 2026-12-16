@@ -10,6 +10,7 @@ export default function AiLearnPage() {
   return (
     <div className="page">
       <PageHeader
+        kind="Course"
         area="tools"
         trail={[{ href: "/ai", label: "AI & Design" }]}
         title="AI for product designers"

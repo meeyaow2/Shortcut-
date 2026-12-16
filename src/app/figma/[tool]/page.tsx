@@ -59,10 +59,14 @@ async function Tool({ params }: Props) {
 
   return (
     <div className="page">
-      <header className="border-b border-line pb-7 pt-6 md:pt-8">
+      <header className="page-head tone-coral">
         <PageTrail trail={[{ href: "/figma", label: "Figma Guide" }]} current={tool.name} />
-        <div className="mt-5 flex flex-wrap items-center gap-3">
-          <h1 className="text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">{tool.name}</h1>
+        <p className="head-kicker mono mt-5">
+          <span aria-hidden className="key" />
+          UI fundamentals / Figma guide
+        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <h1 className="text-[2rem] font-bold leading-[1.08] tracking-[-0.03em] md:text-[2.75rem]">{tool.name}</h1>
           <Tag tone="outline">{tool.kind}</Tag>
         </div>
         <p className="mt-3 max-w-read text-lg text-ink-2">{tool.tagline}</p>
@@ -126,7 +130,11 @@ async function Tool({ params }: Props) {
             {comparisons.length > 0 && (
               <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
                 {comparisons.map((comparison) => (
-                  <Link key={comparison.id} href={`/figma#${comparison.id}`} className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
+                  <Link
+                    key={comparison.id}
+                    href={`/figma#${comparison.id}`}
+                    className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
+                  >
                     {comparison.title}
                   </Link>
                 ))}

@@ -42,6 +42,7 @@ export default async function SituationPage({ params }: Props) {
   return (
     <div className="page">
       <PageHeader
+        kind="Scenario"
         area="research"
         trail={[
           { href: "/library", label: "Library" },
@@ -58,12 +59,12 @@ export default async function SituationPage({ params }: Props) {
       </PageHeader>
 
       <div className="max-w-read space-y-8 pt-8">
-        <section aria-labelledby="scenario" className="rounded-md bg-wash p-4 md:p-5">
-          <h2 id="scenario" className="text-sm font-semibold uppercase tracking-wide text-ink-3">
+        <section aria-labelledby="scenario" className="sticky-note">
+          <h2 id="scenario" className="mono">
             The situation
           </h2>
           <p className="mt-2 text-lg">{s.scenario}</p>
-          <p className="mt-3 text-sm text-ink-3">A fictional example.</p>
+          <p className="mt-3 text-sm">A fictional example.</p>
         </section>
 
         <Block id="problem" title="What is really going on">

@@ -15,6 +15,7 @@ export default function AiLookPage() {
   return (
     <div className="page">
       <PageHeader
+        kind="Checklist"
         area="a11y"
         trail={[{ href: "/checks", label: "Design Checks" }]}
         title="Generated-UI quality check"
