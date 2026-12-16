@@ -8,7 +8,7 @@ import { SourceMeta } from "@/components/source/Source";
 import { Bullets, OnThisPage, Section } from "@/components/ui/Article";
 import { ExternalLink } from "@/components/ui/primitives";
 import { PageTrail } from "@/components/layout/PageTrail";
-import { A11yNotes, OptionsCompared, SituationPicker } from "@/components/patterns/PatternViews";
+import { A11yNotes, OptionsCompared, SituationPicker, SystemShelf } from "@/components/patterns/PatternViews";
 import { PATTERN_LINKS_CHECKED, getPattern, patterns } from "@/data/patterns";
 import { levelLabels } from "@/lib/personal";
 
@@ -116,22 +116,34 @@ export default async function PatternPage({ params }: Props) {
           </Section>
 
           <Section id="systems" title="In design systems">
-            <p className="mb-2 max-w-read text-ink-2">
-              How established design systems name and document these options. Names differ, so search each system for its own term.
-            </p>
-            <ul className="divide-y divide-line border-y border-line">
-              {p.systems.map((s) => (
-                <li key={s.system + s.url} className="grid gap-x-4 gap-y-1 py-3 sm:grid-cols-[10rem_1fr]">
-                  <span className="font-medium">{s.system}</span>
-                  <span className="text-[0.9375rem] text-ink-2">
-                    {s.note}{" "}
-                    <ExternalLink href={s.url} className="text-sm">
-                      Open
-                    </ExternalLink>
-                  </span>
-                </li>
-              ))}
-            </ul>
+            {p.systems.some((s) => s.specimens?.length) ? (
+              <>
+                <p className="mb-4 max-w-read text-ink-2">
+                  The same three choices, as each system names and documents them. Drawn by Shortcut from each system&rsquo;s own pages, read on 16 December
+                  2026: no logos and no copied styling. Where a name suggests one behaviour and the documentation says another, the drawing is marked.
+                </p>
+                <SystemShelf p={p} />
+              </>
+            ) : (
+              <>
+                <p className="mb-2 max-w-read text-ink-2">
+                  How established design systems name and document these options. Names differ, so search each system for its own term.
+                </p>
+                <ul className="divide-y divide-line border-y border-line">
+                  {p.systems.map((s) => (
+                    <li key={s.system + s.url} className="grid gap-x-4 gap-y-1 py-3 sm:grid-cols-[10rem_1fr]">
+                      <span className="font-medium">{s.system}</span>
+                      <span className="text-[0.9375rem] text-ink-2">
+                        {s.note}{" "}
+                        <ExternalLink href={s.url} className="text-sm">
+                          Open
+                        </ExternalLink>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </Section>
 
           <Section id="sources" title="Sources">

@@ -64,10 +64,49 @@ export const overlayPatterns: PatternComparison[] = [
       "Opening a modal automatically on page load",
     ],
     systems: [
-      { system: "Material 3", note: "Dialogs, side sheets and bottom sheets, with full-screen dialogs for complex tasks on mobile.", url: "https://m3.material.io/components/dialogs/overview" },
-      { system: "Atlassian", note: "Modal dialog and Drawer as separate components with usage guidance.", url: "https://atlassian.design/components/modal-dialog" },
-      { system: "Carbon", note: "Modal, with passive, transactional and danger variants.", url: "https://carbondesignsystem.com/components/modal/usage/" },
-      { system: "Apple HIG", note: "Sheets for scoped tasks, with full-screen presentation for immersive ones.", url: "https://developer.apple.com/design/human-interface-guidelines/sheets" },
+      {
+        system: "Material 3",
+        sourceId: "material",
+        note: "Dialogs, side sheets and bottom sheets, with full-screen dialogs for complex tasks on mobile.",
+        url: "https://m3.material.io/components/dialogs/overview",
+        specimens: [
+          { o: 1, name: "Basic dialog", draw: "dialog", note: "Blocks the main content until an action is confirmed.", parts: "Container, icon, headline, supporting text, buttons, scrim", url: "https://m3.material.io/components/dialogs/guidelines" },
+          { o: 2, name: "Side sheet", draw: "side-standard", note: "Optional content and actions without interrupting the main content. Comes in standard and modal variants.", url: "https://m3.material.io/components/side-sheets/overview" },
+          { o: 3, name: "Full-screen dialog", draw: "full-phone", note: "For a series of tasks. Compact breakpoints, like mobile, only: on larger screens use a basic dialog.", url: "https://m3.material.io/components/dialogs/guidelines" },
+        ],
+      },
+      {
+        system: "Atlassian",
+        sourceId: "atlassian",
+        note: "Modal dialog and Drawer as separate components with usage guidance.",
+        url: "https://atlassian.design/components/modal-dialog",
+        specimens: [
+          { o: 1, name: "Modal dialog", draw: "dialog-zones", note: "For an immediate task, without losing the context of the underlying page.", parts: "Header, body, footer, blanket", url: "https://atlassian.design/components/modal-dialog/usage" },
+          { o: 2, name: "Drawer", draw: "side-modal", watch: true, note: "A modal dialog from the side of the screen. The page behind isn't interactive, so don't use it for a task that refers to that content.", parts: "Sizes: narrow, medium, wide, extended, full", url: "https://atlassian.design/components/drawer/usage" },
+          { o: 3, name: "New page", draw: "page", note: "For extended or full drawers, Atlassian recommends a new page experience or a non-modal dialog unless interrupting is worth it.", url: "https://atlassian.design/components/drawer/usage" },
+        ],
+      },
+      {
+        system: "Carbon",
+        sourceId: "carbon",
+        note: "Modal, with passive, transactional, danger and acknowledgment variants.",
+        url: "https://carbondesignsystem.com/components/modal/usage/",
+        specimens: [
+          { o: 1, name: "Modal", draw: "dialog-zones", note: "Passive, transactional, danger and acknowledgment variants. A danger modal swaps the primary button for a danger button.", parts: "Header, body, footer, close, overlay. Sizes XS, S, M, L" },
+          { o: 3, name: "Full page", draw: "page", note: "When the large modal still isn't enough space, a full page might be needed instead." },
+        ],
+      },
+      {
+        system: "Apple HIG",
+        sourceId: "apple",
+        note: "Sheets for scoped tasks, with full-screen presentation for immersive ones.",
+        url: "https://developer.apple.com/design/human-interface-guidelines/sheets",
+        specimens: [
+          { o: 1, name: "Sheet (modal)", draw: "sheet-large", note: "Prevents interaction with the parent view until it's dismissed. Always modal in macOS, tvOS, visionOS and watchOS.", parts: "Grabber, large detent" },
+          { o: 2, name: "Sheet (nonmodal)", draw: "sheet-medium", note: "In iOS and iPadOS, people use it to affect the parent view without dismissing it. The medium detent is about half height." },
+          { o: 3, name: "Full-screen modal view", draw: "full-phone", note: "Suggested for complex or prolonged flows, such as multistep tasks, in place of a sheet." },
+        ],
+      },
     ],
     references: [nng("modal-nonmodal-dialog", "Modal and nonmodal dialogs"), apg("dialog-modal", "Dialog (modal) pattern"), m3("side-sheets", "Side sheets"), atlassian("drawer", "Drawer"), wcag("2.1.2"), wcag("2.4.3")],
     demo: "overlay",

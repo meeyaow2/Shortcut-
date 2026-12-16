@@ -3382,3 +3382,185 @@ a:hover > .tool-key {
     margin-top: 0;
   }
 }
+
+/* --- Design systems shelf: each system's component for each option -------- */
+.shelf {
+  display: grid;
+  gap: 1rem;
+}
+
+.shelf-head {
+  display: none;
+}
+
+.shelf-row {
+  --acc: color-mix(in oklab, var(--src, var(--color-ink)) 70%, var(--color-ink));
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 12px;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--src) 8%, var(--color-paper)), var(--color-paper) 40%);
+}
+
+.shelf-sys {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.src-tile-md {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  font-size: 1.125rem;
+}
+
+.shelf-for {
+  margin-top: 0.25rem;
+  color: var(--color-ink-3);
+}
+
+.shelf-cell {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: 0.875rem;
+}
+
+.shelf-empty {
+  display: block;
+  padding: 0.75rem;
+  border: 1.5px dashed var(--color-line-strong);
+  border-radius: 8px;
+}
+
+.shelf-art {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--src) 6%, var(--color-wash));
+}
+
+/* A name that promises one behaviour while the docs describe another. */
+.shelf-cell[data-watch] .shelf-art {
+  outline: 2px solid var(--color-warn);
+  outline-offset: 2px;
+}
+
+.shelf-watch {
+  display: inline-block;
+  margin-bottom: 0.375rem;
+  padding: 0.0625rem 0.4rem;
+  border-radius: 4px;
+  background: var(--color-warn);
+  color: var(--color-paper);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.shelf-art .sp-screen {
+  fill: var(--color-paper);
+  stroke: var(--color-line-strong);
+  stroke-width: 1;
+}
+.shelf-art .sp-ghost {
+  fill: color-mix(in oklab, var(--color-ink) 7%, transparent);
+}
+.shelf-art .sp-ink {
+  fill: color-mix(in oklab, var(--color-ink) 75%, transparent);
+}
+.shelf-art .sp-line {
+  fill: color-mix(in oklab, var(--color-ink) 22%, transparent);
+}
+.shelf-art .sp-field {
+  fill: var(--color-paper);
+  stroke: color-mix(in oklab, var(--acc) 45%, transparent);
+  stroke-width: 0.75;
+}
+.shelf-art .sp-scrim {
+  fill: rgb(22 20 31 / 0.38);
+}
+.shelf-art .sp-surface {
+  fill: color-mix(in oklab, var(--src) 10%, var(--color-paper));
+  stroke: var(--acc);
+  stroke-width: 1.25;
+}
+.shelf-art .sp-edge {
+  stroke-width: 1;
+}
+.shelf-art .sp-lift {
+  filter: drop-shadow(0 -2px 3px rgb(22 20 31 / 0.25));
+}
+.shelf-art .sp-bar {
+  fill: color-mix(in oklab, var(--acc) 14%, var(--color-paper));
+}
+.shelf-art .sp-accent {
+  fill: var(--src);
+}
+.shelf-art .sp-grab {
+  fill: color-mix(in oklab, var(--color-ink) 35%, transparent);
+}
+.shelf-art .sp-stroke {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.shelf-art .sp-divider {
+  fill: none;
+  stroke: color-mix(in oklab, var(--acc) 40%, transparent);
+  stroke-width: 0.75;
+}
+
+@media (min-width: 64rem) {
+  .shelf {
+    gap: 0;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .shelf-head,
+  .shelf-row {
+    display: grid;
+    grid-template-columns: 9.5rem repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .shelf-head {
+    padding: 0.875rem 1rem;
+    background: var(--tone-tint);
+    font-weight: 600;
+  }
+
+  .shelf-opt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .shelf-row {
+    padding: 1.25rem 1rem;
+    border: 0;
+    border-top: 1px solid var(--color-line);
+    border-radius: 0;
+  }
+
+  .shelf-sys {
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: start;
+  }
+
+  .shelf-for {
+    display: none;
+  }
+
+  .shelf-cell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.625rem;
+  }
+}

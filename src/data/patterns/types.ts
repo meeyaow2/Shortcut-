@@ -16,6 +16,33 @@ export interface A11yPoint {
   ref: string;
 }
 
+/** How a drawing in the design-systems shelf is composed. */
+export type SpecimenDrawing = "dialog" | "dialog-zones" | "side-standard" | "side-modal" | "page" | "full-phone" | "sheet-large" | "sheet-medium";
+
+/** One system's component for one option, drawn from that system's own documentation. */
+export interface SystemSpecimen {
+  /** Which option it corresponds to: 1 is A. */
+  o: number;
+  /** The component's name as the system writes it. */
+  name: string;
+  draw: SpecimenDrawing;
+  /** What the documentation says, paraphrased closely. */
+  note: string;
+  /** Named parts or sizes listed in the documentation. */
+  parts?: string;
+  /** True when the behaviour differs from what the option's name suggests. */
+  watch?: boolean;
+  url?: string;
+}
+
+export interface DesignSystemEntry {
+  system: string;
+  note: string;
+  url: string;
+  sourceId?: SourceId;
+  specimens?: SystemSpecimen[];
+}
+
 export type PatternCategory = "Overlays and navigation" | "Data presentation" | "Forms" | "Feedback" | "Actions";
 
 export const patternCategories: PatternCategory[] = ["Overlays and navigation", "Data presentation", "Forms", "Feedback", "Actions"];
@@ -49,7 +76,7 @@ export interface PatternComparison {
   enterprise?: string[];
   mistakes: string[];
   /** How design systems name and document the options. */
-  systems: { system: string; note: string; url: string }[];
+  systems: DesignSystemEntry[];
   references: Citation[];
   /** Key in components/patterns/Demos. */
   demo: string;
@@ -74,4 +101,5 @@ export const m3 = (component: string, label: string) => ref("material", `Materia
 export const carbon = (component: string, label: string) => ref("carbon", `Carbon: ${label}`, `https://carbondesignsystem.com/components/${component}/usage/`);
 export const atlassian = (component: string, label: string) => ref("atlassian", `Atlassian: ${label}`, `https://atlassian.design/components/${component}`);
 export const nng = (slug: string, label: string) => ref("nng", `NN/g: ${label}`, `https://www.nngroup.com/articles/${slug}/`);
-export const hig = (page: string, label: string) => ref("apple", `Apple HIG: ${label}`, `https://developer.apple.com/design/human-interface-guidelines/${page}`);
+export const hig = (page: string, label: string) =>
+  ref("apple", `Apple HIG: ${label}`, `https://developer.apple.com/design/human-interface-guidelines/${page}`);

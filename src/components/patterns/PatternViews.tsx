@@ -1,6 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Bullets } from "@/components/ui/Article";
-import type { A11yPoint, PatternComparison, PatternOption } from "@/data/patterns/types";
+import { ExternalLink } from "@/components/ui/primitives";
+import { getSource } from "@/data/sources";
+import type { A11yPoint, PatternComparison, PatternOption, SpecimenDrawing, SystemSpecimen } from "@/data/patterns/types";
 
 /*
  * Visual layouts for a pattern comparison, rendered on the server. Each one
@@ -255,7 +257,9 @@ export function A11yNotes({ items }: { items: PatternComparison["accessibility"]
   if (items.every((t) => typeof t === "string")) return <Bullets items={items as string[]} />;
   return (
     <>
-      <p className="max-w-read text-[0.9375rem] text-ink-2">Formal standards are testable WCAG criteria. Published guidance and browser behaviour are recommended practice, not requirements.</p>
+      <p className="max-w-read text-[0.9375rem] text-ink-2">
+        Formal standards are testable WCAG criteria. Published guidance and browser behaviour are recommended practice, not requirements.
+      </p>
       <ul className="a11y-notes mt-3">
         {items.map((t) =>
           typeof t === "string" ? (
@@ -275,5 +279,208 @@ export function A11yNotes({ items }: { items: PatternComparison["accessibility"]
         )}
       </ul>
     </>
+  );
+}
+
+/* --- Design systems shelf -------------------------------------------------- */
+
+const desk = (
+  <>
+    <rect x="4" y="4" width="152" height="92" rx="6" className="sp-screen" />
+    <rect x="12" y="12" width="48" height="6" rx="2" className="sp-ink" />
+    {[26, 40, 54, 68, 82].map((y) => (
+      <rect key={y} x="12" y={y} width="136" height="9" rx="2" className="sp-ghost" />
+    ))}
+  </>
+);
+const phone = (
+  <>
+    <rect x="56" y="3" width="48" height="94" rx="8" className="sp-screen" />
+    <rect x="62" y="12" width="22" height="5" rx="2" className="sp-ink" />
+    {[24, 36, 48, 60, 72, 84].map((y) => (
+      <rect key={y} x="62" y={y} width="36" height="7" rx="2" className="sp-ghost" />
+    ))}
+  </>
+);
+const lines = (x: number, y: number, w: number, n: number) =>
+  Array.from({ length: n }, (_, i) => <rect key={i} x={x} y={y + i * 7} width={i === n - 1 ? w * 0.7 : w} height="3" rx="1.5" className="sp-line" />);
+
+/** Line drawings of each system's component, composed from its documented parts only. */
+const specimenArt: Record<SpecimenDrawing, ReactNode> = {
+  dialog: (
+    <>
+      {desk}
+      <rect x="4" y="4" width="152" height="92" rx="6" className="sp-scrim" />
+      <rect x="40" y="24" width="80" height="52" rx="8" className="sp-surface" />
+      <rect x="48" y="32" width="40" height="5" rx="2" className="sp-ink" />
+      {lines(48, 43, 62, 2)}
+      <rect x="96" y="62" width="18" height="7" rx="3.5" className="sp-accent" />
+      <rect x="74" y="62" width="18" height="7" rx="3.5" className="sp-line" />
+    </>
+  ),
+  "dialog-zones": (
+    <>
+      {desk}
+      <rect x="4" y="4" width="152" height="92" rx="6" className="sp-scrim" />
+      <rect x="34" y="20" width="92" height="60" rx="3" className="sp-surface" />
+      <rect x="40" y="26" width="38" height="5" rx="2" className="sp-ink" />
+      <path d="M116 26 l5 5 M121 26 l-5 5" className="sp-stroke" />
+      <path d="M34 36 H126 M34 66 H126" className="sp-divider" />
+      {lines(40, 42, 70, 3)}
+      <rect x="102" y="70" width="20" height="6" rx="2" className="sp-accent" />
+      <rect x="80" y="70" width="18" height="6" rx="2" className="sp-line" />
+    </>
+  ),
+  "side-standard": (
+    <>
+      <rect x="4" y="4" width="152" height="92" rx="6" className="sp-screen" />
+      <rect x="12" y="12" width="40" height="6" rx="2" className="sp-ink" />
+      {[26, 40, 54, 68, 82].map((y) => (
+        <rect key={y} x="12" y={y} width="84" height="9" rx="2" className="sp-ghost" />
+      ))}
+      <rect x="104" y="4" width="52" height="92" className="sp-surface sp-edge" />
+      <rect x="110" y="12" width="26" height="5" rx="2" className="sp-ink" />
+      {lines(110, 24, 38, 4)}
+    </>
+  ),
+  "side-modal": (
+    <>
+      {desk}
+      <rect x="4" y="4" width="152" height="92" rx="6" className="sp-scrim" />
+      <rect x="4" y="4" width="62" height="92" className="sp-surface sp-edge" />
+      <path d="M12 12 l-0 0 M16 10 l-4 4 l4 4" className="sp-stroke" />
+      <rect x="22" y="12" width="30" height="5" rx="2" className="sp-ink" />
+      {lines(12, 26, 46, 5)}
+    </>
+  ),
+  page: (
+    <>
+      <rect x="4" y="4" width="152" height="92" rx="6" className="sp-surface" />
+      <rect x="4" y="4" width="152" height="12" rx="6" className="sp-bar" />
+      <rect x="30" y="7" width="70" height="6" rx="3" className="sp-screen" />
+      <rect x="12" y="22" width="20" height="3" rx="1.5" className="sp-accent" />
+      <rect x="12" y="30" width="60" height="7" rx="2" className="sp-ink" />
+      {[44, 58, 72].map((y) => (
+        <g key={y}>
+          <rect x="12" y={y} width="30" height="3" rx="1.5" className="sp-line" />
+          <rect x="12" y={y + 5} width="88" height="6" rx="2" className="sp-field" />
+        </g>
+      ))}
+      <rect x="120" y="44" width="28" height="40" rx="3" className="sp-ghost" />
+    </>
+  ),
+  "full-phone": (
+    <>
+      <rect x="56" y="3" width="48" height="94" rx="8" className="sp-surface" />
+      <path d="M62 11 l5 5 M67 11 l-5 5" className="sp-stroke" />
+      <rect x="71" y="11" width="16" height="5" rx="2" className="sp-ink" />
+      <rect x="90" y="10" width="10" height="7" rx="3" className="sp-accent" />
+      <path d="M56 22 H104" className="sp-divider" />
+      {[28, 44, 60, 76].map((y) => (
+        <g key={y}>
+          <rect x="62" y={y} width="16" height="3" rx="1.5" className="sp-line" />
+          <rect x="62" y={y + 5} width="36" height="6" rx="2" className="sp-field" />
+        </g>
+      ))}
+    </>
+  ),
+  "sheet-large": (
+    <>
+      {phone}
+      <rect x="56" y="3" width="48" height="94" rx="8" className="sp-scrim" />
+      <path d="M56 22 a8 8 0 0 1 8 -8 h32 a8 8 0 0 1 8 8 V89 a8 8 0 0 1 -8 8 H64 a8 8 0 0 1 -8 -8 Z" className="sp-surface" />
+      <rect x="74" y="17" width="12" height="2.5" rx="1.25" className="sp-grab" />
+      <rect x="62" y="25" width="22" height="5" rx="2" className="sp-ink" />
+      {lines(62, 36, 36, 4)}
+    </>
+  ),
+  "sheet-medium": (
+    <>
+      {phone}
+      <path d="M56 58 a8 8 0 0 1 8 -8 h32 a8 8 0 0 1 8 8 V89 a8 8 0 0 1 -8 8 H64 a8 8 0 0 1 -8 -8 Z" className="sp-surface sp-lift" />
+      <rect x="74" y="53" width="12" height="2.5" rx="1.25" className="sp-grab" />
+      {[62, 72].map((y) => (
+        <g key={y}>
+          {[62, 74, 86].map((x) => (
+            <rect key={x} x={x} y={y} width="10" height="7" rx="2" className={x === 74 && y === 62 ? "sp-accent" : "sp-line"} />
+          ))}
+        </g>
+      ))}
+    </>
+  ),
+};
+
+function SpecimenCell({ s, url }: { s?: SystemSpecimen; url: string }) {
+  if (!s)
+    return (
+      <div className="shelf-cell shelf-empty">
+        <p className="text-sm text-ink-3">Not covered on this system&rsquo;s page.</p>
+      </div>
+    );
+  return (
+    <div className="shelf-cell" data-watch={s.watch || undefined}>
+      <svg aria-hidden viewBox="0 0 160 100" className="shelf-art">
+        {specimenArt[s.draw]}
+      </svg>
+      <div className="min-w-0">
+        {s.watch && <p className="shelf-watch">Blocks more than the name suggests</p>}
+        <p className="font-semibold leading-tight">{s.name}</p>
+        <p className="mt-1 text-sm text-ink-2">{s.note}</p>
+        {s.parts && <p className="mono mt-1.5 text-ink-3">{s.parts}</p>}
+        <ExternalLink href={s.url ?? url} className="mt-1.5 text-sm">
+          Source<span className="sr-only">: {s.name}</span>
+        </ExternalLink>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * How established design systems name each option, drawn side by side. Each
+ * drawing uses only parts the system's own page names; no logos or styling.
+ */
+export function SystemShelf({ p }: { p: PatternComparison }) {
+  const drawn = p.systems.filter((s) => s.specimens?.length);
+  return (
+    <div className="shelf tone-sky">
+      <div aria-hidden className="shelf-head">
+        <span />
+        {p.options.map((o, i) => (
+          <span key={o.name} className="shelf-opt">
+            <span className="sit-letter">{letters[i]}</span>
+            {o.name}
+          </span>
+        ))}
+      </div>
+      {drawn.map((sys) => {
+        const src = sys.sourceId ? getSource(sys.sourceId) : undefined;
+        return (
+          <section key={sys.system} aria-label={sys.system} className="shelf-row" style={src ? ({ "--src": src.color } as CSSProperties) : undefined}>
+            <div className="shelf-sys">
+              <span aria-hidden className="src-tile src-tile-md">
+                {sys.system.charAt(0)}
+              </span>
+              <div>
+                <h3 className="font-bold">{sys.system}</h3>
+                <ExternalLink href={sys.url} className="text-sm">
+                  Documentation
+                </ExternalLink>
+              </div>
+            </div>
+            {p.options.map((o, i) => {
+              const s = sys.specimens!.find((x) => x.o === i + 1);
+              return (
+                <div key={o.name} className="contents">
+                  <p className="shelf-for mono">
+                    {letters[i]}. {o.name}
+                  </p>
+                  <SpecimenCell s={s} url={sys.url} />
+                </div>
+              );
+            })}
+          </section>
+        );
+      })}
+    </div>
   );
 }
