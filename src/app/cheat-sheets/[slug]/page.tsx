@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CheatSheetView } from "@/components/cheats/CheatSheetView";
-import { ContrastLesson, FieldAnatomyLesson, LessonFigure, TapTargetLesson } from "@/components/home/Lessons";
+import { SpacingPlayground } from "@/components/cheats/SpacingPlayground";
+import { ContrastLesson, FieldAnatomyLesson, LessonFigure, ResponsiveLesson, StatesLesson, TapTargetLesson, TypeScaleLesson } from "@/components/home/Lessons";
 import { cheatSheets, getCheatSheet } from "@/data/cheat-sheets";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -20,18 +21,34 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const leads: Record<string, React.ReactNode> = {
   accessibility: (
     <LessonFigure>
-      <TapTargetLesson n="A" tone="sky" />
-      <ContrastLesson n="B" tone="coral" />
+      <TapTargetLesson n="A" tone="mint" />
+      <ContrastLesson n="B" tone="mint" />
     </LessonFigure>
   ),
   forms: (
     <LessonFigure>
-      <FieldAnatomyLesson n="A" tone="sun" wide noLink />
+      <FieldAnatomyLesson n="A" tone="coral" wide noLink />
     </LessonFigure>
   ),
   mobile: (
     <LessonFigure>
-      <TapTargetLesson n="A" tone="sky" wide />
+      <TapTargetLesson n="A" tone="coral" wide />
+    </LessonFigure>
+  ),
+  spacing: <SpacingPlayground />,
+  typography: (
+    <LessonFigure>
+      <TypeScaleLesson n="A" tone="coral" wide />
+    </LessonFigure>
+  ),
+  "responsive-design": (
+    <LessonFigure>
+      <ResponsiveLesson n="A" tone="coral" wide noLink />
+    </LessonFigure>
+  ),
+  buttons: (
+    <LessonFigure>
+      <StatesLesson n="A" tone="coral" wide />
     </LessonFigure>
   ),
 };

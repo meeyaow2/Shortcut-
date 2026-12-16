@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EditorialLabel, Why } from "@/components/craft/Craft";
 import { SourceMeta } from "@/components/source/Source";
-import { PageHeader } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { BeforeAfter } from "@/components/visual/BeforeAfter";
 import { getCheatSheet } from "@/data/cheat-sheets";
 import { checkCategories, designChecks } from "@/data/checks";
@@ -55,12 +55,18 @@ function CheckCard({ check }: { check: DesignCheck }) {
 export default function ChecksPage() {
   return (
     <div className="page">
-      <PageHeader trail={[{ href: "/library", label: "Library" }]}
+      <PageHeader
+        area="a11y"
+        variant="panel"
+        trail={[{ href: "/library", label: "Library" }]}
         title="Design Checks"
         lede="Questions to ask of your own screen, one area at a time. Use them when something feels off and you cannot say why."
       >
         <div className="mt-6 flex flex-wrap gap-2">
-          <Link href="/checks/before-you-send-it" className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-ink px-4 font-medium text-paper hover:bg-accent-strong">
+          <Link
+            href="/checks/before-you-send-it"
+            className="inline-flex min-h-11 items-center gap-2 rounded-sm bg-ink px-4 font-medium text-paper hover:bg-accent-strong"
+          >
             Before you send it
             <ArrowRight aria-hidden className="size-4" />
           </Link>

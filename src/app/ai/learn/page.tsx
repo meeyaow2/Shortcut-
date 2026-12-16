@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EditorialLabel } from "@/components/craft/Craft";
-import { PageHeader } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { lessons } from "@/data/ai";
 
 export const metadata: Metadata = { title: "AI for Product Designers" };
@@ -9,7 +9,10 @@ export const metadata: Metadata = { title: "AI for Product Designers" };
 export default function AiLearnPage() {
   return (
     <div className="page">
-      <PageHeader trail={[{ href: "/ai", label: "AI & Design" }]}
+      <PageHeader
+        kind="Course"
+        area="tools"
+        trail={[{ href: "/ai", label: "AI & Design" }]}
         title="AI for product designers"
         lede="Twelve short lessons, in order. Each is a few minutes and links to the workflow, prompt or check that puts it into practice."
       >
@@ -37,7 +40,11 @@ export default function AiLearnPage() {
               </ul>
               <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
                 {lesson.links.map((link) => (
-                  <Link key={link.href} href={link.href} className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
+                  >
                     {link.label}
                   </Link>
                 ))}

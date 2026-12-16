@@ -5,7 +5,8 @@ import { EditorialLabel } from "@/components/craft/Craft";
 import { DecisionHelper } from "@/components/figma/DecisionHelper";
 import { SourceMeta } from "@/components/source/Source";
 import { Tag } from "@/components/ui/Tag";
-import { ExternalLink, PageHeader } from "@/components/ui/primitives";
+import { ExternalLink } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { UpdateCard } from "@/components/updates/UpdateCard";
 import { testFoldStates, testWidths } from "@/data/viewports";
 import {
@@ -48,12 +49,17 @@ function H2({ id, children }: { id: string; children: React.ReactNode }) {
 export default function FigmaPage() {
   return (
     <div className="page">
-      <PageHeader trail={[{ href: "/library", label: "Library" }]}
+      <PageHeader
+        kind="Guide"
+        area="ui"
+        trail={[{ href: "/library", label: "Library" }]}
         title="Figma Guide"
         lede="What each Figma tool is for, when to open it, and how they fit together. Figma Help explains how features work; this explains which one you need."
       >
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
-          <p className="text-sm text-ink-2">Figma changes quickly. Descriptions restate Figma&rsquo;s own pages, and each tool page shows when its source was last checked.</p>
+          <p className="text-sm text-ink-2">
+            Figma changes quickly. Descriptions restate Figma&rsquo;s own pages, and each tool page shows when its source was last checked.
+          </p>
         </div>
         <nav aria-label="On this page" className="-mx-4 mt-6 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
           {jump.map(([id, label]) => (
@@ -284,16 +290,25 @@ export default function FigmaPage() {
           </h2>
           <EditorialLabel kind="craft-guidance" />
         </div>
-        <p className="mt-4 max-w-read border-l-2 border-mark pl-3 font-medium">Do not design only for one static frame. A frame is one width; people will use all of them.</p>
+        <p className="mt-4 max-w-read border-l-2 border-mark pl-3 font-medium">
+          Do not design only for one static frame. A frame is one width; people will use all of them.
+        </p>
         <div className="grid gap-x-10 gap-y-8 pt-6 lg:grid-cols-2">
           <div>
             <h3 className="text-lg font-semibold">Build frames that resize</h3>
             <ul className="mt-2 space-y-1.5">
               <li className="border-l border-line-strong pl-3 text-ink-2">Use auto layout so content pushes and reflows instead of overlapping.</li>
               <li className="border-l border-line-strong pl-3 text-ink-2">Hug for things sized by their content, Fill for things that share the space left.</li>
-              <li className="border-l border-line-strong pl-3 text-ink-2">Set minimum and maximum widths so a card or column cannot collapse or stretch too far.</li>
-              <li className="border-l border-line-strong pl-3 text-ink-2">Nest it: a page that resizes needs sections, and items inside them, that resize too.</li>
-              <li className="border-l border-line-strong pl-3 text-ink-2">Variable modes hold a different value per context. Light and dark is the common use; the same mechanism can hold values that differ by width or by density.</li>
+              <li className="border-l border-line-strong pl-3 text-ink-2">
+                Set minimum and maximum widths so a card or column cannot collapse or stretch too far.
+              </li>
+              <li className="border-l border-line-strong pl-3 text-ink-2">
+                Nest it: a page that resizes needs sections, and items inside them, that resize too.
+              </li>
+              <li className="border-l border-line-strong pl-3 text-ink-2">
+                Variable modes hold a different value per context. Light and dark is the common use; the same mechanism can hold values that differ by width or
+                by density.
+              </li>
             </ul>
             <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
               <Link href="/cheat-sheets/figma-auto-layout#auto-layout-sizing" className={link}>
@@ -308,7 +323,11 @@ export default function FigmaPage() {
             <h3 className="text-lg font-semibold">Widths to drag a frame through</h3>
             <ul className="mt-2 flex flex-wrap gap-1.5">
               {testWidths.map((item) => (
-                <li key={item.width} title={item.note} className="rounded-sm border border-line px-2 py-0.5 font-display font-semibold tabular-nums tracking-tight">
+                <li
+                  key={item.width}
+                  title={item.note}
+                  className="rounded-sm border border-line px-2 py-0.5 font-display font-semibold tabular-nums tracking-tight"
+                >
                   {item.width}
                 </li>
               ))}
@@ -333,7 +352,17 @@ export default function FigmaPage() {
           <h3 className="text-lg font-semibold">After Figma Make or any AI generates a screen</h3>
           <p className="mt-1 max-w-read text-ink-2">Generated UI should not be assumed responsive just because it renders. Check:</p>
           <ul className="mt-3 grid gap-x-8 gap-y-1.5 sm:grid-cols-2 lg:grid-cols-3">
-            {["Overflow at mobile widths", "The transition through tablet widths", "How cards stack", "How navigation collapses", "What the table does", "Modal sizing", "Touch targets", "Long text and translated text", "Content that changes length or count"].map((item) => (
+            {[
+              "Overflow at mobile widths",
+              "The transition through tablet widths",
+              "How cards stack",
+              "How navigation collapses",
+              "What the table does",
+              "Modal sizing",
+              "Touch targets",
+              "Long text and translated text",
+              "Content that changes length or count",
+            ].map((item) => (
               <li key={item} className="border-l border-line-strong pl-3 text-ink-2">
                 {item}
               </li>

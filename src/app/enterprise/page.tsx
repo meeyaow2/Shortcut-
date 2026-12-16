@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EditorialLabel } from "@/components/craft/Craft";
-import { PageHeader } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { enterpriseTopics } from "@/data/enterprise";
 import { levelLabels } from "@/lib/personal";
 
 export const metadata: Metadata = {
   title: "Enterprise UX",
-  description: "Designing data-heavy, permissioned, multi-user products: tables, filtering, dashboards, density, roles, approvals, audit trails, bulk actions, long-running jobs, admin settings and error recovery.",
+  description:
+    "Designing data-heavy, permissioned, multi-user products: tables, filtering, dashboards, density, roles, approvals, audit trails, bulk actions, long-running jobs, admin settings and error recovery.",
 };
 
 export default function EnterprisePage() {
   return (
     <div className="page">
       <PageHeader
+        area="research"
+        variant="panel"
         trail={[{ href: "/library", label: "Library" }]}
         title="Enterprise UX"
         lede="Guidance for products people use all day at work: large datasets, many roles, approvals, audit requirements and long-running jobs. Each topic has principles, a working example, trade-offs, accessibility notes and a checklist."
@@ -25,7 +28,9 @@ export default function EnterprisePage() {
       </PageHeader>
 
       <section aria-labelledby="why" className="mt-8 max-w-read border-l-2 border-ink pl-4">
-        <h2 id="why" className="text-lg font-semibold">How enterprise products differ</h2>
+        <h2 id="why" className="text-lg font-semibold">
+          How enterprise products differ
+        </h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-ink-2">
           <li>People use them for hours, so small inefficiencies add up and expert speed matters.</li>
           <li>Different roles see and can do different things.</li>
@@ -50,7 +55,11 @@ export default function EnterprisePage() {
       </ul>
 
       <p className="mt-6 max-w-read text-ink-2">
-        Reviewing an enterprise screen? The <Link href="/review" className="font-medium text-accent underline underline-offset-4">Design Review workspace</Link> has an enterprise mode with a checklist covering these topics.
+        Reviewing an enterprise screen? The{" "}
+        <Link href="/review" className="font-medium text-accent underline underline-offset-4">
+          Design Review workspace
+        </Link>{" "}
+        has an enterprise mode with a checklist covering these topics.
       </p>
     </div>
   );

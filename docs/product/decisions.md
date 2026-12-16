@@ -7,7 +7,56 @@ One entry per decision, newest first.
 
 ---
 
-### 2026-12-14. Playground direction, first pass: home page, cheat sheets and tools (pending review)
+### 2026-12-16. Extend the marked-up canvas across the site (pending review)
+
+- **Decision.** Carry the direction to every page through shared templates rather than page by page:
+  - *Section fronts*: the title selected on a dot-grid canvas, with the area's specimen pinned beside it. Singapore gets its own (local number formats).
+  - *Knowledge pages*: a mono kicker (area / kind), a tighter title, numbered sections and a numbered "On this page" list.
+  - *Workspace pages*: a compact header, so the work starts high up.
+  - *Tools*: the tool sits in a window with a mono title bar on a canvas, and the other tools are lettered keys.
+- **Content types.**
+  - Method processes are drawn as a route.
+  - Workplace situations are sticky notes.
+  - Library groups and the search results carry their area's colour, and the Library opens with area tabs.
+  - Single-choice filters are one segmented strip.
+  - Interactive cards lift onto a hard shadow in the page's area colour.
+- **Lessons.** Tap targets are shown on a phone's file list and contrast on a real notice with a button.
+- **Unchanged.** Content, addresses, search, saved data and every tool's behaviour. Budgets are unchanged and met (home 205.2 KB of 206 KB).
+- **Made by.** Proposed for the author's review; not merged or deployed.
+
+### 2026-12-16. The lab: index tabs instead of a night panel (pending review)
+
+- **Decision.** The home lab drops its permanent dark surface in light mode. The six experiments sit behind coloured index tabs, each in its own area colour. The chosen tab's colour floods the folder from where the tab sits. Each lesson lays its drawing beside its question, controls and answer, on a smaller canvas. "breaking" is set with its letters out of line, and they fall back into line on hover. Still CSS only; dark mode follows the site's theme.
+- **Why.** The author found the dark purple section heavy and the sidebar conventional.
+- **Made by.** Proposed for the author's review; not merged or deployed.
+
+### 2026-12-16. Playground direction, art direction pass: the marked-up canvas (pending review)
+
+- **Decision.** Push the playground further, on the home page, the Spacing cheat sheet and the modal, drawer or page comparison first. Shortcut is drawn as a design marked up by a senior designer: selection handles, redline measurements, cursor tags, mono labels and a dot-grid canvas. These are original CSS and SVG, not illustrations.
+- **Why.** The author reviewed the refinement (meeyaow2/Shortcut-#18) and found it consistent but conventional. The marks are the vocabulary designers already use, so the site can demonstrate the principles it teaches.
+- **Home.**
+  - The deck fan is replaced by a board of six tilted specimens, one per area. Hovering or focusing one shows its principle being fixed.
+  - "Show the specs" (CSS only) annotates the hero with its real sizes and contrast ratios.
+  - The lessons become a lab with a rail of six experiments; the responsive frame can now be dragged.
+  - The task phases become a route. The quick answers are drawn to size. Tools and Workspace overlap.
+  - Home stays without client JavaScript beyond the existing budget.
+- **Spacing cheat sheet.** An inspector header, a "Space this form" playground (rulers, snapping, before and after, live verdict), and scales drawn to size.
+- **Pattern comparison.** One fictional invoice panel morphs between modal, drawer and full page. The quick decision maps each condition to its option, and the options sit in one aligned table.
+- **Type.** Bricolage Grotesque now loads its width axis for condensed figures. Still predominantly sans-serif.
+- **Budgets.** Unchanged and met (home JS 204.9 KB of 206 KB).
+- **Made by.** Proposed for the author's review; not merged or deployed.
+
+### 2026-12-14. Playground direction, refinement: area colours, header variants, the deck and more lessons (pending review)
+
+- **Decision.** Build on the approved playground direction rather than restart it. Give each knowledge area one colour and use that colour, not a new composition, to tie pages together.
+- **Area colours.** UI fundamentals coral, Accessibility mint, UX patterns and systems sky, Research and practice pink, Tools and AI violet, Workspace sun (muted, so yellow stays rare), Singapore UX coral. One map (`src/data/areas.ts`) sets the colour from a page's address, so the navigation, headers, task lists and the home deck agree.
+- **Headers.** Two variants of one component. *Panel*, the area's tint with a small composition, only on the front page of a section. *Strip*, a compact header with the area's label and a short colour bar, on pages people work in. Search, Ask, Updates and Library keep a neutral strip.
+- **Home.** The fan is now the Shortcut deck: one card per area, each stating one principle with a small drawing of it, linking to the page that explains it. It is highest in the middle, makes room for the card under the pointer, and becomes a tilted grid on phones. Task phases sit on one surface with coloured keys rather than three tints. Tools sit on one violet band. A new "Explore by area" section lists each area's main pages.
+- **Lessons.** Four new CSS-only lessons (spacing steps, type scale ratios, responsive widths, button states), used as the lead on the Spacing, Typography, Responsive design and Buttons sheets and linked from the home band. Pattern demos sit on a dotted "lab" stage.
+- **Performance.** `PageHeader` moved to its own module so client components that use the shared primitives do not bundle the area map; home JavaScript went from 205.9 KB to 204.9 KB.
+- **Made by.** Pending the author's review of the pull request.
+
+### 2026-12-14. Playground direction, first pass: home page, cheat sheets and tools (approved)
 
 - **Decision.** Start again from the pre-redesign site (`df8681f`), which already had every functional and search improvement, and give it a playful but practical identity. The editorial redesign (draft PR #16) is kept for reference only.
 - **Colour.** Six hues (coral, mint, violet, sky, pink, sun), each with a solid for shapes, a tint for surfaces and a deep shade for text on the tint. Cobalt stays the colour of interaction. Sun (yellow) appears at most once or twice a page. One night surface carries the home lessons.
@@ -16,7 +65,7 @@ One entry per decision, newest first.
 - **Inner pages.** Cheat sheets and tools open with a toned header panel (mint and violet) holding one fact on a tilted card. The reading and tool layouts below it are unchanged. The Accessibility, Forms and Mobile sheets open with a lesson.
 - **Appearance.** Dark follows the system setting through the same token names.
 - **Not yet applied.** Other templates (patterns, research, search, workspace) keep the earlier look until this pass is approved.
-- **Made by.** Pending the author's review of the pull request.
+- **Made by.** The author, on review of PR #17.
 
 ### 2026-12-14. Search Step 7: broad results, and what Save saves on the search page
 

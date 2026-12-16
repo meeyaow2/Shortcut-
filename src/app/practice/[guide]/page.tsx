@@ -11,8 +11,16 @@ import { PageTrail } from "@/components/layout/PageTrail";
 
 // The shape of the whole activity, drawn above its steps. The highlighted step is the one the rest exist to serve.
 const flows: Record<string, { steps: string[]; emphasise: number[]; caption: string }> = {
-  "user-interview": { steps: ["Before", "Interview", "Debrief", "Synthesis", "Finding"], emphasise: [4], caption: "An interview is one step of five. The finding is what it is for; notes that never reach synthesis were not worth taking." },
-  synthesis: { steps: ["Notes", "Clusters", "Themes", "Insights", "Opportunities"], emphasise: [3], caption: "Each step says more with fewer items. An insight is the first point at which someone outside the team can act on it." },
+  "user-interview": {
+    steps: ["Before", "Interview", "Debrief", "Synthesis", "Finding"],
+    emphasise: [4],
+    caption: "An interview is one step of five. The finding is what it is for; notes that never reach synthesis were not worth taking.",
+  },
+  synthesis: {
+    steps: ["Notes", "Clusters", "Themes", "Insights", "Opportunities"],
+    emphasise: [3],
+    caption: "Each step says more with fewer items. An insight is the first point at which someone outside the team can act on it.",
+  },
 };
 
 type Props = { params: Promise<{ guide: string }> };
@@ -70,9 +78,13 @@ async function Guide({ params }: Props) {
 
   return (
     <div className="page">
-      <header className="border-b border-line pb-7 pt-6 md:pt-8">
+      <header className="page-head tone-pink">
         <PageTrail trail={[{ href: "/practice", label: "Research & Practice" }]} current={guide.title} />
-        <h1 className="mt-5 text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">{guide.title}</h1>
+        <p className="head-kicker mono mt-5">
+          <span aria-hidden className="key" />
+          Research and practice / Guide
+        </p>
+        <h1 className="mt-2 text-[2rem] font-bold leading-[1.08] tracking-[-0.03em] md:text-[2.75rem]">{guide.title}</h1>
         <p className="mt-3 max-w-read text-lg text-ink-2">{guide.overview}</p>
         {guide.facts && (
           <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-2">
@@ -87,8 +99,8 @@ async function Guide({ params }: Props) {
         <div className="mt-5 space-y-2">
           <EditorialLabel kind="craft-guidance" />
           <p className="max-w-read text-sm text-ink-2">
-            Written as practical advice. Where a step rests on established research practice, the source is listed
-            under References. Nothing here is a universal rule.
+            Written as practical advice. Where a step rests on established research practice, the source is listed under References. Nothing here is a universal
+            rule.
           </p>
         </div>
         <nav aria-label="Jump to" className="-mx-4 mt-5 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { WorkflowCard } from "@/components/ai/Ai";
 import { EditorialLabel } from "@/components/craft/Craft";
-import { PageHeader } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { ProcessStrip } from "@/components/visual/Diagrams";
 import { aiWorkflows } from "@/data/ai";
 
@@ -10,7 +10,10 @@ export const metadata: Metadata = { title: "AI in Your Workflow" };
 export default function AiWorkflowPage() {
   return (
     <div className="page">
-      <PageHeader trail={[{ href: "/ai", label: "AI & Design" }]}
+      <PageHeader
+        kind="Workflow"
+        area="tools"
+        trail={[{ href: "/ai", label: "AI & Design" }]}
         title="AI in your workflow"
         lede="Stage by stage: where AI is worth using, what to give it, what to check afterwards, and what stays with you."
       >

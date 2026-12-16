@@ -5,7 +5,8 @@ import { EditorialLabel } from "@/components/craft/Craft";
 import { FreshnessStatus } from "@/components/source/Source";
 import { CaseStudyCard, ResponsiveBlock } from "@/components/systems/Systems";
 import { Tag } from "@/components/ui/Tag";
-import { ExternalLink, PageHeader } from "@/components/ui/primitives";
+import { ExternalLink } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { referenceCaseStudies } from "@/data/references";
 import { caseStudies, learnFrom, responsiveGuidance, systems, type SystemProfile } from "@/data/systems";
 
@@ -76,7 +77,10 @@ export default function SystemsPage() {
 
   return (
     <div className="page">
-      <PageHeader trail={[{ href: "/library", label: "Library" }]}
+      <PageHeader
+        area="patterns"
+        variant="panel"
+        trail={[{ href: "/library", label: "Library" }]}
         title="Design System Library"
         lede="Real design systems, and what a designer can learn from each. Every entry says what the organisation actually publishes, and links to it."
       >
@@ -127,8 +131,18 @@ export default function SystemsPage() {
       </section>
 
       <Group id="profiled" title="Profiles" note="Systems Shortcut has read in full and written up." list={profiled} />
-      <Group id="compared" title="In the comparison" note="Compared topic by topic, up to four at a time. Each card says which pages Shortcut has read. Their profiles are not written yet." list={compared} />
-      <Group id="planned" title="Not yet read" note="Named for completeness. Shortcut says nothing about them until it has read their own pages." list={planned} />
+      <Group
+        id="compared"
+        title="In the comparison"
+        note="Compared topic by topic, up to four at a time. Each card says which pages Shortcut has read. Their profiles are not written yet."
+        list={compared}
+      />
+      <Group
+        id="planned"
+        title="Not yet read"
+        note="Named for completeness. Shortcut says nothing about them until it has read their own pages."
+        list={planned}
+      />
       <Group
         id="references"
         title="Product design references"

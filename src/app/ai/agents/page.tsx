@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EditorialLabel } from "@/components/craft/Craft";
-import { PageHeader } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { KeyTakeaway } from "@/components/ui/Scan";
 import { agentChapters, agentsPrinciple } from "@/data/agents";
 
@@ -11,7 +11,13 @@ export const metadata: Metadata = { title: "Designing with Agents" };
 export default function AgentsPage() {
   return (
     <div className="page">
-      <PageHeader trail={[{ href: "/ai", label: "AI & Design" }]} title="Designing with Agents" lede="A practical guide to working with AI across the design process, without giving up judgement.">
+      <PageHeader
+        kind="Guide"
+        area="tools"
+        trail={[{ href: "/ai", label: "AI & Design" }]}
+        title="Designing with Agents"
+        lede="A practical guide to working with AI across the design process, without giving up judgement."
+      >
         <div className="mt-5 space-y-3">
           <EditorialLabel kind="craft-guidance" />
           <p className="max-w-read text-sm text-ink-2">

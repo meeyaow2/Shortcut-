@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ComparisonBlock, ToolCard } from "@/components/ai/Ai";
 import { EditorialLabel } from "@/components/craft/Craft";
-import { PageHeader } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { aiToolJobs, aiTools, toolComparisons, unverifiedTools } from "@/data/ai";
 
 export const metadata: Metadata = { title: "AI Tools for Designers" };
@@ -10,7 +10,10 @@ export default function AiToolsPage() {
   const checkedCount = aiTools.filter((tool) => tool.dateVerified).length;
   return (
     <div className="page">
-      <PageHeader trail={[{ href: "/ai", label: "AI & Design" }]}
+      <PageHeader
+        kind="Directory"
+        area="tools"
+        trail={[{ href: "/ai", label: "AI & Design" }]}
         title="AI tools for designers"
         lede="A short list, organised by the work you are trying to do. No tool is best at everything, so each comparison says when to reach for which."
       >
@@ -83,8 +86,7 @@ export default function AiToolsPage() {
         {unverifiedTools.length > 0 && (
           <p className="mt-10 max-w-read text-sm text-ink-2">
             <span className="font-semibold text-ink">Not listed yet: </span>
-            {unverifiedTools.join(", ")}. Their official pages could not be read for checking, so Shortcut does not
-            describe them from memory.
+            {unverifiedTools.join(", ")}. Their official pages could not be read for checking, so Shortcut does not describe them from memory.
           </p>
         )}
       </section>

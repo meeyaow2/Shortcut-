@@ -3,7 +3,7 @@ import Link from "next/link";
 import { EditorialLabel } from "@/components/craft/Craft";
 import { SourceMeta } from "@/components/source/Source";
 import { Flow } from "@/components/systems/Systems";
-import { PageHeader } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { UpdateCard } from "@/components/updates/UpdateCard";
 import { fixedVsGenerated, generativeDesignQuestions, systemCite, systemToAiFlow, systemUpdates, uiConcepts } from "@/data/systems";
 
@@ -22,12 +22,18 @@ function H2({ id, children }: { id: string; children: React.ReactNode }) {
 export default function GenerativeUiPage() {
   return (
     <div className="page">
-      <PageHeader trail={[{ href: "/ai", label: "AI & Design" }]} title="Generative UI" lede="Designing interfaces that are composed dynamically around user intent.">
+      <PageHeader
+        kind="Guide"
+        area="tools"
+        trail={[{ href: "/ai", label: "AI & Design" }]}
+        title="Generative UI"
+        lede="Designing interfaces that are composed dynamically around user intent."
+      >
         <div className="mt-5 space-y-2">
           <EditorialLabel kind="craft-guidance" />
           <p className="max-w-read text-sm text-ink-2">
-            This is a fast-moving area. The terms below have no agreed definitions; they are working concepts. What
-            vendors say they have built is cited to their own pages.
+            This is a fast-moving area. The terms below have no agreed definitions; they are working concepts. What vendors say they have built is cited to
+            their own pages.
           </p>
         </div>
       </PageHeader>
@@ -50,9 +56,9 @@ export default function GenerativeUiPage() {
         </div>
         <p className="mt-6 max-w-read border-l-2 border-mark pl-3">
           <span className="block text-sm font-semibold text-ink-3">Designer takeaway</span>
-          Interfaces may increasingly be generated around what someone is trying to do, instead of predefined as a
-          fixed set of screens. That makes component systems, interaction rules, content hierarchy and design
-          constraints matter more, because a model needs structured design context to produce something coherent.
+          Interfaces may increasingly be generated around what someone is trying to do, instead of predefined as a fixed set of screens. That makes component
+          systems, interaction rules, content hierarchy and design constraints matter more, because a model needs structured design context to produce something
+          coherent.
         </p>
       </section>
 
@@ -71,8 +77,7 @@ export default function GenerativeUiPage() {
           ))}
         </dl>
         <p className="mt-4 max-w-read text-ink-2">
-          One product can be several of these at once. They are useful for asking which problem you are designing
-          for, not for classifying products.
+          One product can be several of these at once. They are useful for asking which problem you are designing for, not for classifying products.
         </p>
       </section>
 
@@ -86,9 +91,9 @@ export default function GenerativeUiPage() {
         <div className="mt-6 max-w-3xl rounded-md border border-line p-4 sm:p-5">
           <h3 className="text-lg font-semibold">A design system for AI experiences already exists</h3>
           <p className="mt-2 text-ink-2">
-            Atlassian publishes Rovo UI, which it calls the AI voice of its design language. Two of its eight
-            interaction guidelines speak directly to generated interfaces: content and form are dynamic, and make it
-            easy to &ldquo;pop the hood&rdquo; so people can see system state and how an outcome was produced.
+            Atlassian publishes Rovo UI, which it calls the AI voice of its design language. Two of its eight interaction guidelines speak directly to generated
+            interfaces: content and form are dynamic, and make it easy to &ldquo;pop the hood&rdquo; so people can see system state and how an outcome was
+            produced.
           </p>
           <p className="mt-3">
             <Link href="/systems/atlassian" className={accent}>
@@ -107,14 +112,13 @@ export default function GenerativeUiPage() {
           <Flow steps={systemToAiFlow} emphasise={5} />
           <div className="max-w-read space-y-4">
             <p>
-              A model composes from what it has been given. OpenAI describes a library of components that gives each
-              response a familiar foundation. Uber&rsquo;s agent writes accurate specs because it reads real token
-              names and variants. Atlassian found that without structured guidance, agents produced outdated patterns
-              and invented components.
+              A model composes from what it has been given. OpenAI describes a library of components that gives each response a familiar foundation.
+              Uber&rsquo;s agent writes accurate specs because it reads real token names and variants. Atlassian found that without structured guidance, agents
+              produced outdated patterns and invented components.
             </p>
             <p className="text-ink-2">
-              The common thread: the design system is becoming the instructions a model follows, as well as the
-              reference people read. Where the system is vague, the output is generic.
+              The common thread: the design system is becoming the instructions a model follows, as well as the reference people read. Where the system is
+              vague, the output is generic.
             </p>
             <p className="flex flex-wrap gap-x-5 gap-y-1">
               <Link href="/systems#cases" className={accent}>

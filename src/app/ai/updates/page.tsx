@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { UpdateCard } from "@/components/updates/UpdateCard";
 import { toolChangelogs } from "@/data/ai";
 import { ExternalLink } from "@/components/ui/primitives";
@@ -10,7 +10,10 @@ export const metadata: Metadata = { title: "AI Updates" };
 export default function AiUpdatesPage() {
   return (
     <div className="page">
-      <PageHeader trail={[{ href: "/updates", label: "Updates" }]}
+      <PageHeader
+        kind="Feed"
+        area="tools"
+        trail={[{ href: "/updates", label: "Updates" }]}
         title="AI updates for designers"
         lede="New AI capabilities that change design work, taken from each vendor's own release notes. General AI news is left out."
       />

@@ -6,9 +6,19 @@ import { useId, useState } from "react";
 import { useContentContext } from "@/hooks/useLibrary";
 import { contextLabels } from "@/lib/authority";
 import { addSearch, searchesStore } from "@/lib/personal";
-import { displayLayout, emptyResults, hitGroups, shownInGroup, type DisplayGroup, type HitType, type SearchHit, type SearchResults as Results } from "@/lib/search-shared";
+import {
+  displayLayout,
+  emptyResults,
+  hitGroups,
+  shownInGroup,
+  type DisplayGroup,
+  type HitType,
+  type SearchHit,
+  type SearchResults as Results,
+} from "@/lib/search-shared";
 import type { KnownGap } from "@/data/search-gaps";
 import { Highlight } from "./Highlight";
+import { toneFor } from "@/data/areas";
 
 /** Region, source and content type, so a result's standing is clear before it is opened. */
 function HitMeta({ hit, showType }: { hit: SearchHit; showType?: boolean }) {
@@ -18,7 +28,13 @@ function HitMeta({ hit, showType }: { hit: SearchHit; showType?: boolean }) {
   const lacks = hit.missing?.length ? `Missing: ${hit.missing.join(", ")}` : null;
   const parts = [lacks, type, hit.context === "sg" ? contextLabels.sg : null, hit.source, hit.contentType].filter(Boolean);
   if (parts.length === 0) return null;
-  return <span className="mt-0.5 block text-xs text-ink-3">{parts.join(" · ")}</span>;
+  const tone = hit.external ? undefined : toneFor(hit.href);
+  return (
+    <span className="mt-0.5 flex items-center gap-1.5 text-xs text-ink-3">
+      {tone && <span aria-hidden className={`hit-key tone-${tone}`} />}
+      {parts.join(" · ")}
+    </span>
+  );
 }
 
 interface HitProps {
@@ -30,8 +46,7 @@ interface HitProps {
 }
 
 function Hit({ hit, terms, query, onNavigate, showType }: HitProps) {
-  const className =
-    "group flex items-baseline gap-3 rounded-sm px-3 py-1.5 outline-offset-[-2px] hover:bg-wash focus-visible:bg-wash md:py-2";
+  const className = "group flex items-baseline gap-3 rounded-sm px-3 py-1.5 outline-offset-[-2px] hover:bg-wash focus-visible:bg-wash md:py-2";
   const remember = () => {
     // A search that led somewhere is worth offering again.
     if (query) searchesStore.set((list) => addSearch(list, query));
@@ -212,7 +227,8 @@ export function SearchResults({ results, terms, query, onNavigate, bestCount = 0
         </section>
       )}
       {!split
-        ? blocks[0] && blocks[0].groups.length > 0 && (
+        ? blocks[0] &&
+          blocks[0].groups.length > 0 && (
             <div>
               {best.length > 0 && <h2 className="sr-only">More results</h2>}
               <Groups groups={blocks[0].groups} terms={terms} query={query} onNavigate={onNavigate} nested={best.length > 0} broad={broad && !filtering} />
@@ -254,9 +270,7 @@ export function RelatedResults({ hits, noExact, terms, query, onNavigate }: Rela
       <h2 className="px-3 pb-1 font-sans text-sm font-semibold tracking-normal text-ink">
         Related guidance <span className="font-normal">({hits.length})</span>
       </h2>
-      <p className="px-3 pb-2 text-sm text-ink-2">
-        Matches some of your words, not all.
-      </p>
+      <p className="px-3 pb-2 text-sm text-ink-2">Matches some of your words, not all.</p>
       <ul>
         {hits.map((hit) => (
           <li key={`${hit.type}:${hit.id}`}>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { EditorialLabel } from "@/components/craft/Craft";
-import { PageHeader } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { StartingPointsView } from "@/components/viewport/StartingPointsView";
 import { cheatSheets } from "@/data/cheat-sheets";
 import { craftEntries } from "@/data/craft";
@@ -20,7 +20,10 @@ const sheets = Object.fromEntries(
 export default function StartingPointsPage() {
   return (
     <div className="page">
-      <PageHeader trail={[{ href: "/library", label: "Library" }]}
+      <PageHeader
+        kind="Starting points"
+        area="ui"
+        trail={[{ href: "/library", label: "Library" }]}
         title="Safe Starting Points"
         lede="Sensible values to begin from when no standard gives a hard answer. None of these is a rule, and none changes purely because of the device: each row says what it depends on."
       >

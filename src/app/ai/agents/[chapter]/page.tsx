@@ -29,10 +29,19 @@ async function Chapter({ params }: Props) {
 
   return (
     <div className="page">
-      <header className="border-b border-line pb-7 pt-6 md:pt-8">
-        <PageTrail trail={[{ href: "/ai", label: "AI & Design" }, { href: "/ai/agents", label: "Designing with Agents" }]} current={chapter.title} />
-        <p className="mt-5 font-display text-2xl font-semibold tabular-nums text-ink-3">{chapter.number}</p>
-        <h1 className="text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">{chapter.title}</h1>
+      <header className="page-head tone-violet">
+        <PageTrail
+          trail={[
+            { href: "/ai", label: "AI & Design" },
+            { href: "/ai/agents", label: "Designing with Agents" },
+          ]}
+          current={chapter.title}
+        />
+        <p className="head-kicker mono mt-5">
+          <span aria-hidden className="key" />
+          Tools and AI / Chapter {chapter.number}
+        </p>
+        <h1 className="mt-2 text-[2rem] font-bold leading-[1.08] tracking-[-0.03em] md:text-[2.75rem]">{chapter.title}</h1>
         <p className="mt-2 text-xl text-ink-2">{chapter.subtitle}</p>
         <p className="mt-4 max-w-read text-lg">{chapter.summary}</p>
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">

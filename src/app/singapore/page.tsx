@@ -2,7 +2,8 @@ import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuidanceCard } from "@/components/guidance/GuidanceCard";
-import { ExternalLink, PageHeader } from "@/components/ui/primitives";
+import { ExternalLink } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { getCheatSheet } from "@/data/cheat-sheets";
 import { explorerTopics } from "@/data/explorer";
 import { guidance, sgTopics } from "@/data/guidance";
@@ -15,29 +16,35 @@ const verifiedTopics = explorerTopics.filter((t) => t.status === "verified");
 export default function SingaporePage() {
   return (
     <div className="page">
-      <PageHeader trail={[{ href: "/library", label: "Library" }]}
+      <PageHeader
+        area="singapore"
+        variant="panel"
+        trail={[{ href: "/library", label: "Library" }]}
         title="Singapore UX"
         lede="Standards, patterns and guidance for designing digital services in Singapore."
       >
         <div className="mt-6 max-w-read border-l-2 border-ink pl-4 text-ink-2">
           <p className="font-semibold text-ink">Who this applies to</p>
           <p className="mt-1">
-            The controls here come from the Singapore Government&rsquo;s Digital Service Standards. Government agencies
-            and their industry partners are expected to apply them. For other products they are a well-tested
-            reference, not an obligation. Shortcut summarises; the official catalogue is the authority.
+            The controls here come from the Singapore Government&rsquo;s Digital Service Standards. Government agencies and their industry partners are expected
+            to apply them. For other products they are a well-tested reference, not an obligation. Shortcut summarises; the official catalogue is the authority.
           </p>
           <p className="mt-2">
-            <ExternalLink href="https://info.standards.tech.gov.sg/control-catalog/dss/">
-              Open the official Digital Service Standards
-            </ExternalLink>
+            <ExternalLink href="https://info.standards.tech.gov.sg/control-catalog/dss/">Open the official Digital Service Standards</ExternalLink>
           </p>
           <p className="mt-2">
             Addresses, phone numbers, NRIC, Singpass and PDPA are covered in{" "}
-            <Link href="/singapore/conventions" className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">Singapore local conventions</Link>.
+            <Link href="/singapore/conventions" className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
+              Singapore local conventions
+            </Link>
+            .
           </p>
           <p className="mt-2 text-sm">
             <span className="font-semibold text-ink-3">AI prompt </span>
-            <Link href="/ai/prompts#sg-government-flow" className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
+            <Link
+              href="/ai/prompts#sg-government-flow"
+              className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
+            >
               Review a government service flow using the official guidance you supply
             </Link>
           </p>
@@ -65,9 +72,12 @@ export default function SingaporePage() {
           ))}
         </ul>
         <p className="mt-3 max-w-3xl text-sm text-ink-2">
-          Only what the Singapore sources themselves state is shown on this page. The per-viewport ranges elsewhere in Shortcut are industry convention, not
-          a Singapore Government requirement.{" "}
-          <Link href="/cheat-sheets/responsive-design" className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
+          Only what the Singapore sources themselves state is shown on this page. The per-viewport ranges elsewhere in Shortcut are industry convention, not a
+          Singapore Government requirement.{" "}
+          <Link
+            href="/cheat-sheets/responsive-design"
+            className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
+          >
             Responsive &amp; Viewports
           </Link>
         </p>
@@ -105,10 +115,7 @@ export default function SingaporePage() {
                     {topic.title}
                   </h2>
                   {sheet && (
-                    <Link
-                      href={`/cheat-sheets/${sheet.slug}`}
-                      className="inline-flex items-center gap-1 text-sm font-medium text-ink-2 hover:text-accent"
-                    >
+                    <Link href={`/cheat-sheets/${sheet.slug}`} className="inline-flex items-center gap-1 text-sm font-medium text-ink-2 hover:text-accent">
                       Global guidance: {sheet.title} cheat sheet
                       <ArrowRight aria-hidden className="size-4" />
                     </Link>
@@ -124,8 +131,8 @@ export default function SingaporePage() {
                 ) : (
                   <p className="mt-4 max-w-read rounded-md border border-dashed border-line-strong px-5 py-6 text-ink-2">
                     <span className="font-semibold text-ink">No verified guidance yet. </span>
-                    The Digital Service Standards include an Understand Users family that Shortcut has not reviewed.
-                    Nothing is shown here until it has been checked against the official text.
+                    The Digital Service Standards include an Understand Users family that Shortcut has not reviewed. Nothing is shown here until it has been
+                    checked against the official text.
                   </p>
                 )}
 

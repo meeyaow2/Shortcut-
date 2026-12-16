@@ -41,10 +41,16 @@
   --color-pink: #ff6fae;
   --color-pink-tint: #ffe1ee;
   --color-pink-deep: #8c1d4e;
-  --color-sun: #ffc83d;
-  --color-sun-tint: #fff1c9;
-  --color-sun-deep: #6e4700;
+  --color-sun: #ecbb4c;
+  --color-sun-tint: #f9efd6;
+  --color-sun-deep: #664400;
   --color-night: #1d1a3d;
+  /* The canvas layer: the marks a designer leaves on a design. Select is the
+     selection box, redline is measurement, the dot is the canvas grid. */
+  --color-select: #2b44e6;
+  --color-redline: #d6105a;
+  --color-on-redline: #ffffff;
+  --color-dot: rgb(22 20 31 / 0.14);
   /* Text on the bright solids, the same in both appearances. */
   --color-on-bright: #16141f;
 
@@ -115,8 +121,12 @@
       --color-sky-deep: #b8c3ff;
       --color-pink-tint: #3b1a2b;
       --color-pink-deep: #ffb0d2;
-      --color-sun-tint: #3a2f12;
-      --color-sun-deep: #ffd98a;
+      --color-sun-tint: #322914;
+      --color-sun-deep: #f1d08a;
+      --color-select: #9fadff;
+      --color-redline: #ff4f7e;
+      --color-on-redline: #16141f;
+      --color-dot: rgb(241 239 250 / 0.13);
     }
   }
 
@@ -359,12 +369,42 @@ dialog::backdrop {
    --------------------------------------------------------------------------- */
 
 /* A tone names one hue of the palette for a block and everything in it. */
-.tone-coral { --tone: var(--color-coral); --tone-tint: var(--color-coral-tint); --tone-deep: var(--color-coral-deep); --tone-on: var(--color-on-bright); }
-.tone-mint { --tone: var(--color-mint); --tone-tint: var(--color-mint-tint); --tone-deep: var(--color-mint-deep); --tone-on: var(--color-on-bright); }
-.tone-violet { --tone: var(--color-violet); --tone-tint: var(--color-violet-tint); --tone-deep: var(--color-violet-deep); --tone-on: #ffffff; }
-.tone-sky { --tone: var(--color-sky); --tone-tint: var(--color-sky-tint); --tone-deep: var(--color-sky-deep); --tone-on: #ffffff; }
-.tone-pink { --tone: var(--color-pink); --tone-tint: var(--color-pink-tint); --tone-deep: var(--color-pink-deep); --tone-on: var(--color-on-bright); }
-.tone-sun { --tone: var(--color-sun); --tone-tint: var(--color-sun-tint); --tone-deep: var(--color-sun-deep); --tone-on: var(--color-on-bright); }
+.tone-coral {
+  --tone: var(--color-coral);
+  --tone-tint: var(--color-coral-tint);
+  --tone-deep: var(--color-coral-deep);
+  --tone-on: var(--color-on-bright);
+}
+.tone-mint {
+  --tone: var(--color-mint);
+  --tone-tint: var(--color-mint-tint);
+  --tone-deep: var(--color-mint-deep);
+  --tone-on: var(--color-on-bright);
+}
+.tone-violet {
+  --tone: var(--color-violet);
+  --tone-tint: var(--color-violet-tint);
+  --tone-deep: var(--color-violet-deep);
+  --tone-on: #ffffff;
+}
+.tone-sky {
+  --tone: var(--color-sky);
+  --tone-tint: var(--color-sky-tint);
+  --tone-deep: var(--color-sky-deep);
+  --tone-on: #ffffff;
+}
+.tone-pink {
+  --tone: var(--color-pink);
+  --tone-tint: var(--color-pink-tint);
+  --tone-deep: var(--color-pink-deep);
+  --tone-on: var(--color-on-bright);
+}
+.tone-sun {
+  --tone: var(--color-sun);
+  --tone-tint: var(--color-sun-tint);
+  --tone-deep: var(--color-sun-deep);
+  --tone-on: var(--color-on-bright);
+}
 
 .tone-chip {
   display: inline-grid;
@@ -422,7 +462,9 @@ dialog::backdrop {
   color: var(--color-ink);
   rotate: -6deg;
   box-shadow: 0 12px 28px -14px rgb(22 20 31 / 0.45);
-  transition: rotate var(--duration-slow) var(--ease-standard), translate var(--duration-slow) var(--ease-standard);
+  transition:
+    rotate var(--duration-slow) var(--ease-standard),
+    translate var(--duration-slow) var(--ease-standard);
 }
 
 .tone-panel:hover .tone-art::before {
@@ -434,10 +476,10 @@ dialog::backdrop {
   translate: 0 -3px;
 }
 
-/* The home fan: six specimen cards. On phones they sit in a loose grid; from
-   40rem they fan out on an arc that opens a little further when the pointer
-   arrives, and the card under the pointer lifts. Card content sits at the
-   left, the part the next card never covers. */
+/* The home fan, the Shortcut deck. On phones the cards sit in a loose grid,
+   each tilted a little; from 40rem they fan out on an arc over a soft ground
+   shadow. The card under the pointer lifts and its neighbours step aside.
+   Card content sits at the left, the part the next card never covers. */
 .fan {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -450,16 +492,18 @@ dialog::backdrop {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  height: 7rem;
+  height: 8.5rem;
   padding: 0.75rem;
   border-radius: 16px;
   background: var(--tone);
   color: var(--tone-on);
   rotate: calc((var(--i) - 2.5) * 1.6deg);
-  box-shadow: 0 1px 0 rgb(22 20 31 / 0.06), 0 14px 26px -16px rgb(22 20 31 / 0.5);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 14px 26px -16px rgb(22 20 31 / 0.5);
   transition:
     rotate var(--duration-slow) var(--ease-standard),
-    translate var(--duration-normal) var(--ease-standard),
+    translate var(--duration-slow) var(--ease-standard),
     box-shadow var(--duration-normal) var(--ease-standard);
   animation: fan-in 640ms var(--ease-standard) backwards;
   animation-delay: calc(var(--i) * 55ms + 120ms);
@@ -467,42 +511,92 @@ dialog::backdrop {
 
 .fan-tile:hover,
 .fan-tile:focus-visible {
-  z-index: 10;
+  z-index: 10 !important;
   translate: 0 -0.625rem;
-  box-shadow: 0 1px 0 rgb(22 20 31 / 0.06), 0 22px 34px -16px rgb(22 20 31 / 0.55);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 24px 36px -16px rgb(22 20 31 / 0.55);
 }
 
 .fan-tile:focus-visible {
   outline-offset: 3px;
 }
 
+.fan-art {
+  transition: scale var(--duration-slow) var(--ease-standard);
+  transform-origin: left bottom;
+}
+
+.fan-tile:hover .fan-art,
+.fan-tile:focus-visible .fan-art {
+  scale: 1.12;
+}
+
 @media (min-width: 40rem) {
   .fan {
-    --fan-step: 8.5deg;
+    --fan-step: 9.75deg;
     --tile-w: 7.5rem;
-    --tile-h: 10rem;
+    --tile-h: 10.25rem;
     display: block;
     position: relative;
-    height: calc(var(--tile-h) + 4.5rem);
+    height: calc(var(--tile-h) + 4.75rem);
     padding: 0;
+  }
+
+  /* The ground the deck sits on. */
+  .fan::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0.25rem;
+    width: min(30rem, 80%);
+    height: 1.75rem;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(22 20 31 / 0.14), transparent);
   }
 
   .fan-tile {
     position: absolute;
     left: 50%;
-    bottom: 2.75rem;
+    bottom: 2.5rem;
     width: var(--tile-w);
     height: var(--tile-h);
     margin-left: calc(var(--tile-w) / -2);
     padding: 0.875rem;
     border-radius: 20px;
-    transform-origin: 50% 420%;
+    transform-origin: 50% 400%;
     rotate: calc((var(--i) - 2.5) * var(--fan-step));
   }
 
-  .fan:hover,
-  .fan:focus-within {
-    --fan-step: 9deg;
+  .fan-tile:hover,
+  .fan-tile:focus-visible {
+    translate: 0 -1.125rem;
+  }
+
+  /* The deck is highest in the middle, so the right-hand cards are covered
+     on their left: their content mirrors to the right edge. */
+  .fan-tile:nth-child(n + 4) {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .fan-tile:nth-child(n + 4) > :last-child {
+    justify-content: flex-end;
+  }
+
+  .fan-tile:nth-child(n + 4) .fan-art {
+    transform-origin: right bottom;
+  }
+
+  .fan-tile:hover ~ .fan-tile,
+  .fan-tile:focus-visible ~ .fan-tile {
+    translate: 0.625rem 0;
+  }
+
+  .fan-tile:has(~ .fan-tile:hover),
+  .fan-tile:has(~ .fan-tile:focus-visible) {
+    translate: -0.625rem 0;
   }
 }
 
@@ -526,6 +620,10 @@ dialog::backdrop {
   --color-accent: #b1bbff;
   --color-accent-wash: #2f2b68;
   --color-danger: #ffae9a;
+  --color-select: #b1bbff;
+  --color-redline: #ff4f7e;
+  --color-on-redline: #16141f;
+  --color-dot: rgb(244 242 255 / 0.12);
   color-scheme: dark;
   background: var(--color-night);
   color: var(--color-ink);
@@ -583,12 +681,24 @@ dialog::backdrop {
   display: none;
 }
 
-.choice:has(.choice-opts > :nth-child(1) input:checked) { --v: var(--v1); }
-.choice:has(.choice-opts > :nth-child(2) input:checked) { --v: var(--v2); }
-.choice:has(.choice-opts > :nth-child(3) input:checked) { --v: var(--v3); }
-.choice:has(.choice-opts > :nth-child(4) input:checked) { --v: var(--v4); }
-.choice:has(.choice-opts > :nth-child(5) input:checked) { --v: var(--v5); }
-.choice:has(.choice-opts > :nth-child(6) input:checked) { --v: var(--v6); }
+.choice:has(.choice-opts > :nth-child(1) input:checked) {
+  --v: var(--v1);
+}
+.choice:has(.choice-opts > :nth-child(2) input:checked) {
+  --v: var(--v2);
+}
+.choice:has(.choice-opts > :nth-child(3) input:checked) {
+  --v: var(--v3);
+}
+.choice:has(.choice-opts > :nth-child(4) input:checked) {
+  --v: var(--v4);
+}
+.choice:has(.choice-opts > :nth-child(5) input:checked) {
+  --v: var(--v5);
+}
+.choice:has(.choice-opts > :nth-child(6) input:checked) {
+  --v: var(--v6);
+}
 
 .choice:has(.choice-opts > :nth-child(1) input:checked) .choice-views > :nth-child(1),
 .choice:has(.choice-opts > :nth-child(2) input:checked) .choice-views > :nth-child(2),
@@ -601,9 +711,61 @@ dialog::backdrop {
 }
 
 .tap-target {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
   width: var(--v);
   height: var(--v);
-  transition: width var(--duration-slow) var(--ease-standard), height var(--duration-slow) var(--ease-standard);
+  border-radius: 6px;
+  background: var(--tone);
+  color: var(--tone-on);
+  transition:
+    width var(--duration-slow) var(--ease-standard),
+    height var(--duration-slow) var(--ease-standard);
+}
+
+.tap-target svg {
+  width: min(1rem, 70%);
+  height: min(1rem, 70%);
+}
+
+/* The file list the tap targets sit in. */
+.tap-phone {
+  display: grid;
+  gap: 0.375rem;
+  width: min(17rem, 100%);
+  padding: 0.5rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 12px;
+  background: var(--color-paper);
+  box-shadow: 0 14px 24px -20px rgb(22 20 31 / 0.5);
+}
+
+.tap-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.25rem 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+
+.tap-row + .tap-row {
+  border-top: 1px solid var(--color-line);
+  border-radius: 0;
+}
+
+.tap-finger {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2.75rem;
+  height: 3.5rem;
+  translate: -50% -50%;
+  border: 2px dashed var(--color-ink-2);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
 .contrast-sample {
@@ -641,7 +803,9 @@ dialog::backdrop {
 .choice:has(.choice-opts > :nth-child(4) input:checked) [data-part="4"],
 .choice:has(.choice-opts > :nth-child(5) input:checked) [data-part="5"],
 .choice:has(.choice-opts > :nth-child(6) input:checked) [data-part="6"] {
-  box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 4px var(--tone, var(--color-accent));
+  box-shadow:
+    0 0 0 2px var(--color-paper),
+    0 0 0 4px var(--tone, var(--color-accent));
 }
 
 /* The dotted grid behind live drawings. */
@@ -696,8 +860,1959 @@ dialog::backdrop {
     translate: none;
   }
 
-  .fan:hover,
-  .fan:focus-within {
-    --fan-step: 8.5deg;
+  .fan-tile:hover ~ .fan-tile,
+  .fan-tile:has(~ .fan-tile:hover),
+  .fan-tile:focus-visible ~ .fan-tile,
+  .fan-tile:has(~ .fan-tile:focus-visible) {
+    translate: none;
   }
+
+  .fan-tile:hover .fan-art,
+  .fan-tile:focus-visible .fan-art {
+    scale: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Area identity: page headers, colour keys and shared controls.
+   --------------------------------------------------------------------------- */
+
+/* The colour key: a small rounded square in the area's colour. */
+.area-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tone-deep, var(--color-ink-2));
+}
+
+.area-tag::before,
+.area-keys a::before {
+  content: "";
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 3px;
+  background: var(--tone, var(--color-ink-3));
+}
+
+/* A strip header: compact, on paper, closed by a rule that starts in the
+   area's colour. */
+.page-head {
+  position: relative;
+  padding-block: 1.5rem 1.75rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.page-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 4.5rem;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--tone, var(--color-accent));
+}
+
+@media (min-width: 48rem) {
+  .page-head {
+    padding-top: 2rem;
+  }
+}
+
+/* Article sections count themselves, so long pages read as a numbered sequence. */
+main {
+  counter-reset: sec toc;
+}
+
+.sec-h {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.sec-h::before {
+  counter-increment: sec;
+  content: counter(sec, decimal-leading-zero);
+  flex: none;
+  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--color-ink-3);
+}
+
+/* The list beside an article counts the same way. */
+.toc-link {
+  counter-increment: toc;
+}
+
+.toc-link::before {
+  content: counter(toc, decimal-leading-zero) "  ";
+  white-space: pre;
+  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.6875rem;
+  color: var(--color-ink-3);
+}
+
+/* Cards across the site. A page takes its header's area colour, and an
+   interactive card lifts onto a hard shadow of that colour, like a sticker
+   lifted off the page, rather than floating on a blur. */
+.page:has(> header.tone-coral) {
+  --tone: var(--color-coral);
+  --tone-deep: var(--color-coral-deep);
+}
+.page:has(> header.tone-mint) {
+  --tone: var(--color-mint);
+  --tone-deep: var(--color-mint-deep);
+}
+.page:has(> header.tone-violet) {
+  --tone: var(--color-violet);
+  --tone-deep: var(--color-violet-deep);
+}
+.page:has(> header.tone-sky) {
+  --tone: var(--color-sky);
+  --tone-deep: var(--color-sky-deep);
+}
+.page:has(> header.tone-pink) {
+  --tone: var(--color-pink);
+  --tone-deep: var(--color-pink-deep);
+}
+.page:has(> header.tone-sun) {
+  --tone: var(--color-sun);
+  --tone-deep: var(--color-sun-deep);
+}
+
+main :is(a, article)[class~="rounded-md"][class~="border"] {
+  border-radius: 4px;
+}
+
+main :is(a, article)[class~="rounded-md"][class~="hover:border-ink"] {
+  transition:
+    translate var(--duration-normal) var(--ease-standard),
+    box-shadow var(--duration-normal) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+main :is(a, article)[class~="rounded-md"][class~="hover:border-ink"]:is(:hover, :focus-within) {
+  translate: -3px -3px;
+  border-color: var(--color-ink);
+  box-shadow: 4px 4px 0 var(--tone, var(--color-ink));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main :is(a, article)[class~="rounded-md"][class~="hover:border-ink"]:is(:hover, :focus-within) {
+    translate: none;
+  }
+}
+
+/* Single-choice filters as one segmented strip, like the lessons' options,
+   rather than a scatter of separate pills. */
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 7px;
+  background: var(--color-wash);
+}
+
+.seg-opt {
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  color: var(--color-ink-2);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.seg-opt:hover {
+  color: var(--color-ink);
+}
+
+.seg-opt[aria-pressed="true"] {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-weight: 600;
+  box-shadow:
+    0 0 0 1px var(--color-line-strong),
+    0 1px 2px rgb(22 20 31 / 0.08);
+}
+
+@media (min-width: 48rem) {
+  .seg-opt {
+    min-height: 2rem;
+    padding-inline: 0.625rem;
+  }
+}
+
+/* The library's area tabs: each in its area's tint, and in full colour on hover. */
+.lib-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  padding-top: 0.5rem;
+}
+
+.lib-tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 10px 10px 2px 2px;
+  background: var(--tone-tint);
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  transition:
+    background-color var(--duration-normal) var(--ease-standard),
+    color var(--duration-normal) var(--ease-standard),
+    translate var(--duration-normal) var(--ease-standard);
+}
+
+.lib-tab:hover,
+.lib-tab:focus-visible {
+  background: var(--tone);
+  color: var(--tone-on);
+  translate: 0 -2px;
+}
+
+/* Library groups: the area's key, its name and how many pages it holds. */
+.lib-h {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding-block: 1rem 0.5rem;
+  border-bottom: 2px solid var(--tone);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.lib-h .key,
+.hit-key {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 2px;
+  background: var(--tone);
+}
+
+.hit-key {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+/* A method's process, drawn as a route: numbered stops on one line. */
+.process {
+  counter-reset: step;
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--color-ink-2);
+}
+
+.process::before {
+  content: "";
+  position: absolute;
+  left: 0.9375rem;
+  top: 1rem;
+  bottom: 1rem;
+  border-left: 2px dashed color-mix(in oklab, var(--tone) 60%, transparent);
+}
+
+.process > li {
+  counter-increment: step;
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.875rem;
+  padding-block: 0.375rem;
+}
+
+.process > li::before {
+  content: counter(step, decimal-leading-zero);
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  translate: 0 0.5rem;
+  margin-top: -1rem;
+  border-radius: 50%;
+  background: var(--tone);
+  color: var(--tone-on);
+  box-shadow: 0 0 0 4px var(--color-paper);
+  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+/* A workplace situation, written on a sticky note as it would be in a meeting. */
+.sticky-note {
+  position: relative;
+  padding: 1.5rem 1.25rem 1.25rem;
+  border-radius: 2px;
+  background: #fff4a8;
+  color: #16141f;
+  rotate: -0.6deg;
+  box-shadow: 0 16px 26px -20px rgb(22 20 31 / 0.55);
+}
+
+.sticky-note::before {
+  content: "";
+  position: absolute;
+  top: -0.625rem;
+  left: 50%;
+  width: 5rem;
+  height: 1.25rem;
+  translate: -50% 0;
+  rotate: 2deg;
+  background: rgb(255 255 255 / 0.55);
+  border: 1px solid rgb(22 20 31 / 0.08);
+}
+
+.sticky-note h2 {
+  font-size: 0.75rem;
+  color: #4a4757;
+}
+
+.sticky-note p:last-child {
+  color: #4a4757;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-note {
+    rotate: none;
+  }
+}
+
+/* The mono label above a page title: the area's key, the area and the kind of page. */
+.head-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--color-ink-3);
+}
+
+.head-kicker .key {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 2px;
+  background: var(--tone, var(--color-ink-3));
+}
+
+/* A section's front page: the title selected on the canvas, with the area's
+   specimen pinned beside it. The dot grid fades out at the sides, so it reads
+   as a working area rather than a box. */
+.front {
+  position: relative;
+  isolation: isolate;
+  padding-block: 1rem 2.25rem;
+  border-bottom: 1px solid var(--color-line);
+  background: none;
+}
+
+.front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(var(--color-dot) 1px, transparent 1px);
+  background-size: 16px 16px;
+  mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+}
+
+.front .sel-tag {
+  font-size: 0.6875rem;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.specimen.front-spec {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 14rem;
+  height: 12.5rem;
+  --r: 4deg;
+}
+
+@media (min-width: 64rem) {
+  .specimen.front-spec {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: 13rem;
+  }
+}
+
+/* A tool in its window: a mono title bar over the working interface. */
+.tool-window {
+  border: 1px solid var(--color-line-strong);
+  border-radius: 8px;
+  overflow: clip;
+  background: var(--color-paper);
+}
+
+.tool-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.5rem;
+  padding: 0.375rem 0.75rem;
+  border-bottom: 1px solid var(--color-line-strong);
+  background: var(--color-wash);
+  font-size: 0.75rem;
+  color: var(--color-ink-3);
+}
+
+.tool-body {
+  padding: 1rem;
+  background-image: radial-gradient(var(--color-dot) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+@media (min-width: 48rem) {
+  .tool-body {
+    padding: 1.5rem;
+  }
+}
+
+.tool-key {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 4px;
+  background: var(--tone);
+  color: var(--tone-on);
+  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 2px 0 var(--tone-deep);
+  transition:
+    translate var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+a:hover > .tool-key {
+  translate: 0 1px;
+  box-shadow: 0 1px 0 var(--tone-deep);
+}
+
+/* Workspace pages: title and lede on one line, so the work starts high up. */
+.desk-head {
+  padding-block: 1.25rem 1.25rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* Singapore's specimen: numbers typed plainly, then set the local way. */
+.sg-art {
+  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+}
+
+.sg-art > span {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.sg-art .on {
+  opacity: 0;
+  padding: inherit;
+  transition: opacity var(--duration-slow) var(--ease-standard);
+}
+
+.sg-art .off {
+  padding: inherit;
+  color: var(--color-ink-3);
+  transition: opacity var(--duration-slow) var(--ease-standard);
+}
+
+.specimen:is(:hover, :focus-visible) .sg-art .on {
+  opacity: 1;
+}
+
+.specimen:is(:hover, :focus-visible) .sg-art .off {
+  opacity: 0;
+}
+
+/* A panel header without a fact: three tiles of the area, stacked loosely. */
+.tone-art-tiles {
+  position: absolute;
+  right: 2.75rem;
+  top: 2.5rem;
+  width: 7rem;
+  height: 6rem;
+}
+
+.tone-art-tiles span {
+  position: absolute;
+  width: 4.25rem;
+  height: 5.25rem;
+  border-radius: 14px;
+  box-shadow: 0 12px 24px -14px rgb(22 20 31 / 0.45);
+  transition:
+    rotate var(--duration-slow) var(--ease-standard),
+    translate var(--duration-slow) var(--ease-standard);
+}
+
+.tone-art-tiles span:nth-child(1) {
+  left: 0;
+  top: 0.5rem;
+  rotate: -12deg;
+  background: var(--color-paper);
+}
+.tone-art-tiles span:nth-child(2) {
+  left: 1.25rem;
+  top: 0;
+  rotate: -2deg;
+  background: var(--tone-deep);
+  opacity: 0.9;
+}
+.tone-art-tiles span:nth-child(3) {
+  left: 2.5rem;
+  top: 0.75rem;
+  rotate: 10deg;
+  background: var(--color-paper);
+}
+
+.tone-panel:hover .tone-art-tiles span:nth-child(1) {
+  rotate: -18deg;
+  translate: -6px 0;
+}
+.tone-panel:hover .tone-art-tiles span:nth-child(3) {
+  rotate: 16deg;
+  translate: 6px 0;
+}
+
+/* Colour keys on links, by where they lead. Contains-matches keep this
+   independent of the site's base path; later rules win for longer paths. */
+@layer components {
+  .area-keys a {
+    display: flex;
+    gap: 0.625rem;
+    align-items: baseline;
+  }
+}
+
+.area-keys a::before {
+  translate: 0 -0.0625rem;
+}
+.area-keys a[href*="/cheat-sheets"],
+.area-keys a[href*="/starting-points"],
+.area-keys a[href*="/figma"],
+.area-keys a[href*="/singapore"] {
+  --tone: var(--color-coral);
+}
+.area-keys a[href*="/checks"],
+.area-keys a[href*="/cheat-sheets/accessibility"] {
+  --tone: var(--color-mint);
+}
+.area-keys a[href*="/patterns"],
+.area-keys a[href*="/systems"],
+.area-keys a[href*="/explorer"] {
+  --tone: var(--color-sky);
+}
+.area-keys a[href*="/practice"],
+.area-keys a[href*="/enterprise"],
+.area-keys a[href*="/cheat-sheets/ux-research"] {
+  --tone: var(--color-pink);
+}
+.area-keys a[href*="/solo-designer"],
+.area-keys a[href*="/review"],
+.area-keys a[href*="/templates"],
+.area-keys a[href*="/saved"],
+.area-keys a[href*="/resources"] {
+  --tone: var(--color-sun);
+}
+.area-keys a[href*="/tools"],
+.area-keys a[href*="/ai"] {
+  --tone: var(--color-violet);
+}
+
+/* Menus: one surface style for every pop-over list. */
+.nav-pop {
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-paper);
+  padding: 0.5rem;
+  box-shadow: 0 16px 36px -18px rgb(22 20 31 / 0.4);
+}
+
+/* Lesson options: one segmented track, the chosen segment in the lesson's colour. */
+.choice-opts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-wash);
+}
+
+.theme-night .choice-opts {
+  background: rgb(0 0 0 / 0.2);
+}
+
+.choice-opt {
+  border: 0;
+  border-radius: var(--radius-md);
+}
+
+.choice-opt:hover {
+  background: var(--color-paper);
+}
+
+/* Pressing any enabled button gives a little. */
+:is(button, summary):active:not(:disabled) {
+  scale: 0.98;
+}
+
+/* More lessons. --w carries a second value per option, like --v. */
+.choice:has(.choice-opts > :nth-child(1) input:checked) {
+  --w: var(--w1);
+}
+.choice:has(.choice-opts > :nth-child(2) input:checked) {
+  --w: var(--w2);
+}
+.choice:has(.choice-opts > :nth-child(3) input:checked) {
+  --w: var(--w3);
+}
+.choice:has(.choice-opts > :nth-child(4) input:checked) {
+  --w: var(--w4);
+}
+.choice:has(.choice-opts > :nth-child(5) input:checked) {
+  --w: var(--w5);
+}
+
+/* Spacing: the gap between groups is drawn, so the space itself is visible. */
+.space-gap {
+  height: var(--v);
+  background: color-mix(in oklab, var(--tone) 45%, transparent);
+  transition: height var(--duration-slow) var(--ease-standard);
+}
+
+.type-h1 {
+  font-size: var(--v);
+  transition: font-size var(--duration-slow) var(--ease-standard);
+}
+
+.type-h2 {
+  font-size: var(--w);
+  transition: font-size var(--duration-slow) var(--ease-standard);
+}
+
+/* Responsive: the frame changes width and its contents answer to the frame,
+   through a container query, as a real layout answers to the viewport. */
+.rwd-frame {
+  width: var(--v);
+  container-type: inline-size;
+  transition: width var(--duration-slow) var(--ease-standard);
+}
+
+.rwd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.375rem;
+}
+
+.rwd-links {
+  display: none;
+}
+
+@container (min-width: 11rem) {
+  .rwd-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 17rem) {
+  .rwd-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rwd-links {
+    display: flex;
+  }
+  .rwd-menu {
+    display: none;
+  }
+}
+
+/* States: one button drawn in the chosen state. */
+.state-btn {
+  transition:
+    background-color var(--duration-normal) var(--ease-standard),
+    box-shadow var(--duration-normal) var(--ease-standard),
+    scale var(--duration-normal) var(--ease-standard),
+    opacity var(--duration-normal) var(--ease-standard);
+}
+
+.choice:has(.choice-opts > :nth-child(2) input:checked) .state-btn {
+  background: var(--color-accent-strong);
+}
+.choice:has(.choice-opts > :nth-child(3) input:checked) .state-btn {
+  box-shadow:
+    0 0 0 2px var(--color-paper),
+    0 0 0 4px var(--color-accent);
+}
+.choice:has(.choice-opts > :nth-child(4) input:checked) .state-btn {
+  background: var(--color-accent-strong);
+  scale: 0.95;
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.3);
+}
+.choice:has(.choice-opts > :nth-child(5) input:checked) .state-btn {
+  opacity: 0.4;
+}
+
+/* A stage for live examples: the area's tint under a dot grid, so the
+   example reads as something to try rather than a picture. */
+.lab-stage {
+  padding: 0.75rem;
+  border-radius: var(--radius-xl);
+  background-color: var(--tone-tint);
+  background-image: radial-gradient(color-mix(in oklab, var(--tone) 35%, transparent) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+@media (min-width: 48rem) {
+  .lab-stage {
+    padding: 1.25rem;
+  }
+}
+
+/* ==========================================================================
+   The canvas layer: Shortcut's graphic identity.
+   Shortcut is drawn as a design that a senior designer has marked up. The
+   marks are the ones designers use every day, so each one also teaches:
+   - the canvas, a dot grid, is where things are being worked on;
+   - a selection box with handles marks the thing being discussed;
+   - a redline measures a gap or a size, always with its real value;
+   - a cursor tag says who, or what, is acting;
+   - mono annotations carry specs, never prose.
+   ========================================================================== */
+
+@layer components {
+  .mono {
+    font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Bricolage at its narrowest width, for figures and display lines. */
+  .display-x {
+    font-family: var(--font-display);
+    font-variation-settings: "wdth" 75;
+  }
+
+  .canvas {
+    background-color: var(--color-paper);
+    background-image: radial-gradient(circle, var(--color-dot) 1px, transparent 1.5px);
+    background-size: 16px 16px;
+    background-position: 8px 8px;
+  }
+
+  /* A selection box: a 1.5 px outline with four square handles, drawn on one
+     pseudo-element so it never changes the layout of what it marks. */
+  .sel,
+  .sel-hover {
+    position: relative;
+  }
+
+  .sel::before,
+  .sel-hover::before {
+    content: "";
+    position: absolute;
+    inset: var(--sel-inset, -10px);
+    pointer-events: none;
+    --c: var(--color-select);
+    --p: var(--color-paper);
+    background:
+      linear-gradient(var(--p), var(--p)) 1px 1px / 6px 6px no-repeat,
+      linear-gradient(var(--p), var(--p)) calc(100% - 1px) 1px / 6px 6px no-repeat,
+      linear-gradient(var(--p), var(--p)) 1px calc(100% - 1px) / 6px 6px no-repeat,
+      linear-gradient(var(--p), var(--p)) calc(100% - 1px) calc(100% - 1px) / 6px 6px no-repeat,
+      linear-gradient(var(--c), var(--c)) 0 0 / 8px 8px no-repeat,
+      linear-gradient(var(--c), var(--c)) 100% 0 / 8px 8px no-repeat,
+      linear-gradient(var(--c), var(--c)) 0 100% / 8px 8px no-repeat,
+      linear-gradient(var(--c), var(--c)) 100% 100% / 8px 8px no-repeat,
+      linear-gradient(var(--c), var(--c)) 0 3.25px / 100% 1.5px no-repeat,
+      linear-gradient(var(--c), var(--c)) 0 calc(100% - 3.25px) / 100% 1.5px no-repeat,
+      linear-gradient(var(--c), var(--c)) 3.25px 0 / 1.5px 100% no-repeat,
+      linear-gradient(var(--c), var(--c)) calc(100% - 3.25px) 0 / 1.5px 100% no-repeat;
+  }
+
+  .sel-hover::before {
+    opacity: 0;
+    scale: 1.04;
+    transition:
+      opacity var(--duration-fast) var(--ease-standard),
+      scale var(--duration-normal) var(--ease-standard);
+  }
+
+  .sel-hover:hover::before,
+  .sel-hover:focus-within::before,
+  .sel-hover:focus-visible::before {
+    opacity: 1;
+    scale: 1;
+  }
+
+  /* The spec label a selection carries, as a design tool shows it. */
+  .sel-tag {
+    position: absolute;
+    left: -10px;
+    bottom: calc(100% + 10px);
+    z-index: 2;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: var(--color-select);
+    color: var(--color-on-select);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* Redlines. A horizontal one is a line with end ticks and its value in the
+     middle; .rl-v stands it up. The value is always the real measurement. */
+  .rl {
+    --rl: var(--color-redline);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 14px;
+    border-inline: 1px solid var(--rl);
+    pointer-events: none;
+  }
+
+  .rl::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    border-top: 1px solid var(--rl);
+  }
+
+  .rl-v {
+    flex-direction: column;
+    width: 14px;
+    height: auto;
+    border-inline: 0;
+    border-block: 1px solid var(--rl);
+  }
+
+  .rl-v::before {
+    inset: 0 auto 0 50%;
+    border-top: 0;
+    border-left: 1px solid var(--rl);
+  }
+
+  .rl-label {
+    position: relative;
+    padding: 0 4px;
+    border-radius: 3px;
+    background: var(--rl, var(--color-redline));
+    color: var(--color-on-redline);
+    font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.6875rem;
+    line-height: 1.45;
+    white-space: nowrap;
+  }
+
+  /* A multiplayer cursor: an arrow and a name tag in the cursor's colour. */
+  .cursor {
+    display: inline-flex;
+    align-items: flex-start;
+    pointer-events: none;
+    color: var(--cur, var(--color-select));
+  }
+
+  .cursor > span {
+    margin: 14px 0 0 -2px;
+    padding: 2px 8px;
+    border-radius: 3px 10px 10px 10px;
+    background: currentColor;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .cursor > span > span {
+    color: var(--cur-on, var(--color-on-select));
+  }
+}
+
+:root {
+  --color-on-select: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-on-select: #16141f;
+  }
+}
+
+.theme-night {
+  --color-on-select: #16141f;
+}
+
+/* --- Spec mode -----------------------------------------------------------
+   One switch on the home page shows the specs of the page itself: sizes,
+   gaps, contrast and target sizes, measured from the CSS that draws it. It
+   is a checkbox and CSS, so it works before any script loads. */
+.spec {
+  position: absolute;
+  z-index: 3;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 4px;
+  pointer-events: none;
+  transition:
+    opacity var(--duration-normal) var(--ease-standard),
+    translate var(--duration-normal) var(--ease-standard),
+    visibility 0s var(--duration-normal);
+}
+
+:root:has(#spec-mode:checked) .spec {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition-delay: 0s, 0s, 0s;
+}
+
+:root:has(#spec-mode:checked) .spec-box {
+  outline: 1px dashed var(--color-redline);
+  outline-offset: 0;
+}
+
+.spec-switch {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.625rem;
+  cursor: pointer;
+}
+
+.spec-switch .track {
+  position: relative;
+  width: 2.25rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  background: var(--color-line-strong);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.spec-switch .track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  background: var(--color-paper);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  transition: translate var(--duration-normal) var(--ease-standard);
+}
+
+.spec-switch:has(input:checked) .track {
+  background: var(--color-redline);
+}
+
+.spec-switch:has(input:checked) .track::after {
+  translate: 1rem 0;
+}
+
+.spec-switch:has(input:focus-visible) .track {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* --- The board: specimens pinned to the hero canvas ---------------------- */
+.board {
+  display: flex;
+  gap: 1rem;
+  margin-inline: -1rem;
+  padding: 1.75rem 1rem 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.board::-webkit-scrollbar {
+  display: none;
+}
+
+.specimen {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: 11rem;
+  height: 13rem;
+  padding: 0.875rem;
+  border-radius: 6px;
+  background: var(--tone);
+  color: var(--tone-on);
+  scroll-snap-align: center;
+  rotate: var(--r, 0deg);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.35) inset,
+    0 18px 30px -18px rgb(22 20 31 / 0.55);
+  transition:
+    rotate var(--duration-slow) var(--ease-standard),
+    translate var(--duration-slow) var(--ease-standard),
+    box-shadow var(--duration-slow) var(--ease-standard);
+  --sel-inset: -9px;
+}
+
+.specimen:hover,
+.specimen:focus-visible {
+  rotate: 0deg;
+  translate: 0 -4px;
+  z-index: 5;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.35) inset,
+    0 26px 40px -18px rgb(22 20 31 / 0.6);
+}
+
+.specimen:focus-visible {
+  outline: none;
+}
+
+.specimen .sp-name {
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.specimen .sp-area {
+  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.specimen .sp-art {
+  position: relative;
+  margin-top: auto;
+}
+
+@media (min-width: 64rem) {
+  .board {
+    position: relative;
+    display: block;
+    height: 34rem;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .specimen {
+    position: absolute;
+    top: var(--y);
+    left: min(var(--x), calc(100% - var(--w, 11rem)));
+    width: var(--w, 11rem);
+    height: var(--h, 13rem);
+  }
+}
+
+/* Each specimen's drawing moves on hover in a way that explains its principle. */
+/* Research: scattered notes sort themselves into groups. */
+.notes {
+  position: relative;
+  height: 5.5rem;
+}
+
+.notes > span {
+  position: absolute;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 2px;
+  background: var(--n);
+  box-shadow: 0 2px 3px rgb(22 20 31 / 0.25);
+  left: var(--x0);
+  top: var(--y0);
+  rotate: var(--a0);
+  transition:
+    left var(--duration-slow) var(--ease-standard),
+    top var(--duration-slow) var(--ease-standard),
+    rotate var(--duration-slow) var(--ease-standard);
+}
+
+.specimen:is(:hover, :focus-visible) .notes > span {
+  left: var(--x1);
+  top: var(--y1);
+  rotate: 0deg;
+}
+
+/* UI fundamentals: an off-grid stack snaps to steps of 8. */
+.stack8 {
+  display: grid;
+  gap: 0;
+}
+
+.stack8 > i {
+  display: block;
+  height: 0.625rem;
+  border-radius: 2px;
+  background: currentColor;
+  width: var(--wd);
+  margin-top: var(--m0);
+  transition: margin-top var(--duration-slow) var(--ease-standard);
+}
+
+.stack8 > i:first-child {
+  margin-top: 0;
+}
+
+.specimen:is(:hover, :focus-visible) .stack8 > i:not(:first-child) {
+  margin-top: var(--m1);
+}
+
+.stack8 .off,
+.stack8 .on {
+  transition: opacity var(--duration-normal) var(--ease-standard);
+}
+
+.stack8 .on,
+.specimen:is(:hover, :focus-visible) .stack8 .off {
+  opacity: 0;
+}
+
+.specimen:is(:hover, :focus-visible) .stack8 .on {
+  opacity: 1;
+}
+
+/* Patterns: the drawer slides in and the list stays in view. */
+.mini-page {
+  position: relative;
+  height: 5.75rem;
+  overflow: hidden;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+}
+
+.mini-page > .rows {
+  display: grid;
+  gap: 5px;
+  padding: 8px;
+}
+
+.mini-page > .rows > i {
+  display: block;
+  height: 5px;
+  border-radius: 9px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.mini-page > .drawer {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 48%;
+  border-left: 2px solid currentColor;
+  background: var(--color-paper);
+  translate: 105% 0;
+  transition: translate var(--duration-slow) var(--ease-standard);
+}
+
+.specimen:is(:hover, :focus-visible) .mini-page > .drawer {
+  translate: 0 0;
+}
+
+/* Workspace: the next step is ticked. */
+.ticks {
+  display: grid;
+  gap: 6px;
+}
+
+.ticks > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ticks b {
+  width: 13px;
+  height: 13px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  transition: background-color var(--duration-normal) var(--ease-standard);
+}
+
+.ticks b.done {
+  background: currentColor;
+}
+
+.ticks i {
+  display: block;
+  flex: 1;
+  height: 5px;
+  border-radius: 9px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.specimen:is(:hover, :focus-visible) .ticks > span:nth-child(3) b {
+  background: currentColor;
+  transition-delay: 120ms;
+}
+
+/* Tools and type: each step of the scale grows on hover by its ratio. */
+.scale-art {
+  display: flex;
+  align-items: baseline;
+  gap: 0.15em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+}
+
+.scale-art > span {
+  font-size: var(--s0);
+  transition: font-size var(--duration-slow) var(--ease-standard);
+}
+
+.specimen:is(:hover, :focus-visible) .scale-art > span {
+  font-size: var(--s1);
+}
+
+/* Accessibility: the grey text darkens until it passes. */
+.contrast-art {
+  display: grid;
+  place-items: center;
+  height: 5.5rem;
+  border-radius: 4px;
+  background: #fdfcfa;
+}
+
+.contrast-art > .aa {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #b9b6b0;
+  transition: color var(--duration-slow) var(--ease-standard);
+}
+
+.specimen:is(:hover, :focus-visible) .contrast-art > .aa {
+  color: #16141f;
+}
+
+.contrast-art .before,
+.contrast-art .after {
+  transition: opacity var(--duration-normal) var(--ease-standard);
+}
+
+.contrast-art .after,
+.specimen:is(:hover, :focus-visible) .contrast-art .before {
+  opacity: 0;
+}
+
+.specimen:is(:hover, :focus-visible) .contrast-art .after {
+  opacity: 1;
+}
+
+/* --- The lab: six experiments filed behind coloured index tabs ----------
+   Each experiment owns one area colour. The tabs sit on top of a folder; the
+   chosen tab comes forward in full colour and its colour floods the folder
+   from where the tab is, so the eye follows the choice into the lesson. */
+.broken {
+  display: inline-block;
+  color: var(--color-redline);
+}
+
+.broken > [aria-hidden] {
+  display: inline-block;
+  translate: 0 var(--dy, 0);
+  rotate: var(--dr, 0deg);
+  transition:
+    translate var(--duration-slow) var(--ease-standard),
+    rotate var(--duration-slow) var(--ease-standard);
+  transition-delay: calc(var(--i) * 25ms);
+}
+
+.broken > :nth-child(3) {
+  --dy: -0.06em;
+  --dr: -7deg;
+}
+.broken > :nth-child(4) {
+  --dy: 0.05em;
+  --dr: 4deg;
+}
+.broken > :nth-child(6) {
+  --dy: 0.09em;
+  --dr: 9deg;
+}
+.broken > :nth-child(7) {
+  --dy: -0.04em;
+  --dr: -3deg;
+}
+.broken > :nth-child(9) {
+  --dy: 0.07em;
+  --dr: -10deg;
+}
+
+.lab-title:hover .broken > [aria-hidden] {
+  translate: 0 0;
+  rotate: 0deg;
+}
+
+.lab-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.375rem;
+  margin-bottom: 0.5rem;
+}
+
+.lab-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 10px;
+  cursor: pointer;
+  background: var(--tone-tint);
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  line-height: 1.15;
+  transition:
+    background-color var(--duration-normal) var(--ease-standard),
+    color var(--duration-normal) var(--ease-standard),
+    translate var(--duration-normal) var(--ease-standard);
+}
+
+.lab-glyph {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--tone-deep);
+  transition:
+    color var(--duration-normal) var(--ease-standard),
+    rotate var(--duration-slow) var(--ease-standard);
+}
+
+.lab-tab:hover {
+  background: color-mix(in oklab, var(--tone) 35%, var(--tone-tint));
+}
+
+.lab-tab:has(input:checked) {
+  background: var(--tone);
+  color: var(--tone-on);
+}
+
+.lab-tab:has(input:checked) .lab-glyph {
+  color: currentColor;
+  rotate: -8deg;
+}
+
+.lab-tab:has(input:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (min-width: 64rem) {
+  .lab-tabs {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.25rem;
+    margin-bottom: 0;
+    padding-inline: 0.25rem;
+  }
+
+  .lab-tab {
+    flex: 1 1 0;
+    min-height: 3rem;
+    padding: 0.625rem 0.875rem 0.75rem;
+    border-radius: 12px 12px 0 0;
+    font-size: 0.9375rem;
+    translate: 0 0.375rem;
+  }
+
+  .lab-tab-name {
+    white-space: nowrap;
+  }
+
+  .lab-tab:hover {
+    translate: 0 0.125rem;
+  }
+
+  .lab-tab:has(input:checked) {
+    translate: 0 0;
+    min-height: 3.375rem;
+  }
+}
+
+.lab-panel {
+  display: none;
+  --tx: 16.7%;
+  padding: 0 0.5rem 0.5rem;
+  border-radius: 14px;
+  background: var(--tone);
+  color: var(--color-ink);
+}
+
+.lab-panel:nth-child(2),
+.lab-panel:nth-child(5) {
+  --tx: 50%;
+}
+
+.lab-panel:nth-child(3),
+.lab-panel:nth-child(6) {
+  --tx: 83.3%;
+}
+
+@media (min-width: 64rem) {
+  .lab-panel {
+    padding: 0 0.75rem 0.75rem;
+    --tx: calc((var(--k) - 0.5) / 6 * 100%);
+  }
+
+  .lab-panel:nth-child(1) {
+    --k: 1;
+  }
+  .lab-panel:nth-child(2) {
+    --k: 2;
+  }
+  .lab-panel:nth-child(3) {
+    --k: 3;
+  }
+  .lab-panel:nth-child(4) {
+    --k: 4;
+  }
+  .lab-panel:nth-child(5) {
+    --k: 5;
+  }
+  .lab-panel:nth-child(6) {
+    --k: 6;
+  }
+
+  .lab:has(.lab-tabs > :first-child input:checked) .lab-panel {
+    border-top-left-radius: 0;
+  }
+
+  .lab:has(.lab-tabs > :last-child input:checked) .lab-panel {
+    border-top-right-radius: 0;
+  }
+}
+
+.lab:has(.lab-tabs > :nth-child(1) input:checked) .lab-panel:nth-child(1),
+.lab:has(.lab-tabs > :nth-child(2) input:checked) .lab-panel:nth-child(2),
+.lab:has(.lab-tabs > :nth-child(3) input:checked) .lab-panel:nth-child(3),
+.lab:has(.lab-tabs > :nth-child(4) input:checked) .lab-panel:nth-child(4),
+.lab:has(.lab-tabs > :nth-child(5) input:checked) .lab-panel:nth-child(5),
+.lab:has(.lab-tabs > :nth-child(6) input:checked) .lab-panel:nth-child(6) {
+  display: block;
+  animation: lab-flood 560ms var(--ease-standard) both;
+}
+
+/* The tab's colour spreads into the folder from the tab itself. */
+@keyframes lab-flood {
+  from {
+    clip-path: circle(0% at var(--tx) 0);
+  }
+  to {
+    clip-path: circle(150% at var(--tx) 0);
+  }
+}
+
+/* The folder's label: figure number and the area the rule comes from. */
+.lab-fig {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 2.25rem;
+  padding-inline: 0.25rem;
+  color: var(--tone-on);
+  font-size: 0.75rem;
+}
+
+/* The sheet: drawing on the left, question, controls and answer beside it. */
+.lab-panel .choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "opts" "draw" "views" "link";
+  gap: 0.875rem;
+  border-radius: 9px;
+  padding: 1rem;
+}
+
+.lab-panel .choice > div:nth-child(2),
+.lab-panel .choice :is(.choice-stage, .choice-pair) {
+  display: contents;
+}
+
+.lab-panel .choice > div:first-child {
+  grid-area: head;
+}
+
+.lab-panel .tone-chip {
+  display: none;
+}
+
+.lab-panel .choice fieldset {
+  grid-area: opts;
+}
+
+.lab-panel .choice .choice-views {
+  grid-area: views;
+}
+
+.lab-panel .choice > a {
+  grid-area: link;
+  margin-top: 0;
+}
+
+.lab-panel .choice :is(.lab-grid, .contrast-sample) {
+  grid-area: draw;
+  height: 12rem;
+  border-radius: 8px;
+  animation: lab-drop 520ms 140ms var(--ease-standard) both;
+}
+
+.lab-panel .choice .lab-grid {
+  background-color: var(--tone-tint);
+  background-image: radial-gradient(color-mix(in oklab, var(--tone) 45%, transparent) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.lab-panel .choice .contrast-sample > :first-child {
+  font-size: 2.25rem;
+}
+
+.lab-panel .choice > div:first-child,
+.lab-panel .choice fieldset,
+.lab-panel .choice .choice-views,
+.lab-panel .choice > a {
+  animation: lab-rise 420ms 220ms var(--ease-standard) both;
+}
+
+@keyframes lab-drop {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+    rotate: -1.5deg;
+  }
+}
+
+@keyframes lab-rise {
+  from {
+    opacity: 0;
+    translate: 0.5rem 0;
+  }
+}
+
+@media (min-width: 48rem) {
+  .lab-panel .choice {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas: "draw head" "draw opts" "draw views" "draw link";
+    column-gap: 1.75rem;
+    row-gap: 0.875rem;
+    padding: 1.25rem;
+  }
+
+  .lab-panel .choice :is(.lab-grid, .contrast-sample) {
+    height: auto;
+    min-height: 13.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-panel,
+  .lab-panel .choice *,
+  .broken > [aria-hidden] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Responsive: a fourth option frees the frame so it can be dragged. */
+.rwd-frame {
+  min-width: var(--v);
+  max-width: var(--v);
+}
+
+.choice:has(.choice-opts > :nth-child(4) input:checked) .rwd-frame {
+  width: 62%;
+  min-width: 7rem;
+  max-width: 100%;
+  resize: horizontal;
+  transition: none;
+}
+
+/* --- Route map: the three phases on one line ------------------------------ */
+.route {
+  position: relative;
+}
+
+.route-line {
+  display: none;
+}
+
+.route-stop {
+  position: relative;
+  padding-left: 2.25rem;
+}
+
+.route-stop::before {
+  content: "";
+  position: absolute;
+  left: 0.6875rem;
+  top: 0.25rem;
+  bottom: -2.5rem;
+  border-left: 1.5px dashed var(--color-ink-3);
+}
+
+.route-stop:last-child::before {
+  display: none;
+}
+
+.route-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+@media (min-width: 64rem) {
+  .route-line {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: 6rem;
+    overflow: visible;
+  }
+
+  .route-stop {
+    padding-left: 0;
+    padding-top: calc(var(--dy) + 2.75rem);
+  }
+
+  .route-stop::before {
+    display: none;
+  }
+
+  .route-dot {
+    left: 50%;
+    top: calc(var(--dy) - 0.75rem);
+    translate: -50% 0;
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.875rem;
+    box-shadow: 0 0 0 5px var(--color-paper);
+  }
+}
+
+/* --- The swatch book: quick answers as colour chips ----------------------- */
+.swatch {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--color-paper);
+  box-shadow:
+    0 0 0 1px var(--color-line),
+    0 14px 28px -22px rgb(22 20 31 / 0.6);
+  transition:
+    rotate var(--duration-slow) var(--ease-standard),
+    translate var(--duration-slow) var(--ease-standard);
+}
+
+.swatch:hover,
+.swatch:focus-visible {
+  rotate: -2deg;
+  translate: 0 -6px;
+}
+
+.swatch-ink {
+  position: relative;
+  display: grid;
+  height: 9.5rem;
+  place-items: center;
+  background: var(--tone);
+  color: var(--tone-on);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specimen,
+  .specimen:hover,
+  .specimen:focus-visible,
+  .swatch:hover,
+  .swatch:focus-visible {
+    rotate: var(--r, 0deg);
+    translate: none;
+  }
+  .swatch:hover,
+  .swatch:focus-visible {
+    rotate: none;
+  }
+}
+
+/* A sun surface keeps light-appearance text tokens in both appearances, so its
+   text always passes on the yellow. */
+.on-sun {
+  --color-ink: #16141f;
+  --color-ink-2: #2e2b38;
+  --color-ink-3: #4a4757;
+  --color-paper: #fdfcfa;
+  --color-wash: #f4f2ee;
+  --color-line: rgb(22 20 31 / 0.2);
+  --color-line-strong: rgb(22 20 31 / 0.35);
+  --color-accent: #1e32b8;
+  --color-accent-strong: #16141f;
+  --color-select: #1e32b8;
+  color-scheme: light;
+}
+
+/* --- Spacing playground ---------------------------------------------------- */
+.sp-pad {
+  padding: var(--p);
+  transition: padding var(--duration-slow) var(--ease-standard);
+}
+
+.sp-gap {
+  height: var(--g);
+  transition: height var(--duration-slow) var(--ease-standard);
+}
+
+/* A range input drawn as a ruler: a rule line, tick marks and a redline handle. */
+.ruler {
+  appearance: none;
+  height: 1.75rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ruler::-webkit-slider-runnable-track {
+  height: 12px;
+  background:
+    linear-gradient(var(--color-ink), var(--color-ink)) 0 0 / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, var(--color-ink-3) 0 1px, transparent 1px calc(100% / 8)) 0 2px / 100% 7px no-repeat;
+}
+
+.ruler::-moz-range-track {
+  height: 12px;
+  background:
+    linear-gradient(var(--color-ink), var(--color-ink)) 0 0 / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, var(--color-ink-3) 0 1px, transparent 1px calc(100% / 8)) 0 2px / 100% 7px no-repeat;
+}
+
+.ruler::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 20px;
+  margin-top: -9px;
+  border: 2px solid var(--color-paper);
+  border-radius: 3px;
+  background: var(--color-redline);
+  box-shadow: 0 1px 3px rgb(22 20 31 / 0.35);
+}
+
+.ruler::-moz-range-thumb {
+  width: 14px;
+  height: 20px;
+  border: 2px solid var(--color-paper);
+  border-radius: 3px;
+  background: var(--color-redline);
+}
+
+.ruler:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* A scale step at real size: a redline with end ticks, dashed past the low end. */
+.scale-bar {
+  height: 10px;
+  border-left: 1px solid var(--color-redline);
+  background: linear-gradient(var(--color-redline), var(--color-redline)) 0 50% / 100% 2px no-repeat;
+}
+
+.scale-bar-more {
+  border-left: 0;
+  border-right: 1px solid var(--color-redline);
+  background: repeating-linear-gradient(90deg, var(--color-redline) 0 3px, transparent 3px 5px) 0 50% / 100% 2px no-repeat;
+}
+
+/* --- Overlay morph: modal, drawer and page as one scene -------------------- */
+.morph-frame {
+  overflow: hidden;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 8px;
+  background: var(--color-paper);
+  box-shadow: 0 24px 40px -30px rgb(22 20 31 / 0.6);
+}
+
+.morph-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-wash);
+}
+
+.morph-bar i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--color-line-strong);
+}
+
+.morph-url {
+  position: relative;
+  flex: 1;
+  height: 1.5rem;
+  border-radius: 4px;
+  background: var(--color-paper);
+  color: var(--color-ink-2);
+}
+
+.morph-url > span {
+  position: absolute;
+  inset: 0.2rem 0.5rem;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-standard);
+}
+
+.morph-scene {
+  position: relative;
+  height: 17rem;
+  overflow: hidden;
+  font-size: 0.875rem;
+}
+
+.morph-list {
+  display: grid;
+  gap: 0.375rem;
+  padding: 1rem;
+  transition: opacity var(--duration-slow) var(--ease-standard);
+}
+
+.morph-list p:not(:first-child) {
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+}
+
+.morph-list .is-open {
+  border-color: var(--color-select);
+  box-shadow: inset 3px 0 0 var(--color-select);
+}
+
+.morph-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(22 20 31 / 0.5);
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-standard);
+}
+
+.morph-panel {
+  --t: 16%;
+  --r: 18%;
+  --b: 16%;
+  --l: 18%;
+  --rad: 10px;
+  position: absolute;
+  top: var(--t);
+  right: var(--r);
+  bottom: var(--b);
+  left: var(--l);
+  padding: 1rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--rad);
+  background: var(--color-paper);
+  box-shadow: 0 20px 40px -20px rgb(22 20 31 / 0.5);
+  transition:
+    top 520ms var(--ease-standard),
+    right 520ms var(--ease-standard),
+    bottom 520ms var(--ease-standard),
+    left 520ms var(--ease-standard),
+    border-radius 520ms var(--ease-standard);
+}
+
+.morph-back {
+  display: none;
+  margin-bottom: 0.5rem;
+  color: var(--color-accent);
+}
+
+.morph-tag {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+}
+
+.morph-tag > span {
+  display: none;
+}
+
+.morph:has(.choice-opts > :nth-child(1) input:checked) .morph-backdrop {
+  opacity: 1;
+}
+
+.morph:has(.choice-opts > :nth-child(1) input:checked) :is(.morph-url > :nth-child(1), .morph-tag > :nth-child(1)),
+.morph:has(.choice-opts > :nth-child(2) input:checked) :is(.morph-url > :nth-child(2), .morph-tag > :nth-child(2)),
+.morph:has(.choice-opts > :nth-child(3) input:checked) :is(.morph-url > :nth-child(3), .morph-tag > :nth-child(3)) {
+  display: inline;
+  opacity: 1;
+}
+
+.morph:has(.choice-opts > :nth-child(2) input:checked) .morph-panel {
+  --t: 0%;
+  --r: 0%;
+  --b: 0%;
+  --l: 50%;
+  --rad: 0px;
+  border-width: 0 0 0 1px;
+}
+
+.morph:has(.choice-opts > :nth-child(3) input:checked) .morph-panel {
+  --t: 0%;
+  --r: 0%;
+  --b: 0%;
+  --l: 0%;
+  --rad: 0px;
+  border-width: 0;
+  box-shadow: none;
+}
+
+.morph:has(.choice-opts > :nth-child(3) input:checked) .morph-list {
+  opacity: 0;
+}
+
+.morph:has(.choice-opts > :nth-child(3) input:checked) .morph-back {
+  display: block;
 }

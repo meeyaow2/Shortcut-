@@ -4,7 +4,8 @@ import { PromptBlock } from "@/components/ai/Ai";
 import { EditorialLabel } from "@/components/craft/Craft";
 import { SourceBadge } from "@/components/source/Source";
 import { SoloKit } from "@/components/solo/SoloKit";
-import { ExternalLink, PageHeader } from "@/components/ui/primitives";
+import { ExternalLink } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { soloCheckpoints, soloPrompts, soloUpdateIds } from "@/data/solo";
 import { updates } from "@/data/updates";
 import { formatDate } from "@/lib/dates";
@@ -12,14 +13,13 @@ import type { Update } from "@/types";
 
 export const metadata: Metadata = {
   title: "Solo Designer Kit",
-  description: "A project checklist from discovery to post-launch, saved in your browser, plus checkpoints, review prompts and recent AI changes for designers working alone.",
+  description:
+    "A project checklist from discovery to post-launch, saved in your browser, plus checkpoints, review prompts and recent AI changes for designers working alone.",
 };
 
 const linkClass = "font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent";
 
-const changes = soloUpdateIds
-  .map((id) => updates.find((update) => update.id === id))
-  .filter((update): update is Update => update !== undefined);
+const changes = soloUpdateIds.map((id) => updates.find((update) => update.id === id)).filter((update): update is Update => update !== undefined);
 
 const contents = [
   { href: "#project", label: "Your project" },
@@ -32,6 +32,9 @@ export default function SoloDesignerPage() {
   return (
     <div className="page">
       <PageHeader
+        variant="desk"
+        kind="Workspace"
+        area="workspace"
         title="Solo Designer Kit"
         lede="For when you are the researcher, interaction designer, design-system owner and reviewer at once. Track a project stage by stage, see what to do next, and catch what you might have overlooked."
         trail={[{ href: "/tasks/start-a-project", label: "Start a project" }]}
@@ -42,7 +45,10 @@ export default function SoloDesignerPage() {
             <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
               {contents.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="inline-flex min-h-11 items-center text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink md:min-h-0">
+                  <a
+                    href={item.href}
+                    className="inline-flex min-h-11 items-center text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink md:min-h-0"
+                  >
                     {item.label}
                   </a>
                 </li>
@@ -64,7 +70,8 @@ export default function SoloDesignerPage() {
           If you only do six things
         </h2>
         <p className="mt-3 max-w-read text-ink-2">
-          No time for the full checklist? Without a team, nobody stops you at the points where a review would normally happen. Run these six yourself. Each one ends with something you can show.
+          No time for the full checklist? Without a team, nobody stops you at the points where a review would normally happen. Run these six yourself. Each one
+          ends with something you can show.
         </p>
         <ol className="mt-2 divide-y divide-line">
           {soloCheckpoints.map((checkpoint, index) => (
@@ -87,7 +94,10 @@ export default function SoloDesignerPage() {
                     {checkpoint.link.label}
                   </Link>
                   {checkpoint.promptId && (
-                    <a href={`#${checkpoint.promptId}`} className="inline-flex min-h-11 items-center text-ink-2 underline underline-offset-4 hover:text-ink md:min-h-0">
+                    <a
+                      href={`#${checkpoint.promptId}`}
+                      className="inline-flex min-h-11 items-center text-ink-2 underline underline-offset-4 hover:text-ink md:min-h-0"
+                    >
                       Prompt: {soloPrompts.find((p) => p.id === checkpoint.promptId)?.label}
                     </a>
                   )}
@@ -103,7 +113,8 @@ export default function SoloDesignerPage() {
           Review prompts
         </h2>
         <p className="mt-3 max-w-read text-ink-2">
-          Fill in the brackets with your real requirements and approved components. Never paste confidential client material into a service your organisation has not approved.
+          Fill in the brackets with your real requirements and approved components. Never paste confidential client material into a service your organisation
+          has not approved.
         </p>
         <div className="mt-6 space-y-8">
           {soloPrompts.map((prompt) => (

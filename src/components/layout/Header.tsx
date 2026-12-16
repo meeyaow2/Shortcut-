@@ -58,10 +58,7 @@ export function Header() {
         </a>
         <div className="page flex h-14 items-center gap-4 nav:gap-6">
           <Link href="/" className="flex min-h-11 items-center gap-2 font-display text-lg font-semibold tracking-tight">
-            <span
-              aria-hidden
-              className="inline-flex size-7 items-center justify-center rounded-sm border border-b-[3px] border-ink bg-mark text-sm"
-            >
+            <span aria-hidden className="inline-flex size-7 items-center justify-center rounded-sm border border-b-[3px] border-ink bg-mark text-sm">
               S
             </span>
             Shortcut
@@ -144,9 +141,7 @@ export function Header() {
 }
 
 function linkClass(current: boolean): string {
-  const state = current
-    ? "font-semibold text-ink after:absolute after:inset-x-2.5 after:bottom-0 after:h-0.5 after:bg-ink"
-    : "text-ink-2 hover:text-ink";
+  const state = current ? "font-semibold text-ink after:absolute after:inset-x-2.5 after:bottom-0 after:h-0.5 after:bg-ink" : "text-ink-2 hover:text-ink";
   return `relative flex h-14 items-center gap-1.5 whitespace-nowrap px-2.5 text-[0.9375rem] transition-colors ${state}`;
 }
 
@@ -192,7 +187,7 @@ function NavMenu({ item, active, current }: { item: NavSection; active: string |
       </button>
       {open && (
         <div
-          className={`pop-in absolute left-0 top-full z-30 -mt-1 max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-lg border border-line-strong bg-paper p-2 shadow-[0_8px_24px_-12px_rgb(20_23_31/0.3)] ${
+          className={`pop-in nav-pop area-keys absolute left-0 top-full z-30 -mt-1 max-h-[calc(100dvh-5rem)] overflow-y-auto ${
             wide ? "w-[46rem] columns-3 gap-2" : "w-80"
           }`}
         >
@@ -206,10 +201,12 @@ function NavMenu({ item, active, current }: { item: NavSection; active: string |
                       href={link.href}
                       onClick={() => setOpen(false)}
                       aria-current={active === link.href ? "page" : undefined}
-                      className="flex min-h-9 flex-col justify-center rounded-sm px-2.5 py-1 text-[0.9375rem] text-ink-2 hover:bg-wash hover:text-ink aria-[current]:font-semibold aria-[current]:text-ink"
+                      className="min-h-9 rounded-md px-2.5 py-1.5 text-[0.9375rem] text-ink-2 hover:bg-wash hover:text-ink aria-[current]:font-semibold aria-[current]:text-ink"
                     >
-                      {link.label}
-                      {link.hint && <span className="text-sm font-normal text-ink-3">{link.hint}</span>}
+                      <span>
+                        {link.label}
+                        {link.hint && <span className="block text-sm font-normal text-ink-3">{link.hint}</span>}
+                      </span>
                     </Link>
                   </li>
                 ))}
@@ -254,7 +251,7 @@ function MobileMenu({ ref, active, section }: MobileMenuProps) {
           <span className="sr-only">Close menu</span>
         </button>
       </div>
-      <nav aria-label="Main" className="p-2">
+      <nav aria-label="Main" className="area-keys p-2">
         <ul className="space-y-0.5">
           {nav.map((item) =>
             item.groups ? (
@@ -271,7 +268,12 @@ function MobileMenu({ ref, active, section }: MobileMenuProps) {
                         <ul className="space-y-0.5">
                           {group.links.map((link) => (
                             <li key={link.href}>
-                              <Link href={link.href} onClick={close} aria-current={active === link.href ? "page" : undefined} className={linkClassFor(link.href, true)}>
+                              <Link
+                                href={link.href}
+                                onClick={close}
+                                aria-current={active === link.href ? "page" : undefined}
+                                className={linkClassFor(link.href, true)}
+                              >
                                 {link.label}
                               </Link>
                             </li>

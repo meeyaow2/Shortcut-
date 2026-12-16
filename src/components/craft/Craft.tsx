@@ -76,18 +76,43 @@ function BulletList({ title, items }: { title: string; items: string[] }) {
   );
 }
 
+/** "12–16" gives 12 and 16; "48–64+" gives 48 and 64; words give nothing. */
+function range(value: string): [number, number] | null {
+  const m = value.match(/^(\d+)(?:\s*[–-]\s*(\d+))?\+?$/);
+  return m ? [Number(m[1]), Number(m[2] ?? m[1])] : null;
+}
+
+/**
+ * A scale of values. When every step is a length of 96 px or less, each one is
+ * also drawn at its real size in CSS pixels: a solid redline to the low end of
+ * the range and a dashed extension to the high end.
+ */
 export function ScaleTable({ steps }: { steps: ScaleStep[] }) {
+  const ranges = steps.map((step) => range(step.value));
+  const drawn = ranges.every((r) => r && r[1] <= 96);
   return (
     <dl className="divide-y divide-line rounded-md border border-line">
-      {steps.map((step) => (
-        <div key={step.value + step.label} className="grid gap-x-4 gap-y-0.5 px-4 py-2.5 sm:grid-cols-[7rem_1fr]">
-          <dt className="font-display text-lg font-semibold tabular-nums tracking-tight">{step.value}</dt>
-          <dd>
-            <span className="font-medium">{step.label}. </span>
-            <span className="text-ink-2">{step.use}</span>
-          </dd>
-        </div>
-      ))}
+      {steps.map((step, i) => {
+        const r = ranges[i];
+        return (
+          <div
+            key={step.value + step.label}
+            className={`grid gap-x-4 gap-y-1 px-4 py-2.5 ${drawn ? "sm:grid-cols-[7rem_6.5rem_1fr]" : "sm:grid-cols-[7rem_1fr]"}`}
+          >
+            <dt className="font-display text-lg font-semibold tabular-nums tracking-tight">{step.value}</dt>
+            {drawn && r && (
+              <span aria-hidden className="flex h-7 items-center">
+                <span className="scale-bar" style={{ width: r[0] }} />
+                {r[1] > r[0] && <span className="scale-bar scale-bar-more" style={{ width: r[1] - r[0] }} />}
+              </span>
+            )}
+            <dd>
+              <span className="font-medium">{step.label}. </span>
+              <span className="text-ink-2">{step.use}</span>
+            </dd>
+          </div>
+        );
+      })}
     </dl>
   );
 }
@@ -132,7 +157,9 @@ export function CraftBlock({ entry }: { entry: CraftEntry }) {
   // A short value sits in the margin as a figure; a sentence-length one reads better in the text column.
   const figure = reference && reference.value.length <= 22;
   const referenceLabel = key ? viewportKeyLabels[key] + " reference" : "";
-  const borrowed = reference?.from ? "Same as " + viewportKeyLabels[reference.from].toLowerCase() + (key?.startsWith("foldable") ? ", Shortcut’s reading" : "") : undefined;
+  const borrowed = reference?.from
+    ? "Same as " + viewportKeyLabels[reference.from].toLowerCase() + (key?.startsWith("foldable") ? ", Shortcut’s reading" : "")
+    : undefined;
   return (
     <article id={entry.id} className="anchor-target border-t border-line py-6 first:border-t-0 first:pt-2">
       <div className="grid gap-x-8 gap-y-3 md:grid-cols-[9rem_1fr]">

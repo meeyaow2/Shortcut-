@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { EditorialLabel } from "@/components/craft/Craft";
 import { TemplateLibrary } from "@/components/templates/TemplateLibrary";
-import { PageHeader } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { templates } from "@/data/templates";
 
 export const metadata: Metadata = {
@@ -13,6 +13,9 @@ export default function TemplatesPage() {
   return (
     <div className="page">
       <PageHeader
+        variant="desk"
+        kind="Workspace"
+        area="workspace"
         trail={[]}
         title="Templates"
         lede={`${templates.length} plain templates for the documents a designer writes most: briefs, research plans, decision records, reviews and handoffs. Edit one here, then copy it or download it as Markdown.`}

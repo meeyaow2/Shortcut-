@@ -16,10 +16,19 @@ const groupId = (group: string) => `group-${group.replace(" ", "-")}`;
 export default function MaterialComponentsPage() {
   return (
     <div className="page">
-      <header className="border-b border-line pb-7 pt-6 md:pt-8">
-        <PageTrail trail={[{ href: "/systems", label: "Design System Library" }, { href: "/systems/material", label: "Material" }]} current={"Material components"} />
-        <p className="mt-5 text-ink-3">Google</p>
-        <h1 className="text-3xl font-semibold md:text-[2.75rem] md:leading-[1.1]">Material components</h1>
+      <header className="page-head tone-sky">
+        <PageTrail
+          trail={[
+            { href: "/systems", label: "Design System Library" },
+            { href: "/systems/material", label: "Material" },
+          ]}
+          current={"Material components"}
+        />
+        <p className="head-kicker mono mt-5">
+          <span aria-hidden className="key" />
+          Design system / Google
+        </p>
+        <h1 className="mt-2 text-[2rem] font-bold leading-[1.08] tracking-[-0.03em] md:text-[2.75rem]">Material components</h1>
         <p className="mt-3 max-w-read text-lg text-ink-2">
           All {materialComponents.length} components on Material&rsquo;s own list: what each is for, its variants, and where it has been replaced.
         </p>
@@ -48,7 +57,10 @@ export default function MaterialComponentsPage() {
           <ul className="flex flex-wrap gap-2">
             {materialGroups.map((group) => (
               <li key={group}>
-                <a href={`#${groupId(group)}`} className="inline-flex min-h-11 items-center rounded-sm border border-line-strong px-3 font-medium hover:border-ink md:min-h-9">
+                <a
+                  href={`#${groupId(group)}`}
+                  className="inline-flex min-h-11 items-center rounded-sm border border-line-strong px-3 font-medium hover:border-ink md:min-h-9"
+                >
                   {group}
                 </a>
               </li>
@@ -73,10 +85,16 @@ export default function MaterialComponentsPage() {
                   <article key={component.id} id={component.id} className="anchor-target flex flex-col rounded-md border border-line p-4 sm:p-5">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <h3 className="text-xl font-semibold">{component.name}</h3>
-                      {component.status && <Tag tone={component.status.startsWith("New") ? "ok" : "warn"}>{component.status.startsWith("New") ? "New in Expressive" : "No longer recommended"}</Tag>}
+                      {component.status && (
+                        <Tag tone={component.status.startsWith("New") ? "ok" : "warn"}>
+                          {component.status.startsWith("New") ? "New in Expressive" : "No longer recommended"}
+                        </Tag>
+                      )}
                     </div>
                     <p className="mt-1 text-lg">{component.summary}</p>
-                    {component.status && <p className={`mt-2 text-[0.9375rem] ${component.status.startsWith("New") ? "text-ink-2" : "text-warn"}`}>{component.status}</p>}
+                    {component.status && (
+                      <p className={`mt-2 text-[0.9375rem] ${component.status.startsWith("New") ? "text-ink-2" : "text-warn"}`}>{component.status}</p>
+                    )}
                     {component.variants && (
                       <p className="mt-3 text-ink-2">
                         <span className="font-semibold text-ink">Variants. </span>

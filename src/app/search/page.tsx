@@ -6,7 +6,8 @@ import { Suspense } from "react";
 import { GapNotice, RelatedResults, SearchResults, unknownWordsMessage } from "@/components/search/SearchResults";
 import { knownGap } from "@/data/search-gaps";
 import { ButtonLink } from "@/components/ui/Button";
-import { EmptyState, PageHeader } from "@/components/ui/primitives";
+import { EmptyState } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { NothingFound } from "@/components/visual/Diagrams";
 import { ContextNotice } from "@/components/layout/ContextSwitch";
 import { useContentContext } from "@/hooks/useLibrary";
@@ -31,6 +32,8 @@ function Results() {
   return (
     <>
       <PageHeader
+        variant="desk"
+        kind="Workspace"
         title={query ? `Results for “${query}”` : "Search"}
         // Saves this search, query included, so it can be run again from Saved. Nothing to save without a query.
         save={query.length > 0}
@@ -55,13 +58,19 @@ function Results() {
         {gap && <GapNotice gap={gap} />}
         {corrected.length > 0 && total > 0 && (
           <p className="mx-3 mb-4 text-ink-2">
-            Nothing matched {corrected.map((c) => `“${c.from}”`).join(", ")} exactly, so these are matches for{" "}
-            {corrected.map((c) => `“${c.to}”`).join(", ")}.
+            Nothing matched {corrected.map((c) => `“${c.from}”`).join(", ")} exactly, so these are matches for {corrected.map((c) => `“${c.to}”`).join(", ")}.
           </p>
         )}
         {total > 0 ? (
           <>
-            <SearchResults key={`${query}|${context}`} results={results} terms={highlight} query={query} bestCount={bestMatchCount(total, "page")} broad={broad} />
+            <SearchResults
+              key={`${query}|${context}`}
+              results={results}
+              terms={highlight}
+              query={query}
+              bestCount={bestMatchCount(total, "page")}
+              broad={broad}
+            />
             <RelatedResults hits={related} noExact={false} terms={highlight} query={query} />
           </>
         ) : related.length > 0 ? (
@@ -86,10 +95,7 @@ function Results() {
                 action={<ButtonLink href={`/ask?q=${encodeURIComponent(query)}`}>Ask UX instead</ButtonLink>}
               >
                 {unknownMessage && <p className="mb-2">{unknownMessage}</p>}
-                <p>
-                  Search looks for every word you type. Try fewer words, a pattern name such as “table”, or a source
-                  such as “WCAG”.
-                </p>
+                <p>Search looks for every word you type. Try fewer words, a pattern name such as “table”, or a source such as “WCAG”.</p>
               </EmptyState>
             </div>
           )
@@ -127,7 +133,10 @@ function RefineSearch({ query }: { query: string }) {
           className="min-h-11 min-w-0 flex-1 rounded-sm border border-line-strong bg-paper px-3 text-ink md:min-h-10"
           enterKeyHint="search"
         />
-        <button type="submit" className="min-h-11 shrink-0 rounded-sm border border-ink bg-ink px-4 text-sm font-medium text-paper hover:bg-accent-strong md:min-h-10">
+        <button
+          type="submit"
+          className="min-h-11 shrink-0 rounded-sm border border-ink bg-ink px-4 text-sm font-medium text-paper hover:bg-accent-strong md:min-h-10"
+        >
           Search
         </button>
       </div>

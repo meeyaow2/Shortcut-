@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Tag } from "@/components/ui/Tag";
-import { ExternalLink, PageHeader } from "@/components/ui/primitives";
+import { ExternalLink } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { openCategories, openResources } from "@/data/practice";
 
 export const metadata: Metadata = { title: "Open Design Library" };
@@ -10,15 +11,18 @@ const slug = (category: string) => category.toLowerCase().replace(/[^a-z0-9]+/g,
 export default function LibraryPage() {
   return (
     <div className="page">
-      <PageHeader trail={[{ href: "/practice", label: "Research & Practice" }]}
+      <PageHeader
+        kind="Index"
+        area="research"
+        trail={[{ href: "/practice", label: "Research & Practice" }]}
         title="Open Design Library"
         lede="Free and open resources worth knowing: official, well maintained and trustworthy. A short list on purpose."
       >
         <div className="mt-5 max-w-read space-y-1.5 text-sm text-ink-2">
           <p>
             <span className="font-semibold text-ink">Licences </span>
-            are what each project&rsquo;s own repository reported when the entry was written. Where a licence was not checked,
-            the entry says so. &ldquo;Free to read&rdquo; does not mean open source.
+            are what each project&rsquo;s own repository reported when the entry was written. Where a licence was not checked, the entry says so. &ldquo;Free to
+            read&rdquo; does not mean open source.
           </p>
         </div>
       </PageHeader>

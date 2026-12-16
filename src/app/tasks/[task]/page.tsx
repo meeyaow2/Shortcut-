@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ResourceList } from "@/components/library/ResourceList";
-import { PageHeader } from "@/components/ui/primitives";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { catalog, getCatalogItem } from "@/data/catalog";
 import { getTaskHub, taskHubs } from "@/data/tasks";
 
@@ -26,7 +26,7 @@ export default async function TaskPage({ params }: Props) {
 
   return (
     <div className="page">
-      <PageHeader title={hub.title} lede={hub.question} trail={[{ href: "/#tasks", label: "What do you need help with?" }]}>
+      <PageHeader kind="Task" title={hub.title} lede={hub.question} trail={[{ href: "/#tasks", label: "What do you need help with?" }]}>
         <p className="mt-2 max-w-read text-ink-2">{hub.summary}</p>
       </PageHeader>
 
@@ -44,7 +44,10 @@ export default async function TaskPage({ params }: Props) {
                   <li key={step.href} className="grid grid-cols-[2.25rem_1fr] gap-x-2 border-b border-line py-4">
                     <span className="font-mono text-sm text-ink-3">{String(i + 1).padStart(2, "0")}</span>
                     <div>
-                      <Link href={step.href} className="font-display text-lg font-semibold tracking-tight underline decoration-line-strong underline-offset-4 hover:text-accent hover:decoration-accent">
+                      <Link
+                        href={step.href}
+                        className="font-display text-lg font-semibold tracking-tight underline decoration-line-strong underline-offset-4 hover:text-accent hover:decoration-accent"
+                      >
                         {item?.title ?? step.href}
                       </Link>
                       <p className="mt-0.5 text-ink-2">{step.why}</p>
@@ -74,7 +77,10 @@ export default async function TaskPage({ params }: Props) {
           <ul className="mt-2 space-y-1">
             {others.map((h) => (
               <li key={h.id}>
-                <Link href={`/tasks/${h.slug}`} className="inline-flex min-h-10 items-center text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink">
+                <Link
+                  href={`/tasks/${h.slug}`}
+                  className="inline-flex min-h-10 items-center text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink"
+                >
                   {h.title}
                 </Link>
               </li>
