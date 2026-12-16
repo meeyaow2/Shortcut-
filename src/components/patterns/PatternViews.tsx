@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Bullets } from "@/components/ui/Article";
-import type { PatternComparison, PatternOption } from "@/data/patterns/types";
+import type { A11yPoint, PatternComparison, PatternOption } from "@/data/patterns/types";
 
 /*
  * Visual layouts for a pattern comparison, rendered on the server. Each one
@@ -15,41 +15,107 @@ function optionFor(choose: string, options: PatternOption[]): number {
   return options.findIndex((o) => choose.toLowerCase().startsWith(first(o.name)) || o.name.toLowerCase().startsWith(first(choose)));
 }
 
-/** True when every row of the quick decision points at one of the options, so it can be drawn as a map. */
-export function canMap(p: PatternComparison): boolean {
-  return p.decide.every((d) => optionFor(d.choose, p.options) >= 0);
+/**
+ * The quick decision as a picker. Each situation names the option it leads
+ * to, and picking one changes the stage beside it: for overlays, the invoice
+ * scene itself opens the recommended way. Options can also be picked
+ * directly. One radio group and CSS; data-o ties every radio to its option.
+ */
+export function SituationPicker({ p }: { p: PatternComparison }) {
+  const scene = p.demo === "overlay";
+  const name = `pick-${p.id}`;
+  // Rows whose answer is not a single option (none, or a mix) get their own keys, n1, n2…
+  let none = 0;
+  const rows = p.decide.map((d) => {
+    const i = optionFor(d.choose, p.options);
+    return { d, i, key: i >= 0 ? String(i + 1) : `n${++none}` };
+  });
+  return (
+    <div className={`picker choice tone-sky${scene ? " morph" : ""}`}>
+      <div className="min-w-0">
+        <fieldset>
+          <legend className="picker-legend">Pick the situation</legend>
+          <div className="grid gap-2">
+            {rows.map(({ d, i, key }, k) => {
+              const o = p.options[i];
+              return (
+                <label key={d.when} className="sit" data-o={key}>
+                  <input type="radio" name={name} defaultChecked={k === 0} className="sr-only" />
+                  <span>
+                    {d.when}
+                    {(!o || d.choose.length > o.name.length + 4) && <span className="mt-1 block text-sm text-ink-2">Lean towards: {d.choose}</span>}
+                  </span>
+                  <span className="sit-ans">
+                    <span aria-hidden className="sit-letter">
+                      {o ? letters[i] : "→"}
+                    </span>
+                    {o && (
+                      <span className="sit-name">
+                        <span className="sr-only">Lean towards </span>
+                        {o.name}
+                      </span>
+                    )}
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
+        <fieldset className="mt-5">
+          <legend className="picker-legend">{scene ? "Or open the invoice in a" : "Or go straight to"}</legend>
+          <div className="choice-opts">
+            {p.options.map((o, i) => (
+              <label key={o.name} className="choice-opt" data-o={i + 1}>
+                <input type="radio" name={name} className="sr-only" />
+                <span className="opt-key">{letters[i]}</span> {o.name}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+      <div className="picker-stage min-w-0">
+        {scene ? <OverlayScene /> : <OptionStack p={p} />}
+        <div className="choice-views mt-5" aria-live="polite">
+          {p.options.map((o, i) => (
+            <div key={o.name}>
+              <p className="flex items-baseline gap-2.5 text-xl font-bold">
+                <span aria-hidden className="pick-letter display-x text-[2rem] font-extrabold leading-none">
+                  {letters[i]}
+                </span>
+                {o.name}
+              </p>
+              <p className="mt-1.5 text-ink-2">{o.definition}</p>
+              <p className="mt-2 text-sm">
+                <span className="font-semibold">Use when: </span>
+                <span className="text-ink-2">{o.useWhen[0]}.</span>
+              </p>
+            </div>
+          ))}
+          {rows
+            .filter((r) => r.i < 0)
+            .map((r) => (
+              <div key={r.key} data-v={r.key}>
+                <p className="mono text-ink-3">Not one option on its own</p>
+                <p className="mt-1.5 text-xl font-bold">{r.d.choose}</p>
+              </div>
+            ))}
+        </div>
+      </div>
+    </div>
+  );
 }
 
-/** The quick decision as a map: each situation is filed under the option it leads to. */
-export function DecisionMap({ p }: { p: PatternComparison }) {
+/** The options as a row of tiles; the one the picked situation leads to lifts. */
+function OptionStack({ p }: { p: PatternComparison }) {
   return (
-    <ol className="grid gap-4 md:grid-cols-[repeat(auto-fit,minmax(13rem,1fr))]">
-      {p.options.map((o, i) => {
-        const rows = p.decide.filter((d) => optionFor(d.choose, p.options) === i);
-        return (
-          <li key={o.name} className="flex flex-col">
-            <ul className="flex flex-1 flex-col gap-2">
-              {rows.map((d) => (
-                <li key={d.when} className="relative rounded-[4px] border border-line-strong bg-paper px-3.5 py-3 text-[0.9375rem]">
-                  <span className="mono block text-ink-3">If</span>
-                  {d.when}
-                  {d.choose.length > o.name.length + 4 && <span className="mt-1.5 block text-sm text-ink-2">Lean towards: {d.choose}</span>}
-                </li>
-              ))}
-              {rows.length === 0 && <li className="mono px-1 py-3 text-ink-3">No quick rule. See the comparison below.</li>}
-            </ul>
-            <span aria-hidden className="mx-auto my-2 block h-6 w-px bg-ink" />
-            <p className="flex items-center gap-3 rounded-[4px] bg-ink px-3.5 py-3 text-paper">
-              <span className="display-x text-2xl font-extrabold leading-none">{letters[i]}</span>
-              <span className="font-semibold">
-                <span className="sr-only">Lean towards </span>
-                {o.name}
-              </span>
-            </p>
-          </li>
-        );
-      })}
-    </ol>
+    <div aria-hidden className="opt-stack">
+      {p.options.map((o, i) => (
+        <div key={o.name} className="opt-tile" data-card={i + 1}>
+          <span className="display-x text-[2.5rem] font-extrabold leading-none">{letters[i]}</span>
+          <span className="mt-auto font-semibold leading-tight">{o.name}</span>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -126,76 +192,88 @@ const morphStates = [
 /**
  * Modal, drawer and full page as one scene that changes shape. The same
  * details panel moves between the three, so what each keeps and what each
- * covers is visible in the move itself. Radio buttons and CSS.
+ * covers is visible in the move itself. Driven by the picker's radios.
  */
-export function OverlayMorph({ p }: { p: PatternComparison }) {
+function OverlayScene() {
   return (
-    <figure className="morph choice tone-sky">
-      <fieldset>
-        <legend className="mb-2 text-sm font-medium text-ink-3">Open the invoice in a</legend>
-        <div className="choice-opts flex flex-wrap gap-1.5">
-          {p.options.map((o, i) => (
-            <label key={o.name} className="choice-opt">
-              <input type="radio" name="morph" defaultChecked={i === 0} className="sr-only" />
-              {letters[i]}. {o.name}
-            </label>
-          ))}
+    <figure>
+      <figcaption className="mono mb-2 text-ink-3">One invoice, opened three ways</figcaption>
+      <div aria-hidden className="morph-frame">
+        <div className="morph-bar">
+          <span className="flex gap-1">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="morph-url mono">
+            {morphStates.map((s, i) => (
+              <span key={i}>shortcut.example{s.url}</span>
+            ))}
+          </span>
         </div>
-      </fieldset>
-      <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-center">
-        <div aria-hidden className="morph-frame">
-          <div className="morph-bar">
-            <span className="flex gap-1">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span className="morph-url mono">
-              {morphStates.map((s, i) => (
-                <span key={i}>shortcut.example{s.url}</span>
+        <div className="morph-scene">
+          <div className="morph-list">
+            <p className="font-semibold">Invoices</p>
+            {["INV-1042 · Harbour Logistics", "INV-1043 · Northwind Clinic", "INV-1044 · Lumen Studio", "INV-1045 · Kestrel Foods"].map((row, i) => (
+              <p key={row} className={i === 0 ? "is-open" : ""}>
+                {row}
+              </p>
+            ))}
+          </div>
+          <div className="morph-backdrop" />
+          <div className="morph-panel">
+            <p className="morph-back mono">← Invoices</p>
+            <p className="font-semibold">INV-1042</p>
+            <p className="text-ink-2">Harbour Logistics</p>
+            <p className="display-x mt-2 text-2xl font-bold">S$1,240</p>
+            <span className="morph-tag">
+              {morphStates.map((s) => (
+                <span key={s.tag} className="rl-label" style={{ "--rl": "var(--color-select)", color: "var(--color-on-select)" } as CSSProperties}>
+                  {s.tag}
+                </span>
               ))}
             </span>
           </div>
-          <div className="morph-scene">
-            <div className="morph-list">
-              <p className="font-semibold">Invoices</p>
-              {["INV-1042 · Harbour Logistics", "INV-1043 · Northwind Clinic", "INV-1044 · Lumen Studio", "INV-1045 · Kestrel Foods"].map((row, i) => (
-                <p key={row} className={i === 0 ? "is-open" : ""}>
-                  {row}
-                </p>
-              ))}
-            </div>
-            <div className="morph-backdrop" />
-            <div className="morph-panel">
-              <p className="morph-back mono">← Invoices</p>
-              <p className="font-semibold">INV-1042</p>
-              <p className="text-ink-2">Harbour Logistics</p>
-              <p className="display-x mt-2 text-2xl font-bold">S$1,240</p>
-              <span className="morph-tag">
-                {morphStates.map((s) => (
-                  <span key={s.tag} className="rl-label" style={{ "--rl": "var(--color-select)", color: "var(--color-on-select)" } as CSSProperties}>
-                    {s.tag}
-                  </span>
-                ))}
-              </span>
-            </div>
-          </div>
-        </div>
-        <div className="choice-views" aria-live="polite">
-          {p.options.map((o, i) => (
-            <div key={o.name}>
-              <p className="display-x text-[2rem] font-extrabold leading-none">
-                {letters[i]}. {o.name}
-              </p>
-              <p className="mt-2 text-ink-2">{o.definition}</p>
-              <p className="mt-3 text-sm">
-                <span className="font-semibold">Use when: </span>
-                <span className="text-ink-2">{o.useWhen[0]}.</span>
-              </p>
-            </div>
-          ))}
         </div>
       </div>
     </figure>
+  );
+}
+
+const basisLabel: Record<A11yPoint["basis"], string> = {
+  standard: "Formal standard",
+  guidance: "Published guidance",
+  platform: "Browser behaviour",
+};
+
+/**
+ * Accessibility notes. Labelled points say what they rest on, so a WCAG
+ * criterion is never presented with the same weight as recommended practice.
+ * Unlabelled strings render as a plain list, as before.
+ */
+export function A11yNotes({ items }: { items: PatternComparison["accessibility"] }) {
+  if (items.every((t) => typeof t === "string")) return <Bullets items={items as string[]} />;
+  return (
+    <>
+      <p className="max-w-read text-[0.9375rem] text-ink-2">Formal standards are testable WCAG criteria. Published guidance and browser behaviour are recommended practice, not requirements.</p>
+      <ul className="a11y-notes mt-3">
+        {items.map((t) =>
+          typeof t === "string" ? (
+            <li key={t} className="a11y-note">
+              <span />
+              <span>{t}</span>
+            </li>
+          ) : (
+            <li key={t.text} className="a11y-note" data-basis={t.basis}>
+              <span className="a11y-basis">
+                <span className="a11y-chip">{basisLabel[t.basis]}</span>
+                <span className="mono mt-1 block text-ink-3">{t.ref}</span>
+              </span>
+              <span>{t.text}</span>
+            </li>
+          ),
+        )}
+      </ul>
+    </>
   );
 }

@@ -8,10 +8,9 @@ import { SourceMeta } from "@/components/source/Source";
 import { Bullets, OnThisPage, Section } from "@/components/ui/Article";
 import { ExternalLink } from "@/components/ui/primitives";
 import { PageTrail } from "@/components/layout/PageTrail";
-import { DecisionMap, OptionsCompared, OverlayMorph, canMap } from "@/components/patterns/PatternViews";
+import { A11yNotes, OptionsCompared, SituationPicker } from "@/components/patterns/PatternViews";
 import { PATTERN_LINKS_CHECKED, getPattern, patterns } from "@/data/patterns";
 import { levelLabels } from "@/lib/personal";
-import { ScrollRegion } from "@/components/ui/ScrollRegion";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -86,43 +85,8 @@ export default async function PatternPage({ params }: Props) {
 
       <div className="grid gap-x-12 gap-y-8 pt-8 lg:grid-cols-[minmax(0,1fr)_14rem]">
         <div className="min-w-0 space-y-10">
-          {p.demo === "overlay" && (
-            <section aria-labelledby="morph-title" className="canvas -mx-4 px-4 py-8 sm:mx-0 sm:rounded-[6px] sm:border sm:border-line sm:px-8">
-              <h2 id="morph-title" className="mb-4 flex items-baseline gap-3 text-xl font-semibold">
-                <span className="mono whitespace-nowrap text-ink-3">See it</span>
-                One details panel, three ways to open it
-              </h2>
-              <OverlayMorph p={p} />
-            </section>
-          )}
           <Section id="decide" title="Quick decision">
-            {canMap(p) ? (
-              <DecisionMap p={p} />
-            ) : (
-              <ScrollRegion label="Quick decision">
-                <table className="w-full min-w-[30rem] text-left">
-                  <caption className="sr-only">If this is true, choose this option</caption>
-                  <thead>
-                    <tr className="border-b border-line-strong text-sm text-ink-3">
-                      <th scope="col" className="py-2 pr-4 font-semibold">
-                        If this is true
-                      </th>
-                      <th scope="col" className="py-2 font-semibold">
-                        Lean towards
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {p.decide.map((d) => (
-                      <tr key={d.when} className="border-b border-line align-top">
-                        <td className="py-2.5 pr-4 text-ink-2">{d.when}</td>
-                        <td className="py-2.5 font-medium">{d.choose}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </ScrollRegion>
-            )}
+            <SituationPicker p={p} />
           </Section>
 
           <Section id="example" title="Live example">
@@ -137,7 +101,7 @@ export default async function PatternPage({ params }: Props) {
           </Section>
 
           <Section id="accessibility" title="Accessibility">
-            <Bullets items={p.accessibility} />
+            <A11yNotes items={p.accessibility} />
           </Section>
           <Section id="mobile" title="Mobile">
             <Bullets items={p.mobile} />

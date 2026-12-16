@@ -8,6 +8,14 @@ import type { Citation, SourceId } from "@/types";
  * patterns is better in general.
  */
 
+export interface A11yPoint {
+  text: string;
+  /** standard: a WCAG success criterion. guidance: published practice such as the WAI-ARIA APG. platform: how browsers or the platform behave. */
+  basis: "standard" | "guidance" | "platform";
+  /** What it rests on, e.g. "WCAG 2.2 SC 2.1.2" or "WAI-ARIA APG, Dialog (modal)". */
+  ref: string;
+}
+
 export type PatternCategory = "Overlays and navigation" | "Data presentation" | "Forms" | "Feedback" | "Actions";
 
 export const patternCategories: PatternCategory[] = ["Overlays and navigation", "Data presentation", "Forms", "Feedback", "Actions"];
@@ -32,7 +40,11 @@ export interface PatternComparison {
   options: PatternOption[];
   /** If this is true of your situation, lean towards this option. */
   decide: { when: string; choose: string }[];
-  accessibility: string[];
+  /**
+   * Plain strings are older, unlabelled notes. A labelled point says what
+   * kind of weight it carries, so formal criteria are not mixed with advice.
+   */
+  accessibility: (string | A11yPoint)[];
   mobile: string[];
   enterprise?: string[];
   mistakes: string[];

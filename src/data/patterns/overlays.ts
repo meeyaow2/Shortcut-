@@ -41,10 +41,11 @@ export const overlayPatterns: PatternComparison[] = [
       { when: "You are on a narrow mobile screen", choose: "Full page or a full-height sheet: a centred modal or side drawer rarely has room" },
     ],
     accessibility: [
-      "A modal must move focus into itself when it opens, keep focus inside while open, and return focus to the control that opened it when it closes.",
-      "Escape should close a modal dialog. Give it an accessible name, usually from its heading.",
-      "The native <dialog> element with showModal() handles focus containment and makes the page behind inert in current browsers.",
-      "A non-modal drawer must not trap focus. Make sure keyboard users can move between it and the page.",
+      { basis: "standard", ref: "WCAG 2.2 SC 2.1.2 No Keyboard Trap", text: "A non-modal drawer must not trap focus: keyboard users have to be able to move focus out of it with the keyboard alone." },
+      { basis: "standard", ref: "WCAG 2.2 SC 2.4.3 Focus Order", text: "The page and the overlay have to receive focus in an order that preserves meaning and operability." },
+      { basis: "guidance", ref: "WAI-ARIA APG, Dialog (modal)", text: "Move focus into a modal when it opens, keep Tab inside it while it is open, and return focus to the control that opened it when it closes." },
+      { basis: "guidance", ref: "WAI-ARIA APG, Dialog (modal)", text: "Let Escape close a modal dialog, and give it an accessible name, usually from its heading." },
+      { basis: "platform", ref: "HTML <dialog>", text: "The native <dialog> element opened with showModal() makes the page behind inert in current browsers, which keeps focus out of it." },
     ],
     mobile: [
       "Centred modals with long content become scroll traps on small screens. Use a full-screen view or a bottom sheet instead.",
