@@ -406,54 +406,126 @@ export function StatesLesson(props: LessonProps) {
   );
 }
 
-const experiments: { name: string; area: string; tone: Tone; lesson: (n: string) => ReactNode }[] = [
-  { name: "Tap targets", area: "Accessibility", tone: "mint", lesson: (n) => <TapTargetLesson n={n} tone="mint" wide /> },
-  { name: "Contrast", area: "Accessibility", tone: "mint", lesson: (n) => <ContrastLesson n={n} tone="mint" wide /> },
-  { name: "Form anatomy", area: "UI fundamentals", tone: "coral", lesson: (n) => <FieldAnatomyLesson n={n} tone="coral" wide /> },
-  { name: "Spacing", area: "UI fundamentals", tone: "coral", lesson: (n) => <SpacingLesson n={n} tone="coral" wide /> },
-  { name: "Type scale", area: "Tools and AI", tone: "violet", lesson: (n) => <TypeScaleLesson n={n} tone="violet" wide /> },
-  { name: "Responsive", area: "UI fundamentals", tone: "coral", lesson: (n) => <ResponsiveLesson n={n} tone="coral" wide /> },
+/* Small drawings for the lab's tabs, one per experiment, in the tab's ink. */
+const glyphs: Record<string, ReactNode> = {
+  tap: (
+    <>
+      <circle cx="12" cy="12" r="8.5" strokeDasharray="2.5 2.5" />
+      <rect x="9" y="9" width="6" height="6" rx="1.5" fill="currentColor" stroke="none" />
+    </>
+  ),
+  contrast: (
+    <>
+      <path d="M3 18 7.5 6 12 18M4.8 14h5.4" />
+      <path d="M14 6v12M14 6h3.5a3 3 0 0 1 0 6H14m0 0h4a3 3 0 0 1 0 6h-4" opacity=".4" />
+    </>
+  ),
+  anatomy: (
+    <>
+      <path d="M4 5h8" />
+      <rect x="4" y="9" width="16" height="6" rx="1.5" />
+      <path d="M4 19h11" strokeDasharray="2 2" />
+    </>
+  ),
+  spacing: (
+    <>
+      <rect x="4" y="4" width="16" height="4" rx="1" />
+      <rect x="4" y="16" width="16" height="4" rx="1" />
+      <path d="M12 9.5v5M10 9.5h4M10 14.5h4" />
+    </>
+  ),
+  type: (
+    <>
+      <path d="M2.5 19 7.5 5l5 14M4.3 14h6.4" />
+      <path d="M15 19l3-8 3 8M16 16.5h4" />
+    </>
+  ),
+  rwd: (
+    <>
+      <rect x="2.5" y="5" width="13" height="13" rx="1.5" />
+      <rect x="17.5" y="8" width="4" height="10" rx="1" />
+    </>
+  ),
+};
+
+/*
+ * Each experiment takes one of the six area colours, so every lesson has its
+ * own identity and the folder turns that colour when it is chosen.
+ */
+const experiments: { name: string; area: string; tone: Tone; glyph: string; lesson: (n: string, tone: Tone) => ReactNode }[] = [
+  { name: "Tap targets", area: "Accessibility", tone: "mint", glyph: "tap", lesson: (n, t) => <TapTargetLesson n={n} tone={t} wide /> },
+  { name: "Contrast", area: "Accessibility", tone: "sun", glyph: "contrast", lesson: (n, t) => <ContrastLesson n={n} tone={t} wide /> },
+  { name: "Form anatomy", area: "UX patterns", tone: "sky", glyph: "anatomy", lesson: (n, t) => <FieldAnatomyLesson n={n} tone={t} wide /> },
+  { name: "Spacing", area: "UI fundamentals", tone: "coral", glyph: "spacing", lesson: (n, t) => <SpacingLesson n={n} tone={t} wide /> },
+  { name: "Type scale", area: "Tools", tone: "violet", glyph: "type", lesson: (n, t) => <TypeScaleLesson n={n} tone={t} wide /> },
+  { name: "Responsive", area: "UI fundamentals", tone: "pink", glyph: "rwd", lesson: (n, t) => <ResponsiveLesson n={n} tone={t} wide /> },
 ];
 
+/** "breaking", set with its letters knocked out of line; they fall back in on hover. */
+function Broken({ word }: { word: string }) {
+  return (
+    <span className="broken display-x font-extrabold">
+      <span className="sr-only">{word}</span>
+      {[...word].map((ch, i) => (
+        <span key={i} aria-hidden style={{ "--i": i } as CSSProperties}>
+          {ch}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 /**
- * The home page lab, on the night surface: six experiments, one on the stage
- * at a time, picked from a rail drawn like a design tool's layers panel. The
- * rail and every experiment are radio buttons and CSS.
+ * The home page lab: six experiments filed in a folder of coloured index
+ * tabs. Choosing a tab brings it forward, turns the folder its colour and
+ * slides its experiment in. The tabs and every experiment are radio buttons
+ * and CSS, so the home page sends no extra JavaScript.
  */
 export function Lessons() {
   return (
-    <section aria-labelledby="lessons-title" className="theme-night">
-      <div className="page py-14 md:py-20">
+    <section aria-labelledby="lessons-title" className="lab-section">
+      <div className="page py-12 md:py-16">
         <div className="grid gap-x-12 gap-y-3 lg:grid-cols-[15rem_minmax(0,1fr)]">
           <p className="mono text-ink-3">02 / The lab</p>
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-            <h2 id="lessons-title" className="max-w-xl text-[2.5rem] font-bold leading-[0.95] tracking-[-0.035em] md:text-[3.5rem]">
-              Learn it by <span className="display-x font-extrabold text-[var(--color-pink)]">breaking</span> it.
+            <h2 id="lessons-title" className="lab-title max-w-xl text-[2.5rem] font-bold leading-[0.95] tracking-[-0.035em] md:text-[3.5rem]">
+              Learn it by <Broken word="breaking" /> it.
             </h2>
             <p className="max-w-sm text-ink-2">Six rules designers look up most, as things you can change. Push each one too far and see what fails.</p>
           </div>
         </div>
 
-        <div className="lab mt-10 grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
+        <div className="lab mt-8 md:mt-10">
           <fieldset className="min-w-0">
             <legend className="sr-only">Experiment</legend>
-            <div className="lab-rail -mx-1 px-1 pb-1">
+            <div className="lab-tabs">
               {experiments.map((x, i) => (
                 <label key={x.name} className={`lab-tab tone-${x.tone}`}>
                   <input type="radio" name="lab" defaultChecked={i === 0} className="sr-only" />
-                  <span aria-hidden className="mono w-5 text-ink-3">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span aria-hidden className="key" />
-                  <span className="font-semibold whitespace-nowrap">{x.name}</span>
+                  <svg
+                    aria-hidden
+                    viewBox="0 0 24 24"
+                    className="lab-glyph"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    {glyphs[x.glyph]}
+                  </svg>
+                  <span className="lab-tab-name font-semibold">{x.name}</span>
                 </label>
               ))}
             </div>
           </fieldset>
-          <div className="lab-stage relative min-w-0 rounded-[6px] bg-paper p-5 md:p-8">
+          <div className="lab-folder">
             {experiments.map((x, i) => (
-              <div key={x.name} className="lab-panel">
-                {x.lesson(String(i + 1).padStart(2, "0"))}
+              <div key={x.name} className={`lab-panel tone-${x.tone}`}>
+                <p aria-hidden className="lab-fig mono">
+                  Fig. {String(i + 1).padStart(2, "0")} · {x.area}
+                </p>
+                {x.lesson(String(i + 1).padStart(2, "0"), x.tone)}
               </div>
             ))}
           </div>

@@ -7,6 +7,12 @@ One entry per decision, newest first.
 
 ---
 
+### 2026-12-16. The lab: index tabs instead of a night panel (pending review)
+
+- **Decision.** The home lab drops its permanent dark surface in light mode. The six experiments sit behind coloured index tabs, each in its own area colour. The chosen tab's colour floods the folder from where the tab sits. Each lesson lays its drawing beside its question, controls and answer, on a smaller canvas. "breaking" is set with its letters out of line, and they fall back into line on hover. Still CSS only; dark mode follows the site's theme.
+- **Why.** The author found the dark purple section heavy and the sidebar conventional.
+- **Made by.** Proposed for the author's review; not merged or deployed.
+
 ### 2026-12-16. Playground direction, art direction pass: the marked-up canvas (pending review)
 
 - **Decision.** Push the playground further, on the home page, the Spacing cheat sheet and the modal, drawer or page comparison first. Shortcut is drawn as a design marked up by a senior designer: selection handles, redline measurements, cursor tags, mono labels and a dot-grid canvas. These are original CSS and SVG, not illustrations.

@@ -1652,38 +1652,99 @@ dialog::backdrop {
   opacity: 1;
 }
 
-/* --- The lab: one experiment at a time on a large stage ------------------ */
-.lab-rail {
-  display: flex;
-  gap: 0.25rem;
-  overflow-x: auto;
-  scrollbar-width: none;
+/* --- The lab: six experiments filed behind coloured index tabs ----------
+   Each experiment owns one area colour. The tabs sit on top of a folder; the
+   chosen tab comes forward in full colour and its colour floods the folder
+   from where the tab is, so the eye follows the choice into the lesson. */
+.broken {
+  display: inline-block;
+  color: var(--color-redline);
+}
+
+.broken > [aria-hidden] {
+  display: inline-block;
+  translate: 0 var(--dy, 0);
+  rotate: var(--dr, 0deg);
+  transition:
+    translate var(--duration-slow) var(--ease-standard),
+    rotate var(--duration-slow) var(--ease-standard);
+  transition-delay: calc(var(--i) * 25ms);
+}
+
+.broken > :nth-child(3) {
+  --dy: -0.06em;
+  --dr: -7deg;
+}
+.broken > :nth-child(4) {
+  --dy: 0.05em;
+  --dr: 4deg;
+}
+.broken > :nth-child(6) {
+  --dy: 0.09em;
+  --dr: 9deg;
+}
+.broken > :nth-child(7) {
+  --dy: -0.04em;
+  --dr: -3deg;
+}
+.broken > :nth-child(9) {
+  --dy: 0.07em;
+  --dr: -10deg;
+}
+
+.lab-title:hover .broken > [aria-hidden] {
+  translate: 0 0;
+  rotate: 0deg;
+}
+
+.lab-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.375rem;
+  margin-bottom: 0.5rem;
 }
 
 .lab-tab {
   position: relative;
   display: flex;
-  flex: none;
   align-items: center;
-  gap: 0.625rem;
+  gap: 0.5rem;
   min-height: 2.75rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: 6px;
+  padding: 0.5rem 0.625rem;
+  border-radius: 10px;
   cursor: pointer;
-  color: var(--color-ink-2);
+  background: var(--tone-tint);
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  line-height: 1.15;
   transition:
-    background-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
+    background-color var(--duration-normal) var(--ease-standard),
+    color var(--duration-normal) var(--ease-standard),
+    translate var(--duration-normal) var(--ease-standard);
+}
+
+.lab-glyph {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--tone-deep);
+  transition:
+    color var(--duration-normal) var(--ease-standard),
+    rotate var(--duration-slow) var(--ease-standard);
 }
 
 .lab-tab:hover {
-  background: rgb(255 255 255 / 0.06);
-  color: var(--color-ink);
+  background: color-mix(in oklab, var(--tone) 35%, var(--tone-tint));
 }
 
 .lab-tab:has(input:checked) {
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--tone);
+  color: var(--tone-on);
+}
+
+.lab-tab:has(input:checked) .lab-glyph {
+  color: currentColor;
+  rotate: -8deg;
 }
 
 .lab-tab:has(input:focus-visible) {
@@ -1691,70 +1752,220 @@ dialog::backdrop {
   outline-offset: 2px;
 }
 
-.lab-tab .key {
-  width: 0.625rem;
-  height: 0.625rem;
-  border-radius: 2px;
-  background: var(--tone);
-  transition: rotate var(--duration-normal) var(--ease-standard);
-}
-
-.lab-tab:has(input:checked) .key {
-  rotate: 45deg;
-}
-
 @media (min-width: 64rem) {
-  .lab-rail {
-    flex-direction: column;
-    overflow: visible;
+  .lab-tabs {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.25rem;
+    margin-bottom: 0;
+    padding-inline: 0.25rem;
+  }
+
+  .lab-tab {
+    flex: 1 1 0;
+    min-height: 3rem;
+    padding: 0.625rem 0.875rem 0.75rem;
+    border-radius: 12px 12px 0 0;
+    font-size: 0.9375rem;
+    translate: 0 0.375rem;
+  }
+
+  .lab-tab-name {
+    white-space: nowrap;
+  }
+
+  .lab-tab:hover {
+    translate: 0 0.125rem;
+  }
+
+  .lab-tab:has(input:checked) {
+    translate: 0 0;
+    min-height: 3.375rem;
   }
 }
 
 .lab-panel {
   display: none;
+  --tx: 16.7%;
+  padding: 0 0.5rem 0.5rem;
+  border-radius: 14px;
+  background: var(--tone);
+  color: var(--color-ink);
 }
 
-.lab:has(.lab-rail > :nth-child(1) input:checked) .lab-panel:nth-child(1),
-.lab:has(.lab-rail > :nth-child(2) input:checked) .lab-panel:nth-child(2),
-.lab:has(.lab-rail > :nth-child(3) input:checked) .lab-panel:nth-child(3),
-.lab:has(.lab-rail > :nth-child(4) input:checked) .lab-panel:nth-child(4),
-.lab:has(.lab-rail > :nth-child(5) input:checked) .lab-panel:nth-child(5),
-.lab:has(.lab-rail > :nth-child(6) input:checked) .lab-panel:nth-child(6) {
-  display: block;
-  animation: lab-in var(--duration-slow) var(--ease-standard);
+.lab-panel:nth-child(2),
+.lab-panel:nth-child(5) {
+  --tx: 50%;
 }
 
-@keyframes lab-in {
-  from {
-    opacity: 0;
-    translate: 0 6px;
+.lab-panel:nth-child(3),
+.lab-panel:nth-child(6) {
+  --tx: 83.3%;
+}
+
+@media (min-width: 64rem) {
+  .lab-panel {
+    padding: 0 0.75rem 0.75rem;
+    --tx: calc((var(--k) - 0.5) / 6 * 100%);
+  }
+
+  .lab-panel:nth-child(1) {
+    --k: 1;
+  }
+  .lab-panel:nth-child(2) {
+    --k: 2;
+  }
+  .lab-panel:nth-child(3) {
+    --k: 3;
+  }
+  .lab-panel:nth-child(4) {
+    --k: 4;
+  }
+  .lab-panel:nth-child(5) {
+    --k: 5;
+  }
+  .lab-panel:nth-child(6) {
+    --k: 6;
+  }
+
+  .lab:has(.lab-tabs > :first-child input:checked) .lab-panel {
+    border-top-left-radius: 0;
+  }
+
+  .lab:has(.lab-tabs > :last-child input:checked) .lab-panel {
+    border-top-right-radius: 0;
   }
 }
 
-.lab-stage .choice {
-  padding: 0;
-  background: transparent;
-  border-radius: 0;
+.lab:has(.lab-tabs > :nth-child(1) input:checked) .lab-panel:nth-child(1),
+.lab:has(.lab-tabs > :nth-child(2) input:checked) .lab-panel:nth-child(2),
+.lab:has(.lab-tabs > :nth-child(3) input:checked) .lab-panel:nth-child(3),
+.lab:has(.lab-tabs > :nth-child(4) input:checked) .lab-panel:nth-child(4),
+.lab:has(.lab-tabs > :nth-child(5) input:checked) .lab-panel:nth-child(5),
+.lab:has(.lab-tabs > :nth-child(6) input:checked) .lab-panel:nth-child(6) {
+  display: block;
+  animation: lab-flood 560ms var(--ease-standard) both;
 }
 
-.lab-stage .choice .lab-grid {
-  height: 15rem;
-  background-color: var(--color-wash);
+/* The tab's colour spreads into the folder from the tab itself. */
+@keyframes lab-flood {
+  from {
+    clip-path: circle(0% at var(--tx) 0);
+  }
+  to {
+    clip-path: circle(150% at var(--tx) 0);
+  }
+}
+
+/* The folder's label: figure number and the area the rule comes from. */
+.lab-fig {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 2.25rem;
+  padding-inline: 0.25rem;
+  color: var(--tone-on);
+  font-size: 0.75rem;
+}
+
+/* The sheet: drawing on the left, question, controls and answer beside it. */
+.lab-panel .choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "opts" "draw" "views" "link";
+  gap: 0.875rem;
+  border-radius: 9px;
+  padding: 1rem;
+}
+
+.lab-panel .choice > div:nth-child(2),
+.lab-panel .choice :is(.choice-stage, .choice-pair) {
+  display: contents;
+}
+
+.lab-panel .choice > div:first-child {
+  grid-area: head;
+}
+
+.lab-panel .tone-chip {
+  display: none;
+}
+
+.lab-panel .choice fieldset {
+  grid-area: opts;
+}
+
+.lab-panel .choice .choice-views {
+  grid-area: views;
+}
+
+.lab-panel .choice > a {
+  grid-area: link;
+  margin-top: 0;
+}
+
+.lab-panel .choice :is(.lab-grid, .contrast-sample) {
+  grid-area: draw;
+  height: 12rem;
+  border-radius: 8px;
+  animation: lab-drop 520ms 140ms var(--ease-standard) both;
+}
+
+.lab-panel .choice .lab-grid {
+  background-color: var(--tone-tint);
+  background-image: radial-gradient(color-mix(in oklab, var(--tone) 45%, transparent) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.lab-panel .choice .contrast-sample > :first-child {
+  font-size: 2.25rem;
+}
+
+.lab-panel .choice > div:first-child,
+.lab-panel .choice fieldset,
+.lab-panel .choice .choice-views,
+.lab-panel .choice > a {
+  animation: lab-rise 420ms 220ms var(--ease-standard) both;
+}
+
+@keyframes lab-drop {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+    rotate: -1.5deg;
+  }
+}
+
+@keyframes lab-rise {
+  from {
+    opacity: 0;
+    translate: 0.5rem 0;
+  }
 }
 
 @media (min-width: 48rem) {
-  .lab-stage .choice .lab-grid {
-    height: 19rem;
+  .lab-panel .choice {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas: "draw head" "draw opts" "draw views" "draw link";
+    column-gap: 1.75rem;
+    row-gap: 0.875rem;
+    padding: 1.25rem;
+  }
+
+  .lab-panel .choice :is(.lab-grid, .contrast-sample) {
+    height: auto;
+    min-height: 13.5rem;
   }
 }
 
-.lab-stage .choice .contrast-sample {
-  height: 15rem;
-  padding-inline: 2rem;
-}
-
-.lab-stage .choice .contrast-sample > :first-child {
-  font-size: 2.5rem;
+@media (prefers-reduced-motion: reduce) {
+  .lab-panel,
+  .lab-panel .choice *,
+  .broken > [aria-hidden] {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* Responsive: a fourth option frees the frame so it can be dragged. */
