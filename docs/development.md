@@ -4,7 +4,7 @@ How Shortcut is built, deployed and maintained. For what the project is and how 
 
 ## Stack
 
-Next.js 16.4.6 (App Router), React 19.3, TypeScript, Tailwind CSS v4, Lucide. No backend. A few reader preferences (context, checklist ticks) live in `localStorage`.
+Next.js 16.4.6 (App Router), React 19.3, TypeScript, Tailwind CSS v4, Lucide. Figtree (headings) and Instrument Sans (body) are loaded with `next/font/google`, which self-hosts them at build time. No backend. A few reader preferences (context, checklist ticks) live in `localStorage`.
 
 `next` and `eslint-config-next` are pinned to the same exact version. Upgrade them together, and run `npm audit --omit=dev` afterwards: the deployed site depends only on the production tree.
 
@@ -126,7 +126,7 @@ In updates, `summary` restates the source. `whyItMatters` and `designerAction` a
 - Focus is always visible (`:focus-visible` in `globals.css`). Overlays (search palette, mobile menu) are native `<dialog>` elements, so focus is trapped and returned by the browser.
 - Controls meet the 44 px target below tablet width (see Spacing).
 - Reduced-motion preferences switch off all transitions (see Visuals and motion).
-- The site has one light theme. It does not change with the operating system's dark mode.
+- The site has light and dark themes and follows the operating system's setting (`prefers-color-scheme` in `globals.css`). Check changed pages in both.
 - Before merging, run an axe scan on the pages you changed, and check them at 375, 768 and 1280 px for horizontal overflow.
 
 ## Spacing
