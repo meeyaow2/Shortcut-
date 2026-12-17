@@ -3,7 +3,8 @@
 import type { CSSProperties } from "react";
 import { getSource } from "@/data/sources";
 import { useToday } from "@/hooks/useToday";
-import { authorityLegend, citationAuthority, contextLabels, editorialLegend, type Authority } from "@/lib/authority";
+import { citationAuthority, contextLabels, type Authority } from "@/lib/authority";
+export { AuthorityLegend } from "./AuthorityLegend";
 import { formatDate } from "@/lib/dates";
 import { linksCheckedOn } from "@/data/link-status";
 import { freshnessMeaning, getFreshness, getGuidanceAge, type FreshnessState } from "@/lib/freshness";
@@ -40,33 +41,6 @@ export function AuthorityLabel({ authority, wrap = false }: { authority: Authori
     <span title={authority.meaning} className={`${wrap ? "" : "whitespace-nowrap "}text-sm text-ink-2 underline decoration-line-strong decoration-dotted underline-offset-4`}>
       {authority.label}
     </span>
-  );
-}
-
-/** Explains the authority labels wherever sources are compared. */
-export function AuthorityLegend() {
-  return (
-    <details className="text-sm text-ink-2">
-      <summary className="cursor-pointer py-2.5 font-medium text-ink">What the guidance types mean</summary>
-      <p className="mt-2 font-semibold text-ink">From published sources</p>
-      <dl className="mt-1 space-y-1.5">
-        {authorityLegend.map((authority) => (
-          <div key={authority.label}>
-            <dt className="inline font-semibold text-ink">{authority.label}. </dt>
-            <dd className="inline">{authority.meaning}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="mt-3 font-semibold text-ink">Shortcut editorial</p>
-      <dl className="mt-1 space-y-1.5">
-        {editorialLegend.map((authority) => (
-          <div key={authority.label}>
-            <dt className="inline font-semibold text-ink">{authority.label}. </dt>
-            <dd className="inline">{authority.meaning}</dd>
-          </div>
-        ))}
-      </dl>
-    </details>
   );
 }
 

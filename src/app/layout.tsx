@@ -3,7 +3,7 @@ import { Figtree, Instrument_Sans } from "next/font/google";
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { RecentTracker } from "@/components/personal/RecentTracker";
-import { AuthorityLegend } from "@/components/source/Source";
+import { AuthorityLegend } from "@/components/source/AuthorityLegend";
 import "./globals.css";
 
 const display = Figtree({ subsets: ["latin"], variable: "--font-display-face", display: "swap" });

@@ -84,6 +84,7 @@ export function UseBlocks({ chapter }: { chapter: AgentChapter }) {
 function SectionBody({ section }: { section: ChapterSection }) {
   return (
     <div className="space-y-4">
+      {section.basis && <p className="text-sm font-medium text-ink-3">{section.basis}</p>}
       {section.intro && <p className="max-w-read text-ink-2">{section.intro}</p>}
       {section.flow && <ProcessStrip steps={section.flow} caption="In order. A person decides each step is right before the next begins." />}
       {section.rows && (
@@ -121,6 +122,20 @@ function SectionBody({ section }: { section: ChapterSection }) {
             </li>
           ))}
         </ul>
+      )}
+      {section.sources && (
+        <div className="text-sm text-ink-2">
+          <p className="font-medium text-ink-3">Sources</p>
+          <ul className="mt-1 space-y-1">
+            {section.sources.map((src) => (
+              <li key={src.url}>
+                <a href={src.url} className="underline underline-offset-4 hover:text-ink" rel="noopener noreferrer" target="_blank">
+                  {src.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </div>
   );
