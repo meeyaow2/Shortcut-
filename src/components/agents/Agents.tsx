@@ -29,7 +29,7 @@ export function ChapterNav({ current }: { current?: string }) {
                   active ? "border-ink bg-ink font-medium text-paper lg:border-ink lg:bg-transparent lg:font-semibold lg:text-ink" : "border-line text-ink-2 hover:text-ink lg:border-transparent lg:hover:border-ink"
                 }`}
               >
-                <span className="tabular-nums opacity-70">{chapter.number}</span>
+                <span className={`tabular-nums ${active ? "" : "text-ink-3"}`}>{chapter.number}</span>
                 {chapter.title}
               </Link>
             </li>
