@@ -77,7 +77,7 @@ const chips: { bg: string; fg: string; art: ReactNode }[] = [
     fg: "#fdfcfa",
     art: (
       <span className="flex flex-col items-center gap-2">
-        <span className="display-x text-[3.5rem] font-bold leading-none tracking-[-0.03em]">Aa</span>
+        <span className="display-x text-[3.5rem] font-bold leading-none tracking-[-0.02em]">Aa</span>
         <span className="rl-label">this text: 8.03:1</span>
       </span>
     ),
@@ -143,7 +143,7 @@ export function SwatchBook() {
             </span>
             <span className="flex flex-1 flex-col p-4">
               <span className="flex items-baseline gap-1">
-                <span className="display-x text-[2.75rem] font-extrabold leading-none tracking-[-0.02em] tabular-nums">{a.figure}</span>
+                <span className="display-x text-[2.75rem] font-bold leading-none tracking-[-0.02em] tabular-nums">{a.figure}</span>
                 {a.unit && <span className="text-sm font-medium text-ink-3">{a.unit}</span>}
               </span>
               <span className="mt-2 font-semibold group-hover:text-accent">{a.question}</span>

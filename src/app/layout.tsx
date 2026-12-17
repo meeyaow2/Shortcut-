@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { Figtree, Instrument_Sans } from "next/font/google";
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { RecentTracker } from "@/components/personal/RecentTracker";
 import { AuthorityLegend } from "@/components/source/Source";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz", "wdth"], variable: "--font-display-face", display: "swap" });
+const display = Figtree({ subsets: ["latin"], variable: "--font-display-face", display: "swap" });
 const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {

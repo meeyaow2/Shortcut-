@@ -41,14 +41,13 @@ const frequentTools = [
   "/tools/ux-writing",
 ];
 
-/** A section's mono index and title. The index orders the page like layers in a file. */
-function Heading({ id, index, title, lede, href, linkLabel }: { id: string; index: string; title: string; lede?: string; href?: string; linkLabel?: string }) {
+/** A section title, with an optional lede and a link to the full list. */
+function Heading({ id, title, lede, href, linkLabel }: { id: string; title: string; lede?: string; href?: string; linkLabel?: string }) {
   return (
-    <div className="mb-8 grid gap-x-12 gap-y-2 lg:grid-cols-[15rem_minmax(0,1fr)]">
-      <p className="mono pt-2 text-ink-3">{index}</p>
+    <div className="mb-6 md:mb-8">
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
         <div>
-          <h2 id={id} className="text-[2rem] font-bold leading-none tracking-[-0.03em] md:text-[2.5rem]">
+          <h2 id={id} className="text-[1.625rem] font-semibold leading-tight tracking-[-0.02em] md:text-[2rem]">
             {title}
           </h2>
           {lede && <p className="mt-3 max-w-read text-ink-2">{lede}</p>}
@@ -86,7 +85,7 @@ export default function HomePage() {
         <div className="page grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-6 pb-10 pt-8 md:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:pb-14">
           <div className="relative">
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-              <p className="mono text-ink-3">01 / Shortcut, a field guide to UI and UX</p>
+              <p className="text-sm font-medium text-ink-3">Shortcut, a field guide to UI and UX</p>
               <label className="spec-switch text-sm font-semibold text-ink-2">
                 <input id="spec-mode" type="checkbox" role="switch" className="sr-only" />
                 <span aria-hidden className="track" />
@@ -94,19 +93,19 @@ export default function HomePage() {
               </label>
             </div>
 
-            <h1 id="hero" className="spec-box relative mt-8 text-[2.75rem] leading-none tracking-[-0.045em] sm:text-[3.5rem] lg:text-[4.25rem]">
-              <span className="block font-extrabold">Everything</span>
-              <span className="sel mt-1 inline-block font-extrabold [--sel-inset:-8px]">
+            <h1 id="hero" className="spec-box relative mt-8 text-[2.5rem] leading-[1.04] tracking-[-0.025em] sm:text-[3.25rem] lg:text-[3.75rem]">
+              <span className="block font-bold">Everything</span>
+              <span className="sel spec-sel mt-1 inline-block font-bold [--sel-inset:-8px]">
                 UI/UX,
                 <span aria-hidden className="sel-tag mono bottom-auto left-[calc(100%+18px)] top-1/2 hidden -translate-y-1/2 sm:block">
-                  Bricolage Grotesque · 800
+                  Figtree · 700
                 </span>
               </span>{" "}
               <span className="mt-1 block font-light text-ink-2">without the rabbit hole.</span>
               <Spec className="-top-6 right-0">
-                <span className="rl-label sm:hidden">H1 · 44 / 44</span>
-                <span className="rl-label hidden sm:inline lg:hidden">H1 · 56 / 56</span>
-                <span className="rl-label hidden lg:inline">H1 · 68 / 68</span>
+                <span className="rl-label sm:hidden">H1 · 40 / 42</span>
+                <span className="rl-label hidden sm:inline lg:hidden">H1 · 52 / 54</span>
+                <span className="rl-label hidden lg:inline">H1 · 60 / 62</span>
               </Spec>
             </h1>
 
@@ -175,7 +174,6 @@ export default function HomePage() {
         <section aria-labelledby="tasks-title" id="tasks" className="section-space">
           <Heading
             id="tasks-title"
-            index="03 / The route"
             title="Where are you in the work?"
             lede="Organised around the job in front of you, not the theory."
           />
@@ -203,7 +201,7 @@ export default function HomePage() {
                     const hub = taskHubs.find((h) => h.id === id)!;
                     return (
                       <div key={hub.id} className="border-t-2 border-ink pt-3">
-                        <Link href={`/tasks/${hub.slug}`} className="group inline-flex items-center gap-1.5 text-xl font-bold tracking-tight hover:text-accent">
+                        <Link href={`/tasks/${hub.slug}`} className="group inline-flex items-center gap-1.5 text-xl font-semibold tracking-tight hover:text-accent">
                           {hub.title}
                           <span aria-hidden className="nudge">
                             →
@@ -234,7 +232,6 @@ export default function HomePage() {
         <section aria-labelledby="answers-title" className="section-space">
           <Heading
             id="answers-title"
-            index="04 / Quick answers"
             title="The numbers, drawn to size"
             lede="What designers look up every week. Where a value is a size, the chip draws it at that size."
           />
@@ -243,9 +240,9 @@ export default function HomePage() {
 
         <div className="section-space grid items-start gap-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
           <section aria-labelledby="tools" className="rounded-[6px] bg-violet p-6 text-white md:p-10">
-            <p className="mono opacity-90">05 / {areas.tools.label}</p>
+            <p className="text-sm font-medium opacity-90">{areas.tools.label}</p>
             <div className="mt-2 flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
-              <h2 id="tools" className="text-[2rem] font-bold leading-none tracking-[-0.03em] md:text-[2.5rem]">
+              <h2 id="tools" className="text-[1.625rem] font-semibold leading-tight tracking-[-0.02em] md:text-[2rem]">
                 Frequently used tools
               </h2>
               <More href="/tools" label="All ten tools" className="text-white underline underline-offset-4" />
@@ -258,7 +255,7 @@ export default function HomePage() {
                     <Link href={href} className="group flex gap-3 py-4">
                       <span
                         aria-hidden
-                        className="mono grid size-8 shrink-0 place-items-center rounded-[4px] bg-sun font-bold text-on-bright transition-[rotate] duration-200 group-hover:-rotate-12"
+                        className="grid size-8 shrink-0 place-items-center rounded-[4px] bg-sun text-sm font-semibold tabular-nums text-on-bright transition-[rotate] duration-200 group-hover:-rotate-12"
                       >
                         {String(i + 1).padStart(2, "0")}
                       </span>
@@ -277,9 +274,9 @@ export default function HomePage() {
             className="on-sun relative rounded-[4px] bg-sun p-6 text-ink shadow-[0_24px_40px_-24px_rgb(22_20_31/0.6)] md:p-8 lg:-ml-14 lg:mt-20 lg:-rotate-2"
           >
             <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 rotate-2 bg-paper/70" />
-            <p className="mono text-ink-3">06 / {areas.workspace.label}</p>
+            <p className="text-sm font-medium text-ink-3">{areas.workspace.label}</p>
             <div className="mt-2 flex items-end justify-between gap-4">
-              <h2 id="solo" className="text-[2rem] font-bold leading-none tracking-[-0.03em]">
+              <h2 id="solo" className="text-[1.625rem] font-semibold leading-tight tracking-[-0.02em] md:text-[2rem]">
                 Solo Designer Kit
               </h2>
               <More href="/solo-designer" label="Open the kit" />
@@ -291,7 +288,7 @@ export default function HomePage() {
         <YourShortcuts />
 
         <section aria-labelledby="updates" className="section-space">
-          <Heading id="updates" index="07 / The wire" title="Industry and design updates" href="/updates" linkLabel="All updates" />
+          <Heading id="updates" title="What's new in design" href="/updates" linkLabel="All updates" />
           <Wire items={latest} />
           <p className="mt-6 text-sm text-ink-2">
             AI tool changes have their own list in{" "}

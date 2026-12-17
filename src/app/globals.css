@@ -148,8 +148,9 @@
   h2,
   h3 {
     font-family: var(--font-display);
+    font-weight: 600;
     letter-spacing: -0.015em;
-    line-height: 1.15;
+    line-height: 1.2;
     text-wrap: balance;
   }
 
@@ -922,41 +923,6 @@ dialog::backdrop {
   }
 }
 
-/* Article sections count themselves, so long pages read as a numbered sequence. */
-main {
-  counter-reset: sec toc;
-}
-
-.sec-h {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-}
-
-.sec-h::before {
-  counter-increment: sec;
-  content: counter(sec, decimal-leading-zero);
-  flex: none;
-  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--color-ink-3);
-}
-
-/* The list beside an article counts the same way. */
-.toc-link {
-  counter-increment: toc;
-}
-
-.toc-link::before {
-  content: counter(toc, decimal-leading-zero) "  ";
-  white-space: pre;
-  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.6875rem;
-  color: var(--color-ink-3);
-}
-
 /* Cards across the site. A page takes its header's area colour, and an
    interactive card lifts onto a hard shadow of that colour, like a sticker
    lifted off the page, rather than floating on a blur. */
@@ -1149,9 +1115,9 @@ main :is(a, article)[class~="rounded-md"][class~="hover:border-ink"]:is(:hover, 
   background: var(--tone);
   color: var(--tone-on);
   box-shadow: 0 0 0 4px var(--color-paper);
-  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 /* A workplace situation, written on a sticky note as it would be in a meeting. */
@@ -1210,31 +1176,14 @@ main :is(a, article)[class~="rounded-md"][class~="hover:border-ink"]:is(:hover, 
   background: var(--tone, var(--color-ink-3));
 }
 
-/* A section's front page: the title selected on the canvas, with the area's
-   specimen pinned beside it. The dot grid fades out at the sides, so it reads
-   as a working area rather than a box. */
+/* A section's front page: the title, with the area's
+   specimen pinned beside it. */
 .front {
   position: relative;
   isolation: isolate;
   padding-block: 1rem 2.25rem;
   border-bottom: 1px solid var(--color-line);
   background: none;
-}
-
-.front::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(var(--color-dot) 1px, transparent 1px);
-  background-size: 16px 16px;
-  mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
-}
-
-.front .sel-tag {
-  font-size: 0.6875rem;
-  letter-spacing: 0;
-  white-space: nowrap;
 }
 
 .specimen.front-spec {
@@ -1296,8 +1245,8 @@ main :is(a, article)[class~="rounded-md"][class~="hover:border-ink"]:is(:hover, 
   border-radius: 4px;
   background: var(--tone);
   color: var(--tone-on);
-  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
   font-weight: 700;
   box-shadow: 0 2px 0 var(--tone-deep);
   transition:
@@ -1600,22 +1549,38 @@ a:hover > .tool-key {
    - a selection box with handles marks the thing being discussed;
    - a redline measures a gap or a size, always with its real value;
    - a cursor tag says who, or what, is acting;
-   - mono annotations carry specs, never prose.
+   - small labels use the body face; monospace is kept for code and values.
    ========================================================================== */
 
 @layer components {
+  /* A small supporting label: kickers, captions, meta. Body face, sentence
+     case, tabular figures. Monospace is reserved for code and values. */
   .mono {
-    font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.75rem;
-    line-height: 1.35;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.4;
     letter-spacing: 0;
     font-variant-numeric: tabular-nums;
   }
 
-  /* Bricolage at its narrowest width, for figures and display lines. */
+  /* The display face for figures and display lines. */
   .display-x {
     font-family: var(--font-display);
-    font-variation-settings: "wdth" 75;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The hero's selection box and tag appear only with "Show the specs" on,
+     where they explain the type; otherwise they would only decorate. */
+  .spec-sel::before,
+  .spec-sel > .sel-tag {
+    opacity: 0;
+    transition: opacity var(--duration-normal) var(--ease-standard);
+  }
+
+  :root:has(#spec-mode:checked) .spec-sel::before,
+  :root:has(#spec-mode:checked) .spec-sel > .sel-tag {
+    opacity: 1;
   }
 
   .canvas {
@@ -1900,10 +1865,8 @@ a:hover > .tool-key {
 }
 
 .specimen .sp-area {
-  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .specimen .sp-art {
@@ -2080,7 +2043,7 @@ a:hover > .tool-key {
   font-family: var(--font-display);
   font-weight: 700;
   line-height: 0.8;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 .scale-art > span {
@@ -2106,7 +2069,7 @@ a:hover > .tool-key {
   font-size: 2.75rem;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   color: #b9b6b0;
   transition: color var(--duration-slow) var(--ease-standard);
 }
@@ -2892,7 +2855,7 @@ a:hover > .tool-key {
   border: 1.5px solid var(--color-line-strong);
   border-radius: 7px;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--color-ink-2);
   transition:
     background-color var(--duration-fast) var(--ease-standard),
@@ -2965,7 +2928,7 @@ a:hover > .tool-key {
 .opt-key {
   font-family: var(--font-display);
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
 }
 
@@ -3106,168 +3069,49 @@ a:hover > .tool-key {
   color: var(--color-ink);
 }
 
-/* --- The wire: one lead story with a drawn preview, then a dated rail ----- */
+/* --- What's new in design: a tinted lead story and a short dated list ---- */
 .wire {
-  --rail: 5.5rem;
   display: grid;
-  gap: 2.5rem;
+  gap: 1.5rem;
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 56rem) {
   .wire {
-    gap: 3rem;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 2.5rem;
+    align-items: start;
   }
 }
 
 .wire-lead {
-  --acc: color-mix(in oklab, var(--src) 72%, var(--color-ink));
-  display: grid;
-  gap: 1.25rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklab, var(--src) 9%, var(--color-paper));
+  border: 1px solid color-mix(in oklab, var(--src) 22%, var(--color-line));
 }
 
 @media (min-width: 48rem) {
   .wire-lead {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: 2rem;
-    align-items: center;
+    padding: 1.75rem;
   }
 }
 
-@media (min-width: 64rem) {
-  .wire-lead {
-    gap: 3rem;
-  }
-
-  .wire-lead h3 {
-    font-size: 2.5rem;
-    line-height: 1.02;
-    letter-spacing: -0.03em;
-  }
+.wire-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-ink-3);
 }
 
-.wire-plate {
-  position: relative;
-  aspect-ratio: 5 / 4;
-  overflow: hidden;
-  border-radius: 14px;
-  background:
-    radial-gradient(120% 90% at 100% 100%, color-mix(in oklab, var(--src) 30%, transparent), transparent 60%),
-    color-mix(in oklab, var(--src) 12%, var(--color-paper));
-  color: var(--acc);
-}
-
-.wire-plate-kind {
-  position: absolute;
-  top: 1.1rem;
-  right: 1rem;
-  padding: 0.125rem 0.5rem;
+.wire-kind {
+  padding: 0.0625rem 0.5rem;
   border-radius: 999px;
-  background: var(--color-paper);
-  color: var(--color-ink-2);
-}
-
-/* The drawing sits low and right, cropped by the plate's edge. */
-.wire-drawing {
-  position: absolute;
-  right: -6%;
-  bottom: -8%;
-  width: 92%;
-  height: auto;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.wire-drawing .wp-card {
-  fill: var(--color-paper);
-  stroke: color-mix(in oklab, var(--acc) 35%, transparent);
-  stroke-width: 1.5;
-}
-.wire-drawing .wp-fill {
-  fill: color-mix(in oklab, var(--color-paper) 70%, transparent);
-}
-.wire-drawing .wp-soft {
-  fill: color-mix(in oklab, var(--acc) 18%, var(--color-paper));
-}
-.wire-drawing .wp-ink {
-  fill: var(--color-ink);
-}
-.wire-drawing .wp-accent {
-  fill: var(--src);
-}
-.wire-drawing .wp-accent-card {
-  fill: var(--src);
-  filter: drop-shadow(6px 6px 0 color-mix(in oklab, var(--src) 35%, transparent));
-}
-.wire-drawing .wp-on {
-  fill: #fff;
-}
-.wire-drawing .wp-on-soft {
-  fill: rgb(255 255 255 / 0.55);
-}
-.wire-drawing .wp-badge {
-  fill: var(--color-paper);
-  stroke: var(--src);
-  stroke-width: 2;
-}
-.wire-drawing .wp-badge-mark,
-.wire-drawing .wp-mark {
-  stroke: var(--acc);
-  stroke-width: 2.5;
-}
-.wire-drawing .wp-line {
-  stroke: var(--acc);
-  stroke-width: 2.5;
-}
-.wire-drawing .wp-select {
-  stroke: var(--acc);
-  stroke-width: 1.5;
-  stroke-dasharray: 5 4;
-}
-.wire-drawing .wp-cursor {
-  fill: var(--color-ink);
-  stroke: var(--color-paper);
-  stroke-width: 1.5;
-}
-.wire-drawing .wp-tint {
-  fill: color-mix(in oklab, var(--color-ok, #1f7a4d) 16%, transparent);
-}
-.wire-drawing .wp-tint-off {
-  fill: color-mix(in oklab, var(--color-danger, #b3261e) 12%, transparent);
-}
-
-.src-tile {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  background:
-    linear-gradient(150deg, rgb(255 255 255 / 0.32), transparent 55%),
-    var(--src);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    0 1px 2px rgb(22 20 31 / 0.25);
-  color: #fff;
-  font-family: var(--font-display);
-  font-weight: 800;
-  line-height: 1;
-}
-
-.src-tile-sm {
-  width: 1.375rem;
-  height: 1.375rem;
-  border-radius: 7px;
-  font-size: 0.75rem;
-}
-
-.src-tile-lg {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 16px;
-  font-size: 1.5rem;
-  rotate: -6deg;
+  background: color-mix(in oklab, var(--src) 18%, var(--color-paper));
+  color: var(--color-ink);
+  font-weight: 600;
+  font-size: 0.8125rem;
 }
 
 .wire-why {
@@ -3284,103 +3128,65 @@ a:hover > .tool-key {
   transition: text-decoration-color var(--duration-fast) var(--ease-standard);
 }
 
-.wire-link:hover {
+.wire-link:hover,
+.wire-link:focus-visible {
   text-decoration-color: var(--src, currentColor);
 }
 
-/* The rail: big day numbers on the left, one line threading the stories. */
 .wire-rail {
-  position: relative;
   display: grid;
-  align-content: start;
-}
-
-.wire-rail::before {
-  content: "";
-  position: absolute;
-  top: 0.5rem;
-  bottom: 0.5rem;
-  left: calc(var(--rail) - 0.75rem);
-  width: 2px;
-  background: var(--color-line-strong);
 }
 
 .wire-item {
-  position: relative;
   display: grid;
-  grid-template-columns: calc(var(--rail) - 1.75rem) 1.5rem minmax(0, 1fr);
-  gap: 0.5rem;
-  padding: 0.875rem 0;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0.875rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--color-line);
 }
 
-.wire-item + .wire-item {
-  border-top: 1px solid var(--color-line);
+.wire-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+@media (min-width: 56rem) {
+  .wire-item:first-child {
+    padding-top: 0.25rem;
+  }
 }
 
 .wire-date {
   display: grid;
-  justify-items: end;
   align-content: start;
-  gap: 0.25rem;
-  color: var(--color-ink);
-}
-
-.wire-date .mono {
+  font-size: 0.8125rem;
+  line-height: 1.3;
   color: var(--color-ink-3);
 }
 
-.wire-dot {
-  justify-self: center;
-  width: 0.75rem;
-  height: 0.75rem;
-  margin-top: 0.5rem;
-  border: 2px solid var(--color-paper);
-  border-radius: 99px;
-  background: var(--src);
-  box-shadow: 0 0 0 1.5px var(--src);
+.wire-day {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Wide screens: the rail runs across, dates sitting on one line. */
-@media (min-width: 64rem) {
-  .wire-rail {
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
-    gap: 2rem;
-    padding-top: 0.25rem;
-  }
-
-  /* Day number (1.75rem) + gap + half the dot, below the rail's padding. */
-  .wire-rail::before {
-    top: calc(0.25rem + 1.75rem + 0.625rem + 0.375rem - 1px);
-    right: 0;
-    bottom: auto;
-    left: 0;
-    width: auto;
-    height: 2px;
-  }
-
-  .wire-item {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-    gap: 0.625rem;
-    padding: 0;
-  }
-
-  .wire-item + .wire-item {
-    border-top: 0;
-  }
-
-  .wire-date {
-    grid-auto-flow: column;
-    justify-content: start;
-    align-items: baseline;
-    gap: 0.5rem;
-  }
-
-  .wire-dot {
-    justify-self: start;
-    margin-top: 0;
-  }
+.src-tile {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  background:
+    linear-gradient(150deg, rgb(255 255 255 / 0.32), transparent 55%),
+    var(--src);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 1px 2px rgb(22 20 31 / 0.25);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
 }
 
 /* --- Design systems shelf: each system's component for each option -------- */

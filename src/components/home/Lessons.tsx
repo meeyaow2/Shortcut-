@@ -496,7 +496,7 @@ const experiments: { name: string; area: string; tone: Tone; glyph: string; less
 /** "breaking", set with its letters knocked out of line; they fall back in on hover. */
 function Broken({ word }: { word: string }) {
   return (
-    <span className="broken display-x font-extrabold">
+    <span className="broken display-x font-bold">
       <span className="sr-only">{word}</span>
       {[...word].map((ch, i) => (
         <span key={i} aria-hidden style={{ "--i": i } as CSSProperties}>
@@ -517,10 +517,9 @@ export function Lessons() {
   return (
     <section aria-labelledby="lessons-title" className="lab-section">
       <div className="page py-12 md:py-16">
-        <div className="grid gap-x-12 gap-y-3 lg:grid-cols-[15rem_minmax(0,1fr)]">
-          <p className="mono text-ink-3">02 / The lab</p>
+        <div>
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-            <h2 id="lessons-title" className="lab-title max-w-xl text-[2.5rem] font-bold leading-[0.95] tracking-[-0.035em] md:text-[3.5rem]">
+            <h2 id="lessons-title" className="lab-title max-w-xl text-[2.25rem] font-semibold leading-[1.06] tracking-[-0.022em] md:text-[3rem]">
               Learn it by <Broken word="breaking" /> it.
             </h2>
             <p className="max-w-sm text-ink-2">Six rules designers look up most, as things you can change. Push each one too far and see what fails.</p>
