@@ -56,7 +56,7 @@ export default async function PatternPage({ params }: Props) {
           <span aria-hidden className="size-2.5 rounded-[2px] bg-sky" />
           Pattern comparison / {p.category}
         </p>
-        <h1 className="mt-5 max-w-5xl text-[2.5rem] leading-[0.98] tracking-[-0.04em] md:text-[3.75rem]">
+        <h1 className="mt-5 max-w-5xl text-[2.25rem] leading-[1.08] tracking-[-0.025em] md:text-[3rem]">
           {p.title.split(/( vs )/).map((part, k) =>
             part === " vs " ? (
               <span key={k} className="font-light text-ink-3">
@@ -64,7 +64,7 @@ export default async function PatternPage({ params }: Props) {
                 vs{" "}
               </span>
             ) : (
-              <span key={k} className="font-extrabold">
+              <span key={k} className="font-bold">
                 {part}
               </span>
             ),

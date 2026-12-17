@@ -77,7 +77,7 @@ export default function SoloDesignerPage() {
           {soloCheckpoints.map((checkpoint, index) => (
             <li key={checkpoint.id} id={checkpoint.id} className="anchor-target grid gap-x-8 gap-y-2 py-6 md:grid-cols-[9rem_1fr]">
               <p className="flex gap-3 text-sm text-ink-2 md:flex-col md:gap-0.5">
-                <span className="font-mono text-ink-3">{String(index + 1).padStart(2, "0")}</span>
+                <span className="font-semibold tabular-nums text-ink-3">{String(index + 1).padStart(2, "0")}</span>
                 <span className="font-medium">{checkpoint.when}</span>
               </p>
               <div className="min-w-0 max-w-read">

@@ -28,7 +28,7 @@ export default function MaterialComponentsPage() {
           <span aria-hidden className="key" />
           Design system / Google
         </p>
-        <h1 className="mt-2 text-[2rem] font-bold leading-[1.08] tracking-[-0.03em] md:text-[2.75rem]">Material components</h1>
+        <h1 className="mt-2 text-[2rem] font-semibold leading-[1.08] tracking-[-0.02em] md:text-[2.5rem]">Material components</h1>
         <p className="mt-3 max-w-read text-lg text-ink-2">
           All {materialComponents.length} components on Material&rsquo;s own list: what each is for, its variants, and where it has been replaced.
         </p>

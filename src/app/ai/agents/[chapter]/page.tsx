@@ -41,7 +41,7 @@ async function Chapter({ params }: Props) {
           <span aria-hidden className="key" />
           Tools and AI / Chapter {chapter.number}
         </p>
-        <h1 className="mt-2 text-[2rem] font-bold leading-[1.08] tracking-[-0.03em] md:text-[2.75rem]">{chapter.title}</h1>
+        <h1 className="mt-2 text-[2rem] font-semibold leading-[1.08] tracking-[-0.02em] md:text-[2.5rem]">{chapter.title}</h1>
         <p className="mt-2 text-xl text-ink-2">{chapter.subtitle}</p>
         <p className="mt-4 max-w-read text-lg">{chapter.summary}</p>
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">

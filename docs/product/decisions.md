@@ -7,6 +7,17 @@ One entry per decision, newest first.
 
 ---
 
+### 2026-12-17. Lighter typography and a simpler updates section (pending review)
+
+- **Decision.** Headings move from Bricolage Grotesque to Figtree; Instrument Sans stays for everything else. This supersedes the type line of the 2026-12-11 and 2026-12-16 entries.
+  - Headings use weight 600 (the hero 700), letter spacing of about −0.02em and line height 1.2; the hero, section and page titles are smaller.
+  - Small labels use the body face in sentence case. Monospace is kept for code, tokens and measured values.
+  - Decorative numbering goes: home section indexes and numbered article sections. Real sequences (process steps, Solo Kit stages) keep their numbers.
+  - Selection boxes stay only where they teach: the spacing playground and the hero, where they now appear with "Show the specs". Section fronts lose the title selection and the dot grid.
+  - "Industry and design updates" becomes "What's new in design": a tinted, text-only lead story beside a short dated list. No letter tiles, drawn previews or cursor graphics. Official article images are left out until their reuse is confirmed.
+- **Reason.** Headings were heavy and tightly set, long titles were hard to read, and repeated canvas details had become decoration.
+- **Made by.** The author.
+
 ### 2026-12-16. Extend the marked-up canvas across the site (pending review)
 
 - **Decision.** Carry the direction to every page through shared templates rather than page by page:

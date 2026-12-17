@@ -25,7 +25,7 @@ export function Bullets({ items, tone }: { items: string[]; tone?: "yes" | "no" 
 export function Section({ id, title, children, divider = true }: { id: string; title: string; children: ReactNode; divider?: boolean }) {
   return (
     <section aria-labelledby={id} className={`anchor-target scroll-mt-24 ${divider ? "border-t border-line pt-6" : ""}`}>
-      <h2 id={id} className="sec-h text-2xl font-bold tracking-[-0.02em] md:text-[1.75rem]">
+      <h2 id={id} className="sec-h text-2xl font-semibold tracking-[-0.02em] md:text-[1.75rem]">
         {title}
       </h2>
       <div className="mt-3">{children}</div>
@@ -38,7 +38,7 @@ export function OnThisPage({ items }: { items: string[][] }) {
   return (
     <aside className="hidden lg:block">
       <nav aria-label="On this page" className="sticky top-24">
-        <p className="mono text-ink-3">On this page</p>
+        <p className="text-sm font-medium text-ink-3">On this page</p>
         <ul className="mt-2 space-y-1 border-l border-line">
           {items.map(([href, label]) => (
             <li key={href}>

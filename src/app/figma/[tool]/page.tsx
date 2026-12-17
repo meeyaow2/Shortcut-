@@ -66,7 +66,7 @@ async function Tool({ params }: Props) {
           UI fundamentals / Figma guide
         </p>
         <div className="mt-2 flex flex-wrap items-center gap-3">
-          <h1 className="text-[2rem] font-bold leading-[1.08] tracking-[-0.03em] md:text-[2.75rem]">{tool.name}</h1>
+          <h1 className="text-[2rem] font-semibold leading-[1.08] tracking-[-0.02em] md:text-[2.5rem]">{tool.name}</h1>
           <Tag tone="outline">{tool.kind}</Tag>
         </div>
         <p className="mt-3 max-w-read text-lg text-ink-2">{tool.tagline}</p>

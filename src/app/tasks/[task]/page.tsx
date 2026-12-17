@@ -42,7 +42,7 @@ export default async function TaskPage({ params }: Props) {
                 const item = getCatalogItem(step.href);
                 return (
                   <li key={step.href} className="grid grid-cols-[2.25rem_1fr] gap-x-2 border-b border-line py-4">
-                    <span className="font-mono text-sm text-ink-3">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="text-sm font-semibold tabular-nums text-ink-3">{String(i + 1).padStart(2, "0")}</span>
                     <div>
                       <Link
                         href={step.href}

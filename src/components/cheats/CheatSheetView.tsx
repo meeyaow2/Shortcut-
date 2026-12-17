@@ -91,8 +91,8 @@ export function CheatSheetView({ sheet, lead }: { sheet: CheatSheet; lead?: Reac
             <span aria-hidden className="size-2.5 rounded-[2px] bg-[var(--tone)]" />
             Cheat sheet / {areas[area].label}
           </p>
-          <h1 className="mt-5 text-[2.75rem] leading-[0.95] tracking-[-0.045em] md:text-[4rem]">
-            <span className="sel inline font-extrabold [--sel-inset:-6px]">{sheet.title}</span> <span className="font-light text-ink-2">cheat sheet</span>
+          <h1 className="mt-5 text-[2.5rem] leading-[1.06] tracking-[-0.025em] md:text-[3.25rem]">
+            <span className="font-semibold">{sheet.title}</span> <span className="font-light text-ink-2">cheat sheet</span>
           </h1>
           <p className="mt-5 max-w-read text-lg text-ink-2">{sheet.description}</p>
           {aiLink && (
@@ -168,7 +168,7 @@ export function CheatSheetView({ sheet, lead }: { sheet: CheatSheet; lead?: Reac
           {sheet.component && <ComponentQABlock qa={sheet.component} />}
           {sections.map((section, i) => (
             <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
-              <h2 id={`${section.id}-title`} className="flex items-baseline gap-3 border-b-2 border-ink pb-2 text-[1.75rem] font-bold tracking-[-0.02em]">
+              <h2 id={`${section.id}-title`} className="flex items-baseline gap-3 border-b-2 border-ink pb-2 text-[1.75rem] font-semibold tracking-[-0.02em]">
                 <span aria-hidden className="mono text-ink-3">
                   {String(i + 1).padStart(2, "0")}
                 </span>

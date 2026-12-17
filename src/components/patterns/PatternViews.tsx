@@ -80,8 +80,8 @@ export function SituationPicker({ p }: { p: PatternComparison }) {
         <div className="choice-views mt-5" aria-live="polite">
           {p.options.map((o, i) => (
             <div key={o.name}>
-              <p className="flex items-baseline gap-2.5 text-xl font-bold">
-                <span aria-hidden className="pick-letter display-x text-[2rem] font-extrabold leading-none">
+              <p className="flex items-baseline gap-2.5 text-xl font-semibold">
+                <span aria-hidden className="pick-letter display-x text-[2rem] font-bold leading-none">
                   {letters[i]}
                 </span>
                 {o.name}
@@ -98,7 +98,7 @@ export function SituationPicker({ p }: { p: PatternComparison }) {
             .map((r) => (
               <div key={r.key} data-v={r.key}>
                 <p className="mono text-ink-3">Not one option on its own</p>
-                <p className="mt-1.5 text-xl font-bold">{r.d.choose}</p>
+                <p className="mt-1.5 text-xl font-semibold">{r.d.choose}</p>
               </div>
             ))}
         </div>
@@ -113,7 +113,7 @@ function OptionStack({ p }: { p: PatternComparison }) {
     <div aria-hidden className="opt-stack">
       {p.options.map((o, i) => (
         <div key={o.name} className="opt-tile" data-card={i + 1}>
-          <span className="display-x text-[2.5rem] font-extrabold leading-none">{letters[i]}</span>
+          <span className="display-x text-[2.5rem] font-bold leading-none">{letters[i]}</span>
           <span className="mt-auto font-semibold leading-tight">{o.name}</span>
         </div>
       ))}
@@ -140,10 +140,10 @@ export function OptionsCompared({ p }: { p: PatternComparison }) {
             <td className="w-32" />
             {p.options.map((o, i) => (
               <th key={o.name} scope="col" className="border-b-2 border-ink px-4 pb-3 align-bottom">
-                <span aria-hidden className="display-x block text-[2.5rem] font-extrabold leading-none text-sky">
+                <span aria-hidden className="display-x block text-[2.5rem] font-bold leading-none text-sky">
                   {letters[i]}
                 </span>
-                <span className="mt-1 block text-lg font-bold">{o.name}</span>
+                <span className="mt-1 block text-lg font-semibold">{o.name}</span>
               </th>
             ))}
           </tr>
@@ -167,7 +167,7 @@ export function OptionsCompared({ p }: { p: PatternComparison }) {
         {p.options.map((o, i) => (
           <article key={o.name} className="border-t-2 border-ink pt-3">
             <h3 className="flex items-baseline gap-3 text-lg font-semibold">
-              <span aria-hidden className="display-x text-3xl font-extrabold leading-none text-sky">
+              <span aria-hidden className="display-x text-3xl font-bold leading-none text-sky">
                 {letters[i]}
               </span>
               {o.name}
@@ -454,7 +454,7 @@ export function SystemShelf({ p }: { p: PatternComparison }) {
                 {sys.system.charAt(0)}
               </span>
               <div>
-                <h3 className="font-bold">{sys.system}</h3>
+                <h3 className="font-semibold">{sys.system}</h3>
                 <ExternalLink href={sys.url} className="text-sm">
                   Documentation
                 </ExternalLink>

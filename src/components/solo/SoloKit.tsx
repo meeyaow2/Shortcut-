@@ -373,7 +373,7 @@ export function SoloKit() {
                 <li key={stage.id} id={`stage-${stage.id}`} className="anchor-target rounded-md border border-line">
                   <details open={stage.id === next} className="group">
                     <summary className="flex cursor-pointer list-none items-center gap-3 p-4 [&::-webkit-details-marker]:hidden">
-                      <span className="font-mono text-sm text-ink-3">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="text-sm font-semibold tabular-nums text-ink-3">{String(index + 1).padStart(2, "0")}</span>
                       <span className="min-w-0 flex-1">
                         <span className="block font-display text-lg font-semibold tracking-tight">{stage.title}</span>
                         <span className="block text-sm text-ink-2">
