@@ -3,16 +3,15 @@ import type { CSSProperties, ReactNode } from "react";
 import { SwatchBook } from "@/components/home/Answers";
 import { Board, Redline } from "@/components/home/Canvas";
 import { Lessons } from "@/components/home/Lessons";
+import { Wire } from "@/components/home/Wire";
 import { areas, type AreaId } from "@/data/areas";
 import { YourShortcuts } from "@/components/personal/YourShortcuts";
 import { SearchBox } from "@/components/search/SearchBox";
 import { suggestedSearches } from "@/data/suggestions";
 import { SoloKitTeaser } from "@/components/solo/SoloKitTeaser";
 import { getCatalogItem } from "@/data/catalog";
-import { getSource } from "@/data/sources";
 import { taskHubs } from "@/data/tasks";
 import { updates } from "@/data/updates";
-import { formatDate } from "@/lib/dates";
 
 const latest = [...updates].sort((a, b) => b.datePublished.localeCompare(a.datePublished)).slice(0, 4);
 
@@ -293,19 +292,8 @@ export default function HomePage() {
 
         <section aria-labelledby="updates" className="section-space">
           <Heading id="updates" index="07 / The wire" title="Industry and design updates" href="/updates" linkLabel="All updates" />
-          <ul className="grid gap-x-8 border-t-2 border-ink sm:grid-cols-2 lg:ml-[calc(15rem+3rem)]">
-            {latest.map((update) => (
-              <li key={update.id} className="border-b border-line py-3">
-                <span className="mono text-ink-3">
-                  {formatDate(update.datePublished)} · {getSource(update.sourceId).short}
-                </span>
-                <Link href={`/updates#${update.id}`} className="mt-0.5 block font-medium hover:text-accent">
-                  {update.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 text-sm text-ink-2 lg:ml-[calc(15rem+3rem)]">
+          <Wire items={latest} />
+          <p className="mt-6 text-sm text-ink-2">
             AI tool changes have their own list in{" "}
             <Link href="/ai/updates" className="font-medium text-accent underline underline-offset-4">
               AI updates

@@ -2779,18 +2779,18 @@ a:hover > .tool-key {
   display: none;
 }
 
-.morph:has(.choice-opts > :nth-child(1) input:checked) .morph-backdrop {
+.morph:has([data-o="1"] input:checked) .morph-backdrop {
   opacity: 1;
 }
 
-.morph:has(.choice-opts > :nth-child(1) input:checked) :is(.morph-url > :nth-child(1), .morph-tag > :nth-child(1)),
-.morph:has(.choice-opts > :nth-child(2) input:checked) :is(.morph-url > :nth-child(2), .morph-tag > :nth-child(2)),
-.morph:has(.choice-opts > :nth-child(3) input:checked) :is(.morph-url > :nth-child(3), .morph-tag > :nth-child(3)) {
+.morph:has([data-o="1"] input:checked) :is(.morph-url > :nth-child(1), .morph-tag > :nth-child(1)),
+.morph:has([data-o="2"] input:checked) :is(.morph-url > :nth-child(2), .morph-tag > :nth-child(2)),
+.morph:has([data-o="3"] input:checked) :is(.morph-url > :nth-child(3), .morph-tag > :nth-child(3)) {
   display: inline;
   opacity: 1;
 }
 
-.morph:has(.choice-opts > :nth-child(2) input:checked) .morph-panel {
+.morph:has([data-o="2"] input:checked) .morph-panel {
   --t: 0%;
   --r: 0%;
   --b: 0%;
@@ -2799,7 +2799,7 @@ a:hover > .tool-key {
   border-width: 0 0 0 1px;
 }
 
-.morph:has(.choice-opts > :nth-child(3) input:checked) .morph-panel {
+.morph:has([data-o="3"] input:checked) .morph-panel {
   --t: 0%;
   --r: 0%;
   --b: 0%;
@@ -2809,10 +2809,766 @@ a:hover > .tool-key {
   box-shadow: none;
 }
 
-.morph:has(.choice-opts > :nth-child(3) input:checked) .morph-list {
+.morph:has([data-o="3"] input:checked) .morph-list {
   opacity: 0;
 }
 
-.morph:has(.choice-opts > :nth-child(3) input:checked) .morph-back {
+.morph:has([data-o="3"] input:checked) .morph-back {
   display: block;
+}
+
+/* --- Situation picker: the quick decision drives the stage --------------- */
+.picker {
+  display: grid;
+  gap: 1.75rem;
+  padding: 1rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--tone-tint), transparent 14rem), var(--color-paper);
+}
+
+@media (min-width: 64rem) {
+  .picker {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 2.5rem;
+    padding: 1.5rem;
+  }
+}
+
+.picker-legend {
+  margin-bottom: 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-ink-2);
+}
+
+.sit {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 0.75rem 0.75rem 1rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 8px;
+  background: var(--color-paper);
+  cursor: pointer;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    translate var(--duration-fast) var(--ease-standard);
+}
+
+.sit:hover {
+  border-color: var(--color-ink-3);
+}
+
+.sit:has(input:checked) {
+  border-color: var(--tone-deep);
+  box-shadow: 4px 4px 0 var(--tone);
+  translate: -2px -2px;
+}
+
+.sit:has(input:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.sit-ans {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sit-letter {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1.5px solid var(--color-line-strong);
+  border-radius: 7px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--color-ink-2);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.sit:has(input:checked) .sit-letter {
+  border-color: var(--tone);
+  background: var(--tone);
+  color: var(--tone-on);
+}
+
+/* On a phone the answer's name sits beside its letter; beside the stage,
+   the letter is enough and the stage names it. */
+.sit-name {
+  max-width: 7rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-ink-2);
+}
+
+@media (min-width: 64rem) {
+  .sit-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* The picked situation points across the gap at the stage. */
+  .sit:has(input:checked)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -1.75rem;
+    width: 1.25rem;
+    height: 2px;
+    background: var(--tone-deep);
+  }
+}
+
+/* Direct picks: one key per option, letter over name. */
+.picker .choice-opts {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.375rem;
+  width: 100%;
+  padding: 0;
+  background: none;
+}
+
+.picker .choice-opt {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0.125rem;
+  min-height: 4.25rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.opt-key {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.picker .choice-opt:has(input:checked) {
+  border-color: var(--tone-deep);
+}
+
+/* On a phone the answer drops under the situation, as "A  Modal dialog". */
+@media (max-width: 63.99rem) {
+  .sit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .sit-letter {
+    width: 1.625rem;
+    height: 1.625rem;
+    font-size: 0.875rem;
+  }
+
+  .sit-name {
+    max-width: none;
+  }
+}
+
+.picker:has(.sit[data-o="1"] input:checked) .choice-opt[data-o="1"],
+.picker:has(.sit[data-o="2"] input:checked) .choice-opt[data-o="2"],
+.picker:has(.sit[data-o="3"] input:checked) .choice-opt[data-o="3"],
+.picker:has(.sit[data-o="4"] input:checked) .choice-opt[data-o="4"] {
+  border-color: var(--tone);
+  background: var(--tone-tint);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.pick-letter {
+  color: var(--tone-deep);
+}
+
+.picker:has([data-o="1"] input:checked) .choice-views > :nth-child(1),
+.picker:has([data-o="2"] input:checked) .choice-views > :nth-child(2),
+.picker:has([data-o="3"] input:checked) .choice-views > :nth-child(3),
+.picker:has([data-o="4"] input:checked) .choice-views > :nth-child(4) {
+  display: block;
+  animation: pop-in var(--duration-normal) var(--ease-standard);
+}
+
+.picker:has([data-o="n1"] input:checked) .choice-views > [data-v="n1"],
+.picker:has([data-o="n2"] input:checked) .choice-views > [data-v="n2"],
+.picker:has([data-o="n3"] input:checked) .choice-views > [data-v="n3"] {
+  display: block;
+  animation: pop-in var(--duration-normal) var(--ease-standard);
+}
+
+/* A situation whose answer is not a single option dims them all. */
+.picker:has(.sit[data-o^="n"] input:checked) .opt-tile {
+  opacity: 0.45;
+  border-style: dashed;
+}
+
+.opt-stack {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.75rem;
+  min-height: 9rem;
+  padding-top: 0.5rem;
+}
+
+.opt-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 8px;
+  background: var(--color-paper);
+  color: var(--color-ink-3);
+  transition:
+    translate var(--duration-normal) var(--ease-standard),
+    background-color var(--duration-normal) var(--ease-standard),
+    box-shadow var(--duration-normal) var(--ease-standard),
+    color var(--duration-normal) var(--ease-standard);
+}
+
+.picker:has([data-o="1"] input:checked) .opt-tile[data-card="1"],
+.picker:has([data-o="2"] input:checked) .opt-tile[data-card="2"],
+.picker:has([data-o="3"] input:checked) .opt-tile[data-card="3"],
+.picker:has([data-o="4"] input:checked) .opt-tile[data-card="4"] {
+  border-color: var(--tone-deep);
+  background: var(--tone);
+  color: var(--tone-on);
+  box-shadow: 5px 5px 0 var(--tone-deep);
+  translate: 0 -0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sit,
+  .opt-tile,
+  .morph-panel {
+    transition: none;
+  }
+}
+
+/* --- Accessibility notes, labelled by what they rest on ------------------- */
+.a11y-note {
+  display: grid;
+  gap: 0.375rem 1.25rem;
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--color-line);
+  font-size: 0.9375rem;
+  color: var(--color-ink-2);
+}
+
+@media (min-width: 40rem) {
+  .a11y-note {
+    grid-template-columns: 13rem minmax(0, 1fr);
+  }
+}
+
+.a11y-chip {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.a11y-note[data-basis="standard"] .a11y-chip {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.a11y-note[data-basis="standard"] > :last-child {
+  color: var(--color-ink);
+}
+
+/* --- The wire: one lead story with a drawn preview, then a dated rail ----- */
+.wire {
+  --rail: 5.5rem;
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 64rem) {
+  .wire {
+    gap: 3rem;
+  }
+}
+
+.wire-lead {
+  --acc: color-mix(in oklab, var(--src) 72%, var(--color-ink));
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .wire-lead {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 2rem;
+    align-items: center;
+  }
+}
+
+@media (min-width: 64rem) {
+  .wire-lead {
+    gap: 3rem;
+  }
+
+  .wire-lead h3 {
+    font-size: 2.5rem;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+}
+
+.wire-plate {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 90% at 100% 100%, color-mix(in oklab, var(--src) 30%, transparent), transparent 60%),
+    color-mix(in oklab, var(--src) 12%, var(--color-paper));
+  color: var(--acc);
+}
+
+.wire-plate-kind {
+  position: absolute;
+  top: 1.1rem;
+  right: 1rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--color-paper);
+  color: var(--color-ink-2);
+}
+
+/* The drawing sits low and right, cropped by the plate's edge. */
+.wire-drawing {
+  position: absolute;
+  right: -6%;
+  bottom: -8%;
+  width: 92%;
+  height: auto;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wire-drawing .wp-card {
+  fill: var(--color-paper);
+  stroke: color-mix(in oklab, var(--acc) 35%, transparent);
+  stroke-width: 1.5;
+}
+.wire-drawing .wp-fill {
+  fill: color-mix(in oklab, var(--color-paper) 70%, transparent);
+}
+.wire-drawing .wp-soft {
+  fill: color-mix(in oklab, var(--acc) 18%, var(--color-paper));
+}
+.wire-drawing .wp-ink {
+  fill: var(--color-ink);
+}
+.wire-drawing .wp-accent {
+  fill: var(--src);
+}
+.wire-drawing .wp-accent-card {
+  fill: var(--src);
+  filter: drop-shadow(6px 6px 0 color-mix(in oklab, var(--src) 35%, transparent));
+}
+.wire-drawing .wp-on {
+  fill: #fff;
+}
+.wire-drawing .wp-on-soft {
+  fill: rgb(255 255 255 / 0.55);
+}
+.wire-drawing .wp-badge {
+  fill: var(--color-paper);
+  stroke: var(--src);
+  stroke-width: 2;
+}
+.wire-drawing .wp-badge-mark,
+.wire-drawing .wp-mark {
+  stroke: var(--acc);
+  stroke-width: 2.5;
+}
+.wire-drawing .wp-line {
+  stroke: var(--acc);
+  stroke-width: 2.5;
+}
+.wire-drawing .wp-select {
+  stroke: var(--acc);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.wire-drawing .wp-cursor {
+  fill: var(--color-ink);
+  stroke: var(--color-paper);
+  stroke-width: 1.5;
+}
+.wire-drawing .wp-tint {
+  fill: color-mix(in oklab, var(--color-ok, #1f7a4d) 16%, transparent);
+}
+.wire-drawing .wp-tint-off {
+  fill: color-mix(in oklab, var(--color-danger, #b3261e) 12%, transparent);
+}
+
+.src-tile {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  background:
+    linear-gradient(150deg, rgb(255 255 255 / 0.32), transparent 55%),
+    var(--src);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 1px 2px rgb(22 20 31 / 0.25);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.src-tile-sm {
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 7px;
+  font-size: 0.75rem;
+}
+
+.src-tile-lg {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 16px;
+  font-size: 1.5rem;
+  rotate: -6deg;
+}
+
+.wire-why {
+  padding-left: 0.875rem;
+  border-left: 3px solid var(--src);
+  color: var(--color-ink);
+}
+
+.wire-link {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--duration-fast) var(--ease-standard);
+}
+
+.wire-link:hover {
+  text-decoration-color: var(--src, currentColor);
+}
+
+/* The rail: big day numbers on the left, one line threading the stories. */
+.wire-rail {
+  position: relative;
+  display: grid;
+  align-content: start;
+}
+
+.wire-rail::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: calc(var(--rail) - 0.75rem);
+  width: 2px;
+  background: var(--color-line-strong);
+}
+
+.wire-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--rail) - 1.75rem) 1.5rem minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.875rem 0;
+}
+
+.wire-item + .wire-item {
+  border-top: 1px solid var(--color-line);
+}
+
+.wire-date {
+  display: grid;
+  justify-items: end;
+  align-content: start;
+  gap: 0.25rem;
+  color: var(--color-ink);
+}
+
+.wire-date .mono {
+  color: var(--color-ink-3);
+}
+
+.wire-dot {
+  justify-self: center;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-top: 0.5rem;
+  border: 2px solid var(--color-paper);
+  border-radius: 99px;
+  background: var(--src);
+  box-shadow: 0 0 0 1.5px var(--src);
+}
+
+/* Wide screens: the rail runs across, dates sitting on one line. */
+@media (min-width: 64rem) {
+  .wire-rail {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 2rem;
+    padding-top: 0.25rem;
+  }
+
+  /* Day number (1.75rem) + gap + half the dot, below the rail's padding. */
+  .wire-rail::before {
+    top: calc(0.25rem + 1.75rem + 0.625rem + 0.375rem - 1px);
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: auto;
+    height: 2px;
+  }
+
+  .wire-item {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.625rem;
+    padding: 0;
+  }
+
+  .wire-item + .wire-item {
+    border-top: 0;
+  }
+
+  .wire-date {
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .wire-dot {
+    justify-self: start;
+    margin-top: 0;
+  }
+}
+
+/* --- Design systems shelf: each system's component for each option -------- */
+.shelf {
+  display: grid;
+  gap: 1rem;
+}
+
+.shelf-head {
+  display: none;
+}
+
+.shelf-row {
+  --acc: color-mix(in oklab, var(--src, var(--color-ink)) 70%, var(--color-ink));
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 12px;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--src) 8%, var(--color-paper)), var(--color-paper) 40%);
+}
+
+.shelf-sys {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.src-tile-md {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  font-size: 1.125rem;
+}
+
+.shelf-for {
+  margin-top: 0.25rem;
+  color: var(--color-ink-3);
+}
+
+.shelf-cell {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: 0.875rem;
+}
+
+.shelf-empty {
+  display: block;
+  padding: 0.75rem;
+  border: 1.5px dashed var(--color-line-strong);
+  border-radius: 8px;
+}
+
+.shelf-art {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--src) 6%, var(--color-wash));
+}
+
+/* A name that promises one behaviour while the docs describe another. */
+.shelf-cell[data-watch] .shelf-art {
+  outline: 2px solid var(--color-warn);
+  outline-offset: 2px;
+}
+
+.shelf-watch {
+  display: inline-block;
+  margin-bottom: 0.375rem;
+  padding: 0.0625rem 0.4rem;
+  border-radius: 4px;
+  background: var(--color-warn);
+  color: var(--color-paper);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.shelf-art .sp-screen {
+  fill: var(--color-paper);
+  stroke: var(--color-line-strong);
+  stroke-width: 1;
+}
+.shelf-art .sp-ghost {
+  fill: color-mix(in oklab, var(--color-ink) 7%, transparent);
+}
+.shelf-art .sp-ink {
+  fill: color-mix(in oklab, var(--color-ink) 75%, transparent);
+}
+.shelf-art .sp-line {
+  fill: color-mix(in oklab, var(--color-ink) 22%, transparent);
+}
+.shelf-art .sp-field {
+  fill: var(--color-paper);
+  stroke: color-mix(in oklab, var(--acc) 45%, transparent);
+  stroke-width: 0.75;
+}
+.shelf-art .sp-scrim {
+  fill: rgb(22 20 31 / 0.38);
+}
+.shelf-art .sp-surface {
+  fill: color-mix(in oklab, var(--src) 10%, var(--color-paper));
+  stroke: var(--acc);
+  stroke-width: 1.25;
+}
+.shelf-art .sp-edge {
+  stroke-width: 1;
+}
+.shelf-art .sp-lift {
+  filter: drop-shadow(0 -2px 3px rgb(22 20 31 / 0.25));
+}
+.shelf-art .sp-bar {
+  fill: color-mix(in oklab, var(--acc) 14%, var(--color-paper));
+}
+.shelf-art .sp-accent {
+  fill: var(--src);
+}
+.shelf-art .sp-grab {
+  fill: color-mix(in oklab, var(--color-ink) 35%, transparent);
+}
+.shelf-art .sp-stroke {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.shelf-art .sp-divider {
+  fill: none;
+  stroke: color-mix(in oklab, var(--acc) 40%, transparent);
+  stroke-width: 0.75;
+}
+
+@media (min-width: 64rem) {
+  .shelf {
+    gap: 0;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .shelf-head,
+  .shelf-row {
+    display: grid;
+    grid-template-columns: 9.5rem repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .shelf-head {
+    padding: 0.875rem 1rem;
+    background: var(--tone-tint);
+    font-weight: 600;
+  }
+
+  .shelf-opt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .shelf-row {
+    padding: 1.25rem 1rem;
+    border: 0;
+    border-top: 1px solid var(--color-line);
+    border-radius: 0;
+  }
+
+  .shelf-sys {
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: start;
+  }
+
+  .shelf-for {
+    display: none;
+  }
+
+  .shelf-cell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.625rem;
+  }
+}
+
+.a11y-note[data-basis="platform"] .a11y-chip {
+  background: var(--color-wash);
+}
+
+.a11y-note[data-basis="shortcut"] .a11y-chip {
+  border-style: dashed;
 }
