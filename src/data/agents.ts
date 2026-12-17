@@ -24,6 +24,10 @@ export interface ChapterSection {
   pairs?: { weak: string; better: string; why: string }[];
   /** Closed by default. */
   collapsed?: boolean;
+  /** What kind of statement the section makes, e.g. "Official documentation" or "Shortcut recommendation". */
+  basis?: string;
+  /** Where the facts in the section come from. */
+  sources?: { label: string; url: string }[];
 }
 
 export interface AgentChapter {
@@ -204,6 +208,28 @@ export const confidentWrong: ConfidentWrong[] = [
 
 const BUILD_FLOW = ["Brief", "Requirements", "Flows", "Structure", "Wireframes", "UI", "Prototype", "QA", "Build"];
 export const SYSTEM_TO_OUTPUT = ["Design system", "Tokens", "Components", "Content rules", "Accessibility", "Documentation", "Agent context", "Generated output"];
+
+export const designRulesText = `DESIGN RULES
+Read before any interface work in this project.
+
+Product: [one sentence: what it is and who it is for]
+Accessibility: WCAG 2.2 AA. Name the success criterion for any requirement.
+Design system: use only tokens and components from [path or library].
+  If something is missing, stop and say so. Do not invent a value.
+
+Precedence, highest first:
+1. The brief for this task
+2. The approved design direction: [link]
+3. Our references: [links]
+4. Defaults from any skill or tool
+
+Never:
+- [a layout, style or phrase you never want]
+- Change [routes, saved data, anything that must not break]
+
+Before you finish:
+- List every token and component you used
+- List assumptions and anything you could not check`;
 
 export const agentChapters: AgentChapter[] = [
   {
@@ -418,6 +444,54 @@ export const agentChapters: AgentChapter[] = [
         { label: "Validation steps", text: "Checks it runs before answering." },
         { label: "Permissions", text: "What it can read and change. Start with read-only." },
       ] },
+      {
+        title: "Where reusable instructions live",
+        intro: "Plain text files an agent reads before it works. All are context, not enforced rules.",
+        basis: "Official documentation (December 2026)",
+        rows: [
+          { label: "CLAUDE.md", text: "Claude Code's instructions: project rules in ./CLAUDE.md, personal ones in ~/.claude/CLAUDE.md. Parent folders combine, @path imports a file. Anthropic suggests under 200 lines." },
+          { label: "AGENTS.md", text: "Used by several coding agents. Claude Code reads it only without a CLAUDE.md, so add @AGENTS.md to your CLAUDE.md to use both." },
+          { label: "DESIGN.md", text: "Brand and UI patterns in Markdown, from Google's Stitch. In Atlassian's test agents re-created components, so list your real ones." },
+          { label: "Skills", text: "A folder with SKILL.md: a name and description saying when to use it, then instructions. An open standard since December 2025." },
+          { label: "Figma", text: "The agent reads published library guidelines and can import skills from other agents (65K limit)." },
+        ],
+        sources: [
+          { label: "Claude Code: memory", url: "https://code.claude.com/docs/en/memory" },
+          { label: "Anthropic: Agent Skills", url: "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation" },
+          { label: "Atlassian: DESIGN.md", url: "https://www.atlassian.com/blog/ai-at-work/atlassians-design-md-is-here-what-we-learned-testing-portable-design-context-in-practice" },
+          { label: "Figma: agent updates", url: "https://www.figma.com/blog/9-figma-agent-updates/" },
+        ],
+      },
+      {
+        title: "Which file for which rule",
+        basis: "Shortcut recommendation",
+        rows: [
+          { label: "Every task", text: "Project CLAUDE.md or AGENTS.md." },
+          { label: "One kind of task", text: "A skill, such as a UI review." },
+          { label: "Brand and components", text: "Library guidelines or DESIGN.md." },
+          { label: "Only you", text: "Your personal file." },
+          { label: "This task only", text: "The prompt." },
+        ],
+      },
+      {
+        title: "Design skills you may meet",
+        basis: "From each skill's own files; limits are Shortcut's reading",
+        rows: [
+          { label: "UI/UX Pro Max", text: "Searchable styles, palettes, font pairings and UX rules (needs Python). A second opinion on one decision; it does not know your brand." },
+          { label: "UI Skills Root", text: "Picks the smallest set of UI skills for a task, never more than three." },
+          { label: "Improve UI", text: "Audits one screen against its own design evidence and writes plans; never edits code." },
+          { label: "Any skill", text: "Read it before installing: your agent will follow it with your access." },
+        ],
+        sources: [
+          { label: "UI/UX Pro Max", url: "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" },
+          { label: "UI Skills", url: "https://github.com/ibelick/skills" },
+        ],
+      },
+      {
+        title: "Keep skills from flattening your design",
+        basis: "Shortcut recommendation",
+        items: ["Rank sources: brief, approved direction, references, then skill defaults", "One skill per decision", "Skill output is input, not rules", "Ask for the token behind every value", "Name what you never want"],
+      },
       { title: "One agent or several", rows: [
         { label: "One", text: "The task is a single job with one kind of output." },
         { label: "Split it", text: "One part generates and another checks, or the context for each part is different." },
@@ -425,7 +499,10 @@ export const agentChapters: AgentChapter[] = [
       ] },
       { title: "Quality gates", items: ["It lists its assumptions", "It cites where each fact came from", "It says what it could not do", "A person reviews before anything is shared"] },
     ],
-    copy: [{ title: "Agent template", text: agentTemplateText }],
+    copy: [
+      { title: "Agent template", text: agentTemplateText },
+      { title: "Design rules for a CLAUDE.md or AGENTS.md", text: designRulesText },
+    ],
     links: [
       { label: "Prompt Library", href: "/ai/prompts" },
       { label: "AI Design Review", href: "/ai/review" },

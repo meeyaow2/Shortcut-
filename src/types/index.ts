@@ -34,7 +34,8 @@ export type SourceId =
   | "nist"
   | "pdpc"
   | "singpass"
-  | "imda";
+  | "imda"
+  | "mcp";
 
 export interface Source {
   id: SourceId;
