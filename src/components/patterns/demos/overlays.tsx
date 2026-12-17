@@ -218,8 +218,8 @@ export function NavLayoutDemo() {
   );
   return (
     <div>
-      <VariantSwitch label="Navigation" value={variant} onChange={setVariant} options={[{ value: "sidebar", label: "Sidebar" }, { value: "top", label: "Top bar" }]} />
-      <DemoFrame caption={variant === "sidebar" ? "A sidebar has room for many sections and grows with the product, at the cost of horizontal space." : "A top bar leaves the full width for content, but only fits a handful of sections."}>
+      <VariantSwitch label="Navigation" value={variant} onChange={setVariant} options={[{ value: "sidebar", label: "Sidebar" }, { value: "top", label: "Top navigation" }]} />
+      <DemoFrame caption={variant === "sidebar" ? "A sidebar has room for many sections and grows with the product, at the cost of horizontal space." : "Top navigation leaves the full width for content, but only fits a handful of sections."}>
         {variant === "sidebar" ? (
           <div className="flex gap-3">
             <div className="w-32 shrink-0 border-r border-line pr-3">{nav(true)}</div>

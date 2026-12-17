@@ -94,3 +94,27 @@ After each, run:
 - before and after screenshots.
 
 No merge or deploy without approval.
+
+## Status (17 December 2026)
+
+A, B and C are implemented on `design/pattern-sections`. B covers `modal-drawer-page` only, by decision.
+
+## Future improvements: design systems shelf
+
+The other 27 patterns keep the text list until each one gets a shelf. Do them one at a time. For each:
+- read every linked system page;
+- draw only parts and behaviour the page names;
+- link each cell to the page that states it;
+- mark any name whose behaviour differs from what it suggests.
+
+Best candidates are the patterns where three or more systems document the options:
+- `toast-banner-inline`: Atlassian, Material 3, Carbon, GOV.UK
+- `tooltip-popover-dialog`: Carbon, Atlassian, Apple HIG
+- `tabs-segmented`: Material 3, Carbon, Apple HIG
+- `sidebar-topnav`: Material 3, GOV.UK, Apple HIG
+- `table-cards-list`: Carbon, Material 3, GOV.UK
+- `action-hierarchy`: Material 3, Carbon, GOV.UK
+
+Patterns with one system, such as `charts-tables`, `bulk-individual` and `required-optional`, gain little from a shelf. Keep their list unless more systems are added.
+
+Network note: carbondesignsystem.com is blocked in this environment. Carbon pages were read from the official `carbon-design-system/carbon-website` source on GitHub.

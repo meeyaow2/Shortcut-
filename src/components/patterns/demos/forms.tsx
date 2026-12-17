@@ -200,7 +200,7 @@ export function AutosaveDemo() {
   const dirty = text !== saved;
   return (
     <div>
-      <VariantSwitch label="Saving" value={variant} onChange={(v) => { setVariant(v); setSaved(text); setState("idle"); }} options={[{ value: "auto", label: "Autosave" }, { value: "explicit", label: "Save button" }]} />
+      <VariantSwitch label="Saving" value={variant} onChange={(v) => { setVariant(v); setSaved(text); setState("idle"); }} options={[{ value: "auto", label: "Auto-save" }, { value: "explicit", label: "Explicit save" }]} />
       <DemoFrame caption={variant === "auto" ? "Type in the box: changes save shortly after you stop, and the status says so." : "Nothing is kept until you save. The button shows when there are unsaved changes."}>
         <div className="max-w-sm">
           <Field id={id} label="Note on invoice"><textarea id={id} rows={3} value={text} onChange={(e) => setText(e.target.value)} className={`${demoInput} h-auto py-2`} /></Field>

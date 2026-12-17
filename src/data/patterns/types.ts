@@ -10,9 +10,14 @@ import type { Citation, SourceId } from "@/types";
 
 export interface A11yPoint {
   text: string;
-  /** standard: a WCAG success criterion. guidance: published practice such as the WAI-ARIA APG. platform: how browsers or the platform behave. */
-  basis: "standard" | "guidance" | "platform";
-  /** What it rests on, e.g. "WCAG 2.2 SC 2.1.2" or "WAI-ARIA APG, Dialog (modal)". */
+  /**
+   * standard: a WCAG success criterion, the only kind worded as a requirement.
+   * guidance: published practice, such as the WAI-ARIA APG, WAI tutorials or a design system.
+   * platform: how HTML, CSS or the operating system behaves or expects to be used.
+   * shortcut: Shortcut's own recommendation, with no single source behind it.
+   */
+  basis: "standard" | "guidance" | "platform" | "shortcut";
+  /** What it rests on, e.g. "WCAG 2.2 SC 2.1.2 No Keyboard Trap" or "WAI-ARIA APG, Dialog (modal)". */
   ref: string;
 }
 
@@ -67,11 +72,8 @@ export interface PatternComparison {
   options: PatternOption[];
   /** If this is true of your situation, lean towards this option. */
   decide: { when: string; choose: string }[];
-  /**
-   * Plain strings are older, unlabelled notes. A labelled point says what
-   * kind of weight it carries, so formal criteria are not mixed with advice.
-   */
-  accessibility: (string | A11yPoint)[];
+  /** Each point says what kind of weight it carries, so formal criteria are not mixed with advice. */
+  accessibility: A11yPoint[];
   mobile: string[];
   enterprise?: string[];
   mistakes: string[];

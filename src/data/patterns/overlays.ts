@@ -1,5 +1,5 @@
 import { wcag } from "../citations";
-import { apg, atlassian, carbon, govuk, hig, m3, nng, type PatternComparison } from "./types";
+import { apg, ref, atlassian, carbon, govuk, hig, m3, nng, type PatternComparison } from "./types";
 
 export const overlayPatterns: PatternComparison[] = [
   {
@@ -45,7 +45,7 @@ export const overlayPatterns: PatternComparison[] = [
       { basis: "standard", ref: "WCAG 2.2 SC 2.4.3 Focus Order", text: "The page and the overlay have to receive focus in an order that preserves meaning and operability." },
       { basis: "guidance", ref: "WAI-ARIA APG, Dialog (modal)", text: "Move focus into a modal when it opens, keep Tab inside it while it is open, and return focus to the control that opened it when it closes." },
       { basis: "guidance", ref: "WAI-ARIA APG, Dialog (modal)", text: "Let Escape close a modal dialog, and give it an accessible name, usually from its heading." },
-      { basis: "platform", ref: "HTML <dialog>", text: "The native <dialog> element opened with showModal() makes the page behind inert in current browsers, which keeps focus out of it." },
+      { basis: "platform", ref: "HTML <dialog>", text: "Opened with showModal(), the native <dialog> element makes the page behind inert in current browsers, which keeps focus out of it." },
     ],
     mobile: [
       "Centred modals with long content become scroll traps on small screens. Use a full-screen view or a bottom sheet instead.",
@@ -152,10 +152,10 @@ export const overlayPatterns: PatternComparison[] = [
       { when: "Everyone needs it to complete the task", choose: "None of these: put it on the page" },
     ],
     accessibility: [
-      "Content on hover or focus must be dismissible without moving the pointer, hoverable, and persistent (WCAG 1.4.13).",
-      "Tooltips must also appear on keyboard focus, not only on hover.",
-      "A popover trigger needs aria-expanded, and focus should move into the popover if it contains controls.",
-      "Never put essential instructions in a tooltip: touch and screen-magnifier users may never see them.",
+      { basis: "standard", ref: "WCAG 2.2 SC 1.4.13 Content on Hover or Focus", text: "Content that appears on hover or focus has to be dismissible without moving the pointer or focus, hoverable, and persistent until the trigger is removed, it is dismissed or it is no longer valid." },
+      { basis: "guidance", ref: "WAI-ARIA APG, Tooltip", text: "Show a tooltip on keyboard focus as well as on hover, keep focus on the trigger, and let Escape dismiss it." },
+      { basis: "guidance", ref: "WAI-ARIA APG, Tooltip and Disclosure", text: "If the content holds controls, it is not a tooltip: the APG suggests a non-modal dialog. A trigger that shows and hides content reports its state with aria-expanded." },
+      { basis: "shortcut", ref: "Shortcut recommendation", text: "Keep essential instructions out of tooltips: on touch screens and under magnification they are easily missed." },
     ],
     mobile: ["There is no hover on touch. Tooltips either do not appear or appear on long-press, which few people discover.", "Prefer visible helper text or a tappable info button that opens a popover or sheet."],
     enterprise: ["Dense data tools use tooltips for truncated cell values and icon labels. Make the full value reachable another way too, such as a detail view."],
@@ -165,7 +165,7 @@ export const overlayPatterns: PatternComparison[] = [
       { system: "Atlassian", note: "Tooltip for brief labels; Popup for richer content.", url: "https://atlassian.design/components/tooltip" },
       { system: "Apple HIG", note: "Popovers for transient content on larger screens; avoid them on iPhone.", url: "https://developer.apple.com/design/human-interface-guidelines/popovers" },
     ],
-    references: [nng("tooltip-guidelines", "Tooltip guidelines"), apg("tooltip", "Tooltip pattern"), wcag("1.4.13"), carbon("tooltip", "Tooltip"), hig("popovers", "Popovers")],
+    references: [nng("tooltip-guidelines", "Tooltip guidelines"), apg("tooltip", "Tooltip pattern"), wcag("1.4.13"), carbon("tooltip", "Tooltip"), hig("popovers", "Popovers"), apg("disclosure", "Disclosure pattern")],
     demo: "tooltip",
     level: "beginner",
   },
@@ -199,9 +199,9 @@ export const overlayPatterns: PatternComparison[] = [
       { when: "Steps must be done in order", choose: "Neither: a stepper or multi-step form" },
     ],
     accessibility: [
-      "Tabs use the tablist, tab and tabpanel roles. Arrow keys move between tabs; Tab moves into the panel.",
-      "A segmented control is usually a radio group, or toggle buttons with aria-pressed. Pick one model and implement its keyboard behaviour fully.",
-      "The selected state must be visible without colour alone: weight, a border or an indicator.",
+      { basis: "guidance", ref: "WAI-ARIA APG, Tabs", text: "Tabs use the tablist, tab and tabpanel roles. Arrow keys move between tabs; Tab moves focus out of the tab list, usually into the panel." },
+      { basis: "guidance", ref: "WAI-ARIA APG, Radio group and Button", text: "A segmented control is usually built as a radio group, or as toggle buttons with aria-pressed. Choose one model and give it that model's full keyboard behaviour." },
+      { basis: "standard", ref: "WCAG 2.2 SC 1.4.1 Use of Color", text: "The selected segment or tab must not be shown by colour alone: add weight, a border or an indicator." },
     ],
     mobile: ["Tabs that do not fit should scroll horizontally with a visible cue, not wrap onto two lines.", "Segmented controls with long labels do not fit narrow screens; consider a select."],
     enterprise: ["Tabs on record pages (Details, Activity, Permissions) are common. Keep the record's key facts above the tabs so they stay visible."],
@@ -211,7 +211,7 @@ export const overlayPatterns: PatternComparison[] = [
       { system: "Carbon", note: "Tabs for content, content switcher for alternate views of the same content.", url: "https://carbondesignsystem.com/components/content-switcher/usage/" },
       { system: "Apple HIG", note: "Segmented controls for closely related choices; tab bars for app sections.", url: "https://developer.apple.com/design/human-interface-guidelines/segmented-controls" },
     ],
-    references: [nng("tabs-used-right", "Tabs, used right"), apg("tabs", "Tabs pattern"), m3("tabs", "Tabs"), carbon("content-switcher", "Content switcher"), hig("segmented-controls", "Segmented controls")],
+    references: [nng("tabs-used-right", "Tabs, used right"), apg("tabs", "Tabs pattern"), m3("tabs", "Tabs"), carbon("content-switcher", "Content switcher"), hig("segmented-controls", "Segmented controls"), wcag("1.4.1"), apg("radio", "Radio group pattern"), apg("button", "Button pattern")],
     demo: "tabs",
     level: "beginner",
   },
@@ -219,7 +219,7 @@ export const overlayPatterns: PatternComparison[] = [
     id: "sidebar-topnav",
     title: "Sidebar vs top navigation",
     category: "Overlays and navigation",
-    question: "Should the main navigation be a sidebar or a top bar?",
+    question: "Should the main navigation be a sidebar or top navigation?",
     summary: "Top navigation suits a small number of sections and content-led sites. A sidebar suits applications with many sections, deeper hierarchy or a workspace people stay in. The number of destinations and how often people switch between them decide it.",
     options: [
       {
@@ -244,7 +244,12 @@ export const overlayPatterns: PatternComparison[] = [
       { when: "An application people work inside, with many sections", choose: "Sidebar" },
       { when: "Both: a few product areas, each with many pages", choose: "Top navigation for areas, sidebar inside each area" },
     ],
-    accessibility: ["Wrap the navigation in a <nav> landmark with a label if there is more than one.", "Mark the current page with aria-current=\"page\" as well as a visual style.", "Provide a skip link to the main content.", "Keep navigation that repeats across pages in the same relative order (WCAG 3.2.3). Keeping it in the same place is common practice."],
+    accessibility: [
+      { basis: "guidance", ref: "WAI-ARIA APG, Landmark regions", text: "Put navigation in a <nav> landmark, and give each one a unique label when a page has more than one." },
+      { basis: "guidance", ref: "WAI-ARIA, aria-current", text: "Mark the current page with aria-current=\"page\" as well as a visual style." },
+      { basis: "standard", ref: "WCAG 2.2 SC 2.4.1 Bypass Blocks", text: "A way to skip blocks repeated on every page has to be available. A skip link to the main content is the usual way; landmarks and headings can also meet it." },
+      { basis: "standard", ref: "WCAG 2.2 SC 3.2.3 Consistent Navigation", text: "Navigation repeated across pages has to stay in the same relative order unless the person changes it. Keeping it in the same place is common practice, not part of the criterion." },
+    ],
     mobile: ["Both usually collapse to a menu button on phones. Mobile apps often use a bottom bar for three to five primary destinations.", "Do not hide the only route to key tasks behind a menu if a visible link would fit."],
     enterprise: ["Sidebars dominate admin tools because sections multiply. Let people collapse the sidebar to icons, but keep labels available on focus and hover."],
     mistakes: ["A sidebar with only three items", "Top navigation with mega-menus hiding the whole site structure", "No indication of the current location", "Navigation that changes order between pages"],
@@ -253,7 +258,7 @@ export const overlayPatterns: PatternComparison[] = [
       { system: "GOV.UK", note: "Service navigation for a service's main sections.", url: "https://design-system.service.gov.uk/components/service-navigation/" },
       { system: "Apple HIG", note: "Sidebars for apps with many top-level areas.", url: "https://developer.apple.com/design/human-interface-guidelines/sidebars" },
     ],
-    references: [m3("navigation-drawer", "Navigation drawer"), govuk("components/service-navigation", "Service navigation"), hig("sidebars", "Sidebars"), wcag("3.2.3"), wcag("2.4.1")],
+    references: [m3("navigation-drawer", "Navigation drawer"), govuk("components/service-navigation", "Service navigation"), hig("sidebars", "Sidebars"), wcag("3.2.3"), wcag("2.4.1"), ref("wai", "ARIA Authoring Practices: Landmark regions", "https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/")],
     demo: "navlayout",
     level: "intermediate",
   },
@@ -286,7 +291,11 @@ export const overlayPatterns: PatternComparison[] = [
       { when: "The page is a step in a linear journey", choose: "Back link" },
       { when: "A detail page opened from a filtered list", choose: "Back link that restores the list's filters and scroll position" },
     ],
-    accessibility: ["Wrap breadcrumbs in <nav aria-label=\"Breadcrumb\"> with an ordered list, and mark the current page with aria-current.", "Separators should be decorative, hidden from screen readers.", "A back link should say where it goes if that is not obvious."],
+    accessibility: [
+      { basis: "guidance", ref: "WAI-ARIA APG, Breadcrumb", text: "Put breadcrumbs in a navigation landmark labelled, for example, \"Breadcrumb\", and set aria-current=\"page\" on the link to the current page. The APG example uses an ordered list." },
+      { basis: "shortcut", ref: "Shortcut recommendation", text: "Draw separators with CSS, or hide them from assistive technology, so they are not read out between links." },
+      { basis: "shortcut", ref: "Shortcut recommendation", text: "When it is not obvious where a back link goes, say so: \"Back to invoices\"." },
+    ],
     mobile: ["Long breadcrumb trails wrap or truncate. Show at least the parent level; truncate the middle, not the parent.", "On mobile apps, the platform's back control is expected; do not add a second one."],
     enterprise: ["Breadcrumbs help in admin tools with nested objects: Organisation > Project > Environment > Settings."],
     mistakes: ["Breadcrumbs that show history instead of hierarchy", "Making the current page a link", "A back link that resets filters and scroll position"],
@@ -327,7 +336,11 @@ export const overlayPatterns: PatternComparison[] = [
       { when: "One piece of optional supporting detail", choose: "Expandable section" },
       { when: "Most people need the content", choose: "Neither: show it, with good headings" },
     ],
-    accessibility: ["Each header is a button with aria-expanded, inside a heading of the right level.", "The native <details> and <summary> elements give disclosure behaviour without script.", "Do not move focus when a section opens; let the person continue reading."],
+    accessibility: [
+      { basis: "guidance", ref: "WAI-ARIA APG, Accordion", text: "Each header is a button with aria-expanded, inside an element with the heading role and a level that fits the page outline." },
+      { basis: "platform", ref: "HTML <details> and <summary>", text: "The native <details> and <summary> elements give disclosure behaviour without script." },
+      { basis: "shortcut", ref: "Shortcut recommendation", text: "Leave focus on the header when a section opens, so people carry on reading from where they are." },
+    ],
     mobile: ["Accordions earn their place on mobile, where long pages are costly. Keep tap targets full-width.", "Opening one section should not scroll the page unexpectedly."],
     mistakes: ["Hiding the main content of the page", "Opening one section automatically closes another the person was reading", "Icons that do not show state, or show the opposite state"],
     systems: [

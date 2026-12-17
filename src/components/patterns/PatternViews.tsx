@@ -245,38 +245,31 @@ function OverlayScene() {
 const basisLabel: Record<A11yPoint["basis"], string> = {
   standard: "Formal standard",
   guidance: "Published guidance",
-  platform: "Browser behaviour",
+  platform: "Platform convention",
+  shortcut: "Shortcut recommendation",
 };
 
 /**
- * Accessibility notes. Labelled points say what they rest on, so a WCAG
+ * Accessibility notes, each labelled by what it rests on, so a WCAG
  * criterion is never presented with the same weight as recommended practice.
- * Unlabelled strings render as a plain list, as before.
  */
-export function A11yNotes({ items }: { items: PatternComparison["accessibility"] }) {
-  if (items.every((t) => typeof t === "string")) return <Bullets items={items as string[]} />;
+export function A11yNotes({ items }: { items: A11yPoint[] }) {
   return (
     <>
       <p className="max-w-read text-[0.9375rem] text-ink-2">
-        Formal standards are testable WCAG criteria. Published guidance and browser behaviour are recommended practice, not requirements.
+        Only formal standards are requirements: testable WCAG criteria, whose applicability depends on your jurisdiction, contract or policy. Published
+        guidance, platform conventions and Shortcut&rsquo;s recommendations are good practice.
       </p>
       <ul className="a11y-notes mt-3">
-        {items.map((t) =>
-          typeof t === "string" ? (
-            <li key={t} className="a11y-note">
-              <span />
-              <span>{t}</span>
-            </li>
-          ) : (
-            <li key={t.text} className="a11y-note" data-basis={t.basis}>
-              <span className="a11y-basis">
-                <span className="a11y-chip">{basisLabel[t.basis]}</span>
-                <span className="mono mt-1 block text-ink-3">{t.ref}</span>
-              </span>
-              <span>{t.text}</span>
-            </li>
-          ),
-        )}
+        {items.map((t) => (
+          <li key={t.text} className="a11y-note" data-basis={t.basis}>
+            <span className="a11y-basis">
+              <span className="a11y-chip">{basisLabel[t.basis]}</span>
+              {t.basis !== "shortcut" && <span className="mono mt-1 block text-ink-3">{t.ref}</span>}
+            </span>
+            <span>{t.text}</span>
+          </li>
+        ))}
       </ul>
     </>
   );

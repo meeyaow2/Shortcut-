@@ -44,7 +44,7 @@ export function IconButtonsDemo() {
   const [hover, setHover] = useState<number | null>(null);
   return (
     <div>
-      <VariantSwitch label="Toolbar" value={variant} onChange={setVariant} options={[{ value: "icon", label: "Icons only" }, { value: "label", label: "Icons and labels" }]} />
+      <VariantSwitch label="Toolbar" value={variant} onChange={setVariant} options={[{ value: "icon", label: "Icon-only buttons" }, { value: "label", label: "Labelled buttons" }]} />
       <DemoFrame caption={variant === "icon" ? "Compact, but people must hover or focus to learn what each does. Each button still needs an accessible name." : "Takes more room, but nothing needs guessing. Better for actions used rarely."}>
         <div role="toolbar" aria-label="Invoice actions" className="flex flex-wrap gap-1">
           {tools.map((t, i) => {
@@ -178,7 +178,7 @@ export function MenuDemo() {
   const [variant, setVariant] = useState<"menu" | "visible">("menu");
   return (
     <div>
-      <VariantSwitch label="Row actions" value={variant} onChange={setVariant} options={[{ value: "menu", label: "Overflow menu" }, { value: "visible", label: "Always visible" }]} />
+      <VariantSwitch label="Row actions" value={variant} onChange={setVariant} options={[{ value: "menu", label: "Overflow menu" }, { value: "visible", label: "Visible actions" }]} />
       <DemoFrame caption={variant === "menu" ? "Tidy and scales to many actions, but hides them: people must open the menu to discover them. Arrow keys move through the menu, Escape closes it." : "Every action is visible and one click away. Works when there are two or three, and gets noisy beyond that."}>
         <ul className="divide-y divide-line text-sm">
           {sampleItems.slice(0, 3).map((it) => (
@@ -211,7 +211,7 @@ export function DestructiveDemo() {
 
   return (
     <div>
-      <VariantSwitch label="Before deleting a customer" value={variant} onChange={setVariant} options={[{ value: "confirm", label: "Confirm dialog" }, { value: "type", label: "Type the name" }]} />
+      <VariantSwitch label="Before deleting a customer" value={variant} onChange={setVariant} options={[{ value: "confirm", label: "Confirmation dialog" }, { value: "type", label: "Type to confirm" }]} />
       <DemoFrame caption={variant === "confirm" ? "A dialog that names the thing and the consequence. The button says what it does, not “OK”." : "For permanent damage to a lot of data. Typing the name stops a reflex click, but slows everyone, so use it rarely."}>
         <p className="text-sm">{target} · 14 invoices</p>
         <button type="button" onClick={open} className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-sm border border-danger px-3 text-sm font-medium text-danger hover:bg-danger-wash"><Trash2 aria-hidden className="size-4" />Delete customer</button>

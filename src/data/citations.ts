@@ -12,6 +12,11 @@ export const FIRST_WRITTEN = "2026-10-07";
 const WCAG_PUBLISHED = "2024-12-12";
 
 const criteria = {
+  "4.1.2": ["Name, Role, Value", "name-role-value"],
+  "3.2.2": ["On Input", "on-input"],
+  "2.4.2": ["Page Titled", "page-titled"],
+  "2.2.1": ["Timing Adjustable", "timing-adjustable"],
+  "1.1.1": ["Non-text Content", "non-text-content"],
   "1.3.1": ["Info and Relationships", "info-and-relationships"],
   "1.3.4": ["Orientation", "orientation"],
   "1.3.5": ["Identify Input Purpose", "identify-input-purpose"],

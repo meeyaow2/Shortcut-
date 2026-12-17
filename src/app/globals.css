@@ -3564,3 +3564,11 @@ a:hover > .tool-key {
     gap: 0.625rem;
   }
 }
+
+.a11y-note[data-basis="platform"] .a11y-chip {
+  background: var(--color-wash);
+}
+
+.a11y-note[data-basis="shortcut"] .a11y-chip {
+  border-style: dashed;
+}

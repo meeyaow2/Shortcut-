@@ -66,7 +66,7 @@ export function LoadingDemo() {
 
   return (
     <div>
-      <VariantSwitch label="While loading, show a" value={variant} onChange={(v) => { setLoading(false); setVariant(v); }} options={[{ value: "skeleton", label: "Skeleton" }, { value: "spinner", label: "Spinner" }, { value: "progress", label: "Progress bar" }]} />
+      <VariantSwitch label="While loading, show a" value={variant} onChange={(v) => { setLoading(false); setVariant(v); }} options={[{ value: "skeleton", label: "Skeleton screen" }, { value: "spinner", label: "Spinner" }, { value: "progress", label: "Progress indicator" }]} />
       <DemoFrame caption={variant === "skeleton" ? "Skeleton: the layout appears at once, so content does not jump when it arrives." : variant === "spinner" ? "Spinner: says something is happening, but not how long. Fine for short, unknown waits." : "Progress bar: for longer tasks where you can measure progress."}>
         <button type="button" onClick={() => { setProgress(0); setLoading(true); }} disabled={loading} className={`${demoPrimary} mb-4 disabled:opacity-50`}>Load invoices</button>
         <div aria-busy={loading} aria-live="polite">
@@ -132,7 +132,7 @@ export function UndoDemo() {
 
   return (
     <div>
-      <VariantSwitch label="When deleting a draft" value={variant} onChange={(v) => { setVariant(v); setItems(sampleItems.slice(0, 4)); setRemoved(null); }} options={[{ value: "undo", label: "Offer undo" }, { value: "confirm", label: "Ask first" }]} />
+      <VariantSwitch label="When deleting a draft" value={variant} onChange={(v) => { setVariant(v); setItems(sampleItems.slice(0, 4)); setRemoved(null); }} options={[{ value: "undo", label: "Undo" }, { value: "confirm", label: "Confirmation dialog" }]} />
       <DemoFrame caption={variant === "undo" ? "Delete happens at once, with an Undo for a few seconds. Fast for frequent, reversible actions." : "A dialog asks first. Slower, so keep it for actions that are rare or cannot be reversed."}>
         <ul className="divide-y divide-line text-sm">
           {items.map((it) => (
@@ -223,7 +223,7 @@ export function ValidationDemo() {
 
   return (
     <div>
-      <VariantSwitch label="Check answers" value={variant} onChange={(v) => { setVariant(v); setErrors({}); setSent(false); }} options={[{ value: "inline", label: "When leaving a field" }, { value: "submit", label: "On submit" }]} />
+      <VariantSwitch label="Check answers" value={variant} onChange={(v) => { setVariant(v); setErrors({}); setSent(false); }} options={[{ value: "inline", label: "Inline validation (on blur)" }, { value: "submit", label: "Validation on submit" }]} />
       <DemoFrame caption={variant === "inline" ? "Errors appear when you leave a field, never while you are still typing, and clear as soon as the answer is fixed." : "Nothing is checked until you submit. Then a summary lists every problem and links to each field."}>
         <form noValidate onSubmit={submit} className="flex max-w-sm flex-col gap-3">
           {variant === "submit" && list.length > 0 && (
