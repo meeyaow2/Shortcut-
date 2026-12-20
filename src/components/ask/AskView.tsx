@@ -14,7 +14,7 @@ import { citationAuthority, contextLabels, contexts } from "@/lib/authority";
 import { countHits, emptyResults, searchDetailed, type SearchResults as Results } from "@/lib/search";
 import { queryTerms } from "@/lib/text-search";
 import type { Answer, AnswerSection, Context } from "@/types";
-import { EditorialLabel } from "../craft/Craft";
+import { EditorialLabel } from "../craft/EditorialLabel";
 import { SearchResults } from "../search/SearchResults";
 import { AuthorityLabel, AuthorityLegend, ContextTag, SourceBadge, SourceMeta } from "../source/Source";
 import { Button } from "../ui/Button";

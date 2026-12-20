@@ -1,6 +1,7 @@
 import type { Update } from "@/types";
 import { aiDetails, aiUpdates, figmaOnlyUpdates } from "./ai";
 import { systemUpdates } from "./systems";
+import { contentCheckedOn } from "./verification";
 
 /**
  * Titles, dates and "summary" come from each source's own changelog or article
@@ -12,6 +13,23 @@ const FIGMA = "https://www.figma.com/release-notes/";
 const APPLE = "https://developer.apple.com/design/whats-new/";
 
 const baseUpdates: Update[] = [
+  {
+    id: "sg-inclusive-design-week-2026",
+    title: "GovTech's Inclusive Design Week 2026, 21 to 23 October",
+    sourceId: "cdxo",
+    category: "Accessibility",
+    kind: "event",
+    datePublished: "2026-10-21",
+    dateVerified: contentCheckedOn("https://experience.tech.gov.sg/initiatives/idw-2026"),
+    summary:
+      "Inclusive Design Week, formerly A11y Week, is GovTech's annual digital inclusion learning festival. The 2026 edition ran for three days: two for public officers only, and a virtual third day open to the public. Five Inclusive Design Challenge teams showed their work.",
+    whyItMatters:
+      "The programme shows where accessibility work in Singapore's government is heading, with sessions on agentic AI, design systems and Singpass passkeys.",
+    designerAction:
+      "Read the Inclusive Design Challenge problem statements for real barriers worth designing for, and sign up on the CDXO site to hear when the next week opens.",
+    sourceUrl: "https://experience.tech.gov.sg/initiatives/idw-2026",
+    links: [{ label: "GovTech CDXO and A11y Playground", href: "/singapore/cdxo#initiatives" }],
+  },
   {
     id: "sg-baseline-design-practices",
     title: "Baseline Design Practices page updated",
@@ -309,4 +327,5 @@ export const kindLabels: Record<Update["kind"], string> = {
   guideline: "Guideline",
   tool: "Tool update",
   research: "Research",
+  event: "Event",
 };

@@ -112,6 +112,7 @@ export const catalog: CatalogItem[] = [
   // Singapore
   { href: "/singapore", title: "Singapore UX standards", summary: "Government controls, SGDS and how they relate to global guidance.", type: "reference", level: "intermediate", area: "Singapore UX", tasks: ["interface", "review"] },
   { href: "/singapore/conventions", title: "Singapore local conventions", summary: "Addresses, postal codes, phone numbers, currency, dates, languages and Singpass.", type: "reference", level: "beginner", area: "Singapore UX", tasks: ["interface"] },
+  { href: "/singapore/cdxo", title: "GovTech CDXO and A11y Playground", summary: "GovTech's digital experience office, its products and a DSS-based accessibility checklist.", type: "reference", level: "beginner", area: "Singapore UX", tasks: ["review"] },
 ];
 
 export function getCatalogItem(href: string): CatalogItem | undefined {

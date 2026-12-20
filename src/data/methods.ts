@@ -1,5 +1,6 @@
 import type { Level } from "@/lib/personal";
 import type { Citation } from "@/types";
+import { contentCheckedOn } from "./verification";
 
 /**
  * UX research and design methods. Shortcut editorial guidance. Reference links
@@ -115,18 +116,21 @@ export const methods: ResearchMethod[] = [
     what: "Watching representative people try to complete realistic tasks with a design or product, while they think aloud.",
     useWhen: ["You have a prototype or product and want to find problems", "Before building something expensive", "To compare a redesign with the current version"],
     avoidWhen: ["You want opinions about visual preference", "You need to know whether people want the product at all (that is a different question)"],
-    preparation: ["Choose three to five tasks that matter most", "Write realistic scenarios without giving away the answer", "Recruit five or so representative people per round", "Pilot the session once"],
+    preparation: ["Choose three to five tasks that matter most", "Write realistic scenarios without giving away the answer", "Recruit five or so representative people per round", "If the service has to work for people who use assistive technology, include some of them, on their own devices and settings", "Pilot the session once"],
     process: ["Explain that you are testing the design, not them", "Ask them to think aloud", "Give one task at a time; do not help", "Note where they hesitate, fail or take a different path", "Ask short follow-ups after each task", "List problems by how much they block people"],
     examples: ["You want to pay last month’s bill. Show me how you would do that.", "What do you expect to happen if you select that?", "What were you looking for just then?"],
     outputs: ["A list of problems, with how many people hit each and how severe", "Video clips or quotes", "Recommendations for changes"],
     advantages: ["Shows real behaviour, not opinions", "A few sessions find many of the biggest problems", "Persuasive: watching someone struggle changes minds"],
     limitations: ["Lab tasks are not real life; motivation differs", "Small samples do not give reliable success rates", "Finds problems, but not always the solution"],
-    mistakes: ["Helping people when they struggle", "Tasks that contain the words on the button", "Testing with colleagues", "Asking “Do you like it?”"],
+    mistakes: ["Helping people when they struggle", "Tasks that contain the words on the button", "Testing with colleagues", "Asking “Do you like it?”", "Counting a disability simulator or empathy game as a test with people with disabilities"],
     solo: "Run five 20-minute remote sessions on a prototype with screen sharing. Record with consent, and list problems straight after each session.",
     effort: "1 to 2 weeks per round",
     guide: { href: "/practice/usability-test", label: "Usability testing guide" },
     templates: [{ href: "/templates#usability-plan", label: "Usability testing plan" }, { href: "/templates#usability-script", label: "Usability test script" }],
-    references: [ref("nng", "NN/g: Usability testing 101", "https://www.nngroup.com/articles/usability-testing-101/")],
+    references: [
+      ref("nng", "NN/g: Usability testing 101", "https://www.nngroup.com/articles/usability-testing-101/"),
+      { sourceId: "cdxo", label: "A11y Playground: Empathy lab (awareness activities, not research)", url: "https://a11y.tech.gov.sg/learn/empathy-lab", dateVerified: contentCheckedOn("https://a11y.tech.gov.sg/learn/empathy-lab") },
+    ],
   },
   {
     id: "contextual-inquiry",

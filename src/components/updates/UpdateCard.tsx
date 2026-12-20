@@ -13,6 +13,7 @@ const kindTones = {
   guideline: "outline",
   tool: "outline",
   research: "outline",
+  event: "outline",
 } as const;
 
 function Labels({ update }: { update: Update }) {
