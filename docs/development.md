@@ -222,7 +222,8 @@ Runs `tests/*.test.ts` with Node's test runner. Node 22.18 or newer runs TypeScr
 - Added `/singapore/cdxo`: what GovTech's Chief Digital Experience Office is, its products (A11y Playground, SGDS, A11y Consult, EasyTranslate), A11y Playground's DSS-based checklist, where CDXO sits next to SGDS and the DSS, how its homepage demonstrates accessibility, and takeaways for junior and solo designers. Ten content checks recorded on 20 Dec 2026.
 - Linked it from Singapore UX, Design Systems (SGDS), Research Methods (usability testing), Design in Practice, Resources (A11y Playground, Oobee), Updates (Inclusive Design Week 2026, a new `event` kind), Search and Ask UX.
 - Moved `EditorialLabel` into `src/components/craft/EditorialLabel.tsx`, so Ask UX no longer loads the craft drawings. This keeps `/ask` inside its budget.
-- Proposed, not built: `design-plans/2026-12-20-cdxo-accessibility-demo-techniques.md`.
+- Backlog for a separate PR: `design-plans/2026-12-20-cdxo-accessibility-demo-techniques.md`.
+- Source badges are capped at 11 characters so they fit beside each citation; Microsoft Research now reads "Microsoft". Resource cards can say "Link not yet checked" (`linkNotChecked`), used for Oobee.
 
 ### December 2026 (Version 2)
 

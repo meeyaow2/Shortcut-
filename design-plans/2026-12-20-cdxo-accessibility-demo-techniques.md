@@ -2,7 +2,7 @@
 
 Written against: d2f4f62 (main, after the merge of meeyaow2/Shortcut-#25), on branch `claude/cdxo-singapore-resource`
 
-Status: proposed. Not approved and not scheduled. Nothing in this plan is built in the CDXO change; it answers the request to consider whether CDXO's demonstration techniques could help Shortcut's lessons.
+Status: backlog. On 2026-12-20 the author asked to keep this for a separate PR, starting with the screen reader demonstration. Nothing in this plan is built in the CDXO change (meeyaow2/Shortcut-#26).
 
 ## Evidence chain
 

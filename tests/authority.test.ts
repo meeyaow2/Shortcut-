@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { getSource } from "@/data/sources";
+import { getSource, sources } from "@/data/sources";
 import type { SourceId } from "@/types";
 import { authorityLegend, editorialLegend, getAuthority } from "@/lib/authority";
 
@@ -28,4 +28,10 @@ test("the legend separates published sources from Shortcut editorial", () => {
   assert.deepEqual(editorial, ["Common practice", "Context-dependent", "Emerging"]);
   assert.ok(sourced.includes("Platform guidance") && sourced.includes("Design-system guidance"));
   assert.equal(sourced.filter((l) => editorial.includes(l)).length, 0);
+});
+
+test("source badges fit the 5.5rem column beside each citation", () => {
+  // The widest that fits is "Google PAIR" (11 characters, 86 of 88 px). The full name stays in the badge's tooltip.
+  const tooLong = sources.filter((source) => source.short.length > 11).map((source) => source.short);
+  assert.deepEqual(tooLong, []);
 });

@@ -174,7 +174,18 @@ export default function CdxoPage() {
             </div>
             <div className="mt-4 max-w-read rounded-md border border-line p-4 sm:p-5">
               <p className="font-semibold">Two GovTech pages, two levels</p>
-              <p className="mt-1 text-[0.9375rem] text-ink-2">{a11yChecklist.levelNote.text}</p>
+              <p className="mt-1 text-[0.9375rem] text-ink-2">{a11yChecklist.levelNote.summary}</p>
+              <dl className="mt-3 space-y-2 text-[0.9375rem]">
+                {a11yChecklist.levelNote.criteria.map((c) => (
+                  <div key={c.sc}>
+                    <dt className="font-semibold text-ink">
+                      {c.sc} <span className="font-normal text-ink-3">· {c.level}</span>
+                    </dt>
+                    <dd className="text-ink-2">{c.covers}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-3 text-[0.9375rem] text-ink-2">{a11yChecklist.levelNote.reporting}</p>
               <div className="mt-3">
                 <SourceMeta citations={a11yChecklist.levelNote.citations} heading="WCAG reference" />
               </div>

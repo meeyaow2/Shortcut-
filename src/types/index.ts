@@ -179,6 +179,8 @@ export interface Resource {
   context?: Context;
   /** Platform or context tags, for search and scanning. */
   tags?: string[];
+  /** Set when the link could not be opened from Shortcut's checks, so the card says it is not yet checked. */
+  linkNotChecked?: true;
 }
 
 export interface Answer {

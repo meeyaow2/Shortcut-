@@ -23,6 +23,7 @@ export function ResourceCard({ resource }: { resource: Resource }) {
           <Tag>{resource.category}</Tag>
           {resource.context && <ContextTag context={resource.context} />}
           <span>{new URL(resource.url).hostname.replace(/^www\./, "")}</span>
+          {resource.linkNotChecked && <span className="text-warn">Link not yet checked</span>}
         </div>
         {resource.tags && <p className="mt-2 text-sm text-ink-3">{resource.tags.join(" · ")}</p>}
       </div>

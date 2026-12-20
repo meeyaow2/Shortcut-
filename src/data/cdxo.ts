@@ -153,8 +153,15 @@ export const a11yChecklist = {
   ],
   /** A difference between two GovTech pages, kept visible rather than resolved by Shortcut. */
   levelNote: {
-    text: "The checklist tags “Headings and labels” Level A, and the CDXO homepage's preview of the same check shows Level AA. The check covers both headings and form labels: WCAG 2.2 puts Headings and Labels at Level AA and Labels or Instructions at Level A. Name the success criterion you mean when you report against it.",
-    citations: [wcag("2.4.6"), wcag("3.3.2")],
+    summary:
+      "A11y Playground's checklist tags “Headings and labels” Level A. The CDXO homepage's preview of the same check shows Level AA. The difference comes from the check covering two WCAG 2.2 success criteria at different levels:",
+    criteria: [
+      { sc: "SC 3.3.2 Labels or Instructions", level: "Level A", covers: "Form inputs have a label or instructions. It applies wherever a page asks for input." },
+      { sc: "SC 2.4.6 Headings and Labels", level: "Level AA", covers: "Headings and labels, where a page has them, describe their topic or purpose. It does not require a page to have headings." },
+    ],
+    reporting:
+      "A Level AA target, such as the DSS's Levels A and AA, includes both. When you report an issue, name the success criterion rather than the checklist item, so the level is not in doubt.",
+    citations: [wcag("3.3.2"), wcag("2.4.6")],
   },
 };
 
