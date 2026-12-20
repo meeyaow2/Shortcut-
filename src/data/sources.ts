@@ -34,6 +34,7 @@ export const sources: Source[] = [
   { id: "pdpc", name: "Personal Data Protection Commission Singapore", short: "PDPC", url: "https://www.pdpc.gov.sg/", color: "#5A4A00", tint: "#F5F0D0", context: "sg", organisation: "Singapore Government", sourceType: "guideline", requirementLevel: "recommendation" },
   { id: "singpass", name: "Singpass developer documentation", short: "Singpass", url: "https://docs.developer.singpass.gov.sg/", color: "#A3231C", tint: "#FBE9E7", context: "sg", organisation: "GovTech Singapore", sourceType: "tool-documentation", requirementLevel: "design-system-guidance" },
   { id: "imda", name: "Infocomm Media Development Authority", short: "IMDA", url: "https://www.imda.gov.sg/", color: "#5A4A00", tint: "#F5F0D0", context: "sg", organisation: "Singapore Government", sourceType: "guideline", requirementLevel: "recommendation" },
+  { id: "cdxo", name: "GovTech Chief Digital Experience Office", short: "CDXO", url: "https://experience.tech.gov.sg/", color: "#A3231C", tint: "#FBE9E7", context: "sg", organisation: "GovTech Singapore", sourceType: "guideline", requirementLevel: "recommendation" },
 ];
 
 const byId = new Map(sources.map((s) => [s.id, s]));

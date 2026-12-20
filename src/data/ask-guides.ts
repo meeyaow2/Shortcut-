@@ -163,6 +163,18 @@ export const askGuides: AskGuide[] = [
       { kind: "Tool", href: "/tools/heuristic-evaluation", label: "Heuristic Evaluator" },
     ],
   },
+  {
+    id: "sg-cdxo",
+    question: "What is GovTech's CDXO and A11y Playground?",
+    core: ["cdxo", "chief digital experience", "digital experience office", "a11y playground", "singapore accessibility", "government accessibility", "govtech accessibility", "easytranslate", "oobee", "inclusive design week", "inclusive design challenge"],
+    extra: ["govtech", "singapore", "government", "accessibility", "checklist", "what"],
+    pointer: "GovTech's Chief Digital Experience Office helps government teams build accessible, usable services. Its A11y Playground has an accessibility checklist based on the Digital Service Standards: start with its ten Essential checks, sorted by project phase.",
+    links: [
+      { kind: "Reference", href: "/singapore/cdxo", label: "GovTech CDXO and A11y Playground" },
+      { kind: "Checklist", href: "/singapore/cdxo#takeaways", label: "Takeaways for junior and solo designers" },
+      { kind: "Reference", href: "/singapore#topic-accessibility", label: "Singapore accessibility controls" },
+    ],
+  },
 ];
 
 function normalise(text: string): string {

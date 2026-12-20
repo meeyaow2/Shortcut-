@@ -244,7 +244,7 @@ export const systems: SystemProfile[] = [
     caseStudyIds: ["atlassian-structured-content", "atlassian-design-md", "atlassian-cli"],
   },
   // Systems already compared in the Explorer. Their guidance lives there.
-  { id: "sgds", name: "Singapore Government Design System", organisation: "GovTech Singapore", type: "Public design system", usedFor: "Singapore government digital services", summary: "Foundations, components, templates and blocks for government digital products.", status: "listed", officialUrl: "https://www.designsystem.tech.gov.sg/", dateVerified: null, explorerSystem: "sgds" },
+  { id: "sgds", name: "Singapore Government Design System", organisation: "GovTech Singapore", type: "Public design system", usedFor: "Singapore government digital services", summary: "A unified and accessible design foundation for government teams, listed among the products of GovTech's Chief Digital Experience Office: templates, blocks, components and one token model for Figma and code.", status: "listed", officialUrl: "https://www.designsystem.tech.gov.sg/", dateVerified: null, explorerSystem: "sgds" },
   { id: "govuk", name: "GOV.UK Design System", organisation: "UK Government Digital Service", type: "Public design system", usedFor: "UK government services", summary: "Components and patterns, each with the research behind it.", status: "listed", officialUrl: "https://design-system.service.gov.uk/", dateVerified: null, explorerSystem: "govuk" },
   {
     id: "material",

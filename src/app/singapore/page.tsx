@@ -37,6 +37,10 @@ export default function SingaporePage() {
             <Link href="/singapore/conventions" className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
               Singapore local conventions
             </Link>
+            . GovTech&rsquo;s Chief Digital Experience Office, A11y Playground and its DSS-based accessibility checklist are covered in{" "}
+            <Link href="/singapore/cdxo" className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
+              GovTech CDXO and A11y Playground
+            </Link>
             .
           </p>
           <p className="mt-2 text-sm">
@@ -133,6 +137,16 @@ export default function SingaporePage() {
                     <span className="font-semibold text-ink">No verified guidance yet. </span>
                     The Digital Service Standards include an Understand Users family that Shortcut has not reviewed. Nothing is shown here until it has been
                     checked against the official text.
+                  </p>
+                )}
+
+                {topic.id === "accessibility" && (
+                  <p className="mt-5 max-w-read rounded-md border border-line p-4 text-ink-2 sm:p-5">
+                    <span className="font-semibold text-ink">Putting these controls into practice: </span>
+                    GovTech&rsquo;s A11y Playground breaks the WCAG controls into a checklist you can sort by project phase, starting with ten Essential checks.{" "}
+                    <Link href="/singapore/cdxo#a11y-playground" className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
+                      A11y Playground and its checklist
+                    </Link>
                   </p>
                 )}
 

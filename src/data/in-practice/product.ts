@@ -175,6 +175,7 @@ Review date: [date]`,
     escalate: [
       "The MVP's scope grows every week: ask the product owner to confirm the riskiest assumption and cut to it.",
     ],
+    related: [{ href: "/singapore/cdxo#in-practice", label: "A 30-minute accessibility pass before handoff" }],
   },
   {
     id: "success-metrics",

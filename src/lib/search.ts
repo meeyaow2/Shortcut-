@@ -489,6 +489,11 @@ index.push(
       [...c.points.map((p) => p.text), ...(c.examples ?? []), "singapore local sg"].join(" "),
     ),
   ),
+  // The page's detail lives in src/data/cdxo.ts, which is kept out of this bundle.
+  doc(
+    { type: "guidance", id: "sg-cdxo", title: "GovTech CDXO and A11y Playground", detail: "GovTech's Chief Digital Experience Office, its products and A11y Playground's accessibility checklist based on the DSS.", href: "/singapore/cdxo", context: "sg", source: "GovTech CDXO", contentType: "Official resource" },
+    "cdxo chief digital experience office govtech a11y playground accessibility checklist essential checks wcag dss sgds a11y consult easytranslate translation oobee empathy lab disability simulator inclusive design week challenge singapore government inclusive",
+  ),
 );
 
 let vocabularyCache: string[] | null = null;

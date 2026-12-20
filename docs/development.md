@@ -76,7 +76,7 @@ On a new computer, run `git clone https://github.com/meeyaow2/Shortcut-.git`, th
 
 | Folder | What it holds |
 |---|---|
-| `src/data` | All content: sources, citations, updates, cheat sheets, resources, Ask UX answers and guides, patterns, review modes, tools, templates, situations, enterprise topics, research methods, Designing for AI, Singapore conventions |
+| `src/data` | All content: sources, citations, updates, cheat sheets, resources, Ask UX answers and guides, patterns, review modes, tools, templates, situations, enterprise topics, research methods, Designing for AI, Singapore conventions, GovTech CDXO (`cdxo.ts`) |
 | `src/types` | The content shapes a backend or feed would need to return |
 | `src/lib` | Search, freshness rules, dates, local storage and backup (`local.ts`), saved and recent pages, project checklists, reviews, worksheets, scales, contrast, targets, Singapore input parsing, the Ask UX provider interface |
 | `src/hooks` | `useLibrary` (reader preferences), `useToday` |
@@ -102,6 +102,7 @@ In updates, `summary` restates the source. `whyItMatters` and `designerAction` a
 - `Context` (`global` or `sg`) is set on each source. The header switch filters Updates, Cheat Sheets and Search, and sets the Ask UX default. To add a region, add a value to `Context`, add its sources, and list it in `contexts` in `src/lib/authority.ts`.
 - `src/data/guidance.ts` holds single-source `Guidance` records (the Singapore controls and SGDS entries). Official wording and Shortcut's reading are separate fields and are labelled apart in the UI.
 - Every source has a `sourceType` and `requirementLevel`. `src/lib/authority.ts` turns them into the weight label shown beside each citation, so advice from a standard, a government control, a design system and a research article is never presented as equal.
+- `src/data/cdxo.ts` holds the GovTech CDXO page (`/singapore/cdxo`). Only that server page imports it, so it adds nothing to the search or Ask bundles; Search finds the page through one `doc()` in `src/lib/search.ts`. Quoted text and Shortcut's reading are separate fields, and each editorial point carries an authority label (`AuthorityTag` in `src/components/singapore`). Government requirements are kept apart from advice for any team.
 - `src/data/explorer.ts` holds the Design System Explorer. A system has a cell only for topics where Shortcut has read its own page; a missing cell shows as "Not yet read". Up to four systems show at once (`MAX_COMPARED`). `themes` and `differences` are editorial and may only repeat what a cell says.
 
 ## Editorial guidance
@@ -201,6 +202,7 @@ In updates, `summary` restates the source. `whyItMatters` and `designerAction` a
 | `/practice/methods` | `src/data/methods.ts` | Every method page states that stakeholder, internal and AI-simulated feedback is not research with users. |
 | `/ai/designing-for-ai` | `src/data/designing-for-ai.ts` | Each principle is labelled Common practice or Emerging, with the reason. No confidence percentages. |
 | `/singapore/conventions` | `src/data/sg-conventions.ts`, `src/lib/sg.ts` | Every point carries an authority label. Not legal advice. |
+| `/singapore/cdxo` | `src/data/cdxo.ts` | GovTech's Chief Digital Experience Office and A11y Playground. Describes nothing as new unless the source shows a date. |
 | `/ask` | `src/data/ask-guides.ts`, `src/data/answers.ts` | Guides are pointers written in advance; no AI is called. |
 
 Reference links carry `dateVerified: null` and show as "Link checked" or "Not yet checked" until someone compares the content with the page and records it in `src/data/verification.ts`.
@@ -214,6 +216,13 @@ npm test
 Runs `tests/*.test.ts` with Node's test runner. Node 22.18 or newer runs TypeScript directly; on older Node 22 releases add `--experimental-strip-types`. The tests cover contrast maths, target sizes, type and spacing scales, storage, backup and restore, saved and recent pages, review and checklist state, Markdown exports, Singapore formats, search results, Ask UX matching, and that every menu, catalog and related link points at a page the build generates.
 
 ## Change history
+
+### December 2026: GovTech CDXO
+
+- Added `/singapore/cdxo`: what GovTech's Chief Digital Experience Office is, its products (A11y Playground, SGDS, A11y Consult, EasyTranslate), A11y Playground's DSS-based checklist, where CDXO sits next to SGDS and the DSS, how its homepage demonstrates accessibility, and takeaways for junior and solo designers. Ten content checks recorded on 20 Dec 2026.
+- Linked it from Singapore UX, Design Systems (SGDS), Research Methods (usability testing), Design in Practice, Resources (A11y Playground, Oobee), Updates (Inclusive Design Week 2026, a new `event` kind), Search and Ask UX.
+- Moved `EditorialLabel` into `src/components/craft/EditorialLabel.tsx`, so Ask UX no longer loads the craft drawings. This keeps `/ask` inside its budget.
+- Proposed, not built: `design-plans/2026-12-20-cdxo-accessibility-demo-techniques.md`.
 
 ### December 2026 (Version 2)
 

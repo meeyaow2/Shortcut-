@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AuthorityTag } from "@/components/singapore/AuthorityTag";
 import { SgInputDemo } from "@/components/singapore/SgInputDemo";
 import { SourceMeta } from "@/components/source/Source";
 import { OnThisPage, Section } from "@/components/ui/Article";
@@ -13,17 +14,6 @@ export const metadata: Metadata = {
 };
 
 const authorities = Object.keys(authorityInfo) as Authority[];
-
-function AuthorityTag({ a }: { a: Authority }) {
-  const strong = a === "Legal requirement" || a === "Government requirement";
-  return (
-    <span
-      className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-sm border px-2 py-0.5 text-xs font-semibold ${strong ? "border-ink bg-ink text-paper" : a === "Official guidance" ? "border-ink text-ink" : "border-line-strong text-ink-2"}`}
-    >
-      {a}
-    </span>
-  );
-}
 
 export default function ConventionsPage() {
   const toc = [["labels", "How to read the labels"], ...conventions.map((c) => [c.id, c.title])];

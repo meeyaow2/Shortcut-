@@ -35,6 +35,7 @@ export type SourceId =
   | "pdpc"
   | "singpass"
   | "imda"
+  | "cdxo"
   | "mcp";
 
 export interface Source {
@@ -80,7 +81,7 @@ export type UpdateCategory =
   | "AI"
   | "Product Design";
 
-export type UpdateKind = "new" | "updated" | "guideline" | "tool" | "research";
+export type UpdateKind = "new" | "updated" | "guideline" | "tool" | "research" | "event";
 
 export interface Update {
   id: string;

@@ -82,6 +82,17 @@ export const contentChecks: ContentCheck[] = [
     scope: "That there are 18 guidelines grouped by when they apply, as summarised in Designing for AI.",
     method: AI_ASSISTED,
   },
+  // GovTech CDXO and the official sites it links to, read for /singapore/cdxo.
+  { url: "https://experience.tech.gov.sg/", date: "2026-12-20", scope: "CDXO's self-description, its three working principles, the four people it features, its checklist preview and the four controls of the homepage accessibility demonstration.", method: AI_ASSISTED },
+  { url: "https://experience.tech.gov.sg/products", date: "2026-12-20", scope: "The four products and each one's description and listed uses.", method: AI_ASSISTED },
+  { url: "https://experience.tech.gov.sg/initiatives/idw-2026", date: "2026-12-20", scope: "Inclusive Design Week 2026: dates, former name, format, who each day was open to and the session topics.", method: AI_ASSISTED },
+  { url: "https://experience.tech.gov.sg/initiatives/idc-2026", date: "2026-12-20", scope: "Inclusive Design Challenge 2026: dates, the four sessions, the problem statement areas and the five teams shown.", method: AI_ASSISTED },
+  { url: "https://a11y.tech.gov.sg/about", date: "2026-12-20", scope: "A11y Playground's purpose, its three goals and the 2030 target for high-traffic government websites.", method: AI_ASSISTED },
+  { url: "https://a11y.tech.gov.sg/checklist", date: "2026-12-20", scope: "That the checklist is based on the DSS, its groups and counts, its sort options and the Essential group's 96% claim.", method: AI_ASSISTED },
+  { url: "https://a11y.tech.gov.sg/resources", date: "2026-12-20", scope: "The curated tools named on /singapore/cdxo, their descriptions and GovTech's disclaimer.", method: AI_ASSISTED },
+  { url: "https://a11y.tech.gov.sg/learn/empathy-lab", date: "2026-12-20", scope: "The Empathy lab's three kinds of activity and the GovTech-made games named.", method: AI_ASSISTED },
+  { url: "https://www.designsystem.tech.gov.sg/get-started/", date: "2026-12-20", scope: "SGDS v3's accessibility-first and design-to-code statements.", method: AI_ASSISTED },
+  { url: "https://www.easytranslate.gov.sg/", date: "2026-12-20", scope: "What EasyTranslate does, its three languages and the site and translation counts shown.", method: AI_ASSISTED },
 ];
 
 const strip = (url: string) => url.split("#")[0].replace(/\/$/, "");

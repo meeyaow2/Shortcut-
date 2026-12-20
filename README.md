@@ -34,7 +34,7 @@ The answers exist, but they are spread across standards, design system sites, re
 - **Design in Practice.** 24 workplace situations, such as vague requirements, conflicting feedback, design QA and defining an MVP. Each has an approach, questions to ask, an example conversation and a message you can copy.
 - **Enterprise UX.** 12 topics for data-heavy, permissioned products, including complex tables, filtering, roles, approvals, audit trails, bulk actions and long-running jobs, each with a working example.
 - **Designing with AI and Designing for AI.** *Designing with AI* covers workflows, prompts, tools, context files and agents, and how to review AI-generated UI. *Designing for AI* covers expectations, uncertainty, sources, control, errors, agent permissions and data. Established practice and emerging practice are labelled separately.
-- **Singapore UX.** Government standards (DSS and SGDS) and local conventions, such as addresses, phone numbers, NRIC, Singpass, PDPA and payments. Each point is labelled as law, government requirement, official guidance, convention or best practice. This is not legal advice.
+- **Singapore UX.** Government standards (DSS and SGDS) and local conventions, such as addresses, phone numbers, NRIC, Singpass, PDPA and payments. Each point is labelled as law, government requirement, official guidance, convention or best practice. GovTech's Chief Digital Experience Office and its A11y Playground checklist have their own page. This is not legal advice.
 - **What's new in design.** Dated industry and AI updates. Each one has its source, a summary and a note on why it matters to designers.
 
 ### Find and keep things

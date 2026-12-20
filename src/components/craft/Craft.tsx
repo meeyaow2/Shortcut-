@@ -5,38 +5,14 @@ import type { ReactNode } from "react";
 import { resolveViewportValue, viewportKeyLabels } from "@/data/viewports";
 import { useViewport } from "@/hooks/useViewport";
 import { citationAuthority } from "@/lib/authority";
-import type { ComponentQA, CraftEntry, EditorialKind, OfficialNote, ScaleStep } from "@/types";
+import type { ComponentQA, CraftEntry, OfficialNote, ScaleStep } from "@/types";
 import { AuthorityLabel, SourceBadge } from "../source/Source";
 import { ExternalLink } from "../ui/primitives";
 import { EntryVisual } from "../visual/EntryVisual";
 import { AppliesTo, DependsOn, ViewportTable, appliesTo } from "../viewport/Scope";
+import { EditorialLabel } from "./EditorialLabel";
 
-const editorial: Record<EditorialKind, { label: string; meaning: string }> = {
-  "industry-convention": {
-    label: "Common practice",
-    meaning: "What many shipping products do. No standard or organisation requires it.",
-  },
-  "craft-guidance": {
-    label: "Context-dependent",
-    meaning: "Judgement that depends on your product, users and constraints. Reasonable designers may disagree.",
-  },
-};
-
-/**
- * Marks guidance that Shortcut wrote itself. It never shows "Verified",
- * because there is no official page to verify it against.
- */
-export function EditorialLabel({ kind }: { kind: EditorialKind }) {
-  const { label, meaning } = editorial[kind];
-  return (
-    <span className="inline-flex flex-wrap items-center gap-x-2 text-sm text-ink-2" title={meaning}>
-      <span className="inline-flex h-6 items-center whitespace-nowrap rounded-sm border border-dashed border-line-strong px-2 text-xs font-semibold text-ink-2">
-        {label}
-      </span>
-      <span className="whitespace-nowrap text-ink-3">Shortcut editorial</span>
-    </span>
-  );
-}
+export { EditorialLabel };
 
 /** A short review-style remark. One per entry at most. */
 export function MentorNote({ children }: { children: ReactNode }) {
