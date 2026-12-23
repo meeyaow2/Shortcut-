@@ -29,6 +29,12 @@ export const aiDetails: Record<string, AiUpdateDetail> = {
     carefulWith: ["Motion added because it is easy, not because it explains a change", "Reduced-motion behaviour, which you still have to specify"],
     workflow: "Create three animation styles for your product: quick, standard and emphasised. Apply them to one flow and remove any animation that does not show what changed.",
   },
+  "nng-ux-agentic-software-factories": {
+    updateType: "Published research",
+    useFor: ["Agreeing where design reviews sit in an agent-led workflow", "Deciding which UX context your agents should read"],
+    carefulWith: ["Lifecycle playbooks written by companies that sell the agents, as NN/g itself points out"],
+    workflow: "Write down the UX context your agents read today, who owns it and when it was last updated.",
+  },
 };
 
 const FIGMA_NOTES = "https://www.figma.com/release-notes/";

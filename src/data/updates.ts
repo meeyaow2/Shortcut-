@@ -14,6 +14,74 @@ const APPLE = "https://developer.apple.com/design/whats-new/";
 
 const baseUpdates: Update[] = [
   {
+    id: "w3c-web-sustainability-guidelines",
+    title: "W3C publishes the Web Sustainability Guidelines as a Group Note",
+    sourceId: "w3c",
+    category: "Product Design",
+    kind: "guideline",
+    datePublished: "2026-12-14",
+    dateVerified: contentCheckedOn("https://www.w3.org/TR/web-sustainability-guidelines/"),
+    summary:
+      "The Sustainable Web Interest Group published the Web Sustainability Guidelines (WSG) as a W3C Group Note. They are recommendations on the planet, people and prosperity impacts of digital products, in four sections: user experience design, web development, hosting, and business strategy and product management. They are not a W3C standard.",
+    whyItMatters:
+      "A whole section is written for designers, and much of it overlaps with good UX: fewer, lighter pages and media, and journeys that waste less of people's time and data.",
+    designerAction:
+      "Read the user experience design section and pick two guidelines to try on your next project, such as smaller default media or removing a step nobody needs.",
+    sourceUrl: "https://www.w3.org/TR/web-sustainability-guidelines/",
+    links: [{ label: "Design Futures: inclusive digital futures", href: "/futures#inclusive" }],
+  },
+  {
+    id: "govtech-digital-services-awards-2026",
+    title: "GovTech survey: people trust AI government chat less than they use it",
+    sourceId: "govtech",
+    category: "UX",
+    kind: "research",
+    datePublished: "2026-11-20",
+    dateVerified: contentCheckedOn("https://www.tech.gov.sg/media/digital-services-awards-2026-spotlights-citizen-centric-government-digital-services/"),
+    summary:
+      "At the Digital Services Awards 2026, GovTech added a Best User Engagement award for agencies that use public feedback. In a survey of 450 members of the public in April 2026, part of its State of Singapore Government Digital Services Report 2026, 92% rated government digital services as good as or better than the private sector's. 87.6% were somewhat comfortable with AI chat services, 50.9% trusted AI to give useful information, and close to 70% said access to a human officer would increase their trust.",
+    whyItMatters:
+      "Comfort with AI is not the same as trust in it. A visible route to a person is part of what makes an AI service trustworthy.",
+    designerAction:
+      "In any AI-assisted service, show how to reach a person before people need it, and test whether they can find it.",
+    sourceUrl: "https://www.tech.gov.sg/media/digital-services-awards-2026-spotlights-citizen-centric-government-digital-services/",
+    links: [{ label: "Design Futures: trust and human fallback", href: "/futures#trust-fallback" }],
+  },
+  {
+    id: "w3c-authoring-tools-accessibility",
+    title: "W3C WAI: accessible authoring tools, including AI builders, multiply accessible content",
+    sourceId: "wai",
+    category: "Accessibility",
+    kind: "guideline",
+    datePublished: "2026-11-10",
+    dateVerified: contentCheckedOn("https://www.w3.org/blog/2026/the-multiplier-effect-how-authoring-tools-can-transform-web-accessibility/"),
+    summary:
+      "W3C WAI's director argues that tools which draft alt text for authors to edit, only offer colour options that meet WCAG, and ship accessible templates would make far more of the web accessible. The post notes that AI site builders can multiply barriers as fast as they remove them, and points to the Authoring Tool Accessibility Guidelines (ATAG).",
+    whyItMatters:
+      "If you design a builder, CMS or AI generator, its defaults decide the accessibility of everything made with it.",
+    designerAction:
+      "Make the accessible choice the default in your tool, and ask authors to confirm, not write from scratch, the alt text it drafts.",
+    sourceUrl: "https://www.w3.org/blog/2026/the-multiplier-effect-how-authoring-tools-can-transform-web-accessibility/",
+    links: [{ label: "Design Futures: accessibility in AI-generated interfaces", href: "/futures#a11y-generated" }],
+  },
+  {
+    id: "nng-ux-agentic-software-factories",
+    title: "NN/g: AI-native development reduces UX to context unless teams claim a role",
+    sourceId: "nng",
+    category: "AI",
+    kind: "research",
+    datePublished: "2026-10-30",
+    dateVerified: contentCheckedOn("https://www.nngroup.com/articles/ux-agentic-software-factories/"),
+    summary:
+      "NN/g looks at the AI-native, agentic software factory lifecycles published by Anthropic, Google and OpenAI, where agents turn intent files into specs, plans and code behind human approval gates. In Anthropic's version, UX owns no stage or approval gate. Among its recommendations, NN/g says UX teams should shape intent templates around user needs, define when a UX review is needed, add user signals to monitoring, and own the UX context.",
+    whyItMatters:
+      "Design standards are becoming instructions that agents read. Whoever writes them shapes what gets built.",
+    designerAction:
+      "List the changes that must reach a designer before release, such as navigation or new flows, and agree them with your engineering lead.",
+    sourceUrl: "https://www.nngroup.com/articles/ux-agentic-software-factories/",
+    links: [{ label: "Design Futures: future design workflows", href: "/futures#workflows" }],
+  },
+  {
     id: "sg-inclusive-design-week-2026",
     title: "GovTech's Inclusive Design Week 2026, 21 to 23 October",
     sourceId: "cdxo",

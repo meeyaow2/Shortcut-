@@ -175,6 +175,19 @@ export const askGuides: AskGuide[] = [
       { kind: "Reference", href: "/singapore#topic-accessibility", label: "Singapore accessibility controls" },
     ],
   },
+  {
+    id: "design-futures",
+    question: "Where is design heading, and what should I learn next?",
+    core: ["future of design", "design future", "design futures", "design heading", "future", "2027", "learn next", "what should i learn"],
+    extra: ["design", "designer", "ai", "skills", "learn", "jobs", "roles", "agents", "next"],
+    needsExtra: true,
+    pointer: "Agents are starting to act for people, so approvals, activity logs and a route to a person are becoming core interface work. Judgement, critique, research and accessibility gain value as drafts get cheap. Design Futures rates each trend by maturity and horizon, with no predictions presented as certain.",
+    links: [
+      { kind: "Guide", href: "/futures", label: "Design Futures: 2027 and beyond" },
+      { kind: "Guide", href: "/futures#learn-next", label: "What should I learn next?" },
+      { kind: "Guide", href: "/ai/designing-for-ai", label: "Designing for AI" },
+    ],
+  },
 ];
 
 function normalise(text: string): string {

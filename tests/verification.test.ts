@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { contentChecks, contentCheckedOn } from "../src/data/verification.ts";
+import { checkedDates, contentCheckedOn } from "../src/data/verification.ts";
+import { contentChecks, loggedCheckedOn } from "../src/data/verification-log.ts";
 import { getFreshness } from "../src/lib/freshness.ts";
 
 function files(dir: string): string[] {
@@ -32,13 +33,29 @@ test("every dated citation matches a recorded content check", async () => {
     const record = value as Record<string, unknown>;
     if (typeof record.dateVerified === "string") {
       const url = (record.url ?? record.sourceUrl ?? record.officialUrl) as string;
-      assert.equal(contentCheckedOn(url), record.dateVerified, url);
+      assert.equal(loggedCheckedOn(url), record.dateVerified, url);
       dated++;
     }
     for (const child of Object.values(record)) walk(child);
   };
   for (const file of modules) walk(await import(join(process.cwd(), file)));
   assert.ok(dated > 0);
+});
+
+test("the compact date map agrees with the full log", () => {
+  for (const [url, date] of Object.entries(checkedDates)) {
+    assert.equal(loggedCheckedOn(url), date, url);
+    assert.equal(contentCheckedOn(url), date, url);
+  }
+  // Client data reads only the map: a logged page it cites must be in the map, or it would show "Not yet checked".
+  const clientModules = files("src/data").filter((f) => /from "\.\/verification"/.test(readFileSync(f, "utf8")));
+  for (const file of clientModules) {
+    const text = readFileSync(file, "utf8");
+    for (const check of contentChecks) {
+      const bare = check.url.replace(/\/$/, "");
+      if (text.includes(`"${bare}"`) || text.includes(`"${bare}/"`)) assert.ok(contentCheckedOn(check.url), `${check.url} is cited in ${file} but missing from checkedDates`);
+    }
+  }
 });
 
 test("content checks are complete and dated in the past", () => {

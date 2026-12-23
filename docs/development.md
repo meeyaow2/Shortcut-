@@ -90,7 +90,7 @@ Design tokens (colour, type, radii, widths) are in `src/app/globals.css`.
 
 Shortcut records two kinds of check, and never shows a date for a check that did not happen.
 
-- **Content check.** Someone opened the source and compared Shortcut's wording with it. Record it in `src/data/verification.ts` with the URL, date, scope and method, then let the citation take its date from `contentCheckedOn(url)`. Never type a date into `dateVerified` by hand, and never set one shared date for content that was not all checked that day. A test fails if a citation's date has no matching row.
+- **Content check.** Someone opened the source and compared Shortcut's wording with it. Record it in `src/data/verification-log.ts` with the URL, date, scope and method. If data that Search or Ask UX imports cites the page, also add the URL and date to `checkedDates` in `src/data/verification.ts`, the compact map that ships to the browser. Client data takes its date from `contentCheckedOn(url)`; page-only data (such as `cdxo.ts` and `futures.ts`) uses `loggedCheckedOn(url)`. Never type a date into `dateVerified` by hand, and never set one shared date for content that was not all checked that day. A test fails if a citation's date has no matching row, if the map and the log disagree, or if client data cites a logged page that is missing from the map.
 - **Link check.** `node scripts/check-links.mjs` (after `npm run build`; behind a proxy add `NODE_USE_ENV_PROXY=1`) requests every external link in `out/` and rewrites `src/data/link-check.generated.ts`. It only says a page opened. Links it cannot reach are listed as not checked, never as broken.
 
 The UI shows "Checked against source [date]", "Link checked [date]" or "Not yet checked". The About page (`/about`) explains the statuses and lists every content check.
@@ -159,6 +159,8 @@ In updates, `summary` restates the source. `whyItMatters` and `designerAction` a
 - AI records older than `AI_REVIEW_AFTER_DAYS` (30) without a re-check show as "Needs review".
 - Workflows, prompts, comparisons and lessons are Shortcut editorial.
 - An update's `links` point to related Shortcut pages and appear under the update card.
+- An AI detail for an update in `baseUpdates` goes in `aiDetails` in `ai.ts`, keyed by the update's id. An inline `ai` field on a base update is overwritten.
+- `src/data/futures.ts` holds Design Futures (`/futures`). To update a trend, change its record and add a line to `changeLog` saying what new evidence confirmed, weakened or overturned. Keep earlier lines. A trend's review date comes from its citations' content checks. Move a direction from `watching` into `trends` only when there is evidence for it.
 
 ## Figma Guide
 
@@ -203,9 +205,18 @@ In updates, `summary` restates the source. `whyItMatters` and `designerAction` a
 | `/ai/designing-for-ai` | `src/data/designing-for-ai.ts` | Each principle is labelled Common practice or Emerging, with the reason. No confidence percentages. |
 | `/singapore/conventions` | `src/data/sg-conventions.ts`, `src/lib/sg.ts` | Every point carries an authority label. Not legal advice. |
 | `/singapore/cdxo` | `src/data/cdxo.ts` | GovTech's Chief Digital Experience Office and A11y Playground. Describes nothing as new unless the source shows a date. |
+| `/futures` | `src/data/futures.ts` | Design Futures. One record per trend, with maturity (Established, Emerging, Experimental, Speculative) and horizon; no confidence percentages. Page-only, like `cdxo.ts`. |
 | `/ask` | `src/data/ask-guides.ts`, `src/data/answers.ts` | Guides are pointers written in advance; no AI is called. |
 
-Reference links carry `dateVerified: null` and show as "Link checked" or "Not yet checked" until someone compares the content with the page and records it in `src/data/verification.ts`.
+Reference links carry `dateVerified: null` and show as "Link checked" or "Not yet checked" until someone compares the content with the page and records it in `src/data/verification-log.ts` (and, for client data, `checkedDates` in `verification.ts`).
+
+## Bundle budget: a priority for every content update
+
+`/search` and `/ask` import everything that `src/lib/search.ts` imports, so most content added to client data ships to every visitor of those pages. After the December 2026 update, `/search` is at 474.3 of 475 KB gzipped, which leaves room for roughly two more feed updates. Before the next content update, make room first:
+
+- Keep detail in page-only data modules (as `cdxo.ts` and `futures.ts` do) and give Search one `doc()` with keywords.
+- Look for other large modules that Search imports only for a few fields, and give it a smaller projection instead, as `verification.ts` now does for content checks.
+- Never raise `benchmarks/search/perf-budget.json`. Run `npm run bench:search:perf` and `npm run bench:search` after each update.
 
 ## Tests
 
@@ -216,6 +227,13 @@ npm test
 Runs `tests/*.test.ts` with Node's test runner. Node 22.18 or newer runs TypeScript directly; on older Node 22 releases add `--experimental-strip-types`. The tests cover contrast maths, target sizes, type and spacing scales, storage, backup and restore, saved and recent pages, review and checklist state, Markdown exports, Singapore formats, search results, Ask UX matching, and that every menu, catalog and related link points at a page the build generates.
 
 ## Change history
+
+### December 2026: design update and Design Futures
+
+- Four updates: W3C Web Sustainability Guidelines (Group Note), GovTech Digital Services Awards survey, W3C WAI on authoring tools, NN/g on UX in agentic software factories.
+- Added `/futures` (Design Futures: 2027 and beyond): 16 trends in five categories, a timeline, what to learn next by career stage, directions being watched and a change log. Linked from the AI & Design nav, Designing for AI (new "When an agent should ask first" section on IMDA's approval checkpoints), Search and Ask UX.
+- Split content checks: the full log moved to `verification-log.ts` (server pages and tests only); `verification.ts` keeps a URL-to-date map for client data. This took 1.2 KB off `/search` and `/ask` and made room for the new updates.
+- Seventeen content checks recorded on 23 Dec 2026.
 
 ### December 2026: GovTech CDXO
 

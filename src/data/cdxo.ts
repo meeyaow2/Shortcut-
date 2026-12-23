@@ -1,7 +1,7 @@
 import type { Citation } from "@/types";
 import { wcag } from "./citations";
 import type { Authority } from "./sg-conventions";
-import { contentCheckedOn } from "./verification";
+import { loggedCheckedOn as contentCheckedOn } from "./verification-log";
 
 /**
  * GovTech's Chief Digital Experience Office (CDXO) and the official sites it
