@@ -451,25 +451,30 @@ export function trendReviewed(trend: Trend): string | null {
   return dates.sort().at(-1) ?? editionDate;
 }
 
-/** Directions Shortcut is watching but has not found enough evidence for. */
+/** On the radar: directions Shortcut is watching but has not found enough evidence for. Each title is a short lead, then a plain description. */
 export const watching: { title: string; why: string; wouldChange: string }[] = [
   {
-    title: "Voice-first and screenless products",
+    title: "Talk, no screen: voice-first and screenless products",
     why: "Live voice and video are available to developers, but this review found no evidence of screenless products replacing screens for everyday tasks.",
     wouldChange: "Published usage data showing tasks completed without a screen at scale.",
   },
   {
-    title: "Spatial computing headsets in everyday work",
+    title: "Headsets at the desk: spatial computing in everyday work",
     why: "No new evidence was reviewed for this edition.",
     wouldChange: "Adoption figures from a credible independent source, or design guidance from major platforms showing broad use.",
   },
   {
-    title: "Agents negotiating with other agents",
+    title: "Agent meets agent: AI agents negotiating with each other",
     why: "Discussed in research and protocols, with few public services built for it.",
     wouldChange: "Government or major retail services publishing agent-facing interfaces.",
   },
   {
-    title: "AI services designed around an ageing population",
+    title: "Reading the silence: lip reading and other inferences from video",
+    why: "Press reports in December 2026 claimed OpenAI's GPT-6.3 Astra reads lips and guesses phone PINs from video. Independent tests reported about 8% word accuracy from the model alone, and much higher only with separate lip-reading software. OpenAI's own documentation, as reported, does not mention lip reading. If it improves, it raises the privacy stakes of any camera or screen recording, and could help with silent input and captioning.",
+    wouldChange: "OpenAI or another developer documenting the capability, with published accuracy; or independent evaluations showing reliable results without added tools.",
+  },
+  {
+    title: "Silver services: AI designed around an ageing population",
     why: "Relevant to Singapore, but no specific evidence was reviewed for this edition.",
     wouldChange: "Research or official programmes on older adults using AI services.",
   },
@@ -526,6 +531,7 @@ export const learnNext: { stage: string; focus: string; learn: string[]; links: 
 
 /** How Shortcut's understanding changed, newest first. */
 export const changeLog: { date: string | null; text: string }[] = [
+  { date: "2026-12-23", text: "Added \u201cReading the silence\u201d (lip reading from video) to On the radar, from press reports. Not treated as evidence until it is officially documented." },
   { date: editionDate, text: `First edition: ${trends.length} trends from sources checked on this date. There are no earlier predictions to compare against yet.` },
 ];
 

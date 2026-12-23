@@ -44,7 +44,7 @@ const toc = [
   ...categories.map((c) => [c.id, c.title]),
   ["visual", "Lasting or passing?"],
   ["learn-next", "What should I learn next?"],
-  ["watching", "Watching"],
+  ["watching", "On the radar"],
   ["changes", "How our understanding changed"],
   ["sources", "Sources"],
 ];
@@ -172,7 +172,7 @@ export default function FuturesPage() {
                     </div>
                   ))}
                 </dl>
-                <p className="mt-2 text-sm text-ink-3">Longer-term ideas without enough evidence are listed under Watching, not given a date.</p>
+                <p className="mt-2 text-sm text-ink-3">Longer-term ideas without enough evidence are listed On the radar, not given a date.</p>
               </div>
             </div>
           </Section>
@@ -269,7 +269,7 @@ export default function FuturesPage() {
             </ul>
           </Section>
 
-          <Section id="watching" title="Watching, not enough evidence yet">
+          <Section id="watching" title="On the radar: signals without enough evidence yet">
             <ul className="max-w-read space-y-4">
               {watching.map((w) => (
                 <li key={w.title}>
