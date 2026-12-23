@@ -35,6 +35,7 @@ const prefixes: [string, AreaId][] = [
   ["/enterprise", "research"],
   ["/tools", "tools"],
   ["/ai", "tools"],
+  ["/futures", "tools"],
   ["/solo-designer", "workspace"],
   ["/review", "workspace"],
   ["/templates", "workspace"],

@@ -6,6 +6,7 @@ import { SourceMeta } from "@/components/source/Source";
 import { Bullets, OnThisPage, Section } from "@/components/ui/Article";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { aiPatterns, aiPrinciples, aiReferences, type Maturity } from "@/data/designing-for-ai";
+import { futureCite, imdaCheckpoints } from "@/data/futures";
 import { ScrollRegion } from "@/components/ui/ScrollRegion";
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export default function DesigningForAiPage() {
     ["maturity", "How to read this page"],
     ...aiPrinciples.map((p) => [p.id, p.title]),
     ["patterns", "Interface patterns"],
+    ["imda-checkpoints", "When an agent should ask first"],
     ["example", "Live example"],
     ["references", "Sources"],
   ];
@@ -137,6 +139,30 @@ export default function DesigningForAiPage() {
                 </tbody>
               </table>
             </ScrollRegion>
+          </Section>
+
+          <Section id="imda-checkpoints" title="When an agent should ask first">
+            <p className="max-w-read text-ink-2">
+              Singapore&rsquo;s Model AI Governance Framework for Agentic AI, from IMDA, is official guidance that organisations follow voluntarily. It asks them to
+              define the points where an agent needs a person&rsquo;s approval before it acts:
+            </p>
+            <dl className="mt-3 grid max-w-read gap-x-4 gap-y-2 text-[0.9375rem] sm:grid-cols-[10rem_minmax(0,1fr)]">
+              {imdaCheckpoints.map((c) => (
+                <div key={c.kind} className="contents">
+                  <dt className="font-semibold text-ink">{c.kind}</dt>
+                  <dd className="text-ink-2">{c.example}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-3 max-w-read text-ink-2">
+              The framework also asks organisations to train the people who approve, so requests do not become rubber stamps, and to audit approvals over time.{" "}
+              <Link href="/futures#oversight" className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
+                More in Design Futures
+              </Link>
+            </p>
+            <div className="mt-4">
+              <SourceMeta citations={[futureCite.imdaMgf, futureCite.imdaLaunch]} />
+            </div>
           </Section>
 
           <Section id="example" title="Live example">

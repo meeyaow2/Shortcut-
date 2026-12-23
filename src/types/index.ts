@@ -36,6 +36,10 @@ export type SourceId =
   | "singpass"
   | "imda"
   | "cdxo"
+  | "w3c"
+  | "govtech"
+  | "hai"
+  | "worklab"
   | "mcp";
 
 export interface Source {

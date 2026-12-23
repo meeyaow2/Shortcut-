@@ -494,6 +494,11 @@ index.push(
     { type: "guidance", id: "sg-cdxo", title: "GovTech CDXO and A11y Playground", detail: "GovTech's Chief Digital Experience Office, its products and A11y Playground's accessibility checklist based on the DSS.", href: "/singapore/cdxo", context: "sg", source: "GovTech CDXO", contentType: "Official resource" },
     "cdxo chief digital experience office govtech a11y playground accessibility checklist essential checks wcag dss sgds a11y consult easytranslate translation oobee empathy lab disability simulator inclusive design week challenge singapore government inclusive",
   ),
+  // Detail lives in src/data/futures.ts, also kept out of this bundle.
+  doc(
+    { type: "workflow", id: "design-futures", title: "Design Futures: 2027 and beyond", detail: "Where interfaces, the design profession and workflows are heading, with evidence, maturity and horizon for each trend.", href: "/futures", context: "global", contentType: "Guide" },
+    "future trends 2027 2028 2030 agents agentic multimodal voice generative adaptive memory personalisation robots career skills learn next junior senior solo roles judgement oversight approval checkpoints human in the loop permissions trust sustainability specs context tokens",
+  ),
 );
 
 let vocabularyCache: string[] | null = null;

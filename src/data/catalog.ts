@@ -107,6 +107,7 @@ export const catalog: CatalogItem[] = [
   { href: "/ai/designing-for-ai", title: "Designing for AI", summary: "Uncertainty, citations, review, agent permissions and recovering from AI errors.", type: "guide", level: "intermediate", area: "AI & Design", tasks: ["interface"] },
   { href: "/ai/workflow", title: "Designing with AI", summary: "Where AI helps each stage of design work, and what you still own.", type: "guide", level: "beginner", area: "AI & Design", tasks: ["start", "research"] },
   { href: "/ai/review", title: "AI design review", summary: "Review AI-assisted design work before anyone relies on it.", type: "checklist", level: "intermediate", area: "AI & Design", tasks: ["review"] },
+  { href: "/futures", title: "Design Futures: 2027 and beyond", summary: "Where interfaces, the profession and workflows are heading, with evidence and what to learn next.", type: "guide", level: "intermediate", area: "AI & Design", tasks: ["start"] },
   { href: "/ai/prompts", title: "Prompt Library", summary: "Prompts for research, critique, writing and handoff, with what they produce.", type: "template", level: "beginner", area: "AI & Design", tasks: ["research", "review"] },
 
   // Singapore

@@ -78,6 +78,7 @@ export const libraryGroups: NavGroup[] = [
       { href: "/ai/designing-for-ai", label: "Designing for AI" },
       { href: "/ai/workflow", label: "Designing with AI" },
       { href: "/ai/prompts", label: "Prompt Library" },
+      { href: "/futures", label: "Design Futures" },
     ],
   },
   {

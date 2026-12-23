@@ -4,7 +4,7 @@ import { Section } from "@/components/ui/Article";
 import { ExternalLink } from "@/components/ui/primitives";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { LINK_CHECK_DATE, linksBroken, linksNotChecked, linksOk, linksRedirected } from "@/data/link-check.generated";
-import { contentChecks } from "@/data/verification";
+import { contentChecks } from "@/data/verification-log";
 import { formatDate } from "@/lib/dates";
 
 export const metadata: Metadata = {

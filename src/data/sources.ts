@@ -35,6 +35,10 @@ export const sources: Source[] = [
   { id: "singpass", name: "Singpass developer documentation", short: "Singpass", url: "https://docs.developer.singpass.gov.sg/", color: "#A3231C", tint: "#FBE9E7", context: "sg", organisation: "GovTech Singapore", sourceType: "tool-documentation", requirementLevel: "design-system-guidance" },
   { id: "imda", name: "Infocomm Media Development Authority", short: "IMDA", url: "https://www.imda.gov.sg/", color: "#5A4A00", tint: "#F5F0D0", context: "sg", organisation: "Singapore Government", sourceType: "guideline", requirementLevel: "recommendation" },
   { id: "cdxo", name: "GovTech Chief Digital Experience Office", short: "CDXO", url: "https://experience.tech.gov.sg/", color: "#A3231C", tint: "#FBE9E7", context: "sg", organisation: "GovTech Singapore", sourceType: "guideline", requirementLevel: "recommendation" },
+  { id: "w3c", name: "World Wide Web Consortium", short: "W3C", url: "https://www.w3.org/", color: "#0B4F9C", tint: "#E7F0FB", context: "global", organisation: "W3C", sourceType: "guideline", requirementLevel: "recommendation" },
+  { id: "govtech", name: "GovTech Singapore", short: "GovTech", url: "https://www.tech.gov.sg/media/", color: "#A3231C", tint: "#FBE9E7", context: "sg", organisation: "GovTech Singapore", sourceType: "article", requirementLevel: "best-practice" },
+  { id: "hai", name: "Stanford HAI, AI Index", short: "AI Index", url: "https://hai.stanford.edu/ai-index", color: "#8C1515", tint: "#F8E8E8", context: "global", organisation: "Stanford University", sourceType: "research", requirementLevel: "best-practice" },
+  { id: "worklab", name: "Microsoft WorkLab, Work Trend Index", short: "WorkLab", url: "https://www.microsoft.com/en-us/worklab/work-trend-index", color: "#0F548C", tint: "#E3F0FA", context: "global", organisation: "Microsoft", sourceType: "research", requirementLevel: "best-practice" },
 ];
 
 const byId = new Map(sources.map((s) => [s.id, s]));
