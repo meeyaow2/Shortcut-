@@ -32,7 +32,9 @@ export const metadata: Metadata = {
 };
 
 const link = "font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent";
-const horizons: Horizon[] = ["2027", "2028–2030", "Later"];
+// Only horizons with at least one evidenced trend are shown; nothing is invented to fill a column.
+const horizons = (["2027", "2028–2030", "Later"] as Horizon[]).filter((h) => trends.some((t) => t.horizon === h));
+const timelineCols: Record<number, string> = { 1: "", 2: "md:grid-cols-2", 3: "md:grid-cols-3" };
 const maturities = Object.keys(maturityMeaning) as Maturity[];
 const maturityTone: Record<Maturity, "ok" | "accent" | "warn" | "outline"> = { Established: "ok", Emerging: "accent", Experimental: "warn", Speculative: "outline" };
 
@@ -57,12 +59,12 @@ function TrendCard({ trend }: { trend: Trend }) {
       </h3>
       <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-ink-3">
         <Tag tone={maturityTone[trend.maturity]}>{trend.maturity}</Tag>
-        <Tag tone="neutral">Horizon: {trend.horizon}</Tag>
+        <Tag tone="neutral">Shortcut&rsquo;s horizon: {trend.horizon}</Tag>
         {reviewed && <span>Reviewed {formatDate(reviewed)}</span>}
       </p>
       <p className="mt-3 max-w-read">{trend.changing}</p>
 
-      <h4 className="mt-4 text-sm font-semibold text-ink">Evidence</h4>
+      <h4 className="mt-4 text-sm font-semibold text-ink">Evidence from sources</h4>
       <ul className="mt-1 max-w-read list-disc space-y-1 pl-5 text-[0.9375rem] text-ink-2">
         {trend.evidence.map((e) => (
           <li key={e.text}>
@@ -77,6 +79,7 @@ function TrendCard({ trend }: { trend: Trend }) {
       </ul>
 
       <div className="mt-4 space-y-2 border-t border-line pt-3">
+        <h4 className="text-sm font-semibold text-ink">Shortcut&rsquo;s outlook, not established evidence</h4>
         <EditorialLabel kind="craft-guidance" />
         <dl className="grid max-w-read gap-x-4 gap-y-2 text-[0.9375rem] sm:grid-cols-[9rem_minmax(0,1fr)]">
           <dt className="font-semibold text-ink">What it means</dt>
@@ -147,7 +150,7 @@ export default function FuturesPage() {
           <Section id="how-to-read" title="How to read this page" divider={false}>
             <div className="grid gap-6 md:grid-cols-2">
               <div>
-                <h3 className="text-lg font-semibold">Maturity: how far it has got</h3>
+                <h3 className="text-lg font-semibold">Maturity: how far it has got, judged from the evidence</h3>
                 <dl className="mt-2 space-y-2 text-[0.9375rem]">
                   {maturities.map((m) => (
                     <div key={m} className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -160,7 +163,7 @@ export default function FuturesPage() {
                 </dl>
               </div>
               <div>
-                <h3 className="text-lg font-semibold">Horizon: when it is likely to matter</h3>
+                <h3 className="text-lg font-semibold">Horizon: Shortcut&rsquo;s estimate of when it will matter</h3>
                 <dl className="mt-2 space-y-2 text-[0.9375rem]">
                   {horizons.map((h) => (
                     <div key={h}>
@@ -169,36 +172,28 @@ export default function FuturesPage() {
                     </div>
                   ))}
                 </dl>
+                <p className="mt-2 text-sm text-ink-3">Longer-term ideas without enough evidence are listed under Watching, not given a date.</p>
               </div>
             </div>
           </Section>
 
           <Section id="timeline" title="Timeline">
-            <ol className="grid gap-4 md:grid-cols-3">
+            <p className="mb-3 max-w-read text-ink-2">Shortcut&rsquo;s estimates, grouped by horizon. A horizon appears only when at least one trend has evidence for it.</p>
+            <ol className={`grid gap-4 ${timelineCols[horizons.length]}`}>
               {horizons.map((h) => {
                 const items = trends.filter((t) => t.horizon === h);
                 return (
                   <li key={h} className="rounded-md border border-line p-4">
                     <h3 className="text-lg font-semibold">{h}</h3>
-                    {items.length > 0 ? (
-                      <ul className="mt-2 space-y-1.5 text-[0.9375rem]">
-                        {items.map((t) => (
-                          <li key={t.id}>
-                            <a href={`#${t.id}`} className={link}>
-                              {t.title}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p className="mt-2 text-[0.9375rem] text-ink-2">
-                        Nothing here yet with enough evidence. See{" "}
-                        <a href="#watching" className={link}>
-                          Watching
-                        </a>
-                        .
-                      </p>
-                    )}
+                    <ul className="mt-2 space-y-1.5 text-[0.9375rem]">
+                      {items.map((t) => (
+                        <li key={t.id}>
+                          <a href={`#${t.id}`} className={link}>
+                            {t.title}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
                   </li>
                 );
               })}

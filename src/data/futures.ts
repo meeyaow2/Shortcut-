@@ -30,9 +30,10 @@ export const maturityMeaning: Record<Maturity, string> = {
   Speculative: "A plausible direction without enough evidence yet.",
 };
 
+/** Horizons are Shortcut's estimates, not forecasts from any source. */
 export const horizonMeaning: Record<Horizon, string> = {
-  "2027": "Near term: likely to reach everyday design work in 2027.",
-  "2028–2030": "Medium term: possible within a few years.",
+  "2027": "Near term: Shortcut expects it in everyday design work in 2027.",
+  "2028–2030": "Medium term: Shortcut thinks it possible within a few years.",
   Later: "Longer-term speculation.",
 };
 
@@ -104,7 +105,7 @@ export const trends: Trend[] = [
     changing: "People are starting to hand tasks such as booking, complaining or cancelling to AI agents, so the immediate user of a service can be software acting for a person.",
     evidence: [
       { text: "NN/g argues that agents acting for people widen UX into experience design, still centred on people's goals.", cite: c.nngXd },
-      { text: "Agents' success on real computer tasks (OSWorld) rose to about 66% in 2025, against a human baseline of about 72%: they still fail roughly one task in three.", cite: c.aiIndex },
+      { text: "On OSWorld, a benchmark of real computer tasks across operating systems, agents' success rose from 12% to about 66% in 2025, against a human baseline of 72.35%. The AI Index notes they still fail roughly one in three attempts on structured benchmarks.", cite: c.aiIndex },
       { text: "What an agent may do, and when it must ask the person, is set by the software around the model, its harness.", cite: c.nngHarness },
     ],
     implications: "Design for two audiences at once: the person, who sets goals and limits and reviews results, and the agent, which needs clear, structured and predictable services.",
@@ -200,7 +201,7 @@ export const trends: Trend[] = [
     horizon: "2027",
     changing: "The line between design and development work is moving in both directions.",
     evidence: [
-      { text: "In Figma's 2026 survey, designers taking part in development doubled to 41% in a year, and developers doing design work rose from 44% to 60%. 76% do at least half their work on the canvas.", cite: c.figmaAi },
+      { text: "Figma's 2026 AI Report (8,403 survey responses and 639 interviews with designers, developers and product managers, gathered over three years, ten markets this year): designers taking part in development doubled to 41% in a year, and developers doing design work rose from 44% to 60%. 76% of respondents do at least half their work on the canvas.", cite: c.figmaAi },
     ],
     implications: "Expect to prototype with real components and review built interfaces, while the canvas stays where teams compare and decide.",
     opportunities: "Fewer handoff losses, and designers who can test ideas in code-like prototypes.",
@@ -220,8 +221,8 @@ export const trends: Trend[] = [
     horizon: "2027",
     changing: "As AI produces drafts quickly, deciding what is worth building and checking output gain weight.",
     evidence: [
-      { text: "AI users named quality control of AI output (50%) and critical thinking (46%) as the human skills that matter more. This is Microsoft's survey of people who already use AI at work.", cite: c.wti },
-      { text: "Figma's report: AI can build almost anything; what it cannot do is decide what is worth building. 90% said design is at least as important as before AI.", cite: c.figmaAi },
+      { text: "Microsoft surveyed 20,000 workers who use AI, in ten markets (February to April 2026). Asked which human skills matter more as AI takes on work, they put quality control of AI output (50%) and critical thinking (46%) first. These are people who already use AI, surveyed by a company that sells it.", cite: c.wti },
+      { text: "Figma's report (same sample as above): AI can build almost anything; what it cannot do is decide what is worth building. 90% of respondents said design is at least as important as before AI.", cite: c.figmaAi },
     ],
     implications: "Less differentiated over time: first-draft screens, placeholder copy, asset variations and routine documentation. More valuable: framing problems, synthesis, critique, accessibility judgement and original art direction.",
     opportunities: "Designers who can explain why one option is better, with evidence, become the people teams rely on.",
@@ -263,7 +264,7 @@ export const trends: Trend[] = [
     horizon: "2027",
     changing: "As agents act for longer and with more access, deciding what they may do alone, and what needs a person, moves into the interface.",
     evidence: [
-      { text: "IMDA's framework (official guidance, voluntary) asks organisations to define checkpoints that need human approval: high-stakes, irreversible, outlier and user-defined. It also says to train people to judge approval requests and to audit them.", cite: c.imdaMgf },
+      { text: "IMDA's framework (official guidance, voluntary) asks organisations to define checkpoints that need human approval: high-stakes, irreversible, outlier and user-defined actions. It also asks for short approval requests that make the risk clear, training for overseers to spot common agent failures, and audits of oversight, since a low override rate may signal rubber-stamping.", cite: c.imdaMgf },
       { text: "GovTech's ARC Framework links an agent's capabilities to safeguards, with human approval for actions such as payments, official communications and data deletion. GovHarness, shared monitoring and evaluation infrastructure, was announced as in development.", cite: c.stack },
       { text: "OpenAI added an evaluator that checks an agent's work against stated criteria (public beta, 14 Dec) and reasoning runs of up to 24 hours per turn (beta, 11 Dec).", cite: c.openai },
     ],
@@ -285,8 +286,8 @@ export const trends: Trend[] = [
     horizon: "2027",
     changing: "People's willingness to use AI services runs ahead of their trust in what those services say.",
     evidence: [
-      { text: "GovTech's survey of 450 people: 87.6% somewhat comfortable with AI chat, 50.9% trusted it to give useful information, and close to 70% said access to a human officer would increase trust.", cite: c.dsa },
-      { text: "Documented AI incidents rose to 362 in 2025. Singapore reported the highest trust in government regulation of AI among surveyed countries (91%).", cite: c.aiIndex },
+      { text: "GovTech's survey of 450 members of the public (April 2026, State of Singapore Government Digital Services Report 2026): 87.6% were somewhat comfortable using AI-powered government chat, 50.9% trusted AI to give useful information, and close to 70% said access to a human officer would increase their trust.", cite: c.dsa },
+      { text: "The AI Index counts 362 documented AI incidents in 2025, up from 233 in 2024. In its 2025 chart of trust in government regulation of AI by country, Singapore is highest at 91% of respondents and the US lowest at 31%.", cite: c.aiIndex },
       { text: "AntiScam Pango explains why a conversation looks risky, leaves the decision to the person, cannot block messages and analyses them on the device.", cite: c.pango },
     ],
     implications: "Show sources, say what the system cannot do, and make the route to a person visible before it is needed.",
@@ -304,7 +305,7 @@ export const trends: Trend[] = [
     horizon: "2027",
     changing: "AI is moving from answering questions to taking part in document-heavy, multi-step business processes.",
     evidence: [
-      { text: "In Microsoft 365 Copilot data, 49% of chats supported cognitive work such as analysis and problem-solving. These are Microsoft's own figures.", cite: c.wti },
+      { text: "In Microsoft's privacy-preserving analysis of more than 100,000 Microsoft 365 Copilot chats, 49% supported cognitive work such as analysis and problem-solving. These are Microsoft's own figures about its own product.", cite: c.wti },
       { text: "GovTech's assistant for public officers, Desk, will gain agentic capabilities, with a standard deciding which actions proceed automatically and which need approval.", cite: c.stack },
     ],
     implications: "Most design effort goes into exceptions, hand-offs between people and agents, and showing the evidence behind a suggested decision.",
@@ -389,7 +390,7 @@ export const trends: Trend[] = [
     horizon: "2027",
     changing: "More content and interfaces are produced by AI builders, so their defaults decide how accessible they are.",
     evidence: [
-      { text: "W3C WAI: tools that draft alt text for authors to confirm, offer only colours that meet WCAG and ship accessible templates would multiply accessible content. The post cites a figure of 74% of new web pages in April 2025 containing AI-generated content.", cite: c.authoring },
+      { text: "W3C WAI: tools that draft alt text for authors to confirm, offer only colours that meet WCAG and ship accessible templates would multiply accessible content. The post quotes a figure of 74% of new web pages in April 2025 containing AI-generated content, without giving the study or sample.", cite: c.authoring },
       { text: "Personalised, adaptable content (WAI-Adapt) is still at Working Draft stage.", cite: c.adapt },
     ],
     implications: "Accessibility moves upstream into the tools, templates and prompts that generate interfaces.",
@@ -427,8 +428,8 @@ export const trends: Trend[] = [
     horizon: "2027",
     changing: "Governments are rewarding services built with their users and keeping human support beside AI.",
     evidence: [
-      { text: "GovTech's new Best User Engagement award went to a youth portal shaped by more than 2,100 young people. The same survey found people want a more consistent experience across agencies.", cite: c.dsa },
-      { text: "The AI Index singles out Singapore's generative AI adoption (61%) as higher than expected for its income level.", cite: c.aiIndex },
+      { text: "GovTech's new Best User Engagement award went to a youth portal shaped by more than 2,100 young people. GovTech's April 2026 survey of 450 members of the public found people want a more consistent experience across agencies.", cite: c.dsa },
+      { text: "The AI Index singles out Singapore's population adoption of generative AI (61%) as higher than expected, since adoption generally tracks GDP per capita.", cite: c.aiIndex },
     ],
     implications: "High adoption raises the stakes for people who do not use AI or digital services easily.",
     opportunities: "Co-design and consistent cross-agency patterns.",
@@ -532,6 +533,6 @@ export const changeLog: { date: string | null; text: string }[] = [
 export const imdaCheckpoints = [
   { kind: "High-stakes", example: "Editing sensitive data, final decisions in high-risk domains such as healthcare or legal, actions that may trigger liability." },
   { kind: "Irreversible", example: "Permanently deleting data, sending communications, making payments." },
-  { kind: "Outlier behaviour", example: "An agent reaching a system outside its work scope, or choosing a route twice as long as usual." },
+  { kind: "Outlier behaviour", example: "An agent accessing a system or database outside its work scope, or choosing a delivery route twice as long as the median distance." },
   { kind: "User-defined", example: "Limits people set for themselves, such as approval for purchases above an amount." },
 ];

@@ -210,6 +210,14 @@ In updates, `summary` restates the source. `whyItMatters` and `designerAction` a
 
 Reference links carry `dateVerified: null` and show as "Link checked" or "Not yet checked" until someone compares the content with the page and records it in `src/data/verification-log.ts` (and, for client data, `checkedDates` in `verification.ts`).
 
+## Bundle budget: a priority for every content update
+
+`/search` and `/ask` import everything that `src/lib/search.ts` imports, so most content added to client data ships to every visitor of those pages. After the December 2026 update, `/search` is at 474.3 of 475 KB gzipped, which leaves room for roughly two more feed updates. Before the next content update, make room first:
+
+- Keep detail in page-only data modules (as `cdxo.ts` and `futures.ts` do) and give Search one `doc()` with keywords.
+- Look for other large modules that Search imports only for a few fields, and give it a smaller projection instead, as `verification.ts` now does for content checks.
+- Never raise `benchmarks/search/perf-budget.json`. Run `npm run bench:search:perf` and `npm run bench:search` after each update.
+
 ## Tests
 
 ```bash

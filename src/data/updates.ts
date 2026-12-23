@@ -39,7 +39,7 @@ const baseUpdates: Update[] = [
     datePublished: "2026-11-20",
     dateVerified: contentCheckedOn("https://www.tech.gov.sg/media/digital-services-awards-2026-spotlights-citizen-centric-government-digital-services/"),
     summary:
-      "At the Digital Services Awards 2026, GovTech added a Best User Engagement award for agencies that use public feedback. In its April 2026 survey of 450 people, 92% rated government digital services as good as or better than the private sector's. 87.6% were somewhat comfortable with AI chat services, 50.9% trusted AI to give useful information, and close to 70% said access to a human officer would increase their trust.",
+      "At the Digital Services Awards 2026, GovTech added a Best User Engagement award for agencies that use public feedback. In a survey of 450 members of the public in April 2026, part of its State of Singapore Government Digital Services Report 2026, 92% rated government digital services as good as or better than the private sector's. 87.6% were somewhat comfortable with AI chat services, 50.9% trusted AI to give useful information, and close to 70% said access to a human officer would increase their trust.",
     whyItMatters:
       "Comfort with AI is not the same as trust in it. A visible route to a person is part of what makes an AI service trustworthy.",
     designerAction:

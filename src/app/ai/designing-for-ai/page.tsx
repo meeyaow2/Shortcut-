@@ -155,7 +155,8 @@ export default function DesigningForAiPage() {
               ))}
             </dl>
             <p className="mt-3 max-w-read text-ink-2">
-              The framework also asks organisations to train the people who approve, so requests do not become rubber stamps, and to audit approvals over time.{" "}
+              It also asks for approval requests that are short and make the risk clear, training for the people who approve so they can spot common agent
+              failures, and regular audits of oversight: a low override rate may signal rubber-stamping.{" "}
               <Link href="/futures#oversight" className="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
                 More in Design Futures
               </Link>
