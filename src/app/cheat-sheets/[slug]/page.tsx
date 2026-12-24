@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CheatSheetView } from "@/components/cheats/CheatSheetView";
 import { SpacingPlayground } from "@/components/cheats/SpacingPlayground";
-import { ContrastLesson, FieldAnatomyLesson, LessonFigure, ResponsiveLesson, StatesLesson, TapTargetLesson, TypeScaleLesson } from "@/components/home/Lessons";
+import { ContrastLesson, FieldAnatomyLesson, LessonFigure, ResponsiveLesson, ScreenReaderLesson, StatesLesson, TapTargetLesson, TypeScaleLesson } from "@/components/home/Lessons";
 import { cheatSheets, getCheatSheet } from "@/data/cheat-sheets";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -23,6 +23,7 @@ const leads: Record<string, React.ReactNode> = {
     <LessonFigure>
       <TapTargetLesson n="A" tone="mint" />
       <ContrastLesson n="B" tone="mint" />
+      <ScreenReaderLesson n="C" tone="mint" wide />
     </LessonFigure>
   ),
   forms: (

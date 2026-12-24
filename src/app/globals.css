@@ -788,6 +788,12 @@ dialog::backdrop {
   }
 }
 
+/* What a field passes to assistive technology: shown as plain text, so everyone gets the same comparison. */
+.sr-readout {
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-wash);
+}
+
 .choice-stage {
   display: grid;
   gap: 0.75rem;

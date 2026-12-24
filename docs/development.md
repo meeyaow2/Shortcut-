@@ -228,6 +228,10 @@ Runs `tests/*.test.ts` with Node's test runner. Node 22.18 or newer runs TypeScr
 
 ## Change history
 
+### December 2026: screen reader lesson (draft)
+
+- Added `ScreenReaderLesson` to the Accessibility cheat sheet: three ways of labelling a field, each with the role, name, description and value Chromium passes to assistive technology. See `design-plans/2026-12-20-cdxo-accessibility-demo-techniques.md` for what is still to check.
+
 ### December 2026: design update and Design Futures
 
 - Four updates: W3C Web Sustainability Guidelines (Group Note), GovTech Digital Services Awards survey, W3C WAI on authoring tools, NN/g on UX in agentic software factories.

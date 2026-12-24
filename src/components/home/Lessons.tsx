@@ -242,6 +242,95 @@ export function FieldAnatomyLesson(props: LessonProps) {
   );
 }
 
+/*
+ * What each labelling choice passes to assistive technology. Read from
+ * Chromium 158's accessibility tree (Accessibility.getFullAXTree) on
+ * 23 Dec 2026, for the same markup with "name@company" typed in. This is the
+ * data screen readers start from, not their spoken wording, which differs
+ * between them and has not been checked with VoiceOver or NVDA.
+ */
+const labelling = [
+  {
+    option: "Visible label",
+    name: "Work email (optional)",
+    from: "from the <label>",
+    description: "For example, name@company.com",
+    head: "Everyone gets the same words.",
+    body: "The label stays on screen while people type, and the hint is read with the field because aria-describedby points to it. This is what SC 1.3.1, 3.3.2 and 4.1.2 ask for.",
+  },
+  {
+    option: "Placeholder only",
+    name: "Work email (optional)",
+    from: "from the placeholder, as a fallback",
+    description: null,
+    head: "It can sound fine, and still let people down.",
+    body: "Chromium falls back to the placeholder for the name, but the hint has nowhere to go, and the words disappear from the screen once people start typing. Do not rely on a placeholder as the only label (SC 3.3.2).",
+  },
+  {
+    option: "Text not connected",
+    name: null,
+    from: "nothing connects the text to the field",
+    description: null,
+    head: "It looks the same, but the field has no name.",
+    body: "The words sit above the field but are not tied to it in code, so a screen reader can only say there is a text field. This fails SC 4.1.2, which needs every control to have a name that software can read.",
+  },
+];
+
+function LabelMock({ label, hint, placeholderGone }: { label: boolean; hint: boolean; placeholderGone?: boolean }) {
+  return (
+    // .choice-views sets display: block on the shown view, so the flex layout sits one level in.
+    <div>
+      <div className="flex h-36 flex-col justify-center gap-1 px-5">
+        {label && <p className="text-sm font-medium text-ink">Work email (optional)</p>}
+        {hint && <p className="text-xs text-ink-3">For example, name@company.com</p>}
+        <span className="block h-10 rounded-md border border-line-strong bg-paper px-2.5 text-sm leading-10 text-ink">name@company</span>
+        {placeholderGone && <p className="text-xs text-ink-3">The placeholder disappeared when typing began.</p>}
+      </div>
+    </div>
+  );
+}
+
+/** What a field passes to assistive technology, depending on how it is labelled. */
+export function ScreenReaderLesson(props: LessonProps) {
+  return (
+    <Lesson {...props} title="What does a screen reader get from this field?" href="/cheat-sheets/forms" more="Label fields with the Forms cheat sheet">
+      <Options name={`lesson-sr-${props.n}`} legend="How the field is labelled" options={labelling.map((l) => l.option)} initial={0} />
+      <div className="choice-pair">
+        <div aria-hidden className="choice-views lab-grid rounded-lg">
+          <LabelMock label hint />
+          <LabelMock label={false} hint={false} placeholderGone />
+          <LabelMock label hint />
+        </div>
+        <div className="choice-views" aria-live="polite">
+          {labelling.map((l) => (
+            <div key={l.option}>
+              <dl className="sr-readout grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3 gap-y-1 rounded-lg px-4 py-3 text-sm">
+                <dt className="text-ink-3">Role</dt>
+                <dd className="text-ink">text field</dd>
+                <dt className="text-ink-3">Name</dt>
+                <dd className="text-ink">
+                  {l.name ? <>&ldquo;{l.name}&rdquo;</> : <strong className="font-semibold">none</strong>} <span className="text-ink-3">({l.from})</span>
+                </dd>
+                <dt className="text-ink-3">Description</dt>
+                <dd className="text-ink">{l.description ? <>&ldquo;{l.description}&rdquo;</> : "none"}</dd>
+                <dt className="text-ink-3">Value</dt>
+                <dd className="text-ink">&ldquo;name@company&rdquo;</dd>
+              </dl>
+              <p className="mt-3 text-[0.9375rem] text-ink-2">
+                <strong className="font-semibold text-ink">{l.head}</strong> {l.body}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <p className="text-sm text-ink-3">
+        What Chromium 158 passes to screen readers, read from its accessibility tree on 23 Dec 2026. Each screen reader turns this into speech in its own
+        words, so what people hear differs between them. Not yet checked with VoiceOver or NVDA.
+      </p>
+    </Lesson>
+  );
+}
+
 const outerGaps = [4, 8, 16, 24, 32];
 
 function spacingVerdict(gap: number): [string, string] {
@@ -573,7 +662,7 @@ export function LessonFigure({ children }: { children: ReactNode }) {
       <h2 id="try-it" className="px-3 pb-2 pt-2 text-sm font-semibold text-ink-2">
         Try it before you read it
       </h2>
-      <div className="grid gap-2 md:gap-3 xl:grid-cols-2 [&>*:only-child]:col-span-full">{children}</div>
+      <div className="grid gap-2 md:gap-3 xl:grid-cols-2 [&>*:only-child]:col-span-full [&>.choice-wide]:col-span-full">{children}</div>
     </section>
   );
 }

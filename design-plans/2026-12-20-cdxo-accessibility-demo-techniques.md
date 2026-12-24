@@ -2,7 +2,15 @@
 
 Written against: d2f4f62 (main, after the merge of meeyaow2/Shortcut-#25), on branch `claude/cdxo-singapore-resource`
 
-Status: backlog. On 2026-12-20 the author asked to keep this for a separate PR, starting with the screen reader demonstration. Nothing in this plan is built in the CDXO change (meeyaow2/Shortcut-#26).
+Status: decision 2 in progress (2026-12-23, branch `claude/cdxo-screen-reader-demo`); decisions 1 and 3 still backlog. On 2026-12-20 the author asked to keep this for a separate PR, starting with the screen reader demonstration. Nothing in this plan is built in the CDXO change (meeyaow2/Shortcut-#26).
+
+### Progress, 2026-12-23
+
+- Decision 2 is built as `ScreenReaderLesson` in `src/components/home/Lessons.tsx`, shown third on `/cheat-sheets/accessibility`. It is not a seventh Lab tab, because the plan's scope rules out changes to the Lab's tabs. Options: Visible label, Placeholder only, Text not connected.
+- The plan's example caption was wrong. Chromium 158's accessibility tree gives a placeholder-only field the name "Work email (optional)" (placeholder used as a fallback), not a blank name. The lesson shows role, name (with its source), description and value as read from the tree. It does not show spoken wording.
+- Still needed before merging: check the three cases with VoiceOver (Safari) and NVDA (Firefox or Chrome), and replace the caption's "Not yet checked" with the screen readers and browsers used. Neither can run in the cloud environment used for this change.
+- Decision 3 (whether the live regions are announced) is untested for the same reason, so no client script was added.
+- Found while testing, and present before this change: the cheat-sheet lessons sit in a wrapper that stays hidden until JavaScript runs, and axe reports `landmark-unique` in the contrast-by-source figure on `/cheat-sheets/accessibility` at 375 and 768 px.
 
 ## Evidence chain
 
